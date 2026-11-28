@@ -98,7 +98,7 @@ Theo R-CHAIN-0, **tiền tệ hạch toán, danh mục tiền tệ và bảng t�
 
 | Thứ | Chuẩn |
 |---|---|
-| Kiểu tiền | `Money { amount: decimal-string, currency: ISO 4217 }` — không dùng số thực; VND 0 chữ số lẻ, ngoại tệ theo ISO (USD 2) |
+| Kiểu tiền | `Money { amount: number, currency: ISO 4217 }` theo quy ước R-MONEY có sẵn ở contracts (`money.ts`: số tiền là number, cộng qua xu, làm tròn nửa xa số 0); VND 0 chữ số lẻ, ngoại tệ theo ISO (USD 2, KWD 3) — `currencyDigits` / `roundCurrency` / `toBaseAmount` |
 | Tiền tệ hạch toán | một cho mỗi sổ (`book`) — mặc định VND (`bizcity.core.currency`, lớp A, đặt ở bậc bản cài / sổ); app vận hành đọc từ `ledger_ref.book` |
 | Đầu chứng từ | `currency` (mặc định = tiền hạch toán), `fx_rate` (số tiền hạch toán / 1 đơn vị ngoại tệ, `numeric(18,6)`), `fx_rate_date`, `fx_rate_source` (`ketoan` / `nhap-tay`) |
 | Dòng chứng từ / dòng sổ | **giữ cả hai**: `amount` (tiền hạch toán) + `amount_fc` (nguyên tệ) + `currency`; tổng tiền hạch toán tính một lần ở máy chủ, làm tròn theo dòng rồi cộng (không làm tròn tổng) |
@@ -113,3 +113,4 @@ Luật **R-FX-1…6**: (1) mọi số tiền đi kèm `currency` ở API / sự 
 
 - 2026-11-28: mở NC-007; chốt Q-NC6-1…5 theo R-CHAIN-0; mockup f14…f20.
 - 2026-11-28: chủ duyệt mockup f14…f20; chốt Q-ERP-1 — có đa tiền tệ (§8); Q-UX-1 theo mockup đã duyệt (mỗi app một màu nhấn, đỏ brand chỉ cho logo).
+- 2026-11-28: §8 sửa kiểu tiền theo R-MONEY có sẵn (number, không phải chuỗi); hiện thực ở open-core #17 (S003-14, S003-19). open-ketoan chưa chạy migration lõi 0005 — thêm bản tương đương ≥ 0185 qua R-FLOW.
