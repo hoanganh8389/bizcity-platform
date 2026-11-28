@@ -1,7 +1,7 @@
 # NC-007 — Kế toán là nguồn của chuỗi · trục chứng từ chung · danh sách không xoá · nhật ký & lỗi · media
 <!-- [2026-11-28 07:34 PM Johnny Chu - Chu Hoàng Anh] NC-007 — chủ (2026-11-28): "danh mục nhóm hàng từ open-ketoan thì mặt hàng, mã hàng sẽ được chuẩn hoá dễ hơn, sync về source of truth từ cài đặt của kế toán cũng là chuẩn nhất. Quản lý danh mục riêng. Quản lý mặt hàng riêng… Hệ thống nhật ký, sổ cái của document (học từ post, post meta, tính yaml, versioning) cần chuẩn hoá để làm trục cốt lõi xuyên suốt… chuẩn hoá cả bộ lọc, thanh công cụ list, nguyên tắc không xoá, chỉ huỷ nháp, đưa vào archived, restore lại được. Nhật ký, mã trace… ghi chép lỗi, mã lỗi, tình trạng sửa lỗi, fix, lý do. Chưa có mockup quản lý media, R2 S3… Q-NC6-1: cửa hàng nối sổ kế toán và định danh bằng tenant id; đa cấp thì chi nhánh có thể là một lớp ở giữa… Nguyên tắc quản lý chuỗi, source of truth về open-ketoan quyết định." -->
 
-> **Loại:** nghiên cứu + quyết định · **Trạng thái:** chủ đã chốt nguyên tắc gốc (§0) — các mục §2…§6 là đề xuất chuẩn, chờ duyệt mockup · **Đứng trên:** canon R-CANON-16, 18, 19 · NC-004 · NC-005 · NC-006 · `bizcity_document@1` · `bizcity_errors@1` · `bizcity_observability@1` · `bizcity_list@1`
+> **Loại:** nghiên cứu + quyết định · **Trạng thái:** chủ đã chốt nguyên tắc gốc (§0), duyệt mockup f14…f20 và chốt đa tiền tệ (§8) — 2026-11-28 · **Đứng trên:** canon R-CANON-16, 18, 19 · NC-004 · NC-005 · NC-006 · `bizcity_document@1` · `bizcity_errors@1` · `bizcity_observability@1` · `bizcity_list@1`
 > **Mockup kèm:** open-core `docs/ui/mockup-shots/f14…f20` — nhóm hàng (nguồn kế toán), mặt hàng + thanh công cụ chuẩn, "Tất cả bộ lọc" + cây đơn vị, lưu trữ & thùng rác, nhật ký & trace, lỗi & sửa lỗi, media (R2 / S3). f10, f12 sửa theo §1.
 
 ## 0. Nguyên tắc gốc — kế toán quyết (R-CHAIN-0)
@@ -89,7 +89,27 @@ Rút từ open-ketoan (DEV03 nhật ký, HT20 lỗi hệ thống, `docs/ops/TU-D
 | S003-16 | `bizcity_issues@1` + màn Nhật ký & trace, Lỗi & sửa lỗi (rút từ open-ketoan DEV03 / HT20) |
 | S003-17 | `media` + trình điều khiển S3-compatible + màn Media |
 | S003-18 | `ledger_ref {book, org_unit_code}` + đọc cây đơn vị; catalog feed từ kế toán + đề xuất mặt hàng / nhóm |
+| S003-19 | `Money` / `fx_rate` ở trục chứng từ + spine 1.3 (§8) |
+
+## 8. Đa tiền tệ (Q-ERP-1 — chủ chốt 2026-11-28: **có**)
+<!-- [2026-11-28 07:38 PM Johnny Chu - Chu Hoàng Anh] NC-007 §8 — chủ: "có đa tiền tệ" -->
+
+Theo R-CHAIN-0, **tiền tệ hạch toán, danh mục tiền tệ và bảng tỷ giá do kế toán quyết**; lõi chỉ cấp kiểu dữ liệu và luật chung để mọi app ghi giống nhau.
+
+| Thứ | Chuẩn |
+|---|---|
+| Kiểu tiền | `Money { amount: decimal-string, currency: ISO 4217 }` — không dùng số thực; VND 0 chữ số lẻ, ngoại tệ theo ISO (USD 2) |
+| Tiền tệ hạch toán | một cho mỗi sổ (`book`) — mặc định VND (`bizcity.core.currency`, lớp A, đặt ở bậc bản cài / sổ); app vận hành đọc từ `ledger_ref.book` |
+| Đầu chứng từ | `currency` (mặc định = tiền hạch toán), `fx_rate` (số tiền hạch toán / 1 đơn vị ngoại tệ, `numeric(18,6)`), `fx_rate_date`, `fx_rate_source` (`ketoan` / `nhap-tay`) |
+| Dòng chứng từ / dòng sổ | **giữ cả hai**: `amount` (tiền hạch toán) + `amount_fc` (nguyên tệ) + `currency`; tổng tiền hạch toán tính một lần ở máy chủ, làm tròn theo dòng rồi cộng (không làm tròn tổng) |
+| Bảng tỷ giá | `fx_rates(book, currency, rate_date, rate_buy, rate_sell, rate_transfer, source)` **ở kế toán**; app đọc qua changefeed như danh mục |
+| Chốt tỷ giá | tỷ giá lấy lúc lập chứng từ, **đóng băng khi duyệt** (sửa sau duyệt = phiên bản mới, R-DOCX-3) |
+| Đánh giá lại cuối kỳ | chỉ ở kế toán (`ledger.fx`: chênh lệch tỷ giá đã / chưa thực hiện); app vận hành không tự tính chênh lệch |
+| Hiển thị | giá bán / bảng giá theo tiền tệ của bảng giá; danh sách có cột Tiền tệ + Tỷ giá khi tenant bật ngoại tệ; `sums` của `bizcity_list@1` tính theo tiền hạch toán, kèm tổng nguyên tệ khi lọc một tiền tệ |
+
+Luật **R-FX-1…6**: (1) mọi số tiền đi kèm `currency` ở API / sự kiện / xuất JSON · (2) không cộng hai tiền tệ khác nhau trừ khi đã quy về tiền hạch toán · (3) `fx_rate` > 0, bắt buộc khi `currency` ≠ tiền hạch toán · (4) chứng từ gửi sang kế toán mang đủ `currency`, `amount_fc`, `fx_rate` · (5) tỷ giá do kế toán cấp; nhập tay phải có lý do và quyền · (6) spine 1.3 thêm `Money` + `FxLine` (schema + vector + spine-check cùng PR, R-PLAT-6) — việc S-FX-1.
 
 ## Nhật ký
 
 - 2026-11-28: mở NC-007; chốt Q-NC6-1…5 theo R-CHAIN-0; mockup f14…f20.
+- 2026-11-28: chủ duyệt mockup f14…f20; chốt Q-ERP-1 — có đa tiền tệ (§8); Q-UX-1 theo mockup đã duyệt (mỗi app một màu nhấn, đỏ brand chỉ cho logo).

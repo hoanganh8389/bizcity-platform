@@ -86,7 +86,7 @@ Theo WEB R-STD-WEB-2…5: khung + bảy màn mẫu có mockup ở open-core `doc
 
 | Mã | Câu hỏi | Đề xuất |
 |---|---|---|
-| Q-UX-1 | Màu nhấn | **tên token theo open-cake (đã duyệt); mỗi app một màu nhấn qua `data-accent`** (cake xanh `#1f6bf2`, kế toán xanh lục, POS cam…); **đỏ brand `#d0021b` chỉ cho logo / nhận diện**, không làm màu nút — tránh lẫn với `--destructive` |
+| Q-UX-1 | Màu nhấn | **chốt 2026-11-28 theo mockup đã duyệt:** **tên token theo open-cake (đã duyệt); mỗi app một màu nhấn qua `data-accent`** (cake xanh `#1f6bf2`, kế toán xanh lục, POS cam…); **đỏ brand `#d0021b` chỉ cho logo / nhận diện**, không làm màu nút — tránh lẫn với `--destructive` |
 | Q-UX-2 | Phông | Manrope (chữ) + IBM Plex Mono (số / mã) như open-hub R-HUB-13 |
 | Q-UX-3 | Chế độ tối | có token ngay, bật sau |
 
