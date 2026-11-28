@@ -638,6 +638,21 @@
         "SC-LIST-3"
       ],
       "tool": "tools/list-check.mjs"
+    },
+    {
+      "id": "bizcity_ux@1",
+      "file": "BIZCITY-UX-v1.md",
+      "version": "0.1.0-draft",
+      "status": "draft",
+      "pillar": "T9",
+      "reference": [
+        "open-cake",
+        "open-hub",
+        "bizcity-twin-ai",
+        "open-ketoan",
+        "open-core"
+      ],
+      "checks": []
     }
   ],
   "decisions": {
