@@ -18,7 +18,7 @@
 |---|---|---|---|---|
 | **W0** Audit & ADR | (1) NC-008 (bộ này) · (2) chủ chốt Q-NC8-1…10 · (3) merge tài liệu PHASE-004 lên main open-core · (4) ADR-P* đã chốt vào `docs/adr` (platform: P1, P3, P5; core: P2, P4, P6, P7) | platform, core | — | ADR có trạng thái "đã nhận" + ma trận khoảng trống được duyệt |
 | **W1** Dọn chuẩn | sửa 6 chỗ tự mâu thuẫn (AUDIT §5.2): một đường feed, 9 vai khoá, `business_documents`, bỏ `tenantId` khỏi phong bì, nghĩa tenant / sổ / pháp nhân, trục `org_unit`. Ra: SPINE 1.3, MASTER-DATA 1.2, EVENT 1.4, DOCUMENT 1.6, **`bizcity_sync@1` 0.1-draft** + vector | platform | PHASE-001 (LD-PLAT-4) + việc mới `NC8-STD-1…5` | `standard-check` + `spine-check` + vector mới ĐẠT; open-ketoan feed hiện tại vẫn qua SC-SPINE-5 |
-| **W2** Danh mục ở lõi | `newId(kind)` + vector · `defineAxis` + bảng bản sao sinh tự động · `entity_links` · `data_authority` (chỉ `local`) · `defineValidator` · rút lớp mềm 0103 của Cake (S003-2) · **dời `masterdata/*` + kiểu bảng kế toán ra khỏi lõi** | core | PHASE-004 W2-1…7 + S003-2 + việc mới `S004-MD-1…5` | mỗi app chạy **một mình** được; `kiem-khung`: lõi không tạo bảng nghiệp vụ; MD-01, 02, 04, 05, 07 ĐẠT trên Postgres |
+| **W2** Danh mục ở lõi | `newId(kind)` + vector · `defineAxis` + bảng bản sao sinh tự động · `entity_links` · `data_authority` (chỉ `local`) · `defineValidator` · rút lớp mềm 0103 của Cake (S003-2) · **dời `masterdata/*` + kiểu bảng kế toán ra khỏi lõi** | core | PHASE-004 W2-1…7 + S003-2 + việc mới `S004-DM-1…5` | mỗi app chạy **một mình** được; `kiem-khung`: lõi không tạo bảng nghiệp vụ; MD-01, 02, 04, 05, 07 ĐẠT trên Postgres |
 | **W3** Chứng từ | spine gọi `saveVersion` + tăng `version` · UNIQUE `doc_no` · liên kết `pending` · kiểu `LineSnapshot` · loại `catalog.proposal` (quản) · kế toán `defineDocumentType` cho 0158 (phản chiếu) · `core.trace.lookup` | core, ketoan | PHASE-004 W4-3, W4-4 · PHASE-002 S002-5, S002-6 · S003-5 | DOC-01…04 ĐẠT; không đổi số / lịch sử chứng từ kế toán; đầu phiếu mồ côi = 0 |
 | **W4** Đồng bộ | `sync_changes` + con trỏ snapshot · `registerSyncFeed` (**rút** từ `sync.service.ts` kế toán) · snapshot + `snapshot_as` · `sync_cursors` · `event_inbox` · phong bì 1.4 · đẩy = tín hiệu · `defineReconciler` (digest có băm, theo vùng) · giao thức chuyển `local → ketoan` | core | PHASE-002 S002-3, S002-4 · PHASE-004 W5-1…4 | SYNC-01…07 ĐẠT kể cả **tiêm lỗi** (crash trước / sau commit / ACK); hai app CSDL riêng |
 | **W5** Dùng thật | **Kế toán:** chuyển sang lõi (PHASE-001 S001-6…9, sau B1) + feed qua `registerSyncFeed` + sửa ID trên dây + feed `warehouses`, `item_classes`, `org_units` + phát `partner.changed`. **Cake:** bỏ ba hàng chờ ⇒ outbox lõi; `pos-events` ⇒ phong bì + `event_inbox`; `ext_*` ⇒ `entity_links` (expand → backfill → so khớp → chuyển → bỏ); bật kéo feed. **Kiot:** ADR mới theo `bizcity_sync@1` bằng PHP + `kiot_links` khớp `entity_links` + bộ kiểm hộp đen. **open-setup:** `Bizcity App Instance` (C7) + API đọc danh bạ | ketoan, cake, kiot, setup | open-core PHASE-001 · PHASE-004 W5-5 · PHASE-002 S002-7 · Cake PHASE-019 S019-2, 7, 8 · Kiot PHASE-003 S003-3, 4 · open-setup C7 | E2E-01…03 ĐẠT; không ghi chủ hai nơi; nâng cấp CSDL thật không mất dữ liệu (MIG-01, 02) |
@@ -93,7 +93,25 @@ Không dùng điểm tự chấm thay cho nghiệm thu.
 ## 4. Việc ngay sau khi chủ chốt
 
 1. Merge tài liệu PHASE-004 vào main open-core.
-2. Thêm `S004-MD-1…5`, `S004-SY-1…4` vào checklist của PHASE-004.
+2. Thêm `S004-DM-1…5`, `S004-DB-1…4` vào checklist của PHASE-004.
 3. Thêm `NC8-STD-1…5` vào platform PHASE-001.
 4. Cho mỗi ADR-P* đã chốt: chuyển vào `docs/adr` của repo đúng chỗ, đổi trạng thái "đã nhận".
 5. Mở claim W1 ở bizcity-platform. W1 chỉ đụng tài liệu chuẩn + vector, không đụng app.
+
+## 5. Chia việc ở open-core (2026-11-29)
+
+<!-- [2026-11-29 12:29 AM Johnny Chu - Chu Hoàng Anh] NC-008 — chủ: một phiên làm ranh giới / tương thích open-ketoan, một phiên chuẩn hoá ba trụ cột; phân định bằng LANES. -->
+
+- open-core chia **hai lane** theo [`docs/phases/LANES.md`](https://github.com/hoanganh8389/open-core/blob/main/docs/phases/LANES.md):
+  - lane **R**: ranh giới + tương thích open-ketoan;
+  - lane **T**: ba trụ cột của NC-008 này.
+- Giữ chỗ việc và giữ số ở `docs/phases/CLAIMS.md`.
+- **Mã việc ở open-core:**
+  - `S004-DM-*` = Danh mục;
+  - `S004-CT-*` = Chứng từ;
+  - `S004-DB-*` + `S004-W5-*` = Đồng bộ.
+- **Số đợt:** open-core dùng số đợt của PHASE-004, không dùng số đợt của tài liệu này. Đợt đồng bộ ở đây là W4; ở PHASE-004 là W5.
+- **Ba nghĩa không được trộn:**
+  - `MD-1…MD-5` (một chữ số) là **bất biến** của ADR-0001 open-core;
+  - `MD-01…MD-07` (hai chữ số, §3) là **ca nghiệm thu**;
+  - `S004-DM-n` là **việc**.
