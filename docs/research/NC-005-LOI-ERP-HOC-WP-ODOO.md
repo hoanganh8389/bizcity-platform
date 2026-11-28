@@ -1,7 +1,7 @@
 # NC-005 — Lõi ERP gọn: học WordPress + Odoo, mười hai thứ open-core bảo đảm cho mọi app
 <!-- [2026-11-28 06:49 PM Johnny Chu - Chu Hoàng Anh] NC-005 — chủ (2026-11-28): "học từ wp, những gì cần chuẩn hoá universal về open-core; đứng ở góc độ ERP, phần nào vừa đảm bảo xuyên suốt, vừa lean, học odoo điểm gì; có UI UX thống nhất chuẩn hoá không?" → "đồng ý theo đề xuất, bổ sung vào; đánh giá code base đáp ứng so với tài liệu, lập scoreboard theo dõi". -->
 
-> **Loại:** nghiên cứu + chốt phạm vi lõi · **Trạng thái:** chủ đồng ý đề xuất (2026-11-28); Q-ERP-1 (đa tiền tệ) chờ chủ
+> **Loại:** nghiên cứu + chốt phạm vi lõi · **Trạng thái:** chủ đồng ý đề xuất (2026-11-28); Q-ERP-1 chủ chốt 2026-11-28: có đa tiền tệ — chuẩn ở NC-007 §8
 > **Đứng trên:** [NC-001](NC-001-KERNEL-TU-WORDPRESS.md) (học WordPress) · [NC-003](NC-003-TACH-OPEN-CORE.md) · [NC-004](NC-004-TRU-COT-XUYEN-DOANH-NGHIEP.md) · canon R-CANON-17 / 18 / 19
 > **Kéo theo:** chuẩn mới [`bizcity_ux@1`](../standard/BIZCITY-UX-v1.md) · open-core PHASE-003 thêm S003-9…12 · scoreboard tiến độ ở open-core `docs/scoreboard/`
 
@@ -68,7 +68,7 @@ Scoreboard ERP-12 × repo (mức 0–4, có bằng chứng) ở open-core `docs/
 
 | Mã | Câu hỏi | Chốt / đề xuất |
 |---|---|---|
-| Q-ERP-1 | Đa tiền tệ (ngoại tệ, tỷ giá) ở lõi? | **chờ chủ** — đề xuất: lõi giữ kiểu `Money { amount, currency = 'VND' }` + bảng tỷ giá trong module kế toán; app khác chỉ VND tới khi có nhu cầu |
+| Q-ERP-1 | Đa tiền tệ (ngoại tệ, tỷ giá) ở lõi? | **chốt (2026-11-28): có** — `Money { amount, currency }` + `fx_rate` ở trục chứng từ; bảng tỷ giá và đánh giá lại ở kế toán (NC-007 §8) |
 | Q-ERP-2 | Chatter có "người theo dõi" ngay? | đề xuất: để 0.2 |
 | Q-ERP-3 | Việc nền dùng Postgres (`SKIP LOCKED`) thay hàng đợi ngoài? | **đồng ý (chủ, theo đề xuất)** — đủ cho quy mô hiện tại; NATS chỉ sau outbox (NC-002 Q-OC-3) |
 

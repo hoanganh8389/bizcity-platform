@@ -1,8 +1,8 @@
 # NC-006 — Đa chi nhánh, cấu hình danh mục chuẩn, tìm kiếm chứng từ, nguyên tắc sổ của các app
 <!-- [2026-11-28 07:05 PM Johnny Chu - Chu Hoàng Anh] NC-006 — chủ (2026-11-28): "mockup-shots đẹp, ok. Lưu ý tính đa chi nhánh (dựa trên tenant-id là bé nhất), các cấu hình chuẩn master data, item master, tìm kiếm documents chuẩn hoá, nguyên tắc sổ cái của các ứng dụng là gì để bảo đảm tính xuyên suốt. Vẽ thêm phần user, role, cài đặt chung, các phần thuộc cấu hình, hệ thống, domain…" -->
 
-> **Loại:** nghiên cứu + đề xuất · **Trạng thái:** chờ chủ chốt Q-NC6-1…5 · **Đứng trên:** canon R-CANON-1, 13, 16, 18 · §4 Năm nguyên tắc sổ · spine 1.2 · NC-004 · NC-005
-> **Mockup kèm:** [open-core `docs/ui/mockup-shots/f7…f13`](https://github.com/hoanganh8389/open-core/tree/docs/phase-003-khung-quan-tri/docs/ui/mockup-shots) (người dùng, vai & quyền, cài đặt chung, cấu hình danh mục, hệ thống, tên miền & Workspace, tìm kiếm chứng từ)
+> **Loại:** nghiên cứu + đề xuất · **Trạng thái:** Q-NC6-1…5 chủ chốt 2026-11-28 theo R-CHAIN-0 "kế toán quyết" — xem [NC-007 §1](NC-007-TRUC-CHUNG-TU-KE-TOAN-LA-NGUON.md#1-chốt-các-câu-hỏi-nc-006-theo-r-chain-0) (thay đề xuất §1, §2 về `branch_code` và `catalog_source = chain`) · **Đứng trên:** canon R-CANON-1, 13, 16, 18 · §4 Năm nguyên tắc sổ · spine 1.2 · NC-004 · NC-005
+> **Mockup kèm:** [open-core `docs/ui/mockup-shots/f7…f13`](https://github.com/hoanganh8389/open-core/tree/main/docs/ui/mockup-shots) (người dùng, vai & quyền, cài đặt chung, cấu hình danh mục, hệ thống, tên miền & Workspace, tìm kiếm chứng từ)
 
 ## 1. Đa chi nhánh — `tenant_id` là đơn vị nhỏ nhất
 
@@ -90,7 +90,7 @@ Năm nguyên tắc sổ của canon (§4) áp **mọi app có sổ**; mỗi app 
 | R-LG-4 | Mỗi dòng sổ mang `tenant_id` + `branch_code` + `doc_ref@version` nguồn ⇒ truy ngược được tới chứng từ gốc ở app khác |
 | R-LG-5 | **Bộ khung sổ ở lõi** (Q-NC6-4): open-core cấp `defineLedger` (bảng chỉ thêm + trigger chặn sửa + chuỗi băm tuỳ chọn + khoá kỳ) và `defineIntake` (cửa nạp `(source, doc_key, version)` + idempotent + đảo khi version mới) — mỗi app khai sổ của mình, không tự viết lại năm nguyên tắc |
 
-## 5. Câu hỏi
+## 5. Câu hỏi (đã chốt — NC-007 §1)
 
 | Mã | Câu hỏi | Đề xuất |
 |---|---|---|
@@ -103,3 +103,4 @@ Năm nguyên tắc sổ của canon (§4) áp **mọi app có sổ**; mỗi app 
 ## Nhật ký
 
 - 2026-11-28: mở NC-006; kèm mockup f7…f13.
+- 2026-11-28: chủ chốt Q-NC6-1…5 theo nguyên tắc "kế toán quyết" (NC-007 §1): `ledger_ref {book, org_unit_code}` — nút bất kỳ trong cây tổ chức nhiều tầng; bỏ `catalog_source = chain`.
