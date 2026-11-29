@@ -653,6 +653,22 @@
         "open-core"
       ],
       "checks": []
+    },
+    {
+      "id": "bizcity_core_first@1",
+      "file": "BIZCITY-CORE-FIRST-v1.md",
+      "version": "1.0.0",
+      "status": "accepted",
+      "pillar": "T1",
+      "reference": [
+        "open-core",
+        "open-cake",
+        "open-ketoan"
+      ],
+      "checks": [
+        "SC-STD-4"
+      ],
+      "tool": "tools/standard-check.mjs"
     }
   ],
   "decisions": {

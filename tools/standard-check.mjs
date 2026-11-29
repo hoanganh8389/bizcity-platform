@@ -101,6 +101,12 @@ function checkRepo(dir) {
   if (!anyTest) add('SC-STD-3', 'warn', 'tests/', 'không thấy selfcheck, script test hay tệp test nào');
   else if (runtime === 'node-ts' && !selfcheck) add('SC-STD-3', 'warn', 'tests/conformance/selfcheck.mjs', 'app Node chưa có selfcheck (R-STD-TEST-1)');
 
+  // [2026-11-29 01:19 AM Johnny Chu - Chu Hoàng Anh] STD-CORE-FIRST — SC-STD-4 (bizcity_core_first@1): khối "Lõi trước" trong AGENTS.md / CLAUDE.md + ô "Lõi hay app?" trong mẫu PR
+  const agentsText = ['AGENTS.md', 'CLAUDE.md'].filter((f) => has(p(f))).map((f) => read(p(f))).join(' ');
+  if (!agentsText.includes('bizcity:loi-truoc@1')) add('SC-STD-4', 'warn', 'AGENTS.md', 'thiếu khối "Lõi trước" (R-CORE-10) — chép templates/loi-truoc/AGENTS-khoi.md của bizcity-platform');
+  const prTpl = ['.github/pull_request_template.md', '.github/PULL_REQUEST_TEMPLATE.md'].find((f) => has(p(f)));
+  if (!prTpl || !/Lõi hay app\?/.test(read(p(prTpl)))) add('SC-STD-4', 'warn', '.github/pull_request_template.md', 'mẫu PR chưa có ô "Lõi hay app?" — chép templates/loi-truoc/pull_request_template.md');
+
   // SC-STD-REL-1 — changelog và phiên bản
   if (has(p('CHANGELOG.md')) && !/Chưa phát hành|Unreleased/i.test(read(p('CHANGELOG.md')))) add('SC-STD-REL-1', 'warn', 'CHANGELOG.md', 'thiếu mục "Chưa phát hành"');
   if (manifest?.version && pkg?.version && manifest.version !== pkg.version) add('SC-STD-REL-1', 'warn', 'bizcity.app.json', `version ${manifest.version} ≠ package.json ${pkg.version}`);
@@ -118,11 +124,11 @@ function checkRepo(dir) {
     } catch { /* không có git: bỏ qua */ }
   }
 
-  // mức S: S0 có manifest đọc được · S1 thêm SC-STD-1/2 không fail · S2 thêm có selfcheck / test, không cảnh báo SC-STD-3
+  // mức S: S0 có manifest đọc được · S1 thêm SC-STD-1/2 không fail + có khối Lõi trước (SC-STD-4) · S2 thêm có selfcheck / test, không cảnh báo SC-STD-3
   const failed = (id) => out.some((f) => f.id === id && f.level === 'fail');
   const warned = (id) => out.some((f) => f.id === id);
   let level = null;
-  if (manifest) { level = 'S0'; if (!failed('SC-STD-1') && !failed('SC-STD-2') && !failed('SC-SEC-P1')) { level = 'S1'; if (!warned('SC-STD-3')) level = 'S2'; } }
+  if (manifest) { level = 'S0'; if (!failed('SC-STD-1') && !failed('SC-STD-2') && !failed('SC-SEC-P1') && !out.some((f) => f.id === 'SC-STD-4' && f.where.endsWith('/AGENTS.md'))) { level = 'S1'; if (!warned('SC-STD-3')) level = 'S2'; } }
   return { out, id: manifest?.id || null, level };
 }
 
@@ -134,7 +140,7 @@ const repos = ri >= 0 ? args.slice(ri + 1).filter((a) => !a.startsWith('--')) : 
 let findings = [], checkIds, level, appId;
 const rows = [];
 if (repos.length) {
-  checkIds = ['SC-STD-1', 'SC-STD-2', 'SC-STD-3', 'SC-STD-REL-1', 'SC-SEC-P1'];
+  checkIds = ['SC-STD-1', 'SC-STD-2', 'SC-STD-3', 'SC-STD-4', 'SC-STD-REL-1', 'SC-SEC-P1'];
   for (const r of repos) { const x = checkRepo(resolve(r)); findings.push(...x.out); rows.push({ repo: basename(resolve(r)), level: x.level, fails: x.out.filter((f) => f.level === 'fail').length, warns: x.out.filter((f) => f.level === 'warn').length }); if (repos.length === 1) { level = x.level; appId = x.id; } }
 } else { checkIds = ['SC-STD-0']; findings = checkRegistry(); }
 const fails = findings.filter((f) => f.level === 'fail').length;
