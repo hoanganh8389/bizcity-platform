@@ -184,6 +184,16 @@
       "tool": null
     },
     {
+      "id": "bizcity_trace_pack@1",
+      "file": "BIZCITY-TRACE-PACK-v1.md",
+      "version": "0.1.0-draft",
+      "status": "draft",
+      "pillar": "T5",
+      "reference": [],
+      "checks": [],
+      "tool": null
+    },
+    {
       "id": "bizcity_cache@1",
       "file": "BIZCITY-CACHE-v1.md",
       "version": "1.0.0",
