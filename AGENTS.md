@@ -31,7 +31,7 @@ Ba vai nền (canon R-CANON-17, [NC-003](docs/research/NC-003-TACH-OPEN-CORE.md)
 - **R-PLAT-7** thêm / đổi tệp chuẩn ở `docs/standard/` ⇒ cùng PR: `standards.json`, bản đồ `docs/standard/README.md`, CHANGELOG; `node tools/standard-check.mjs` phải ĐẠT. **Không đặt lại mã luật** đã có ở repo gốc (R-API-*, R-SEC-*, R-LOG-*, R-OBS-*…): chuẩn nền dẫn lại mã gốc, mã mới dùng tiền tố `R-STD-*` / `R-USER-*` / `R-WEBARCH-*`. Không ghi mức "đạt" khi chưa có phép kiểm chạy được. <!-- [2026-11-24 11:48 PM Johnny Chu - Chu Hoàng Anh] STD-1 -->
 
 <!-- bizcity:loi-truoc@1 — khối chung do bizcity-platform phát (bizcity_core_first@1). Sửa ở bizcity-platform/templates/loi-truoc/AGENTS-khoi.md rồi chép lại nguyên khối; SC-STD-4 kiểm dấu này. -->
-## Lõi trước — bánh xe đóng góp (R-CORE-10)
+## Lõi trước — bánh xe đóng góp
 
 Làm app thì lõi lớn lên: tối ưu open-ketoan, open-cake, open-kiot… là đồng thời hoàn thiện **open-core**; app làm sau hưởng toàn bộ thành quả.
 

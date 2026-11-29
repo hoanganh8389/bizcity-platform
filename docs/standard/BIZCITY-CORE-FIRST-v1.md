@@ -29,7 +29,7 @@ App PHP / WordPress: "lõi" = hợp đồng + vector ở repo này và PHP SDK c
 
 ## 2. Luật
 
-- **R-CORE-10 (Lõi trước):** mọi repo app Bizcity có **khối "Lõi trước"** trong `AGENTS.md` (hoặc `CLAUDE.md`), chép nguyên văn từ [mẫu](../../templates/loi-truoc/AGENTS-khoi.md), giữ dấu `<!-- bizcity:loi-truoc@1 -->`.
+- **R-CORE-10 (Lõi trước)** — mã luật định nghĩa ở open-core; **khối và mẫu PR không ghi mã này** (repo khác có bộ kiểm "mã luật phải có định nghĩa tại chỗ", vd SC-CON-5 của open-ketoan), chỉ ghi tên "Lõi trước" + chuẩn này: mọi repo app Bizcity có **khối "Lõi trước"** trong `AGENTS.md` (hoặc `CLAUDE.md`), chép nguyên văn từ [mẫu](../../templates/loi-truoc/AGENTS-khoi.md), giữ dấu `<!-- bizcity:loi-truoc@1 -->`.
 - **Mẫu PR** của repo app có ô **"Lõi hay app?"** (chép từ [mẫu PR](../../templates/loi-truoc/pull_request_template.md)).
 - **Bắt buộc ở mức "phải hỏi"** (Q-P5-14): PR thêm thứ phổ thông mà không trả lời ô "Lõi hay app?" ⇒ người duyệt trả lại. Không chặn bằng máy ở bản 1.0.
 - **Có điểm:** scoreboard của open-core có mục "Đóng góp lõi" theo app (số thứ đã rút, số dòng app đã xoá, số ứng viên chờ); ghi chú phát hành lõi có mục "Đến từ app".
