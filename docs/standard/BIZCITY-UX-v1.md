@@ -2,7 +2,7 @@
 
 <!-- [2026-11-28 06:49 PM Johnny Chu - Chu Hoàng Anh] NC-005 — chủ (2026-11-28): "có UI UX thống nhất chuẩn hoá không?" → "đồng ý theo đề xuất". Gom từ: open-cake token (bản mẫu đã duyệt, 179 biến), open-hub brandbook, WEB R-WEB-*, bizcity-twin-ai R-SETUP-4 / R-ERROR-UX, open-ketoan ui-kit (DataGrid, FilterLayout, doc-sheet). -->
 
-> **Phiên bản:** 0.1.0-draft · 2026-11-28 · **Trạng thái:** Đề xuất — **mockup chờ chủ duyệt** · **Trụ:** T9 · **Đứng cạnh:** [WEB](BIZCITY-WEB-v1.md) (kiến trúc màn) · [LIST](https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/standard/BIZCITY-LIST-v1.md) · [HUB-SETUP](BIZCITY-HUB-SETUP-v1.md)
+> **Phiên bản:** 0.2.0-draft · 2026-11-29 · **Trạng thái:** Đề xuất — **mockup chờ chủ duyệt** · **Trụ:** T9 · **Đứng cạnh:** [WEB](BIZCITY-WEB-v1.md) (kiến trúc màn) · [LIST](https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/standard/BIZCITY-LIST-v1.md) · [HUB-SETUP](BIZCITY-HUB-SETUP-v1.md)
 > **Hiện thực:** open-core `@bizcity/ui-kit` (token + thành phần) + `@bizcity/web-shell` (khung + màn mẫu) — PHASE-003 S003-6, S003-12 · **Mockup:** open-core `docs/ui/mockup-src/web-shell.html`, ảnh `docs/ui/mockup-shots/`
 
 ## 0. Một câu
@@ -43,6 +43,7 @@ dải trạng thái: khoá mềm (vàng ≤ 14 ngày, đỏ hết hạn — khô
 | R-UX-2 | Chọn Workspace / tenant ở thanh trên; đổi tenant ⇒ mọi dữ liệu trên màn đổi theo, URL giữ đường |
 | R-UX-3 | Tìm nhanh `⌘K` / `Ctrl+K`: mở màn, tìm bản ghi theo `doc_ref` / mã / tên qua các danh sách có `search: true`, chạy action có quyền |
 | R-UX-4 | Menu dựng từ registry (`registerMenu`); mục không có quyền **ẩn**, không hiện rồi báo lỗi |
+| R-UX-13 <!-- [2026-11-29 09:09 PM Johnny Chu - Chu Hoàng Anh] FOOTER-1 — chủ chốt 2026-11-29: chân trang chỉ "Open Silk phiên bản x", dưới cùng bên phải, chữ nhỏ --> | **Chân trang** một dòng: "Open Silk phiên bản *x*", chữ nhỏ (12 px; điện thoại 11 px), **dưới cùng bên phải**; không tên app, không phiên bản app, không nút. Vẽ bằng `OpenSilkFooter` của web-shell; số **chỉ** lấy từ `core.meta.about` (`GET /api/v1/meta/about`) — app không tự ghép chuỗi. Chưa có số ⇒ để trống, không báo lỗi. **Chủ chốt 2026-11-29.** |
 
 ## 3. Màn mẫu
 
@@ -55,6 +56,8 @@ dải trạng thái: khoá mềm (vàng ≤ 14 ngày, đỏ hết hạn — khô
 | `SettingsScreen` | Cài đặt | sinh từ registry cài đặt (lớp A / B / C), mỗi khoá có mô tả + phạm vi |
 | `SetupScreen` | bốn bước kết nối open-hub | đúng R-SETUP-4 (nhãn, thứ tự, trạng thái do máy chủ) |
 | `ImportScreen` | nhập tệp | tải tệp → ghép cột → **chạy thử** (từng dòng: tạo / sửa / lỗi) → chạy thật |
+| `DashboardScreen` (đề xuất R-UX-14) | trang Tổng quan | hàng thẻ số · biểu đồ · Việc của tôi · Hoạt động gần đây · Kết nối; mỗi thẻ tải riêng, đủ bốn trạng thái (R-UX-5); một thẻ lỗi không làm trắng cả trang — **chờ duyệt** |
+| `LinkedAppsScreen` (đề xuất R-UX-15) | **Cài đặt hệ thống › Liên kết ứng dụng** | sợi chỉ (mỗi app một hạt) · ma trận trục × app (Chủ · Bản sao · Gửi sau, đối chiếu `RC-SPINE-*`) · sheet một liên kết (API, khoá che, phạm vi, webhook, kiểm changefeed · digest · tra mã · `Idempotency-Key`) · Lần theo sợi chỉ theo `doc_ref` — theo `bizcity_spine@1`; **chờ duyệt** |
 | `PlatformStatus` | **Cài đặt hệ thống › Tình trạng nền tảng** | scoreboard ERP-12 (mức 0–4 theo app, bằng chứng), phiên bản open-core / app, liên kết README · kiến trúc · mockup |
 
 ## 4. Mẫu tương tác
@@ -72,7 +75,7 @@ dải trạng thái: khoá mềm (vàng ≤ 14 ngày, đỏ hết hạn — khô
 
 ## 5. Mockup trước, mã sau
 
-Theo WEB R-STD-WEB-2…5: khung + bảy màn mẫu có mockup ở open-core `docs/ui/mockup-src/web-shell.html` (cùng token), ảnh 1800 × 1100 ở `docs/ui/mockup-shots/`; **chủ duyệt rồi mới dựng web-shell**; dựng xong chụp lại cùng khung để so.
+Theo WEB R-STD-WEB-2…5: khung + bảy màn mẫu có mockup ở open-core `docs/ui/mockup-src/web-shell.html` (dashboard, chân trang, liên kết ứng dụng: `docs/ui/mockup-src/dashboard.html` #d1…#d6) (cùng token), ảnh 1800 × 1100 ở `docs/ui/mockup-shots/`; **chủ duyệt rồi mới dựng web-shell**; dựng xong chụp lại cùng khung để so.
 
 ## 6. Kiểm (đề xuất)
 
@@ -81,6 +84,7 @@ Theo WEB R-STD-WEB-2…5: khung + bảy màn mẫu có mockup ở open-core `doc
 | SC-UX-1 | HOUSE | không màu hex / rgb cứng ngoài `tokens.css` (mở rộng SC-WEB-P2) |
 | SC-UX-2 | HOUSE | app không tự dựng thanh trên / menu / bảng danh sách (grep thành phần ngoài web-shell) |
 | SC-UX-3 | CONTRACT | chụp màn tự động so mockup đã duyệt (Playwright, cùng khung) |
+| SC-UX-4 | CONTRACT | app khai `bizcity_ux@1` gắn action `core.meta.about` và dùng `OpenSilkFooter` (R-UX-13) |
 
 ## 7. Câu hỏi
 
@@ -93,3 +97,4 @@ Theo WEB R-STD-WEB-2…5: khung + bảy màn mẫu có mockup ở open-core `doc
 ## Lịch sử
 
 - **0.1.0-draft (2026-11-28):** bản đầu.
+- **0.2.0-draft (2026-11-29):** R-UX-13 chân trang "Open Silk phiên bản x" (chủ chốt); đề xuất `DashboardScreen` (R-UX-14), `LinkedAppsScreen` (R-UX-15); SC-UX-4. <!-- [2026-11-29 09:09 PM Johnny Chu - Chu Hoàng Anh] FOOTER-1 — chủ chốt 2026-11-29: chân trang chỉ "Open Silk phiên bản x", dưới cùng bên phải, chữ nhỏ -->
