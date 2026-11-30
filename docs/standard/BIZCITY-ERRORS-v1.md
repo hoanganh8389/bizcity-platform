@@ -7,7 +7,7 @@
 <!-- [2026-11-01 04:13 PM Johnny Chu - Chu Hoàng Anh] ADR-0010 — OpenTelemetry từ lõi (PHASE-018 W5): span ở khớp nối Platform + cổng Kernel, lọc thuộc tính, traceparent qua outbox -->
 <!-- [2026-11-02 08:45 PM Johnny Chu - Chu Hoàng Anh] PHASE-021 — 1.2.0-draft: trường tuỳ chọn error.intake (bể chờ) -->
 
-> **Phiên bản:** 1.0.0 · 2026-10-30 · **Trạng thái:** Chấp nhận · **Thuộc:** Platform (`packages/platform/src/core/errors.ts`; gói đích `packages/actions`, lộ trình 2.5)
+> **Phiên bản:** 1.1.0 · 2026-12-01 (thêm 12 lý do `SYNC_*` ở §4 — minor) · 1.0.0 · 2026-10-30 · **Trạng thái:** Chấp nhận · **Thuộc:** Platform (`packages/platform/src/core/errors.ts`; gói đích `packages/actions`, lộ trình 2.5)
 > **Nguồn máy đọc (duy nhất):** [`packages/contracts/src/errors.ts`](https://github.com/hoanganh8389/open-ketoan/blob/main/packages/contracts/src/errors.ts) (`ERROR_CATALOG`).
 > - Bảng §3 phải khớp nguồn này; check **SC-ERR-1** chặn khi lệch.
 > - API dùng nó cho thông báo mặc định, MCP dùng cho `hint`, giao diện dùng cho cách xử lý.
@@ -89,6 +89,18 @@ MCP bọc lỗi thành `{ success: false, code, message, hint, help_code, error:
 | `DB_IN_USE` | `CONFLICT` | Xoá một mã còn dữ liệu khác trỏ tới |
 | `VERSION_CONTENT_MISMATCH` | `CONFLICT` | Cùng `docKey` và `version` nhưng băm nội dung khác bản đã ghi sổ / chờ ghi; `details` có `docKey`, `version`, `existingHash`, `incomingHash` ([DOCUMENT §7.3](BIZCITY-DOCUMENT-v1.md)) |
 | `DB_REFERENCE_MISSING` | `VALIDATION_ERROR` | Tham chiếu tới mã chưa khai báo |
+| <!-- [2026-12-01 12:47 AM Johnny Chu - Chu Hoàng Anh] ERR-SYNC — 1.1.0: lý do của giao nhận giữa các bản cài ([SYNC](BIZCITY-SYNC-v1.md) §6), đã hiện thực ở open-silk (ERROR_REASONS) --> `SYNC_ENVELOPE_INVALID` | `VALIDATION_ERROR` | Phong bì gửi sang không đúng `bizcity_sync@1`; `details.field` = trường sai đầu tiên |
+| `SYNC_SCHEMA_UNSUPPORTED` | `VALIDATION_ERROR` | Bản cài nhận chưa hiểu loại sự kiện / phiên bản này (cũng là lý do cách ly khi loại được phép mà chưa có handler) |
+| `SYNC_TOO_LARGE` | `VALIDATION_ERROR` | Gói vượt trần kích thước của điểm nhận |
+| `SYNC_SIGNATURE_INVALID` | `UNAUTHORIZED` | Chữ ký cặp bản cài không khớp, khoá lạ, hoặc bản cài gửi chưa khai (không cho biết bản cài nào có ở điểm nhận) |
+| `SYNC_SIGNATURE_EXPIRED` | `UNAUTHORIZED` | Chữ ký quá cửa sổ thời gian (300 giây) |
+| `SYNC_KEY_REVOKED` | `UNAUTHORIZED` | Khoá ghép cặp đã bị thu hồi |
+| `SYNC_PEER_NOT_ALLOWED` | `FORBIDDEN` | Bản cài gửi chưa được phép gửi loại sự kiện này, hoặc nguồn trong phong bì khác bản cài đã ký |
+| `SYNC_TARGET_UNKNOWN` | `NOT_FOUND` | Bản cài / đơn vị đích không có (hoặc không được phép) ở điểm nhận |
+| `SYNC_CONTENT_MISMATCH` | `CONFLICT` | Cùng mã gói, khác nội dung bản đã nhận: gói mới vào cách ly, bản cũ giữ nguyên; bên gửi phải gửi mã mới. Gói cách ly vì lý do này không mở lại được |
+| `SYNC_BUSY` | `RATE_LIMITED` | Điểm nhận quá tải; chờ `Retry-After` |
+| `SYNC_NOT_RETRYABLE` | `CONFLICT` | Thử lại gói không ở trạng thái thử lại được (gói đến phải đang lỗi xử lý; gói đi phải hết lượt vì lỗi tạm — lỗi vĩnh viễn sửa ở nguồn) |
+| `SYNC_NOT_QUARANTINED` | `CONFLICT` | Mở lại gói không ở cách ly |
 
 ## 4b. Ngữ cảnh chuẩn `details.context` và `details.remedy` (RV-R1-06, 1.4.0-draft) <!-- [2026-11-10 09:00 AM Johnny Chu - Chu Hoàng Anh] PHASE-022 — chữ chốt R-FLOW-2 theo chủ dự án (2026-11-10) -->
 
