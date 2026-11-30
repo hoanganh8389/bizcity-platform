@@ -76,6 +76,7 @@ Dời nguyên văn từ open-ketoan `docs/contracts/` @ `4e5cbc8` (đợt D1, D2
 | [MCP](BIZCITY-MCP-v1.md) | MCP STD-MCP-1..10, `confirm_token`, ghi chỉ tạo nháp | T-2 |
 | [HUB-SETUP](BIZCITY-HUB-SETUP-v1.md) | **mới** — bốn bước kết nối open-hub (`bizcity_hub_setup@1`) | T-3 |
 | [EVENT](BIZCITY-EVENT-v1.md) | khuôn sự kiện, outbox | T-8 |
+| [SYNC](BIZCITY-SYNC-v1.md) | **mới** (0.1 nháp) — giao nhận giữa các bản cài: phong bì, băm, chữ ký, điểm nhận + sổ nhận chống trùng, biên nhận giao nhận ≠ biên nhận nghiệp vụ, phân lớp lỗi (`bizcity_sync@1`; feed / con trỏ / đối soát ở 0.2) <!-- [2026-11-30 07:15 PM Johnny Chu - Chu Hoàng Anh] SYNC-1 --> | T-8 |
 | [EVIDENCE](BIZCITY-EVIDENCE-v1.md) | bằng chứng, `audit_logs` chuỗi băm, xuất bằng chứng | T-7 |
 | [AUTHORIZATION](BIZCITY-AUTHORIZATION-v1.md) | phân quyền: quyền, vai, phạm vi | P-7 |
 | [SETTINGS-MATRIX](BIZCITY-SETTINGS-MATRIX-v1.md) | `bizcity_settings@1`: lớp A / B / C, thang phạm vi (Q-PIL-6) | P-8 |
