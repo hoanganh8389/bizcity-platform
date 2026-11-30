@@ -2,7 +2,7 @@
 
 <!-- [2026-11-30 08:18 PM Johnny Chu - Chu Hoàng Anh] NC-009 — chủ (2026-11-30): ba hình "mười hai contract / kiến trúc giao tiếp giữa các OpenSilk Node / Master Data và Data Authority" + "xem tài liệu đã mô tả mười hai nhóm hợp đồng cần chuẩn hoá… ghi nhớ kiến trúc này và phân tích tiếp trong tài liệu". Đợt này: đối chiếu chuẩn + mã ở HEAD, chỉ ra khoảng trống, câu hỏi cho chủ. KHÔNG mã, KHÔNG đổi chuẩn. -->
 
-> **Loại:** nghiên cứu (đối chiếu) · **Trạng thái:** đề xuất — chờ chủ trả lời §6
+> **Loại:** nghiên cứu (đối chiếu) · **Trạng thái:** **đã chốt** <!-- [2026-11-30 08:24 PM Johnny Chu - Chu Hoàng Anh] NC-009 — chủ: "theo đề xuất và làm" --> — chủ chốt Q-SP-1…5 theo đề xuất ngày 2026-11-30 (§6)
 > **Bằng chứng đọc tại:** bizcity-platform `main` @ `d559874` · open-silk `main` @ `63782c3` (gồm S002-4a #123, ADR-0003 #125, S002-4b #128 #130) · bizcity-open-setup `main` @ `e131b59`
 > **Đứng trên:** canon R-CANON-13 (mỗi app một CSDL), R-CANON-18 · [NC-004](NC-004-TRU-COT-XUYEN-DOANH-NGHIEP.md) · [NC-008](NC-008-BA-TRU-COT-DU-LIEU/README.md) · open-silk [ADR-0002](https://github.com/hoanganh8389/open-silk/blob/main/docs/adr/ADR-0002-ba-lop-danh-muc.md), [ADR-0003](https://github.com/hoanganh8389/open-silk/blob/main/docs/adr/ADR-0003-dong-bo-giao-nhan.md), [ADR-0008](https://github.com/hoanganh8389/open-silk/blob/main/docs/adr/ADR-0008-dinh-danh-on-dinh.md)
 > Ký hiệu trạng thái: `D` chỉ tài liệu · `C` có mã · `T` có test · `R` test đã chạy có kết quả · `—` chưa có.
@@ -98,7 +98,7 @@
 | P2 | truy nguồn xuyên node + màn hộp thư | #12 | S002-5, S007-I-5 | cần sổ nhận trước |
 | P2 | phép kiểm máy cho DOCUMENT, LINEAGE, EVENT, ITEM-MASTER | #6, #7, #4 | NC8-STD | bốn chuẩn đang `draft` không có `checks` |
 
-## 6. Câu hỏi cho chủ
+## 6. Câu hỏi cho chủ — đã chốt 2026-11-30: cả năm câu theo cột "Đề xuất"
 
 | Mã | Câu hỏi | Đề xuất |
 |---|---|---|
