@@ -465,6 +465,23 @@
       "moved_from": "open-ketoan docs/contracts/BIZCITY-EVENT-v1.md@4e5cbc8"
     },
     {
+      "id": "bizcity_sync@1",
+      "file": "BIZCITY-SYNC-v1.md",
+      "version": "0.1.0-draft",
+      "status": "draft",
+      "pillar": "axes",
+      "reference": [
+        "open-core"
+      ],
+      "checks": [
+        "SC-SYNC-1",
+        "SC-SYNC-2",
+        "SC-SYNC-3",
+        "SC-SYNC-4"
+      ],
+      "tool": "tools/sync-check.mjs"
+    },
+    {
       "id": "bizcity_evidence@1",
       "file": "BIZCITY-EVIDENCE-v1.md",
       "version": "1.2.0-draft",
