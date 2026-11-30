@@ -5,7 +5,9 @@
 
 <!-- [2026-11-05 09:40 PM Johnny Chu - Chu Hoàng Anh] PHASE-029 — 1.1.0: mã ≠ định danh (ADR-0017 / 0018 / 0028 D028-4); thay đổi tương thích — plugin vẫn gửi mã -->
 
-> **Phiên bản:** 1.1.0 · 2026-11-05 (1.0.0 · 2026-10-28) · **Trạng thái:** Ổn định · **Luật:** [R-MD](https://github.com/hoanganh8389/open-ketoan/blob/main/docs/rules/RULE-MASTER-DATA.md), [R-ECP](https://github.com/hoanganh8389/open-ketoan/blob/main/docs/rules/RULE-ENTERPRISE-CONTINUITY.md) · **Danh sách dữ liệu gốc:** [standard/DU-LIEU-GOC.md](https://github.com/hoanganh8389/open-ketoan/blob/main/docs/standard/DU-LIEU-GOC.md)
+<!-- [2026-11-30 07:28 PM Johnny Chu - Chu Hoàng Anh] SPINE-SYNC-1.2 — 1.2.0: feed bizcity_sync@1 thêm meta.owner + ChangeRow.ref (chủ duyệt 2026-11-30); chỉ thêm trường, bên đọc cũ không đổi -->
+
+> **Phiên bản:** 1.2.0 · 2026-11-30 (1.1.0 · 2026-11-05; 1.0.0 · 2026-10-28) · **Trạng thái:** Ổn định · **Luật:** [R-MD](https://github.com/hoanganh8389/open-ketoan/blob/main/docs/rules/RULE-MASTER-DATA.md), [R-ECP](https://github.com/hoanganh8389/open-ketoan/blob/main/docs/rules/RULE-ENTERPRISE-CONTINUITY.md) · **Danh sách dữ liệu gốc:** [standard/DU-LIEU-GOC.md](https://github.com/hoanganh8389/open-ketoan/blob/main/docs/standard/DU-LIEU-GOC.md)
 
 ## 1. Plugin cần gì, lấy ở đâu
 
@@ -49,12 +51,15 @@ Thay cho "kéo cả bảng mỗi giờ", app khác kéo **phần đã đổi** t
 
 | Route | Trả về | Ghi chú |
 |---|---|---|
-| `GET /api/v1/sync/:axis` — `?since=<cursor>&limit=<1..1000>` | `{ data: ChangeRow[], meta: { cursor, as_of, has_more } }` | `axis` ∈ `items` · `partners` · `branches`; thứ tự `(updated_at, id)` ổn định; `limit` mặc định 200 |
+| `GET /api/v1/sync/:axis` — `?since=<cursor>&limit=<1..1000>` | `{ data: ChangeRow[], meta: { cursor, as_of, has_more, owner? } }` (`owner` từ 1.2.0) | `axis` ∈ `items` · `partners` · `branches`; thứ tự `(updated_at, id)` ổn định; `limit` mặc định 200 |
 | `GET /api/v1/sync/:axis/digest` — `?since=<cursor>` | `[{ id, version, deleted }]` | so băm theo id, không kéo payload; tối đa 50 000 dòng một lần |
 
-- **ChangeRow** `{ id, version, updated_at, deleted, data }`: `id` = `item_id` (ULID) hoặc `id` bigint dạng chuỗi của partners / branches; `version` = epoch ms của `updated_at`; `deleted` = items `status = retired` · partners / branches `is_active = false` — **dòng ngừng vẫn có mặt** để bản sao đóng dòng, không xoá.
+- **ChangeRow** `{ id, version, updated_at, deleted, data, ref? }` (`ref` từ 1.2.0, xem dưới): `id` = `item_id` (ULID) hoặc `id` bigint dạng chuỗi của partners / branches; `version` = epoch ms của `updated_at`; `deleted` = items `status = retired` · partners / branches `is_active = false` — **dòng ngừng vẫn có mặt** để bản sao đóng dòng, không xoá.
 - **Con trỏ** `<updated_at ISO>|<id>` do máy chủ trả, app chỉ chuyền lại; khuôn sai bị chặn ở cửa (`VALIDATION_ERROR`). Trang rỗng trả lại đúng con trỏ đã gửi.
 - **`data` của items** kèm `codes` (`item_codes`: kind, code, valid_from, valid_to) và `units` (`product_units` của mã sku đang hiệu lực: uom, ratio, is_default) — ĐVT đi cùng mặt hàng (chuẩn spine §2: uom thuộc item master). `data` của partners / branches: các cột danh mục công khai (mã, tên, loại, mã số thuế, địa chỉ, liên hệ, nhóm, uid, cha); **không** có cột ngân hàng, hạn mức.
+- <!-- [2026-11-30 07:28 PM Johnny Chu - Chu Hoàng Anh] SPINE-SYNC-1.2 --> **Chủ dữ liệu + epoch trên trang (1.2.0):** `meta.owner = { instance, epoch }` — bản cài đang là chủ của trục và epoch hiện tại (`data_authority`, chuyển chủ tăng epoch). Bên nhận chỉ áp trang khi `owner` đúng chủ nó đang biết và `epoch` bằng epoch nó biết; epoch cũ ⇒ bỏ (chủ cũ sau khi chuyển), epoch mới hơn ⇒ cách ly chờ bản ghi chuyển chủ, không tự nâng; bản cài khác ⇒ đẩy trái phép. Luật + vector chung: open-silk `packages/contracts/src/sync.ts` (`decideApply`), `vectors/sync.vectors.json` (`bizcity_sync_vectors@1`).
+- **Tham chiếu theo mã (1.2.0):** dòng của trục khoá bằng mã (`partners`, `branches`) có `ref = { code, as_of }` (`as_of` = ngày hiệu lực của mã) — định danh đi trên dây theo spine 1.2 / open-silk ADR-0008 D2. `id` bigint **giữ lại** cho bên đọc cũ, nhưng chỉ là khoá nội bộ của bên phát: bên nhận không dùng làm định danh xuyên app. Trục `items` không cần `ref` (`id` = `item_id` ULID đã là định danh trên dây).
+- **Tương thích:** cả hai trường là **thêm**; bên đọc 1.1.0 bỏ qua được. Bên phát chưa gửi `owner` ⇒ bên nhận theo open-silk chỉ nhận khi trục là bản chiếu và đánh dấu "chưa kiểm chủ" để đối soát.
 - **Xoá vật lý** (chỉ cho dòng chưa từng được tham chiếu — `core.partner.delete`, `core.branch.delete`) không vào feed: digest thiếu id, app đối chiếu tự biết (`RC-SPINE-*`).
 - **Migration 0182**: `branches.updated_at` (0001 chưa có); trigger `BEFORE UPDATE` giữ `updated_at` trên items / partners / branches khi câu UPDATE không tự đặt; trigger `AFTER` trên `item_codes` và `product_units` chạm `items.updated_at` để đổi mã / ĐVT làm mặt hàng xuất hiện lại trong feed; chỉ mục `(tenant_id, updated_at, id)`. Không UPDATE dữ liệu sẵn có, không chạm bảng sổ.
 - **Không đổi**: hợp đồng ghi (§1, §4), R-MD-1 (lõi giữ, không đồng bộ hai chiều), R-MD-2 (ngoài gửi mã), `catalog_tombstones`.
