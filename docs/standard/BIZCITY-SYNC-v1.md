@@ -126,7 +126,7 @@ Trạng thái sổ nhận (`inbox`): `received` · `processed` · `buffered` (h�
 | 5xx khác, hết giờ, mất kết nối | `INTERNAL_ERROR` / — | — | tạm thời |
 | 3xx | — | — | vĩnh viễn (không theo chuyển hướng — R-STD-SYNC-11) |
 
-Thân lỗi theo [ERRORS](BIZCITY-ERRORS-v1.md) (`InboundError`); không lộ dữ liệu của đơn vị khác, không lặp lại nội dung đã gửi. Mã `reason` `SYNC_*` sẽ vào bảng ERRORS §4 cùng lúc lõi hiện thực (R-ERR-6, R-ERR-11).
+Thân lỗi theo [ERRORS](BIZCITY-ERRORS-v1.md) (`InboundError`); không lộ dữ liệu của đơn vị khác, không lặp lại nội dung đã gửi. Mã `reason` `SYNC_*` khai ở bảng [ERRORS](BIZCITY-ERRORS-v1.md) §4 (1.1.0).
 
 ## 7. Biên nhận nghiệp vụ — `BusinessReceipt`
 
