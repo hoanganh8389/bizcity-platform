@@ -132,7 +132,15 @@ Bản chiếu (bản cài không phải chủ của trục) **kéo** từ chủ:
 - **Quyền:** bản cài kéo phải được khai ở chủ là nguồn được phép **đọc trục đó** cho đơn vị đó (open-silk: `registerPeerSource({ reads })`). Chưa khai ⇒ `403 FORBIDDEN / SYNC_PEER_NOT_ALLOWED`. Trục / đơn vị không có ⇒ `404 NOT_FOUND / SYNC_TARGET_UNKNOWN`.
 - **Chỉ chủ phục vụ:** bản cài không phải chủ hiện hành của trục (theo sổ chủ dữ liệu) ⇒ `409 CONFLICT / SYNC_NOT_OWNER`, `details.owner` = chủ nó biết (nếu có). Bản chiếu không phát lại dữ liệu nó chỉ giữ bản sao.
 - **`version`** = epoch ms của `updated_at` của dòng ở chủ (tăng theo dòng); `deleted` = ngừng / lưu trữ (bia mộ, không biến mất).
-- **Con trỏ feed** `<updated_at ISO>|<id>` như MASTER-DATA §3.1. **Giới hạn đã biết:** giao dịch dài commit muộn có thể bị sót khỏi feed; đối chiếu digest là lưới bắt phần sót (thiếu / cũ hơn ⇒ kéo lại). Con trỏ snapshot giao dịch (NC-008 ADR-P5 §3) thay ở bản sau.
+- **Con trỏ feed là chuỗi MỜ** do chủ cấp (≤ 200 ký tự). Bản chiếu chỉ chuyền lại, không phân tích, không tự dựng. `since` rỗng ⇒ chủ chụp toàn trục trước, rồi theo thay đổi. <!-- [2026-12-03 12:18 AM Johnny Chu - Chu Hoàng Anh] SYNC-PULL — con trỏ không theo mốc thời gian (ADR-0003 §2.6, open-silk) -->
+- **Feed không sót, không theo mốc thời gian:**
+  - Chủ ghi nhật ký thay đổi bằng trigger cùng giao dịch, có `xid`.
+  - Chủ chỉ phát tiền tố đã chốt: mọi id ≤ mốc đều thuộc giao dịch đã kết thúc. Một giao dịch dài còn chạy thì giữ feed lại trước id của nó, không bị vượt qua.
+  - Dòng bị xoá hẳn ⇒ dòng `deleted: true`.
+  - Thay đổi trùng với phần đã chụp được hấp thụ bằng `version` (bên nhận bỏ DUPLICATE / STALE).
+- **Con trỏ không còn dùng được** (CSDL khác, đã khôi phục, cũ hơn hạn giữ nhật ký) ⇒ `409 CONFLICT / SYNC_CURSOR_EXPIRED`. Bản chiếu kéo lại từ `since` rỗng.
+  - Đối chiếu digest vẫn là lưới cuối.
+  - **Ghi chú lệch ADR:** NC-008 ADR-P5 viết `410`; chuẩn dùng `409` + lý do để không thêm mã HTTP mới vào danh mục lỗi. Chủ duyệt bản này là chốt.
 
 ## 6. Phản hồi và phân lớp ở bên gửi
 

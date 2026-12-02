@@ -711,6 +711,16 @@
               "reason": "SYNC_NOT_OWNER"
             }
           }
+        },
+        {
+          "ok": false,
+          "error": {
+            "code": "CONFLICT",
+            "message": "Con trỏ không còn dùng được ở chủ",
+            "details": {
+              "reason": "SYNC_CURSOR_EXPIRED"
+            }
+          }
         }
       ],
       "invalid": [
