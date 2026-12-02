@@ -80,6 +80,32 @@
             "instance": "pos-tiem-banh-a",
             "tenant": "tiem-banh-a"
           }
+        },
+        {
+          "contract": "bizcity_sync@1",
+          "event": {
+            "id": "0193a4b2-7c1e-7b4a-9d2e-5f6a7b8c9d11",
+            "type": "bizcity.sync.ping.sent",
+            "version": 1,
+            "tenant": "tiem-banh-a",
+            "occurredAt": "2026-12-02T12:00:00.123Z",
+            "source": {
+              "module": "bizcity.platform",
+              "instance": "cake-tiem-banh-a"
+            },
+            "subject": "peer:ketoan-a",
+            "actor": {
+              "kind": "user",
+              "id": "user:7"
+            },
+            "correlationId": null,
+            "causationId": null,
+            "data": {}
+          },
+          "target": {
+            "instance": "ketoan-a",
+            "tenant": "tiem-banh-a"
+          }
         }
       ],
       "invalid": [
@@ -401,6 +427,76 @@
           "bodyHash": "sha256:9d397b0b8df94a95eb90e175efc4906d99a7b15c9f463ce39d0d0ba5d7186385",
           "receivedAt": "2026-11-30T10:15:01.204Z",
           "inbox": "received"
+        }
+      ]
+    },
+    {
+      "name": "PingReceipt",
+      "def": "PingReceipt",
+      "$comment": "[2026-12-02 07:06 PM Johnny Chu - Chu Hoàng Anh] SYNC-PING — §5a",
+      "valid": [
+        {
+          "contract": "bizcity_sync@1",
+          "kind": "ping",
+          "eventId": "0193a4b2-7c1e-7b4a-9d2e-5f6a7b8c9d11",
+          "source": "cake-tiem-banh-a",
+          "target": {
+            "instance": "ketoan-a",
+            "tenant": "tiem-banh-a"
+          },
+          "bodyHash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "receivedAt": "2026-12-02T12:00:00.456Z"
+        }
+      ],
+      "invalid": [
+        {
+          "contract": "bizcity_sync@1",
+          "kind": "ping",
+          "eventId": "0193a4b2-7c1e-7b4a-9d2e-5f6a7b8c9d11",
+          "source": "cake-tiem-banh-a",
+          "target": {
+            "instance": "ketoan-a",
+            "tenant": "tiem-banh-a"
+          },
+          "bodyHash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "receivedAt": "2026-12-02T12:00:00.456Z",
+          "inbox": "received"
+        },
+        {
+          "contract": "bizcity_sync@1",
+          "kind": "delivery",
+          "eventId": "0193a4b2-7c1e-7b4a-9d2e-5f6a7b8c9d11",
+          "source": "cake-tiem-banh-a",
+          "target": {
+            "instance": "ketoan-a",
+            "tenant": "tiem-banh-a"
+          },
+          "bodyHash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "receivedAt": "2026-12-02T12:00:00.456Z"
+        },
+        {
+          "contract": "bizcity_sync@1",
+          "kind": "ping",
+          "eventId": "0193a4b2-7c1e-7b4a-9d2e-5f6a7b8c9d11",
+          "source": "cake-tiem-banh-a",
+          "target": {
+            "instance": "ketoan-a",
+            "tenant": "tiem-banh-a"
+          },
+          "bodyHash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "receivedAt": "2026-12-02T12:00:00.456Z",
+          "duplicate": true
+        },
+        {
+          "contract": "bizcity_sync@1",
+          "kind": "ping",
+          "eventId": "0193a4b2-7c1e-7b4a-9d2e-5f6a7b8c9d11",
+          "source": "cake-tiem-banh-a",
+          "target": {
+            "instance": "ketoan-a",
+            "tenant": "tiem-banh-a"
+          },
+          "receivedAt": "2026-12-02T12:00:00.456Z"
         }
       ]
     },

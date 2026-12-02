@@ -2,7 +2,7 @@
 
 <!-- [2026-11-30 07:15 PM Johnny Chu - Chu Hoàng Anh] SYNC-1 — NC-008 NC8-STD (chuẩn mới bizcity_sync@1 0.1); chủ duyệt hướng đi giao nhận xuyên app 2026-11-30 (open-core ADR-0003, PHASE-002 S002-4). Bản 0.1 phủ phần GIAO NHẬN; feed / con trỏ snapshot / đối soát / chuyển chủ vào 0.2. -->
 
-> **Phiên bản:** 0.1.0-draft · 2026-11-30 · **Trạng thái:** Đề xuất · **Trụ:** T2 (API) · **Hiện thực đích:** open-core `@bizcity/platform` (`core/events.ts`, PHASE-002 S002-4b…4e) — **chưa có hiện thực**
+> **Phiên bản:** 0.1.1-draft · 2026-12-02 (0.1.0: 2026-11-30; 0.1.1 chỉ thêm gói thử kết nối §5a <!-- [2026-12-02 07:06 PM Johnny Chu - Chu Hoàng Anh] SYNC-PING -->) · **Trạng thái:** Đề xuất · **Trụ:** T2 (API) · **Hiện thực đích:** open-core `@bizcity/platform` (`core/events.ts`, PHASE-002 S002-4b…4e) — **chưa có hiện thực**
 > **Máy đọc:** [`schema/sync/delivery.schema.json`](../../schema/sync/delivery.schema.json) · vector [`schema/sync/vectors/delivery.vectors.json`](../../schema/sync/vectors/delivery.vectors.json) · **Kiểm:** `node tools/sync-check.mjs --self-test`
 > **Đứng trên:** canon R-CANON-13 (mỗi app một CSDL) · [EVENT](BIZCITY-EVENT-v1.md) (phong bì, outbox, AP-6) · [SPINE](BIZCITY-SPINE-v1.md) §4.1 (feed, digest — `schema/spine/sync.schema.json` giữ nguyên) · [ERRORS](BIZCITY-ERRORS-v1.md) (mã lỗi, `details.reason`) · [SECRETS](BIZCITY-SECRETS-v1.md) · NC-008 ADR-P5 ([nghiên cứu](../research/NC-008-BA-TRU-COT-DU-LIEU/30-ADR-DE-XUAT.md))
 
@@ -110,6 +110,15 @@ Một điểm nhận cho mọi sự kiện và chứng từ từ bản cài khá
 
 Trạng thái sổ nhận (`inbox`): `received` · `processed` · `buffered` (hợp lệ nhưng thiếu điều kiện: danh mục chưa tới, hổng phiên bản, chờ duyệt) · `quarantined` (đã xác thực nhưng sai chuẩn / xung đột: khác băm, epoch cũ, sai chủ) · `failed` (lỗi xử lý quá số lần — chuyện vận hành, khác cách ly). Không ai sửa nội dung gốc để qua cổng.
 
+## 5a. Gói thử kết nối — `PingReceipt` <!-- [2026-12-02 07:06 PM Johnny Chu - Chu Hoàng Anh] SYNC-PING — chủ duyệt 2026-12-02 (open-silk Q-K-2 = A) -->
+
+Người vận hành cần biết *ngay bây giờ* bên kia có nhận và trả biên nhận khớp cho gói của mình không, kể cả khi chưa có gói thật nào. Gói thử trả lời câu đó mà không làm bẩn sổ nhận, hộp thư hay số đếm.
+
+- **Phong bì:** `DeliveryEnvelope` bình thường, `event.type = "bizcity.sync.ping.sent"`, `version: 1`, `data: {}`, `subject` tuỳ bên gửi (gợi ý `peer:<instance đích>`). Ký như mọi gói (§4).
+- **Bên nhận:** kiểm như §5 bước 1 (chữ ký, cửa sổ, khoá), phong bì (bước 3), nguồn trong phong bì = nguồn đã ký, đích + đơn vị có thật (bước 2 phần đích). **Không** đòi khai loại này trong danh sách loại được phép của nguồn. Qua hết ⇒ **200** + `PingReceipt`. **Không** ghi sổ nhận, không chạy handler, không phát sự kiện, không giữ khoá chống trùng (gửi lại cùng mã ⇒ lại 200). Sai ở bước nào ⇒ đúng lỗi của bước đó (§6).
+- **Bên gửi:** gửi thẳng, **không** qua hàng gửi, không tự gửi lại, không tính vào ngắt mạch. Xong chỉ khi 200 + `PingReceipt` khớp `eventId` + `target`. 2xx với `DeliveryReceipt` (bên nhận đời cũ cất gói thử như sự kiện) hoặc biên nhận lệch ⇒ "không khớp". 400 `SYNC_SCHEMA_UNSUPPORTED` hay 403 `SYNC_PEER_NOT_ALLOWED` từ bên nhận đời cũ ⇒ "bên kia chưa hỗ trợ gói thử".
+- `PingReceipt` = `{ contract, kind: "ping", eventId, source, target, bodyHash, receivedAt }`. Không có `inbox` vì không có gì được cất: `DeliveryReceipt.inbox` giữ nghĩa "trạng thái dòng sổ nhận".
+
 ## 6. Phản hồi và phân lớp ở bên gửi
 
 | HTTP | `error.code` | `details.reason` | Lớp ở bên gửi |
@@ -147,7 +156,7 @@ Handler của bản cài nhận phát trong **cùng giao dịch** với kết qu
 
 | Mã | Kiểm | Lane |
 |---|---|---|
-| SC-SYNC-1 | vector `DeliveryEnvelope`, `DeliveryReceipt`, `BusinessReceipt`, `InboundError` đúng / sai theo schema; chuẩn nhắc đủ mọi định nghĩa và mọi `reason` | vector |
+| SC-SYNC-1 | vector `DeliveryEnvelope` (gồm gói thử), `DeliveryReceipt`, `PingReceipt`, `BusinessReceipt`, `InboundError` đúng / sai theo schema; chuẩn nhắc đủ mọi định nghĩa và mọi `reason` | vector |
 | SC-SYNC-2 | băm chuẩn hoá (đổi thứ tự khoá ⇒ cùng băm; đổi một chữ số ⇒ khác băm) + chữ ký (đúng, khoá xoay, thu hồi, quá cửa sổ, thân bị sửa, khoá lạ) | vector |
 | SC-SYNC-3 | quyết định sổ nhận: mới / trùng / cùng mã khác nội dung | vector |
 | SC-SYNC-4 | phân lớp phản hồi ở bên gửi (15 ca, gồm 2xx không biên nhận, biên nhận lệch đích, `Retry-After` quá trần, 3xx) | vector |
