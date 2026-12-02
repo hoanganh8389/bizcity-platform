@@ -6,7 +6,7 @@
 <!-- [2026-11-06 12:20 AM Johnny Chu - Chu Hoàng Anh] PHASE-029 — 1.1.0-draft: chữ chốt E2 (S029-10) — kho giá trị cấu hình kiểu options có phạm vi, hiệu lực, phiên bản, chỉ thêm; một đường đọc / ghi; config_version (ADR-0028 D028-7 / D028-8) -->
 <!-- [2026-11-06 02:55 PM Johnny Chu - Chu Hoàng Anh] PHASE-030 — S030-38: 1.2.0-draft — căn cứ (`basis`) và nơi dùng (`usedBy`) của khoá cấu hình; `setting_values.basis`; GET /api/v1/settings/overview; KHÔNG trường duyệt (D030-12: một người đổi thẳng, chỉ ghi nhật ký) -->
 
-> **Phiên bản:** 1.2.0-draft · 2026-11-06 (1.1.0-draft · 2026-11-06; 1.0.0-draft · 2026-10-28) · **Trạng thái:** Đề xuất — §2 là **chữ chốt E2** ([PHASE-029 · 30 §5](https://github.com/hoanganh8389/open-ketoan/blob/main/docs/phases/PHASE-029-CHUAN-HOA-CHUNG-TU-GOC-TRUY-VET/30-LO-TRINH-NEN-MONG.md)); registry đã có
+> **Phiên bản:** 1.3.0-draft · 2026-12-02 <!-- [2026-12-02 09:51 PM Johnny Chu - Chu Hoàng Anh] SETTINGS-1.3 nhãn --> (1.2.0-draft · 2026-11-06; 1.1.0-draft · 2026-11-06; 1.0.0-draft · 2026-10-28) · **Trạng thái:** Đề xuất — §2 là **chữ chốt E2** ([PHASE-029 · 30 §5](https://github.com/hoanganh8389/open-ketoan/blob/main/docs/phases/PHASE-029-CHUAN-HOA-CHUNG-TU-GOC-TRUY-VET/30-LO-TRINH-NEN-MONG.md)); registry đã có
 > **Luật:** [R-MATRIX](https://github.com/hoanganh8389/open-ketoan/blob/main/docs/rules/RULE-SETTINGS-MATRIX.md) · **Registry:** [bizcity-settings.registry.json](https://github.com/hoanganh8389/open-ketoan/blob/main/docs/contracts/bizcity-settings.registry.json)
 
 ## 1. Một mục registry
@@ -44,6 +44,7 @@
 | `affectsPosting` | `true` → màn sửa phải báo "áp cho lần định khoản sau" |
 | `valueType` (1.1) | khuôn máy đọc của giá trị: `boolean` · `integer[min..max]` · `string` · `string[]` · `enum(a\|b\|c)` · `enum[](https://github.com/hoanganh8389/open-ketoan/blob/main/docs/contracts/a\|b)` (mảng con của tập). Khoá **có** `valueType` mới ghi / đọc được qua đường chung §2; khoá chưa có (khoá có bí mật như `connector.connections`, khoá khuôn phức như `posting.modes`) giữ đường riêng tới đợt 2 |
 | `basis` (1.2) | **căn cứ mặc định của khoá** (tuỳ chọn): `{ doc, article?, clause?, point?, url?, effectiveFrom? }` — văn bản, điều, khoản, điểm, đường dẫn, ngày hiệu lực của văn bản. Khoá loại A nên có; thiếu thì màn HT13 chỉ *nhắc*, không chặn (D030-12). Căn cứ **của một phiên bản** (§2.1 `setting_values.basis`) thắng căn cứ mặc định |
+| `label` (1.3) <!-- [2026-12-02 09:51 PM Johnny Chu - Chu Hoàng Anh] SETTINGS-1.3 nhãn --> | **nhãn cho người** của khoá (tuỳ chọn), tiếng Việt, một dòng ≤ 120 ký tự. Màn Cài đặt hiện nhãn; thiếu thì hiện chính khoá. Không dùng làm định danh. Đọc qua `GET /api/v1/settings/values` (trường `label`, cùng `group` = miền của khoá) |
 | `usedBy` (1.2) | nơi đọc khoá, để màn HT13 trả lời "đổi khoá này ảnh hưởng gì": mảng `{ kind: 'gate' | 'action' | 'form' | 'report', ref }` (vd `{ kind: 'gate', ref: 'validation' }`). Tuỳ chọn; do chủ khoá khai |
 
 ## 2. Một đường đọc, một đường ghi (chữ chốt E2, 1.1.0-draft)
@@ -108,4 +109,5 @@ Gói danh mục chuẩn (tài khoản, lý do, nhóm hạch toán…) đi kèm q
 |---|---|---|
 | 1.0.0-draft | 2026-10-28 | Registry khoá cấu hình, lớp A / B / C (R-MATRIX-1) |
 | 1.1.0-draft | 2026-11-06 | Kho `setting_values`: phạm vi, ngày hiệu lực, phiên bản, chỉ thêm; một đường đọc / ghi; `config_version`; `valueType` (PHASE-029 E2) |
+| 1.3.0-draft | 2026-12-02 | `label` (nhãn cho người, tuỳ chọn) ở mục registry; `GET /api/v1/settings/values` trả `label` + `group` (miền của khoá) + `canWrite` theo quyền người xem. Chỉ thêm. Hiện thực: open-silk `core.settings.values` (#241) <!-- [2026-12-02 09:51 PM Johnny Chu - Chu Hoàng Anh] SETTINGS-1.3 nhãn --> |
 | 1.2.0-draft | 2026-11-06 | `basis` (căn cứ pháp lý) và `usedBy` ở mục registry; `setting_values.basis`; `basis?` ở `setSetting`; `GET /api/v1/settings/overview`; ghi rõ **không** trường duyệt (D030-12). Chỉ thêm, tương thích ngược ([PHASE-030 · 24 §5](https://github.com/hoanganh8389/open-ketoan/blob/main/docs/phases/PHASE-030-THU-VIEN-NGHIEP-VU-ERP-VN/24-CAU-HINH-HE-THONG.md)) |
