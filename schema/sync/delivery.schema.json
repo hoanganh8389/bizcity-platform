@@ -79,6 +79,21 @@
         "inbox": { "enum": ["received", "processed", "buffered", "quarantined", "failed"] }
       }
     },
+    "PingReceipt": {
+      "$comment": "[2026-12-02 07:06 PM Johnny Chu - Chu Hoàng Anh] SYNC-PING — biên nhận gói thử kết nối (BIZCITY-SYNC-v1.md §5a): bên nhận không cất gì nên không có inbox / duplicate.",
+      "type": "object",
+      "required": ["contract", "kind", "eventId", "source", "target", "bodyHash", "receivedAt"],
+      "additionalProperties": false,
+      "properties": {
+        "contract": { "const": "bizcity_sync@1" },
+        "kind": { "const": "ping" },
+        "eventId": { "$ref": "#/$defs/uuid" },
+        "source": { "$ref": "#/$defs/instance" },
+        "target": { "$ref": "#/$defs/Target" },
+        "bodyHash": { "$ref": "#/$defs/hash" },
+        "receivedAt": { "$ref": "#/$defs/time" }
+      }
+    },
     "BusinessReceipt": {
       "type": "object",
       "required": ["contract", "kind", "eventId", "source", "target", "outcome", "at"],
