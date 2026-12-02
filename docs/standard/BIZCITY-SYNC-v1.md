@@ -2,7 +2,7 @@
 
 <!-- [2026-11-30 07:15 PM Johnny Chu - Chu Hoàng Anh] SYNC-1 — NC-008 NC8-STD (chuẩn mới bizcity_sync@1 0.1); chủ duyệt hướng đi giao nhận xuyên app 2026-11-30 (open-core ADR-0003, PHASE-002 S002-4). Bản 0.1 phủ phần GIAO NHẬN; feed / con trỏ snapshot / đối soát / chuyển chủ vào 0.2. -->
 
-> **Phiên bản:** 0.1.1-draft · 2026-12-02 (0.1.0: 2026-11-30; 0.1.1 chỉ thêm gói thử kết nối §5a <!-- [2026-12-02 07:06 PM Johnny Chu - Chu Hoàng Anh] SYNC-PING -->) · **Trạng thái:** Đề xuất · **Trụ:** T2 (API) · **Hiện thực đích:** open-core `@bizcity/platform` (`core/events.ts`, PHASE-002 S002-4b…4e) — **chưa có hiện thực**
+> **Phiên bản:** 0.2.0-draft · 2026-12-03 <!-- [2026-12-03 12:02 AM Johnny Chu - Chu Hoàng Anh] SYNC-PULL --> (0.2.0 thêm §5b kéo digest / feed từ chủ giữa các bản cài; 0.1.0: 2026-11-30; 0.1.1 chỉ thêm gói thử kết nối §5a <!-- [2026-12-02 07:06 PM Johnny Chu - Chu Hoàng Anh] SYNC-PING -->) · **Trạng thái:** Đề xuất · **Trụ:** T2 (API) · **Hiện thực đích:** open-core `@bizcity/platform` (`core/events.ts`, PHASE-002 S002-4b…4e) — **chưa có hiện thực**
 > **Máy đọc:** [`schema/sync/delivery.schema.json`](../../schema/sync/delivery.schema.json) · vector [`schema/sync/vectors/delivery.vectors.json`](../../schema/sync/vectors/delivery.vectors.json) · **Kiểm:** `node tools/sync-check.mjs --self-test`
 > **Đứng trên:** canon R-CANON-13 (mỗi app một CSDL) · [EVENT](BIZCITY-EVENT-v1.md) (phong bì, outbox, AP-6) · [SPINE](BIZCITY-SPINE-v1.md) §4.1 (feed, digest — `schema/spine/sync.schema.json` giữ nguyên) · [ERRORS](BIZCITY-ERRORS-v1.md) (mã lỗi, `details.reason`) · [SECRETS](BIZCITY-SECRETS-v1.md) · NC-008 ADR-P5 ([nghiên cứu](../research/NC-008-BA-TRU-COT-DU-LIEU/30-ADR-DE-XUAT.md))
 
@@ -119,6 +119,21 @@ Người vận hành cần biết *ngay bây giờ* bên kia có nhận và tr�
 - **Bên gửi:** gửi thẳng, **không** qua hàng gửi, không tự gửi lại, không tính vào ngắt mạch. Xong chỉ khi 200 + `PingReceipt` khớp `eventId` + `target`. 2xx với `DeliveryReceipt` (bên nhận đời cũ cất gói thử như sự kiện) hoặc biên nhận lệch ⇒ "không khớp". 400 `SYNC_SCHEMA_UNSUPPORTED` hay 403 `SYNC_PEER_NOT_ALLOWED` từ bên nhận đời cũ ⇒ "bên kia chưa hỗ trợ gói thử".
 - `PingReceipt` = `{ contract, kind: "ping", eventId, source, target, bodyHash, receivedAt }`. Không có `inbox` vì không có gì được cất: `DeliveryReceipt.inbox` giữ nghĩa "trạng thái dòng sổ nhận".
 
+## 5b. Kéo từ chủ — digest và feed giữa các bản cài <!-- [2026-12-03 12:02 AM Johnny Chu - Chu Hoàng Anh] SYNC-PULL -->
+
+Bản chiếu (bản cài không phải chủ của trục) **kéo** từ chủ: digest để đối chiếu (R-SPINE-8, `RC-SPINE-<trục>`) và feed để áp phần đã đổi (MASTER-DATA §3.1). Cùng khuôn trả về của MASTER-DATA §3.1; khác ở cách xác thực: chữ ký cặp bản cài (§4), không phải khoá API.
+
+| Đường | Trả về |
+|---|---|
+| `GET /api/v1/sync/:axis/digest?tenant=<slug>` | `DigestPage` = `{ data: [{ id, version, deleted }], meta: { as_of, count, owner: { instance, epoch } } }`; tối đa 50 000 dòng, quá ⇒ `400 VALIDATION_ERROR / SYNC_TOO_LARGE` (đối chiếu theo vùng: bản sau) |
+| `GET /api/v1/sync/:axis?tenant=<slug>&since=<cursor>&limit=<1..1000>` | `ChangePage` (MASTER-DATA §3.1) kèm `meta.owner` |
+
+- **Chữ ký:** header như §4; chuỗi được ký là `GET <đường dẫn + query đúng như gửi>` (vd `GET /api/v1/sync/item/digest?tenant=tiem-banh-a`), không có thân. Đổi trục, đơn vị hay con trỏ ⇒ chữ ký sai. Cửa sổ 300 giây.
+- **Quyền:** bản cài kéo phải được khai ở chủ là nguồn được phép **đọc trục đó** cho đơn vị đó (open-silk: `registerPeerSource({ reads })`). Chưa khai ⇒ `403 FORBIDDEN / SYNC_PEER_NOT_ALLOWED`. Trục / đơn vị không có ⇒ `404 NOT_FOUND / SYNC_TARGET_UNKNOWN`.
+- **Chỉ chủ phục vụ:** bản cài không phải chủ hiện hành của trục (theo sổ chủ dữ liệu) ⇒ `409 CONFLICT / SYNC_NOT_OWNER`, `details.owner` = chủ nó biết (nếu có). Bản chiếu không phát lại dữ liệu nó chỉ giữ bản sao.
+- **`version`** = epoch ms của `updated_at` của dòng ở chủ (tăng theo dòng); `deleted` = ngừng / lưu trữ (bia mộ, không biến mất).
+- **Con trỏ feed** `<updated_at ISO>|<id>` như MASTER-DATA §3.1. **Giới hạn đã biết:** giao dịch dài commit muộn có thể bị sót khỏi feed; đối chiếu digest là lưới bắt phần sót (thiếu / cũ hơn ⇒ kéo lại). Con trỏ snapshot giao dịch (NC-008 ADR-P5 §3) thay ở bản sau.
+
 ## 6. Phản hồi và phân lớp ở bên gửi
 
 | HTTP | `error.code` | `details.reason` | Lớp ở bên gửi |
@@ -159,6 +174,7 @@ Handler của bản cài nhận phát trong **cùng giao dịch** với kết qu
 | SC-SYNC-1 | vector `DeliveryEnvelope` (gồm gói thử), `DeliveryReceipt`, `PingReceipt`, `BusinessReceipt`, `InboundError` đúng / sai theo schema; chuẩn nhắc đủ mọi định nghĩa và mọi `reason` | vector |
 | SC-SYNC-2 | băm chuẩn hoá (đổi thứ tự khoá ⇒ cùng băm; đổi một chữ số ⇒ khác băm) + chữ ký (đúng, khoá xoay, thu hồi, quá cửa sổ, thân bị sửa, khoá lạ) | vector |
 | SC-SYNC-3 | quyết định sổ nhận: mới / trùng / cùng mã khác nội dung | vector |
+| SC-SYNC-1b <!-- [2026-12-03 12:02 AM Johnny Chu - Chu Hoàng Anh] SYNC-PULL --> | vector `DigestPage` đúng / sai (thiếu meta.owner, version âm, trường lạ) | vector |
 | SC-SYNC-4 | phân lớp phản hồi ở bên gửi (15 ca, gồm 2xx không biên nhận, biên nhận lệch đích, `Retry-After` quá trần, 3xx) | vector |
 | SC-SYNC-5…8 | feed, con trỏ snapshot, đối soát, chuyển chủ | 0.2 |
 

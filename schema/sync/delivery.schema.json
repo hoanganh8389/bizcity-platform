@@ -113,6 +113,19 @@
         { "anyOf": [ { "properties": { "outcome": { "enum": ["processed", "pending_approval", "posted"] } } }, { "required": ["reason"] } ] }
       ]
     },
+    "DigestPage": {
+      "$comment": "[2026-12-03 12:02 AM Johnny Chu - Chu Hoàng Anh] SYNC-PULL — digest chủ trả cho bản chiếu (BIZCITY-SYNC-v1.md §5b)",
+      "type": "object",
+      "required": ["data", "meta"],
+      "additionalProperties": false,
+      "properties": {
+        "data": { "type": "array", "maxItems": 50000, "items": { "type": "object", "required": ["id", "version", "deleted"], "additionalProperties": false,
+          "properties": { "id": { "type": "string", "minLength": 1, "maxLength": 64 }, "version": { "type": "integer", "minimum": 0 }, "deleted": { "type": "boolean" } } } },
+        "meta": { "type": "object", "required": ["as_of", "count", "owner"], "additionalProperties": false,
+          "properties": { "as_of": { "$ref": "#/$defs/time" }, "count": { "type": "integer", "minimum": 0 },
+            "owner": { "type": "object", "required": ["instance", "epoch"], "additionalProperties": false, "properties": { "instance": { "$ref": "#/$defs/instance" }, "epoch": { "type": "integer", "minimum": 1 } } } } }
+      }
+    },
     "InboundError": {
       "type": "object",
       "required": ["ok", "error"],
@@ -129,7 +142,7 @@
               "type": "object",
               "required": ["reason"],
               "properties": {
-                "reason": { "enum": ["SYNC_ENVELOPE_INVALID", "SYNC_SCHEMA_UNSUPPORTED", "SYNC_TOO_LARGE", "SYNC_SIGNATURE_INVALID", "SYNC_SIGNATURE_EXPIRED", "SYNC_KEY_REVOKED", "SYNC_PEER_NOT_ALLOWED", "SYNC_TARGET_UNKNOWN", "SYNC_CONTENT_MISMATCH", "SYNC_BUSY"] }
+                "reason": { "enum": ["SYNC_ENVELOPE_INVALID", "SYNC_SCHEMA_UNSUPPORTED", "SYNC_TOO_LARGE", "SYNC_SIGNATURE_INVALID", "SYNC_SIGNATURE_EXPIRED", "SYNC_KEY_REVOKED", "SYNC_NOT_OWNER", "SYNC_PEER_NOT_ALLOWED", "SYNC_TARGET_UNKNOWN", "SYNC_CONTENT_MISMATCH", "SYNC_BUSY"] }
               }
             }
           }

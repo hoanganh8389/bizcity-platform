@@ -7,7 +7,7 @@
 <!-- [2026-11-01 04:13 PM Johnny Chu - Chu Hoàng Anh] ADR-0010 — OpenTelemetry từ lõi (PHASE-018 W5): span ở khớp nối Platform + cổng Kernel, lọc thuộc tính, traceparent qua outbox -->
 <!-- [2026-11-02 08:45 PM Johnny Chu - Chu Hoàng Anh] PHASE-021 — 1.2.0-draft: trường tuỳ chọn error.intake (bể chờ) -->
 
-> **Phiên bản:** 1.1.0 · 2026-12-01 (thêm 12 lý do `SYNC_*` ở §4 — minor) · 1.0.0 · 2026-10-30 · **Trạng thái:** Chấp nhận · **Thuộc:** Platform (`packages/platform/src/core/errors.ts`; gói đích `packages/actions`, lộ trình 2.5)
+> **Phiên bản:** 1.2.0 · 2026-12-03 (thêm `SYNC_NOT_OWNER` — minor) <!-- [2026-12-03 12:02 AM Johnny Chu - Chu Hoàng Anh] SYNC-PULL --> · 1.1.0 · 2026-12-01 (thêm 12 lý do `SYNC_*` ở §4 — minor) · 1.0.0 · 2026-10-30 · **Trạng thái:** Chấp nhận · **Thuộc:** Platform (`packages/platform/src/core/errors.ts`; gói đích `packages/actions`, lộ trình 2.5)
 > **Nguồn máy đọc (duy nhất):** [`packages/contracts/src/errors.ts`](https://github.com/hoanganh8389/open-ketoan/blob/main/packages/contracts/src/errors.ts) (`ERROR_CATALOG`).
 > - Bảng §3 phải khớp nguồn này; check **SC-ERR-1** chặn khi lệch.
 > - API dùng nó cho thông báo mặc định, MCP dùng cho `hint`, giao diện dùng cho cách xử lý.
@@ -101,6 +101,7 @@ MCP bọc lỗi thành `{ success: false, code, message, hint, help_code, error:
 | `SYNC_BUSY` | `RATE_LIMITED` | Điểm nhận quá tải; chờ `Retry-After` |
 | `SYNC_NOT_RETRYABLE` | `CONFLICT` | Thử lại gói không ở trạng thái thử lại được (gói đến phải đang lỗi xử lý; gói đi phải hết lượt vì lỗi tạm — lỗi vĩnh viễn sửa ở nguồn) |
 | `SYNC_NOT_QUARANTINED` | `CONFLICT` | Mở lại gói không ở cách ly |
+| `SYNC_NOT_OWNER` <!-- [2026-12-03 12:02 AM Johnny Chu - Chu Hoàng Anh] SYNC-PULL --> | `CONFLICT` | Bản cài được hỏi digest / feed không phải chủ hiện hành của trục ([SYNC](BIZCITY-SYNC-v1.md) §5b); `details.owner` = chủ nó biết. Bản chiếu không phát lại bản sao (1.2.0) |
 
 ## 4b. Ngữ cảnh chuẩn `details.context` và `details.remedy` (RV-R1-06, 1.4.0-draft) <!-- [2026-11-10 09:00 AM Johnny Chu - Chu Hoàng Anh] PHASE-022 — chữ chốt R-FLOW-2 theo chủ dự án (2026-11-10) -->
 
