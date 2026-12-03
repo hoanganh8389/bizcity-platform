@@ -573,6 +573,122 @@
       ]
     },
     {
+      "name": "DigestPage",
+      "def": "DigestPage",
+      "$comment": "SYNC-PULL §5b",
+      "valid": [
+        {
+          "data": [
+            {
+              "id": "01JD7ZK5QX3N8M2V4B6C9D1E0F",
+              "version": 1733097600000,
+              "deleted": false
+            },
+            {
+              "id": "01JD7ZK5QX3N8M2V4B6C9D1E0G",
+              "version": 1733097600123,
+              "deleted": true
+            }
+          ],
+          "meta": {
+            "as_of": "2026-12-03T00:00:00Z",
+            "count": 2,
+            "owner": {
+              "instance": "ketoan-a",
+              "epoch": 3
+            }
+          }
+        },
+        {
+          "data": [],
+          "meta": {
+            "as_of": "2026-12-03T00:00:00Z",
+            "count": 0,
+            "owner": {
+              "instance": "ketoan-a",
+              "epoch": 1
+            }
+          }
+        }
+      ],
+      "invalid": [
+        {
+          "data": [
+            {
+              "id": "01JD7ZK5QX3N8M2V4B6C9D1E0F",
+              "version": 1733097600000,
+              "deleted": false
+            },
+            {
+              "id": "01JD7ZK5QX3N8M2V4B6C9D1E0G",
+              "version": 1733097600123,
+              "deleted": true
+            }
+          ],
+          "meta": {
+            "as_of": "2026-12-03T00:00:00Z",
+            "count": 2
+          }
+        },
+        {
+          "data": [
+            {
+              "id": "x",
+              "version": -1,
+              "deleted": false
+            }
+          ],
+          "meta": {
+            "as_of": "2026-12-03T00:00:00Z",
+            "count": 2,
+            "owner": {
+              "instance": "ketoan-a",
+              "epoch": 3
+            }
+          }
+        },
+        {
+          "data": [
+            {
+              "id": "01JD7ZK5QX3N8M2V4B6C9D1E0F",
+              "version": 1733097600000,
+              "deleted": false
+            },
+            {
+              "id": "01JD7ZK5QX3N8M2V4B6C9D1E0G",
+              "version": 1733097600123,
+              "deleted": true
+            }
+          ],
+          "meta": {
+            "as_of": "2026-12-03T00:00:00Z",
+            "count": 2,
+            "owner": {
+              "instance": "ketoan-a",
+              "epoch": 3
+            }
+          },
+          "extra": 1
+        },
+        {
+          "data": [
+            {
+              "id": "x",
+              "version": 1
+            }
+          ],
+          "meta": {
+            "as_of": "2026-12-03T00:00:00Z",
+            "count": 2,
+            "owner": {
+              "instance": "ketoan-a",
+              "epoch": 3
+            }
+          }
+        }
+      ]
+    },
+    {
       "name": "InboundError",
       "def": "InboundError",
       "valid": [
@@ -583,6 +699,26 @@
             "message": "Cùng mã sự kiện nhưng nội dung khác bản đã nhận",
             "details": {
               "reason": "SYNC_CONTENT_MISMATCH"
+            }
+          }
+        },
+        {
+          "ok": false,
+          "error": {
+            "code": "CONFLICT",
+            "message": "Bản cài này không phải chủ của trục",
+            "details": {
+              "reason": "SYNC_NOT_OWNER"
+            }
+          }
+        },
+        {
+          "ok": false,
+          "error": {
+            "code": "CONFLICT",
+            "message": "Con trỏ không còn dùng được ở chủ",
+            "details": {
+              "reason": "SYNC_CURSOR_EXPIRED"
             }
           }
         }
