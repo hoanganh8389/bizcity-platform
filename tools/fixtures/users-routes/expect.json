@@ -1,0 +1,4 @@
+{
+  "$comment": "[2026-12-04 09:07 PM Johnny Chu - Chu Hoàng Anh] USERS-1.2 — chỗ SC-USER-8 phải bắt trong bad/ (tệp:dòng).",
+  "bad": ["bad/apps/api/src/auth/routes.ts:3", "bad/apps/api/src/auth/staff.ts:3", "bad/apps/api/src/auth/staff.ts:4"]
+}

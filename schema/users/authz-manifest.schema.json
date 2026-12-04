@@ -52,7 +52,8 @@
           "key": { "type": "string", "pattern": "^(bizcity\\.)?[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$" },
           "label": { "type": "string", "minLength": 1 },
           "type": { "enum": ["string", "text", "int", "bool", "date", "enum", "string[]", "json"] },
-          "pii": { "type": "boolean" }
+          "pii": { "type": "boolean" },
+          "admin_visible": { "type": "boolean", "$comment": "[2026-12-04 09:07 PM Johnny Chu - Chu Hoàng Anh] USERS-1.2 — R-USER-32: quản trị xem được khoá này ở chi tiết người dùng (mặc định false); TS adminVisible" }
         }
       }
     },

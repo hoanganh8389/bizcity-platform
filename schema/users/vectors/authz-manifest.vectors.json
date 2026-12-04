@@ -35,7 +35,8 @@
     {
       "name": "hình tệp (schema)",
       "valid": [
-        { "schema": "bizcity_authz_manifest@1", "app": "open-ketoan", "permissions": [], "roles": [] }
+        { "schema": "bizcity_authz_manifest@1", "app": "open-ketoan", "permissions": [], "roles": [] },
+        { "schema": "bizcity_authz_manifest@1", "app": "open-ketoan", "permissions": [], "roles": [], "user_meta": [{ "key": "ketoan.ui.locale", "label": "Ngôn ngữ", "type": "string", "admin_visible": true }] }
       ],
       "invalid": [
         { "schema": "bizcity_authz_manifest@2", "app": "open-ketoan", "permissions": [], "roles": [] },
@@ -44,6 +45,7 @@
         { "schema": "bizcity_authz_manifest@1", "app": "open-ketoan", "permissions": [{ "key": "cake:xem", "label": "x", "risk": "medium" }], "roles": [] },
         { "schema": "bizcity_authz_manifest@1", "app": "open-ketoan", "permissions": [], "roles": [{ "key": "Quan-Ly", "label": "x", "permissions": [] }] },
         { "schema": "bizcity_authz_manifest@1", "app": "open-ketoan", "permissions": [], "roles": [], "user_meta": [{ "key": "filters", "label": "x", "type": "json" }] },
+        { "schema": "bizcity_authz_manifest@1", "app": "open-ketoan", "permissions": [], "roles": [], "user_meta": [{ "key": "ketoan.ui.locale", "label": "x", "type": "string", "admin_visible": "yes" }] },
         { "schema": "bizcity_authz_manifest@1", "app": "open-ketoan", "permissions": [], "roles": [], "extra": 1 }
       ]
     }
