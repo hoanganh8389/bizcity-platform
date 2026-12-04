@@ -2,7 +2,8 @@
 
 <!-- [2026-11-28 06:49 PM Johnny Chu - Chu Hoàng Anh] NC-005 — chủ (2026-11-28): "có UI UX thống nhất chuẩn hoá không?" → "đồng ý theo đề xuất". Gom từ: open-cake token (bản mẫu đã duyệt, 179 biến), open-hub brandbook, WEB R-WEB-*, bizcity-twin-ai R-SETUP-4 / R-ERROR-UX, open-ketoan ui-kit (DataGrid, FilterLayout, doc-sheet). -->
 
-> **Phiên bản:** 0.2.0-draft · 2026-11-29 · **Trạng thái:** Đề xuất — **mockup chờ chủ duyệt** · **Trụ:** T9 · **Đứng cạnh:** [WEB](BIZCITY-WEB-v1.md) (kiến trúc màn) · [LIST](https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/standard/BIZCITY-LIST-v1.md) · [HUB-SETUP](BIZCITY-HUB-SETUP-v1.md)
+> <!-- [2026-12-04 05:36 PM Johnny Chu - Chu Hoàng Anh] UX-0.3 — chủ chốt 2026-12-04: bộ màu mẫu theo open-ketoan "Sáng" -->
+> **Phiên bản:** 0.3.0-draft · 2026-12-04 · **Trạng thái:** Đề xuất — **mockup chờ chủ duyệt** · **Trụ:** T9 · **Đứng cạnh:** [WEB](BIZCITY-WEB-v1.md) (kiến trúc màn) · [LIST](https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/standard/BIZCITY-LIST-v1.md) · [HUB-SETUP](BIZCITY-HUB-SETUP-v1.md)
 > **Hiện thực:** open-core `@bizcity/ui-kit` (token + thành phần) + `@bizcity/web-shell` (khung + màn mẫu) — PHASE-003 S003-6, S003-12 · **Mockup:** open-core `docs/ui/mockup-src/web-shell.html`, ảnh `docs/ui/mockup-shots/`
 
 ## 0. Một câu
@@ -21,7 +22,7 @@
 | Hình | `--radius` (12 thẻ, 8 nút / ô) · `--space-1…8` (4 px bậc) · `--font-sans` (Manrope) · `--font-mono` (IBM Plex Mono) | |
 | Tối | cùng tên token dưới `[data-theme="dark"]` và `prefers-color-scheme` | không màu cứng trong thành phần (SC-WEB-P2) |
 
-Bản mẫu token: open-cake `packages/ui-kit/src/tokens.css` (đã duyệt) — chuyển thành `@bizcity/ui-kit/tokens.css`.
+Bản mẫu token: <!-- [2026-12-04 05:36 PM Johnny Chu - Chu Hoàng Anh] UX-0.3 --> **bộ màu "Sáng" của open-ketoan** (chủ chốt 2026-12-04 — `apps/web/src/lib/giaoDien.ts` `MAU_GOC[0]`: `base #235da7`, `nav #1c2b45`, menu trái nền trắng; sắc độ tính bằng `color-mix` như `styles/giao-dien-xanh.css`, chép ra mã cố định). Giá trị: `--primary #235da7` · `--primary-hover #1f5293` · `--primary-soft #dce5f1` · `--background #e9edf4` · `--card #ffffff` · `--muted #e7ecf2` · `--accent #dee6ef` · `--border #c9d1de` · `--input #b6c1d0` · `--foreground #1c273b` · `--muted-foreground #5a6574` · `--subtle-foreground #838c9b` · trạng thái `--success #1e8a52` / `#e5f5ec`, `--warning #a86a00` / `#fdf3dc`, `--destructive #c0392b` / `#fbe9e7`. Hiện thực một nguồn: open-silk `@bizcity/web-shell` `ui-kit-tokens.ts`. Tên token, bán kính, khoảng cách, phông **không đổi**. (Trước 0.3.0: open-cake `packages/ui-kit/src/tokens.css`.)
 
 ## 2. Khung app (web-shell)
 
@@ -96,5 +97,6 @@ Theo WEB R-STD-WEB-2…5: khung + bảy màn mẫu có mockup ở open-core `doc
 
 ## Lịch sử
 
+- **0.3.0-draft (2026-12-04):** <!-- [2026-12-04 05:36 PM Johnny Chu - Chu Hoàng Anh] UX-0.3 --> bộ màu mẫu đổi sang **open-ketoan "Sáng"** (chủ chốt 2026-12-04: "chuẩn hoá style màu sắc theo như open-ketoan") — mọi app dùng web-shell nhìn như open-ketoan; tên token giữ nguyên nên app đè giá trị không vỡ. Q-UX-1 (một màu nhấn mỗi app qua `data-accent`) giữ nguyên; màu nhấn mặc định nay là `#235da7`.
 - **0.1.0-draft (2026-11-28):** bản đầu.
 - **0.2.0-draft (2026-11-29):** R-UX-13 chân trang "Open Silk phiên bản x" (chủ chốt); đề xuất `DashboardScreen` (R-UX-14), `LinkedAppsScreen` (R-UX-15); SC-UX-4. <!-- [2026-11-29 09:09 PM Johnny Chu - Chu Hoàng Anh] FOOTER-1 — chủ chốt 2026-11-29: chân trang chỉ "Open Silk phiên bản x", dưới cùng bên phải, chữ nhỏ -->
