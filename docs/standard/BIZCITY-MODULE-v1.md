@@ -10,7 +10,8 @@
 <!-- [2026-11-02 06:20 PM Johnny Chu - Chu Hoàng Anh] PHASE-011 — 1.4.0-draft: trường seed[] (dữ liệu mẫu qua core.*.upsert, ADR-0015 Q4) -->
 <!-- [2026-11-09 12:00 PM Johnny Chu - Chu Hoàng Anh] PHASE-030 — S030-51a: 1.5.0-draft: trường libraries[] (thư viện dùng chung bizcity_library@1 module dùng; SC-LIB-2) -->
 
-> **Phiên bản:** 1.6.0-draft · 2026-11-17 · **Trạng thái:** Đề xuất · **Thuộc:** [Bizcity Framework Standard v1](https://github.com/hoanganh8389/open-ketoan/blob/main/docs/standard/README.md) (hợp đồng 1/7)
+> <!-- [2026-12-04 10:20 AM Johnny Chu - Chu Hoàng Anh] MOD-1.7 — chủ chốt 2026-12-04: action Core sinh cho thực thể của module không liệt kê trong manifest.actions -->
+> **Phiên bản:** 1.7.0-draft · 2026-12-04 · **Trạng thái:** Đề xuất · **Thuộc:** [Bizcity Framework Standard v1](https://github.com/hoanganh8389/open-ketoan/blob/main/docs/standard/README.md) (hợp đồng 1/7)
 > **JSON Schema:** [BIZCITY-MODULE-v1.schema.json](https://github.com/hoanganh8389/open-ketoan/blob/main/docs/contracts/BIZCITY-MODULE-v1.schema.json) · **Ví dụ đầy đủ:** [../standard/examples/hop-dong.bizcity.module.json](https://github.com/hoanganh8389/open-ketoan/blob/main/docs/standard/examples/hop-dong.bizcity.module.json)
 > **Thay thế:** `ApiModule` (`apps/api/src/phan-he/types.ts`), `WebModule`/`ModuleMeta` (`apps/web/src/phan-he/types.ts`, `packages/contracts/src/module.ts`), `AddInManifest` (`apps/api/src/core/addins.ts`)
 
@@ -39,7 +40,7 @@ Một phân hệ hiện khai ở 5 nơi (A-25); quyền, bảng sở hữu, sự
 | `permissions[]` | | quyền mới: `key` dạng `<key>:<việc>`, `label`, `roles` mặc định, `risk` (`low`/`high`) | đăng ký vào registry quyền; quyền `high` không cấp mặc định cho khoá API và AI |
 | `data` | | `schema`, `tables[]`, `reads[]` (view `bizcity_read.*` cần đọc) | [Data](BIZCITY-DATA-v1.md): cấp GRANT, kiểm migration |
 | `documents[]` | | loại chứng từ: `type`, `label`, `numbering`, `workflow`, `ledger` | [Document](BIZCITY-DOCUMENT-v1.md) |
-| `actions[]` | | mã action công khai (chi tiết khai trong code) | đối chiếu code ↔ manifest; sinh MCP |
+| `actions[]` | | mã action công khai **module tự viết** (`defineAction`; chi tiết khai trong code). Action Core **sinh** cho thực thể của module (`defineEntity`: `<key>.<thực thể>.list`, `get`, `create`, `import`…) **không** liệt kê — xem §7 1.7.0 | đối chiếu code ↔ manifest (bỏ qua action sinh); sinh MCP |
 | `events.emits[]` / `events.subscribes[]` | | sự kiện phát / nghe | [Event](BIZCITY-EVENT-v1.md) |
 | `ledger.submits[]` | | `docType` kế toán module nộp, khi nào; `reasons: { kind, default?, suggestedPacks? }` = lý do định khoản cần ([POSTING-TEMPLATE §7](https://github.com/hoanganh8389/open-ketoan/blob/main/docs/contracts/BIZCITY-POSTING-TEMPLATE-v1.md)) | chặn nộp loại không khai; `reasons` sai loại / gói gợi ý không có lý do mặc định → SC-CON-2; lúc cài: `posting.reason.readiness` |
 | `settings[]` | | khoá cấu hình `bizcity.<key_>.<tên>` | [Settings](BIZCITY-SETTINGS-MATRIX-v1.md) |
@@ -106,6 +107,7 @@ khai báo ──► kiểm (bizcity module check) ──► cài (migration + GR
 
 ## 7. Nhật ký
 
+- **1.7.0-draft (2026-12-04):** <!-- [2026-12-04 10:20 AM Johnny Chu - Chu Hoàng Anh] MOD-1.7 --> `actions[]` chỉ liệt kê action **module tự viết**. Action Core sinh cho thực thể module khai bằng `defineEntity` (`<key>.<thực thể>.<động từ>`) **được coi là đã khai**; đối chiếu code ↔ manifest bỏ qua chúng. Lý do: bộ action sinh lớn dần theo bản Core (mới thêm `import-template`, `import-start`…); liệt kê tay ⇒ mọi module có thực thể **không nạp được** mỗi lần Core thêm action (đo thật ở open-silk L-143). Tương thích: manifest cũ có liệt kê action sinh vẫn hợp lệ. Chủ chốt 2026-12-04. Ghi kèm quyết định cùng ngày (không đổi chuẩn): bước khám module (không chạy mã) **không** kiểm bản Core — `requires.core` khai trong mã, kiểm khi nạp (giữ quyết định 1.0.0 bỏ `requiresCore`); kiểm `requires.capabilities` khi open-silk có bảng năng lực (P2 của đặc tả DX/AX).
 - **1.6.0-draft (2026-11-17):** thêm `extensions.screens[]` (tuỳ chọn, tương thích) — màn × thao tác của module: `key` `<module>.<màn>`, `operations` mỗi nút một quyền khai ở `permissions[]` (bắt buộc có `xem`; kind xem / ghi / huy / xuat). `defineModule` dừng nạp khi khai sai; Core đăng ký vào sổ màn (HT12, `GET /api/v1/man-hinh`); quyền màn module không được quyền Core kéo theo; action ghi không thuộc thao tác màn nào → cảnh báo lúc nạp. NT-HT-003 GĐ4 (§14), chuẩn [DANG-KY-QUYEN](https://github.com/hoanganh8389/open-ketoan/blob/main/docs/standard/DANG-KY-QUYEN.md) H13. <!-- [2026-11-17 05:30 PM khanhtd] NT-HT-003 — GĐ4: 1.6.0-draft extensions.screens[] -->
 - **1.5.0-draft (2026-11-09):** thêm `libraries[]` (tuỳ chọn, tương thích) — PHASE-030 S030-51a; bộ kiểm SC-LIB-2 chỉ xét module có khai hoặc có gọi `ctx.libraries`.
 - **1.4.0-draft (2026-11-02):** thêm `seed[]` (tuỳ chọn, tương thích) — ADR-0015 Q4, PHASES 3.17.
