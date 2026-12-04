@@ -573,6 +573,136 @@
       ]
     },
     {
+      "name": "DigestBuckets",
+      "def": "DigestBuckets",
+      "$comment": "SYNC-BUCKETS §5c",
+      "valid": [
+        {
+          "data": [
+            {
+              "bucket": "4",
+              "count": 4,
+              "hash": "sha256:97d2064bcf31672d898f50fa81c8811d603584a93a05d9ca78f825feb8f6d617"
+            }
+          ],
+          "meta": {
+            "as_of": "2026-12-04T00:00:00Z",
+            "bits": 4,
+            "count": 4,
+            "owner": {
+              "instance": "ketoan-a",
+              "epoch": 3
+            }
+          }
+        },
+        {
+          "data": [],
+          "meta": {
+            "as_of": "2026-12-04T00:00:00Z",
+            "bits": 4,
+            "count": 0,
+            "owner": {
+              "instance": "ketoan-a",
+              "epoch": 3
+            }
+          }
+        }
+      ],
+      "invalid": [
+        {
+          "data": [
+            {
+              "bucket": "4",
+              "count": 4,
+              "hash": "sha256:97d2064bcf31672d898f50fa81c8811d603584a93a05d9ca78f825feb8f6d617"
+            }
+          ],
+          "meta": {
+            "as_of": "2026-12-04T00:00:00Z",
+            "bits": 6,
+            "count": 4,
+            "owner": {
+              "instance": "ketoan-a",
+              "epoch": 3
+            }
+          }
+        },
+        {
+          "data": [
+            {
+              "bucket": "4A",
+              "count": 4,
+              "hash": "sha256:97d2064bcf31672d898f50fa81c8811d603584a93a05d9ca78f825feb8f6d617"
+            }
+          ],
+          "meta": {
+            "as_of": "2026-12-04T00:00:00Z",
+            "bits": 4,
+            "count": 4,
+            "owner": {
+              "instance": "ketoan-a",
+              "epoch": 3
+            }
+          }
+        },
+        {
+          "data": [
+            {
+              "bucket": "4",
+              "count": 0,
+              "hash": "sha256:97d2064bcf31672d898f50fa81c8811d603584a93a05d9ca78f825feb8f6d617"
+            }
+          ],
+          "meta": {
+            "as_of": "2026-12-04T00:00:00Z",
+            "bits": 4,
+            "count": 4,
+            "owner": {
+              "instance": "ketoan-a",
+              "epoch": 3
+            }
+          }
+        },
+        {
+          "data": [
+            {
+              "bucket": "4",
+              "count": 4,
+              "hash": "97d2064b"
+            }
+          ],
+          "meta": {
+            "as_of": "2026-12-04T00:00:00Z",
+            "bits": 4,
+            "count": 4,
+            "owner": {
+              "instance": "ketoan-a",
+              "epoch": 3
+            }
+          }
+        },
+        {
+          "data": [
+            {
+              "bucket": "4",
+              "count": 4,
+              "hash": "sha256:97d2064bcf31672d898f50fa81c8811d603584a93a05d9ca78f825feb8f6d617"
+            }
+          ],
+          "meta": {
+            "as_of": "2026-12-04T00:00:00Z",
+            "bits": 4,
+            "count": 4,
+            "owner": {
+              "instance": "ketoan-a",
+              "epoch": 3
+            }
+          },
+          "extra": 1
+        }
+      ]
+    },
+    {
       "name": "DigestPage",
       "def": "DigestPage",
       "$comment": "SYNC-PULL §5b",
