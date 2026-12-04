@@ -2,7 +2,7 @@
 
 <!-- [2026-11-30 07:15 PM Johnny Chu - Chu Hoàng Anh] SYNC-1 — NC-008 NC8-STD (chuẩn mới bizcity_sync@1 0.1); chủ duyệt hướng đi giao nhận xuyên app 2026-11-30 (open-core ADR-0003, PHASE-002 S002-4). Bản 0.1 phủ phần GIAO NHẬN; feed / con trỏ snapshot / đối soát / chuyển chủ vào 0.2. -->
 
-> **Phiên bản:** 0.2.0-draft · 2026-12-03 <!-- [2026-12-03 12:02 AM Johnny Chu - Chu Hoàng Anh] SYNC-PULL --> (0.2.0 thêm §5b kéo digest / feed từ chủ giữa các bản cài; 0.1.0: 2026-11-30; 0.1.1 chỉ thêm gói thử kết nối §5a <!-- [2026-12-02 07:06 PM Johnny Chu - Chu Hoàng Anh] SYNC-PING -->) · **Trạng thái:** Đề xuất · **Trụ:** T2 (API) · **Hiện thực đích:** open-core `@bizcity/platform` (`core/events.ts`, PHASE-002 S002-4b…4e) — **chưa có hiện thực**
+> **Phiên bản:** 0.3.0-draft · 2026-12-04 <!-- [2026-12-04 10:19 AM Johnny Chu - Chu Hoàng Anh] SYNC-BUCKETS --> (0.3.0 thêm §5c đối chiếu theo vùng) · 0.2.0-draft · 2026-12-03 <!-- [2026-12-03 12:02 AM Johnny Chu - Chu Hoàng Anh] SYNC-PULL --> (0.2.0 thêm §5b kéo digest / feed từ chủ giữa các bản cài; 0.1.0: 2026-11-30; 0.1.1 chỉ thêm gói thử kết nối §5a <!-- [2026-12-02 07:06 PM Johnny Chu - Chu Hoàng Anh] SYNC-PING -->) · **Trạng thái:** Đề xuất · **Trụ:** T2 (API) · **Hiện thực đích:** open-core `@bizcity/platform` (`core/events.ts`, PHASE-002 S002-4b…4e) — **chưa có hiện thực**
 > **Máy đọc:** [`schema/sync/delivery.schema.json`](../../schema/sync/delivery.schema.json) · vector [`schema/sync/vectors/delivery.vectors.json`](../../schema/sync/vectors/delivery.vectors.json) · **Kiểm:** `node tools/sync-check.mjs --self-test`
 > **Đứng trên:** canon R-CANON-13 (mỗi app một CSDL) · [EVENT](BIZCITY-EVENT-v1.md) (phong bì, outbox, AP-6) · [SPINE](BIZCITY-SPINE-v1.md) §4.1 (feed, digest — `schema/spine/sync.schema.json` giữ nguyên) · [ERRORS](BIZCITY-ERRORS-v1.md) (mã lỗi, `details.reason`) · [SECRETS](BIZCITY-SECRETS-v1.md) · NC-008 ADR-P5 ([nghiên cứu](../research/NC-008-BA-TRU-COT-DU-LIEU/30-ADR-DE-XUAT.md))
 
@@ -142,6 +142,21 @@ Bản chiếu (bản cài không phải chủ của trục) **kéo** từ chủ:
   - Đối chiếu digest vẫn là lưới cuối.
   - **Ghi chú lệch ADR:** NC-008 ADR-P5 viết `410`; chuẩn dùng `409` + lý do để không thêm mã HTTP mới vào danh mục lỗi. Chủ duyệt bản này là chốt.
 
+## 5c. Đối chiếu theo vùng — mã băm từng vùng rồi chỉ kéo vùng lệch <!-- [2026-12-04 10:19 AM Johnny Chu - Chu Hoàng Anh] SYNC-BUCKETS -->
+
+Digest cả trục (§5b) có trần 50 000 dòng. Trục lớn hơn đối chiếu **theo vùng**: chủ trả số dòng + mã băm của từng vùng; bản chiếu tự tính cùng cách trên bản sao của mình, so từng vùng, và chỉ kéo digest của **vùng lệch**. Cùng chữ ký, quyền đọc, luật "chỉ chủ phục vụ" như §5b.
+
+| Đường | Trả về |
+|---|---|
+| `GET /api/v1/sync/:axis/digest/buckets?tenant=<slug>&bits=<4 \| 8 \| 12>` | `DigestBuckets` = `{ data: [{ bucket, count, hash }], meta: { as_of, bits, count, owner: { instance, epoch } } }` — chỉ vùng có dòng, xếp theo `bucket` tăng dần; `bits` mặc định 8 |
+| `GET /api/v1/sync/:axis/digest?tenant=<slug>&bucket=<hex>` | `DigestPage` (§5b) chỉ gồm dòng của vùng đó; quá 50 000 dòng ⇒ `400 VALIDATION_ERROR / SYNC_TOO_LARGE` (dùng `bits` lớn hơn) |
+
+- **Vùng của một dòng** = `bits / 4` ký tự hex **đầu** của `sha256(UTF-8(id))` (chữ thường). `bits` chỉ nhận 4, 8, 12 (16 · 256 · 4 096 vùng). `bucket` ở đường thứ hai phải đúng 1, 2 hoặc 3 ký tự hex thường; độ dài quyết định `bits`.
+- **Mã băm của vùng** = `"sha256:" + hex(sha256(UTF-8(nối các dòng bằng "\n")))`, mỗi dòng là `id + "\t" + version + "\t" + (deleted ? "1" : "0")`, `version` viết thập phân không dấu, không số 0 đầu. Các dòng **xếp theo byte UTF-8 của `id`** (Postgres: `ORDER BY id COLLATE "C"`; JS: `Buffer.compare`, **không** dùng `Array.prototype.sort` mặc định).
+- Dòng đã ngừng (bia mộ) **vẫn tính** (`deleted = 1`), như digest §5b: bản chiếu giữ bia mộ thì vùng khớp.
+- **Cách đối chiếu:** vùng chỉ có ở chủ ⇒ mọi dòng của vùng là "thiếu"; vùng chỉ có ở bản chiếu ⇒ "thừa"; cả hai có mà khác `hash` ⇒ kéo digest của vùng đó rồi so từng dòng (`diffDigest`). Vùng cùng `hash` ⇒ khớp, không kéo.
+- Vector: `schema/sync/vectors/buckets.vectors.json` (vùng, mã băm, thứ tự byte với chữ có dấu và ký tự ngoài BMP, vùng rỗng không trả).
+
 ## 6. Phản hồi và phân lớp ở bên gửi
 
 | HTTP | `error.code` | `details.reason` | Lớp ở bên gửi |
@@ -183,6 +198,7 @@ Handler của bản cài nhận phát trong **cùng giao dịch** với kết qu
 | SC-SYNC-2 | băm chuẩn hoá (đổi thứ tự khoá ⇒ cùng băm; đổi một chữ số ⇒ khác băm) + chữ ký (đúng, khoá xoay, thu hồi, quá cửa sổ, thân bị sửa, khoá lạ) | vector |
 | SC-SYNC-3 | quyết định sổ nhận: mới / trùng / cùng mã khác nội dung | vector |
 | SC-SYNC-1b <!-- [2026-12-03 12:02 AM Johnny Chu - Chu Hoàng Anh] SYNC-PULL --> | vector `DigestPage` đúng / sai (thiếu meta.owner, version âm, trường lạ) | vector |
+| SC-SYNC-1c <!-- [2026-12-04 10:19 AM Johnny Chu - Chu Hoàng Anh] SYNC-BUCKETS --> | vector vùng + mã băm vùng (`buckets.vectors.json`) và `DigestBuckets` đúng / sai | vector |
 | SC-SYNC-4 | phân lớp phản hồi ở bên gửi (15 ca, gồm 2xx không biên nhận, biên nhận lệch đích, `Retry-After` quá trần, 3xx) | vector |
 | SC-SYNC-5…8 | feed, con trỏ snapshot, đối soát, chuyển chủ | 0.2 |
 

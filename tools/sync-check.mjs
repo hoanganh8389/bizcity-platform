@@ -7,7 +7,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, print, validate } from './lib/json-schema.mjs';
-import { bodyHash, classifyResponse, inboxDecision, verify } from './lib/sync-delivery.mjs';
+import { bodyHash, bucketHashes, bucketOf, classifyResponse, inboxDecision, verify } from './lib/sync-delivery.mjs';
 
 const DIR = join(ROOT, 'schema/sync');
 const SCHEMA = JSON.parse(readFileSync(join(DIR, 'delivery.schema.json'), 'utf8'));
@@ -40,7 +40,18 @@ for (const c of V.classify.cases) {
   if (c.response.receipt && c.expect.class === 'done') { const e = check('DeliveryReceipt', c.response.receipt); if (e.length) bad('SC-SYNC-4', c.name, 'biên nhận sai schema: ' + e.join('; ')); }
 }
 
-const ids = ['SC-SYNC-1', 'SC-SYNC-2', 'SC-SYNC-3', 'SC-SYNC-4'];
+// [2026-12-04 10:19 AM Johnny Chu - Chu Hoàng Anh] SYNC-BUCKETS — SC-SYNC-1c: vector vùng + mã băm vùng (§5c); kết quả của bản tham chiếu phải khớp DigestBuckets
+const B = JSON.parse(readFileSync(join(DIR, 'vectors/buckets.vectors.json'), 'utf8'));
+for (const c of B.bucketOf) { const got = bucketOf(c.id, c.bits); if (got !== c.bucket) bad('SC-SYNC-1c', `vùng ${c.id} (${c.bits} bit)`, `${got} ≠ ${c.bucket}`); }
+for (const [i, c] of B.bucketHash.entries()) {
+  const got = bucketHashes(c.rows, c.bits);
+  if (!same(got.map(({ bucket, count, hash }) => ({ bucket, count, hash })), c.buckets)) bad('SC-SYNC-1c', `mã băm vùng [${i}]`, `${JSON.stringify(got)} ≠ ${JSON.stringify(c.buckets)}`);
+  if (c.text !== undefined && got[0]?.text !== c.text) bad('SC-SYNC-1c', `chuỗi băm [${i}]`, `${JSON.stringify(got[0]?.text)} ≠ ${JSON.stringify(c.text)}`);
+  const page = { data: got.map(({ bucket, count, hash }) => ({ bucket, count, hash })), meta: { as_of: '2026-12-04T00:00:00Z', bits: c.bits, count: c.rows.length, owner: { instance: 'ketoan-a', epoch: 1 } } };
+  const e = check('DigestBuckets', page); if (e.length) bad('SC-SYNC-1c', `DigestBuckets [${i}]`, e.join('; '));
+}
+
+const ids = ['SC-SYNC-1', 'SC-SYNC-1c', 'SC-SYNC-2', 'SC-SYNC-3', 'SC-SYNC-4'];
 const fails = out.length;
 const result = { schema: 'bizcity_conformance_report@1', tool: 'sync-check', tool_version: '0.1.0', standard: 'bizcity_sync@1', ran_at: new Date().toISOString(), lane: 'vector', scope: 'schema/sync',
   checks: ids.map((id) => ({ id, status: out.some((x) => x.id === id) ? 'fail' : 'pass' })), findings: out, verdict: fails ? 'KHÔNG ĐẠT' : 'ĐẠT' };
