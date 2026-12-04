@@ -76,3 +76,20 @@ export function classifyResponse(response, expect, { maxRetryAfterSec = 3600 } =
   if (PERMANENT.has(s)) return { class: 'permanent', reason: `http:${s}` };
   return { class: 'permanent', reason: `http:${s}` };
 }
+
+// [2026-12-04 10:19 AM Johnny Chu - Chu Hoàng Anh] SYNC-BUCKETS — bản tham chiếu §5c: vùng của một dòng + mã băm từng vùng
+/** Vùng = bits/4 ký tự hex đầu của sha256(UTF-8(id)). */
+export function bucketOf(id, bits) {
+  if (![4, 8, 12].includes(bits)) throw new Error('bits phải là 4, 8 hoặc 12');
+  return createHash('sha256').update(String(id), 'utf8').digest('hex').slice(0, bits / 4);
+}
+/** Mã băm từng vùng: dòng "id\tversion\t0|1", xếp theo byte UTF-8 của id, nối "\n"; chỉ vùng có dòng, xếp theo vùng. */
+export function bucketHashes(rows, bits) {
+  const by = new Map();
+  for (const r of rows) { const b = bucketOf(r.id, bits); if (!by.has(b)) by.set(b, []); by.get(b).push(r); }
+  return [...by.keys()].sort().map((b) => {
+    const rs = by.get(b).slice().sort((x, y) => Buffer.compare(Buffer.from(String(x.id), 'utf8'), Buffer.from(String(y.id), 'utf8')));
+    const text = rs.map((r) => `${r.id}\t${r.version}\t${r.deleted ? 1 : 0}`).join('\n');
+    return { bucket: b, count: rs.length, hash: `sha256:${createHash('sha256').update(text, 'utf8').digest('hex')}`, text };
+  });
+}

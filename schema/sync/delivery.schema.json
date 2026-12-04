@@ -113,6 +113,19 @@
         { "anyOf": [ { "properties": { "outcome": { "enum": ["processed", "pending_approval", "posted"] } } }, { "required": ["reason"] } ] }
       ]
     },
+    "DigestBuckets": {
+      "$comment": "[2026-12-04 10:19 AM Johnny Chu - Chu Hoàng Anh] SYNC-BUCKETS — mã băm từng vùng (BIZCITY-SYNC-v1.md §5c)",
+      "type": "object",
+      "required": ["data", "meta"],
+      "additionalProperties": false,
+      "properties": {
+        "data": { "type": "array", "maxItems": 4096, "items": { "type": "object", "required": ["bucket", "count", "hash"], "additionalProperties": false,
+          "properties": { "bucket": { "type": "string", "pattern": "^[0-9a-f]{1,3}$" }, "count": { "type": "integer", "minimum": 1 }, "hash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" } } } },
+        "meta": { "type": "object", "required": ["as_of", "bits", "count", "owner"], "additionalProperties": false,
+          "properties": { "as_of": { "$ref": "#/$defs/time" }, "bits": { "enum": [4, 8, 12] }, "count": { "type": "integer", "minimum": 0 },
+            "owner": { "type": "object", "required": ["instance", "epoch"], "additionalProperties": false, "properties": { "instance": { "$ref": "#/$defs/instance" }, "epoch": { "type": "integer", "minimum": 1 } } } } }
+      }
+    },
     "DigestPage": {
       "$comment": "[2026-12-03 12:02 AM Johnny Chu - Chu Hoàng Anh] SYNC-PULL — digest chủ trả cho bản chiếu (BIZCITY-SYNC-v1.md §5b)",
       "type": "object",
