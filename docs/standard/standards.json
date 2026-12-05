@@ -5,7 +5,7 @@
   "updated": "2026-11-28",
   "map": "docs/standard/README.md",
   "architecture": "docs/ARCHITECTURE.md",
-  "canon": "https://github.com/hoanganh8389/open-hub/blob/main/docs/canon/BIZCITY-OPEN-CANON-v1.md",
+  "canon": "https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/canon/BIZCITY-OPEN-CANON-v1.md",
   "axes": [
     {
       "id": "master_data",

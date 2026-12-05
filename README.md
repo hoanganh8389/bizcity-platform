@@ -21,8 +21,8 @@
 
 ## Kế hoạch và luật
 
-- Kế hoạch P0–P7, quyết định D-PLAT-1..6, luật R-PLAT-1..5: [open-hub/docs/canon/KE-HOACH-GOI-CHUNG-BIZCITY-PLATFORM.md](https://github.com/hoanganh8389/open-hub/blob/main/docs/canon/KE-HOACH-GOI-CHUNG-BIZCITY-PLATFORM.md)
-- Canon chung: [open-hub/docs/canon/](https://github.com/hoanganh8389/open-hub/blob/main/docs/canon/README.md)
+- Kế hoạch P0–P7, quyết định D-PLAT-1..6, luật R-PLAT-1..5: [docs/canon/KE-HOACH-GOI-CHUNG-BIZCITY-PLATFORM.md](docs/canon/KE-HOACH-GOI-CHUNG-BIZCITY-PLATFORM.md)
+- **Canon chung: [docs/canon/](docs/canon/README.md)** — luật cấp hệ + tầm nhìn chung, điều phối xuyên suốt mọi repo (dời từ open-hub về đây 2026-12-05) <!-- [2026-12-05 03:14 PM Johnny Chu - Chu Hoàng Anh] CANON-HOME-2 -->
 - Luật kỹ thuật gốc (R-*): [open-ketoan/docs/rules/](https://github.com/hoanganh8389/open-ketoan/tree/main/docs/rules)
 
 **Bốn câu:** (1) không biết nghiệp vụ của app nào — app gắn vào qua cổng đăng ký; (2) chỉ nhận thứ ≥ 2 app cần; (3) mọi PR chạy test của mọi app đang dùng; (4) phá ⇒ major + ADR + hai bản song song.
