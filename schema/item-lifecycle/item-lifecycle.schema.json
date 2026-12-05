@@ -1,0 +1,403 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bizcity.vn/schema/item-lifecycle/item-lifecycle.schema.json",
+  "$comment": "[2026-12-05 06:51 PM Johnny Chu - Chu Hoàng Anh] UIF-1 — hình máy đọc của bizcity_item_lifecycle@1 (docs/standard/BIZCITY-ITEM-LIFECYCLE-v1.md): sổ năng lực + hồ sơ vòng đời vàng (golden) và tệp khai của app bizcity.item-lifecycle.json. Đổi tệp này ⇒ đổi chuẩn + vector cùng PR, chạy node tools/item-lifecycle-check.mjs. [2026-12-05 07:04 PM Johnny Chu - Chu Hoàng Anh] UIF-2 — link (vai DocLink của bizcity_spine@1) trên chuyển, keys (định danh bản ghi vòng đời) trên hồ sơ và loại của app: bốn nguyên tắc master.",
+  "title": "bizcity_item_lifecycle@1",
+  "$defs": {
+    "key": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{1,39}$"
+    },
+    "typeKey": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{1,39}(\\.[a-z][a-z0-9_]{1,39}){0,3}$"
+    },
+    "nature": {
+      "enum": [
+        "physical",
+        "service",
+        "any"
+      ]
+    },
+    "capability": {
+      "type": "object",
+      "required": [
+        "id",
+        "group",
+        "nature",
+        "label"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/key"
+        },
+        "group": {
+          "enum": [
+            "mua_nhan",
+            "ton_di_chuyen",
+            "ban_su_dung",
+            "custody",
+            "ket_thuc",
+            "tai_chinh"
+          ]
+        },
+        "nature": {
+          "$ref": "#/$defs/nature"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 2
+        },
+        "requires": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/key"
+          },
+          "uniqueItems": true
+        },
+        "conflicts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/key"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "transition": {
+      "type": "object",
+      "required": [
+        "id",
+        "from",
+        "to",
+        "capability"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/key"
+        },
+        "from": {
+          "$ref": "#/$defs/key"
+        },
+        "to": {
+          "$ref": "#/$defs/key"
+        },
+        "capability": {
+          "$ref": "#/$defs/key"
+        },
+        "optional": {
+          "type": "boolean"
+        },
+        "link": {
+          "$ref": "#/$defs/linkRole"
+        }
+      }
+    },
+    "profile": {
+      "type": "object",
+      "required": [
+        "id",
+        "label",
+        "nature",
+        "tracking",
+        "keys",
+        "required",
+        "optional",
+        "states",
+        "initial",
+        "terminal",
+        "transitions",
+        "golden_path",
+        "negatives",
+        "fixture"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/key"
+        },
+        "label": {
+          "type": "object",
+          "required": [
+            "vi",
+            "en"
+          ],
+          "properties": {
+            "vi": {
+              "type": "string"
+            },
+            "en": {
+              "type": "string"
+            }
+          }
+        },
+        "examples": {
+          "type": "string"
+        },
+        "nature": {
+          "enum": [
+            "physical",
+            "service"
+          ]
+        },
+        "dm20": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tracking": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "enum": [
+              "quantity",
+              "lot",
+              "serial",
+              "asset",
+              "service_acceptance"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "keys": {
+          "type": "array",
+          "minItems": 7,
+          "items": {
+            "$ref": "#/$defs/traceKey"
+          },
+          "uniqueItems": true
+        },
+        "required": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/key"
+          },
+          "uniqueItems": true
+        },
+        "optional": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/key"
+          },
+          "uniqueItems": true
+        },
+        "states": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/key"
+          },
+          "uniqueItems": true
+        },
+        "initial": {
+          "$ref": "#/$defs/key"
+        },
+        "terminal": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/key"
+          },
+          "uniqueItems": true
+        },
+        "transitions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/transition"
+          }
+        },
+        "golden_path": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/key"
+          }
+        },
+        "negatives": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "case"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^UIF-NEG-[A-Z]+-[0-9]+$"
+              },
+              "case": {
+                "type": "string",
+                "minLength": 10
+              }
+            }
+          }
+        },
+        "fixture": {
+          "type": "string",
+          "minLength": 10
+        }
+      }
+    },
+    "golden": {
+      "type": "object",
+      "required": [
+        "schema",
+        "version",
+        "capabilities",
+        "profiles"
+      ],
+      "properties": {
+        "schema": {
+          "const": "bizcity_item_lifecycle_golden@1"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(-draft)?$"
+        },
+        "capabilities": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/capability"
+          }
+        },
+        "profiles": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/profile"
+          }
+        }
+      }
+    },
+    "appType": {
+      "type": "object",
+      "required": [
+        "key",
+        "extends",
+        "capabilities",
+        "transitions"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/typeKey"
+        },
+        "label": {
+          "type": "string"
+        },
+        "extends": {
+          "$ref": "#/$defs/key"
+        },
+        "capabilities": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/key"
+          },
+          "uniqueItems": true
+        },
+        "transitions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/key"
+          },
+          "uniqueItems": true
+        },
+        "keys": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/traceKey"
+          },
+          "uniqueItems": true
+        },
+        "extra_transitions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/transition"
+          }
+        },
+        "tests": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 3
+          }
+        }
+      }
+    },
+    "appFile": {
+      "type": "object",
+      "required": [
+        "schema",
+        "app",
+        "golden_version",
+        "types"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "$comment": {
+          "type": "string"
+        },
+        "schema": {
+          "const": "bizcity_item_lifecycle_app@1"
+        },
+        "app": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{1,39}$"
+        },
+        "golden_version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(-draft)?$"
+        },
+        "types": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/appType"
+          }
+        }
+      }
+    },
+    "linkRole": {
+      "enum": [
+        "source",
+        "reverses",
+        "replaces",
+        "settles",
+        "attachesTo",
+        "ledger",
+        "applies",
+        "uses",
+        "adjusts"
+      ],
+      "$comment": "đúng chín vai DocLink.role của schema/spine/refs.schema.json — đổi bên đó thì đổi ở đây"
+    },
+    "traceKey": {
+      "enum": [
+        "tenant",
+        "item_id",
+        "type_version",
+        "purpose",
+        "doc_ref",
+        "qty",
+        "uom",
+        "location",
+        "acceptance_ref",
+        "lot",
+        "serial",
+        "holder",
+        "asset_id",
+        "production_order"
+      ]
+    }
+  }
+}

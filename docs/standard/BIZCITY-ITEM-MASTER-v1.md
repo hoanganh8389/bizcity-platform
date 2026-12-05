@@ -13,6 +13,8 @@
 
 **Item Identity is Immutable. Item Code is Versioned. Posted Ledger is Immutable.** Một mặt hàng có **một `item_id`** (ULID) không đổi suốt vòng đời; mã hàng (sku, mã vạch, bí danh, mã của hệ thống ngoài) chỉ là **cách tra**, có ngày hiệu lực; phân loại hạch toán đổi theo ngày. Đổi mã, gộp mã, đổi nhóm hạch toán không viết lại lịch sử.
 
+<!-- [2026-12-05 07:04 PM Johnny Chu - Chu Hoàng Anh] UIF-2 --> Bốn nguyên tắc master áp cho mặt hàng (chủ chốt 2026-12-05): **xuyên suốt** (một `item_id` trên mọi bản ghi, mọi app), **liền mạch** (không nhập lại, bước sau lập từ bước trước), **bóc tách được** (tách theo mục đích, vị trí, lô / serial, người giữ, thẻ), **trace được** (`document_links` mỗi bước) — đo ở [`bizcity_item_lifecycle@1`](BIZCITY-ITEM-LIFECYCLE-v1.md) §2b.
+
 ## 2. Bảng (migration 0065)
 
 | Bảng | Giữ gì | Bất biến ở CSDL |
@@ -86,6 +88,8 @@ Thiết kế và quyết định: [docs/core/06-xuong-ca-dinh-danh.md](https://g
 `unclassified` = chưa có bản phân loại hoặc `kind` NULL: **không được định khoản lặng lẽ bằng nhóm mặc định** (R-ITEM-8). `resolveItems` gom một truy vấn cho cả chứng từ. Mã `IN-ITEM-002` / `008` khai vào thư viện mã khi tích hợp tiền kiểm (S024-7).
 
 ## 5. Chưa có (các bước sau)
+
+<!-- [2026-12-05 06:55 PM Johnny Chu - Chu Hoàng Anh] UIF-1 --> **Loại · năng lực · vòng đời** (Universal Item Framework) không mở rộng hợp đồng này mà đứng trên nó: [`bizcity_item_lifecycle@1`](BIZCITY-ITEM-LIFECYCLE-v1.md) — sáu hồ sơ vòng đời vàng, sổ năng lực, khuôn `bizcity.item-lifecycle.json`; `item_id` ở đây vẫn là định danh duy nhất (R-STD-UIF-1).
 
 Hợp đồng nhập cho plugin (`itemId`, `barcode` trên dòng hàng của `bizcity_ledger_intake`), action `core.item.upsert / retire-code / classify` (S024-11 phần còn lại), đệm theo phiên bản danh mục + span `intake.item.resolve` (S024-6 phần còn lại), `products` thành khung nhìn (B2b-2, sau S024-11), giá vốn và báo cáo kho gom theo `item_id` (70 §3.2.1 G2).
 

@@ -28,7 +28,7 @@
 
 | # | Trục | Định danh trên dây | Chủ | Chuẩn |
 |---|---|---|---|---|
-| 1 | **Master data** (hàng hoá, ĐVT, chi nhánh / kho, đối tượng công nợ) | `item_id` ULID · `uom` · `branch_code` · `partner.code` | open-ketoan | [SPINE](BIZCITY-SPINE-v1.md) §2 · `bizcity_item_master@1`, `bizcity_master_data@1` (open-ketoan) |
+| 1 | **Master data** (hàng hoá, ĐVT, chi nhánh / kho, đối tượng công nợ) | `item_id` ULID · `uom` · `branch_code` · `partner.code` | open-ketoan | [SPINE](BIZCITY-SPINE-v1.md) §2 · `bizcity_item_master@1`, [`bizcity_item_lifecycle@1`](BIZCITY-ITEM-LIFECYCLE-v1.md) (1.0.0 <!-- [2026-12-05 06:55 PM Johnny Chu - Chu Hoàng Anh] UIF-1 -->), `bizcity_master_data@1` (open-ketoan) |
 | 2 | **Chứng từ** | `doc_ref` = `<module>.<loại>:<id>` + `document_links(from, to, role)` | app phát hành chứng từ | [SPINE](BIZCITY-SPINE-v1.md) §2 · `bizcity_document@1` (open-ketoan) |
 | 3 | **Khách 360** | `contact_id` ULID + danh tính có bằng chứng | open-cake | [SPINE](BIZCITY-SPINE-v1.md) §2 · `bizcity_contact@1`, `bizcity_touch@1` (open-cake) |
 | 4 | **Người dùng** | `sub` = `wp:<id>` (người dùng tạo tại app chưa có `sub` cho tới khi nối với WordPress) | Hub WordPress cấp `sub`; **từng app làm chủ người dùng cục bộ, vai và quyền** | [IDENTITY](BIZCITY-IDENTITY-v1.md) · [USERS-ROLES](BIZCITY-USERS-ROLES-v1.md) |
@@ -86,6 +86,7 @@ Dời nguyên văn từ open-ketoan `docs/contracts/` @ `4e5cbc8` (đợt D1, D2
 | [LIST](BIZCITY-LIST-v1.md) | **mới** — danh sách dữ liệu chung: lọc `f.<cột>.<phép>`, tìm, sắp xếp, con trỏ, xuất CSV / XLSX, bộ lọc đã lưu (`bizcity_list@1`) <!-- [2026-11-28 06:32 PM Johnny Chu - Chu Hoàng Anh] STD-LIST-1 --> | T2, T9 |
 | [MASTER-DATA](BIZCITY-MASTER-DATA-v1.md) | danh mục cho phân hệ / plugin: đối tượng, chi nhánh, kho, changefeed <!-- [2026-11-28 03:35 PM Johnny Chu - Chu Hoàng Anh] D2 --> | P-1, P-4 |
 | [ITEM-MASTER](BIZCITY-ITEM-MASTER-v1.md) | `item_id` bất biến, mã có phiên bản, phân loại theo ngày  | P-1 |
+| [ITEM-LIFECYCLE](BIZCITY-ITEM-LIFECYCLE-v1.md) | **mới** — Universal Item Framework: loại vật phẩm khai báo, sổ năng lực, **sáu vòng đời vàng** (hàng hoá, dịch vụ, vật tư, nguyên vật liệu, CCDC, TSCĐ) — thước đo cho open-silk và open-ketoan (`bizcity_item_lifecycle@1` 1.0.0, chấp nhận <!-- [2026-12-05 07:09 PM Johnny Chu - Chu Hoàng Anh] UIF-3 — chủ duyệt văn bản 2026-12-05 -->; kiểm `tools/item-lifecycle-check.mjs`) <!-- [2026-12-05 06:55 PM Johnny Chu - Chu Hoàng Anh] UIF-1 --> | P-1 |
 | [MODULE](BIZCITY-MODULE-v1.md) | manifest module `bizcity.module.json`, `defineModule`  | T1 |
 | [EXTENSION](BIZCITY-EXTENSION-v1.md) | điểm mở rộng: màn, menu, hook  | T1 |
 | [FINDINGS](BIZCITY-FINDINGS-v1.md) | thư viện phát hiện hai cổng kiểm (bàn điều tra)  | T-6 |
