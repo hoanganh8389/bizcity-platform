@@ -1,7 +1,7 @@
 {
   "$comment": "[2026-12-05 06:51 PM Johnny Chu - Chu Hoàng Anh] UIF-1 — sáu hồ sơ vòng đời vàng của bizcity_item_lifecycle@1 (docs/standard/BIZCITY-ITEM-LIFECYCLE-v1.md, đề xuất UIF-001). Đây là THƯỚC ĐO: open-silk hiện thực registry để khai được sáu hồ sơ này bằng cấu hình; open-ketoan (và app khác) khai bizcity.item-lifecycle.json trỏ về đây và chạy sáu luồng vàng trong test. Trạng thái ở đây là chiều VẬT LÝ / CUSTODY của một lượng hoặc một đơn vị (§7 của chuẩn) — không phải trạng thái danh mục, chứng từ hay ghi sổ. Đổi tệp này ⇒ đổi chuẩn §4–§6 + vector cùng PR, chạy node tools/item-lifecycle-check.mjs. [2026-12-05 07:04 PM Johnny Chu - Chu Hoàng Anh] UIF-2 — bốn nguyên tắc master (chủ chốt 2026-12-05): keys = định danh mọi bản ghi vòng đời của hồ sơ phải mang (xuyên suốt, bóc tách được); link = vai document_links nối chứng từ của bước với chứng từ bước trước (trace được, liền mạch).",
   "schema": "bizcity_item_lifecycle_golden@1",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "capabilities": [
     { "id": "purchase", "group": "mua_nhan", "nature": "any", "label": "Mua" },
     { "id": "receive", "group": "mua_nhan", "nature": "physical", "label": "Nhận / nhập kho / nghiệm thu vật lý" },
