@@ -2,11 +2,13 @@
 
 <!-- [2026-11-24 11:48 PM Johnny Chu - Chu Hoàng Anh] STD-1 — trụ cột T3. Chủ chỉ đạo 2026-11-24: "tuân thủ SSO, nhưng open-cake, open-ketoan… tương lai vẫn chủ động tạo user, có chuẩn user-role, matrix setting". Rút từ open-ketoan PHASE-028 (bizcity_authorization@1, core/authz) và open-cake PHASE-004 S004-7 (ba lớp phân quyền). -->
 <!-- [2026-12-04 09:14 PM Johnny Chu - Chu Hoàng Anh] USERS-1.2 — 1.2.0: mở rộng chuẩn trước (open-silk PHASE-003 · 50, Q-U-14): luồng đăng nhập / phiên / mời / đặt lại / tự đăng ký, quản trị người dùng và vai thành bộ action chuẩn core.auth.* · core.users.* · core.roles.* (§10–§17), lý do AUTH_* ở bizcity_errors@1 1.3.0, schema + vector thuật toán, SC-USER-8…11. Nội dung 1.1.0 giữ nguyên. -->
+<!-- [2026-12-05 06:20 PM Johnny Chu - Chu Hoàng Anh] USERS-1.2.1 — 1.2.1: vá theo chủ chốt 2026-12-05 sau khi lõi hiện thực 1.2.0: id xác nhận đăng ký = core.auth.signup.verify, bảng user_meta_values, bộ hãm dò mật khẩu change-password.user / stepup.user (R-USER-36), che tham số token ở log, cơ chế thời kỳ chuyển §16.5, §16.7 core.apikeys.* (R-USER-37…38). -->
 <!-- [2026-11-25 10:34 AM Johnny Chu - Chu Hoàng Anh] USERS-1 — 1.1.0: chủ chỉ đạo 2026-11-25 "SSO để sau; open-ketoan, open-cake và các app tương lai cần một khuôn chung về user, user meta, user role, phân quyền theo thiết kế và kiểm chuẩn của bizcity-platform; sau này nối được". Viết lại thành khuôn dữ liệu + khai báo máy đọc (bizcity.authz.json) + bộ kiểm tools/users-check.mjs; SSO chuyển xuống §8 "nối sau". -->
 
-> **Phiên bản:** 1.2.0 · 2026-12-04 (luồng đăng nhập, phiên, mời, đặt lại, quản trị người dùng / vai là action của lõi — minor, chỉ thêm) <!-- [2026-12-04 09:14 PM Johnny Chu - Chu Hoàng Anh] USERS-1.2 --> · 1.1.0 · 2026-11-25 · **Trạng thái:** **Chấp nhận** — chủ dự án duyệt 2026-11-25; 1.2.0 theo thiết kế chủ duyệt 2026-12-04 (PR chờ chủ duyệt) <!-- [2026-11-25 10:30 AM Johnny Chu - Chu Hoàng Anh] STD-4 — chủ duyệt 2026-11-25 -->
+> **Phiên bản:** 1.2.1 · 2026-12-05 (vá 1.2.0 theo chủ chốt — patch; thêm §16.7 `core.apikeys.*`, bộ hãm dò mật khẩu, cơ chế thời kỳ chuyển) <!-- [2026-12-05 06:20 PM Johnny Chu - Chu Hoàng Anh] USERS-1.2.1 --> · 1.2.0 · 2026-12-04 (luồng đăng nhập, phiên, mời, đặt lại, quản trị người dùng / vai là action của lõi — minor, chỉ thêm) <!-- [2026-12-04 09:14 PM Johnny Chu - Chu Hoàng Anh] USERS-1.2 --> · 1.1.0 · 2026-11-25 · **Trạng thái:** **Chấp nhận** — chủ dự án duyệt 2026-11-25; 1.2.0 theo thiết kế chủ duyệt 2026-12-04 (PR chờ chủ duyệt) <!-- [2026-11-25 10:30 AM Johnny Chu - Chu Hoàng Anh] STD-4 — chủ duyệt 2026-11-25 -->
 > **Bản mẫu:** `@bizcity/platform` (`db/migrations/0001_platform_nen_tang.sql`, `core/auth.ts`, `core/roles.ts`, `core/authz/`, `core/authz-manifest.ts`); open-cake `apps/api/src/auth/` + `db/migrations/0103_flex.sql` (user meta).
 > **Máy đọc:** `schema/users/authz-manifest.schema.json` · `schema/users/auth.schema.json` (1.2.0) · vector thuật toán `schema/users/vectors/auth-algorithms.vectors.json` + bản tham chiếu `tools/lib/users-auth.mjs` · **Kiểm:** `node tools/users-check.mjs --self-test`.
+> **Thay đổi từ 1.2.0** <!-- [2026-12-05 06:20 PM Johnny Chu - Chu Hoàng Anh] USERS-1.2.1 -->: (1) id xác nhận đăng ký chốt `core.auth.signup.verify` ở `/auth/signup/verify` (§12, Q-USER-10 đóng); (2) bảng user meta tên thật `user_meta_values` (§1); (3) hai bộ hãm dò mật khẩu `change-password.user`, `stepup.user` — 5 lần sai ⇒ khoá 15 phút, số dùng chung tạm khoá đăng nhập, R-USER-36 (§14.2, §15.2, vector `guess`); (4) R-USER-30 thêm: che tham số `token` / mã một lần / mật khẩu / vé làm mới khỏi log yêu cầu, `GET /auth/invite?token=` giữ GET; (5) §16.5 ghi cơ chế thời kỳ chuyển của quyền `users:read`, `roles:read`, `roles:write`; (6) §16.7 `core.apikeys.*` (R-USER-37…38); (7) làm rõ `change-password` và quên / nhận lời mời / đăng ký / đặt lại cùng đọc `bizcity.auth.password_min_length`, `bizcity.auth.lockout_threshold` chỉ siết trong 3…5 (schema không đổi). Không đổi vector cũ.
 > **Đi cùng:** `bizcity_authorization@1` (open-ketoan `docs/contracts/BIZCITY-AUTHORIZATION-v1.md`, bộ tính quyền) · canon §9.
 
 ## 0. Một câu
@@ -20,7 +22,7 @@ Mọi bảng dưới đây **thuộc `@bizcity/platform`**; app không tạo b�
 | Bảng | Giữ | Luật chính |
 |---|---|---|
 | `users` | `id, tenant_id, email, full_name, password_hash, role, is_active, session_version, last_login_at, created_at` (+ `external_sub` khi nối SSO, §8) | không xoá, chỉ `is_active = false` (R-USER-4); `role` = vai chính |
-| `user_meta` | `tenant_id, user_id, key, value jsonb, updated_at, updated_by`; khoá chính `(tenant_id, user_id, key)` | ≈ `wp_usermeta`: **tuỳ chọn cá nhân** (bộ lọc đã lưu, cột đang hiện, ngôn ngữ). Khoá phải khai (§3). Không chứa quyền, vai, tiền, trạng thái, bí mật (R-USER-16) |
+| `user_meta_values` <!-- [2026-12-05 06:20 PM Johnny Chu - Chu Hoàng Anh] USERS-1.2.1 --> | `tenant_id, user_id, key, value jsonb, updated_at, updated_by`; khoá chính `(tenant_id, user_id, key)` | ≈ `wp_usermeta`: **tuỳ chọn cá nhân** (bộ lọc đã lưu, cột đang hiện, ngôn ngữ). Khoá phải khai (§3). Không chứa quyền, vai, tiền, trạng thái, bí mật (R-USER-16) |
 | `user_role_assignments` | người × vai (hệ thống **hoặc** vai riêng) × phạm vi (`tenant · branch · warehouse · org_unit`) × mục đích (`operate · approve · report · export`) × thời hạn; lý do, người cấp, người thu hồi | chỉ thêm và thu hồi, không sửa lịch sử |
 | `tenant_roles` | vai riêng của đơn vị: `code, label, kind (job · privilege · restriction), base_role, is_active, version` | không bao giờ là `owner`; không xoá, chỉ ngừng dùng |
 | `tenant_role_rules` | luật của vai riêng: `permission, effect (allow · deny)`; gỡ luật ghi người gỡ và lý do | `allow` phải đúng tên quyền (không `*`); `deny` được dùng `*` |
@@ -28,7 +30,7 @@ Mọi bảng dưới đây **thuộc `@bizcity/platform`**; app không tạo b�
 | `setting_values` | giá trị cài đặt theo khoá `bizcity.<…>`, phạm vi (`tenant · accounting_unit · branch · user`), phiên bản, lý do | khoá phải khai (§3) |
 | `tenants.authz_version` | phiên bản phân quyền của đơn vị | tăng mỗi lần đổi vai riêng / luật ⇒ đệm quyền mất hiệu lực |
 
-`user_meta` hiện ở open-cake (`0103_flex.sql`); gói nền nhận cùng lớp mềm ở bước P7 (`@bizcity/flex`), **giữ nguyên hình bảng** trên. App mới cần user meta trước P7 thì chép đúng hình này.
+1.2.1: tên bảng của lõi là **`user_meta_values`** (migration 0017; trước đó chuẩn ghi `user_meta`, tên ở open-cake `0103_flex.sql` — hiện thực cũ của app có thể còn tên đó cho tới khi chuyển sang lõi). Hình bảng giữ như trên; khoá khai ở `bizcity.authz.json` vẫn là mảng `user_meta` (đó là tên khoá tệp, không phải tên bảng). App mới cần user meta trước P7 thì chép đúng hình này.
 
 | Luật | Nội dung | Nguồn |
 |---|---|---|
@@ -165,7 +167,7 @@ Khi bật: [`bizcity_identity@1`](BIZCITY-IDENTITY-v1.md). Khuôn ở trên **kh
 | số chính sách, mật khẩu | §13 |
 | không lộ tài khoản, bộ hãm, tạm khoá, băm, xác thực lại | §14 |
 | trạng thái suy ra, cột / bảng, vector thuật toán | §15 |
-| `core.users.*`, `core.roles.*`, luật máy chủ, sự kiện, quyền nền mới, user meta `adminVisible` | §16 |
+| `core.users.*`, `core.roles.*`, luật máy chủ, sự kiện, quyền nền mới + cơ chế chuyển, user meta `adminVisible`, `core.apikeys.*` | §16 (§16.5, §16.7) |
 | route của lõi (SC-USER-8), thời kỳ chuyển, kiểm mới | §17 |
 | câu hỏi mở | §18 |
 
@@ -187,14 +189,14 @@ Route công khai khai `config.public` và **đi qua bộ hãm** (§14.2). Thân 
 | `core.auth.refresh` | `POST /api/v1/auth/refresh` | công khai (mang vé làm mới) | xoay vé (§11) | `{refreshToken}` hoặc cookie → `LoginResult` | `AUTH_SESSION_REVOKED`, `AUTH_REFRESH_REUSED` |
 | `core.auth.logout` | `POST /api/v1/auth/logout` | đã đăng nhập | thu hồi phiên hiện tại; `all: true` ⇒ mọi phiên của người này + `session_version++` (thay `logout-others`) | `{all?}` → `{revoked}` | — |
 | `core.auth.me` | `GET /api/v1/auth/me` | đã đăng nhập | người, vai, đơn vị, quyền hiệu lực, cờ phải đổi mật khẩu, số phiên mở | → `MeResult` | `UNAUTHORIZED` |
-| `core.auth.change-password` | `POST /api/v1/auth/change-password` | đã đăng nhập (kể cả khi phải đổi mật khẩu) | kiểm mật khẩu cũ ⇒ chính sách (§13.1) ⇒ ghi hash, `password_set_at`, bỏ `must_change_password` ⇒ `session_version++` + thu hồi mọi phiên khác ⇒ cấp vé mới cho máy này | `{currentPassword, newPassword}` → `LoginResult` | `AUTH_INVALID_CREDENTIALS`, `AUTH_PASSWORD_WEAK` |
+| `core.auth.change-password` | `POST /api/v1/auth/change-password` | đã đăng nhập (kể cả khi phải đổi mật khẩu) | kiểm mật khẩu cũ ⇒ chính sách (§13.1) ⇒ ghi hash, `password_set_at`, bỏ `must_change_password` ⇒ `session_version++` + thu hồi mọi phiên khác ⇒ cấp vé mới cho máy này | `{currentPassword, newPassword}` → `LoginResult` | `AUTH_INVALID_CREDENTIALS`, `AUTH_TEMPORARILY_LOCKED` (R-USER-36), `AUTH_PASSWORD_WEAK` |
 | `core.auth.password.forgot` | `POST /api/v1/auth/password/forgot` | công khai | nếu `(tenant, email)` có và đang hoạt động ⇒ huỷ mã cũ, tạo mã `password_reset` (§12), gửi thư; **luôn trả cùng một câu** | `{tenantCode?, email}` → `AcceptedResult` | `AUTH_THROTTLED` |
 | `core.auth.password.reset` | `POST /api/v1/auth/password/reset` | công khai (mang mã) | mã đúng loại, còn hạn, chưa dùng ⇒ đặt mật khẩu ⇒ đánh dấu dùng ⇒ `session_version++`, thu hồi mọi phiên. **Không** tự đăng nhập (Q-U-4) | `{token, newPassword}` → `{ok: true}` | `AUTH_TOKEN_INVALID`, `AUTH_PASSWORD_WEAK` |
 | `core.auth.invite.inspect` | `GET /api/v1/auth/invite?token=…` | công khai (mang mã) | đọc lời mời để vẽ trang nhận lời mời; **không** tiêu mã | → `InviteInspect` | `AUTH_TOKEN_INVALID` |
 | `core.auth.invite.accept` | `POST /api/v1/auth/invite/accept` | công khai (mang mã) | đặt mật khẩu (+ sửa họ tên) ⇒ `password_set_at` ⇒ tiêu mã ⇒ phát `core.user.activated` ⇒ đăng nhập luôn | `{token, fullName?, newPassword}` → `LoginResult` | `AUTH_TOKEN_INVALID`, `AUTH_PASSWORD_WEAK` |
 | `core.auth.register` | `POST /api/v1/auth/register` | công khai, **chỉ khi** `bizcity.auth.self_signup` ≠ `off` | `request` ⇒ tạo người dùng chờ duyệt (`is_active = false`, `signup_pending = true`) + báo quản trị; `open` ⇒ tạo với vai `bizcity.auth.self_signup_role`, gửi thư xác nhận (§12). Cùng câu dù email đã có. Không bao giờ tạo đơn vị mới | `{tenantCode?, email, fullName, password}` → `AcceptedResult` | `AUTH_SIGNUP_DISABLED` (404, không lộ), `AUTH_PASSWORD_WEAK`, `AUTH_THROTTLED` |
 
-`AUTH_STEP_UP_REQUIRED` không dùng ở đổi mật khẩu (mật khẩu cũ đã là bước xác thực lại). Kết quả đổi mật khẩu dùng chung hình `LoginResult` (bản thiết kế ghi `{accessToken, refreshToken}` — `LoginResult` chứa đủ hai trường đó, Q-USER-9).
+`AUTH_STEP_UP_REQUIRED` không dùng ở đổi mật khẩu (mật khẩu cũ đã là bước xác thực lại). `currentPassword` sai được đếm ở bộ hãm `change-password.user` (R-USER-36). Mật khẩu mới qua chính sách §13.1 với `bizcity.auth.password_min_length` (như quên / nhận lời mời / đăng ký / đặt lại). Kết quả đổi mật khẩu dùng chung hình `LoginResult` (bản thiết kế ghi `{accessToken, refreshToken}` — `LoginResult` chứa đủ hai trường đó, Q-USER-9).
 
 ### 10.2 Vé truy cập và cổng "phải đổi mật khẩu"
 
@@ -232,7 +234,7 @@ Một bảng `user_tokens` cho mọi mã dùng một lần (§15.2). `kind`: `in
 |---|---|---|---|---|
 | Mời | `core.users.invite` / `.invite.resend` | **72 giờ** (`bizcity.auth.invite_ttl_hours`, chỉ được ngắn hơn) | `core.auth.invite.accept` | đặt mật khẩu, đăng nhập luôn |
 | Quên / đặt lại | `core.auth.password.forgot`, `core.users.reset-password` (`mode: 'email'`) | **30 phút** | `core.auth.password.reset` | đặt mật khẩu, thu hồi mọi phiên, không tự đăng nhập |
-| Xác nhận đăng ký (`open`) | `core.auth.register` | 24 giờ (Q-USER-6) | action xác nhận — id chốt ở lõi (Q-USER-10) | `password_set_at` được ghi ⇒ đăng nhập được |
+| Xác nhận đăng ký (`open`) | `core.auth.register` | 24 giờ (Q-USER-6) | `core.auth.signup.verify` — `POST /api/v1/auth/signup/verify` (công khai, mang mã; đi qua bộ hãm `token.ip`) <!-- [2026-12-05 06:20 PM Johnny Chu - Chu Hoàng Anh] USERS-1.2.1 --> | `password_set_at` được ghi ⇒ đăng nhập được |
 
 | Luật | Nội dung | Kiểm |
 |---|---|---|
@@ -252,15 +254,15 @@ Số dưới đây là **mặc định của chuẩn**; cài đặt đơn vị `
 | Lời mời | 72 giờ | `bizcity.auth.invite_ttl_hours` 1…72 |
 | Mã đặt lại mật khẩu | 30 phút | — |
 | Mã xác nhận đăng ký | 24 giờ | — |
-| Mật khẩu | ≥ 10, ≤ 128 ký tự (`PasswordPolicy`) | `bizcity.auth.password_min_length` 10…128 |
-| Tạm khoá | 5 lần sai liên tiếp ⇒ 15 phút, gấp đôi mỗi lần lặp, trần 24 giờ | `bizcity.auth.lockout_threshold` 3…5 |
+| Mật khẩu | ≥ 10, ≤ 128 ký tự (`PasswordPolicy`) — áp cho đổi mật khẩu, quên / đặt lại, nhận lời mời, đăng ký, mật khẩu tạm | `bizcity.auth.password_min_length` 10…128 (chỉ nâng, không hạ dưới 10) |
+| Tạm khoá | 5 lần sai liên tiếp ⇒ 15 phút, gấp đôi mỗi lần lặp, trần 24 giờ (đăng nhập; cùng số cho dò mật khẩu hiện tại — R-USER-36) | `bizcity.auth.lockout_threshold` 3…5 (chỉ **siết**: hạ từ 5 xuống 3…5, không nâng trên 5) |
 | Bộ hãm | §14.2 | — |
 | Xác thực lại | 10 phút (`step_up_minutes` của `bizcity_authorization@1` §5) | — |
 | Tự đăng ký | `off` | `bizcity.auth.self_signup`, `…_role`, `…_domains` |
 
 | Luật | Nội dung | Kiểm |
 |---|---|---|
-| R-USER-27 | Khoá `bizcity.auth.*` là của lõi (app không khai lại); giá trị đơn vị chỉ siết chặt hơn mặc định (`AuthSettings`): giá trị nới ⇒ từ chối khi lưu, không âm thầm cắt | SC-USER-9 |
+| R-USER-27 | Khoá `bizcity.auth.*` là của lõi (app không khai lại); giá trị đơn vị chỉ siết chặt hơn mặc định (`AuthSettings`): giá trị nới ⇒ từ chối khi lưu, không âm thầm cắt. <!-- [2026-12-05 06:20 PM Johnny Chu - Chu Hoàng Anh] USERS-1.2.1 --> `password_min_length` là **một** cài đặt dùng chung cho mọi luồng đặt mật khẩu của §13.1; `lockout_threshold` ∈ 3…5 áp cho cả tạm khoá đăng nhập lẫn hai bộ hãm của R-USER-36 | SC-USER-9 |
 
 ### 13.1 Mật khẩu (NIST 800-63B)
 
@@ -288,13 +290,19 @@ Số dưới đây là **mặc định của chuẩn**; cài đặt đơn vị `
 | `login.ip` | 50 / IP / 15 phút | `AUTH_THROTTLED` |
 | `forgot.email` | 3 / `(tenant, email)` / giờ | `AUTH_THROTTLED` (cùng câu cho email có / không) |
 | `register.ip` | 10 / IP / giờ | `AUTH_THROTTLED` |
-| `token.ip` (`invite.inspect`, `invite.accept`, `password.reset`) | 30 / IP / 15 phút | `AUTH_THROTTLED` |
+| `token.ip` (`invite.inspect`, `invite.accept`, `password.reset`, `signup.verify`) | 30 / IP / 15 phút | `AUTH_THROTTLED` |
+| `change-password.user` <!-- [2026-12-05 06:20 PM Johnny Chu - Chu Hoàng Anh] USERS-1.2.1 --> — `currentPassword` sai ở `core.auth.change-password` | khoá theo `(tenant, user)`; lần sai thứ 5, 10, 15… ⇒ khoá `lockoutSeconds` (900, 1 800, 3 600, … 86 400), cùng số với tạm khoá đăng nhập | `AUTH_TEMPORARILY_LOCKED` (+ `retryAfter`) |
+| `stepup.user` <!-- [2026-12-05 06:20 PM Johnny Chu - Chu Hoàng Anh] USERS-1.2.1 --> — `confirmPassword` sai ở bước xác thực lại (§14.4) | như trên, **bộ đếm riêng** | `AUTH_TEMPORARILY_LOCKED` (+ `retryAfter`) |
+
+| Luật | Nội dung | Kiểm |
+|---|---|---|
+| R-USER-36 <!-- [2026-12-05 06:20 PM Johnny Chu - Chu Hoàng Anh] USERS-1.2.1 --> | Hai bộ hãm dò mật khẩu hiện tại của **người đã đăng nhập**, khoá theo `(tenant, user)` (`bucketHash(kind, [tenant, userId])`, không email / IP rõ), ngưỡng và thời gian khoá dùng chung `lockoutSeconds` / `bizcity.auth.lockout_threshold` của tạm khoá đăng nhập; mỗi bộ đếm riêng. Thứ tự (`guessOutcome`): đang khoá ⇒ `429` + `AUTH_TEMPORARILY_LOCKED`, **không** kiểm mật khẩu, **không** đếm thêm ⇒ sai (đếm; lần chạm ngưỡng khoá luôn) ⇒ đúng (bộ đếm của bộ đó về 0). Sai mà chưa chạm ngưỡng ⇒ `401` + `AUTH_INVALID_CREDENTIALS`. Vì có hai bộ hãm riêng, kẻ có phiên bị đánh cắp không thể dò mật khẩu qua đổi mật khẩu hay xác thực lại mà không bị khoá. Trạng thái khoá lưu ở `auth_throttle` (cột `locked_until`, §15.2) | SC-USER-10, SC-USER-11 |
 
 ### 14.3 Bí mật và băm
 
 | Luật | Nội dung | Kiểm |
 |---|---|---|
-| R-USER-30 | Mật khẩu, mã mời, mã đặt lại, vé làm mới, vé truy cập **không bao giờ** vào log, `audit_logs`, `action_requests`, sự kiện, thông báo lỗi: runtime loại các trường này khỏi đầu vào **trước** khi băm / lưu (`bizcity_action@1` §4.3). Mật khẩu tạm do lõi sinh trả **một lần** trong kết quả action và bị che trong `action_requests`. Băm mã lưu CSDL = `sha256` hex chữ thường trên byte UTF-8 của chuỗi mã **đúng như gửi** (không giải base64) — `tokenHash` | SC-USER-10, SC-USER-11 |
+| R-USER-30 | Mật khẩu, mã mời, mã đặt lại, vé làm mới, vé truy cập **không bao giờ** vào log, `audit_logs`, `action_requests`, sự kiện, thông báo lỗi: runtime loại các trường này khỏi đầu vào **trước** khi băm / lưu (`bizcity_action@1` §4.3). Mật khẩu tạm do lõi sinh trả **một lần** trong kết quả action và bị che trong `action_requests`. Băm mã lưu CSDL = `sha256` hex chữ thường trên byte UTF-8 của chuỗi mã **đúng như gửi** (không giải base64) — `tokenHash`. <!-- [2026-12-05 06:20 PM Johnny Chu - Chu Hoàng Anh] USERS-1.2.1 --> Máy chủ **phải** che tham số truy vấn `token` (và mọi mã một lần, mật khẩu, vé làm mới) khỏi log yêu cầu / log truy cập / công cụ theo dõi trước khi ghi; `GET /auth/invite?token=` (`core.auth.invite.inspect`) **giữ là GET** (liên kết trong thư đặt mã sau `#` nên mã không tới máy chủ qua đường dẫn ở luồng trình duyệt thường; ai gọi GET trực tiếp vẫn phải được che) | SC-USER-10, SC-USER-11 |
 
 ### 14.4 Xác thực lại
 
@@ -330,13 +338,13 @@ Mô tả **năng lực**, không phải câu lệnh SQL của một hệ CSDL c�
 | `users` (thêm) | `password_set_at` (thời điểm, rỗng được), `must_change_password` (mặc định sai), `invited_at`, `invited_by`, `signup_pending` (mặc định sai), `failed_login_count` (mặc định 0), `locked_until` | dòng có sẵn nhận `password_set_at = created_at` (người dùng cũ coi như đã có mật khẩu) |
 | `user_sessions` | `id, tenant_id, user_id, refresh_hash, family_id, created_at, last_used_at, expires_at, revoked_at, revoked_reason, user_agent, ip_prefix` | chỉ lưu **băm** vé; `revoked_reason` ∈ `rotated · logout · logout_all · refresh_reused · expired · user_state · admin · password_changed`; dọn dòng hết hạn > 30 ngày bằng việc định kỳ; có chỗ ghi "đã qua bước 2" cho 2FA sau này |
 | `user_tokens` | `id, tenant_id, user_id, kind, token_hash, expires_at, used_at, created_by, revoked_at` | băm duy nhất; một mã còn sống mỗi `(user, kind)`; giữ 30 ngày sau khi dùng / hết hạn rồi xoá |
-| `auth_throttle` | `bucket_hash, window_start, count` | bảng cơ chế trước đăng nhập: không RLS, chỉ truy cập qua một hàm hẹp; không email / IP rõ; dọn > 1 ngày |
+| `auth_throttle` | `bucket_hash, window_start, count`, `locked_until` (rỗng được; chỉ dùng cho bộ hãm kiểu khoá của R-USER-36) | bảng cơ chế trước đăng nhập: không RLS, chỉ truy cập qua một hàm hẹp; không email / IP rõ; dọn > 1 ngày |
 
 Đăng nhập chạy **trước** khi có người dùng: action đặt ngữ cảnh đơn vị từ mã đơn vị / tên miền rồi mới đọc `users` (RLS FORCE), **không** dùng vai bỏ RLS.
 
 ### 15.3 Vector thuật toán
 
-`schema/users/vectors/auth-algorithms.vectors.json` — đáp án sinh từ bản tham chiếu `tools/lib/users-auth.mjs`: chính sách mật khẩu (18 ca, gồm NFD / NFC, emoji, chữ toàn độ rộng), lịch tạm khoá (15 ca), hình + băm mã, chuẩn hoá email / IP, khoá bộ hãm, cửa sổ, kết quả đăng nhập (16 ca), xoay vé (9 ca), mã một lần, hạn mã, trạng thái suy ra (10 ca), xác thực lại. Hiện thực nào (TypeScript ở open-core, PHP) cũng phải ra đúng các giá trị này.
+`schema/users/vectors/auth-algorithms.vectors.json` — đáp án sinh từ bản tham chiếu `tools/lib/users-auth.mjs`: chính sách mật khẩu (18 ca, gồm NFD / NFC, emoji, chữ toàn độ rộng), lịch tạm khoá (15 ca), hình + băm mã, chuẩn hoá email / IP, khoá bộ hãm, cửa sổ, kết quả đăng nhập (16 ca), xoay vé (9 ca), mã một lần, hạn mã, trạng thái suy ra (10 ca), xác thực lại; 1.2.1: khoá hai bộ hãm dò mật khẩu (`guessBuckets`, ba khoá mới trong `buckets`) và 15 ca `guess` (`guessOutcome`). Hiện thực nào (TypeScript ở open-core, PHP) cũng phải ra đúng các giá trị này.
 
 ## 16. Quản trị người dùng và vai — `core.users.*` · `core.roles.*`
 
@@ -395,11 +403,34 @@ Outbox, cùng giao dịch: `core.user.invited`, `core.user.activated`, `core.use
 
 Ba quyền mới là **quyền nền** (`core_permissions` của `bizcity.authz.json`), tên giữ dạng riêng như `users:write` (R-USER-7). Trong thời kỳ chuyển, lõi chấp nhận `users:write` thay cho `users:read` / `roles:read` / `roles:write`.
 
+**Cơ chế chuyển** <!-- [2026-12-05 06:20 PM Johnny Chu - Chu Hoàng Anh] USERS-1.2.1 -->:
+
+1. *Trước khi ba quyền mới có trong sổ quyền nền* (`core_permissions`): app / lõi **có thể** gác `core.users.list`, `get`, `effective-permissions` và `core.roles.list`, `get`, `permissions`, `history` (đọc) **và** `core.roles.create`, `update`, `archive` (ghi) bằng `users:write`. Không gác bằng quyền chưa có trong sổ (SC-USER-4).
+2. *Khi `users:read`, `roles:read`, `roles:write` đã nằm trong sổ quyền nền của lõi*: cổng chuyển sang đúng ba quyền đó (một lần, ở bản phát hành lõi đưa chúng vào sổ); `users:write` **không còn** là quyền gác của các action đọc / vai nữa mà **suy ra** chúng: `users:write ⇒ users:read` và `roles:write ⇒ roles:read` (hàm ý, hiện ở `impliedBy` của `core.roles.permissions`). Vai đang có `users:write` vẫn xem được người dùng; **không** vì thế tự có `roles:write`.
+3. `roles:write` là **`risk: high`**: không khớp mẫu đại diện (`*`, `roles:*`), không cấp cho khoá API hay trợ lý AI, gán cho người dùng tuân R-USER-29 (xác thực lại). Mặc định chỉ `owner`.
+4. `core.roles.assign` / `revoke` giữ gác `users:write` ở cả hai pha.
+
 ### 16.6 User meta: quản trị xem được
 
 | Luật | Nội dung | Kiểm |
 |---|---|---|
 | R-USER-32 | Định nghĩa khoá user meta có cờ `adminVisible` (mặc định `false`; ở `bizcity.authz.json` là `admin_visible`). `core.users.get` chỉ trả khoá có cờ này; bộ lọc đã lưu, cột, ghi chú riêng không bao giờ. Lõi đăng ký sẵn `bizcity.profile.locale`, `bizcity.profile.phone_display` (hiển thị, không dùng để đăng nhập hay phân quyền). `core.me.meta.*` gác bằng "đã đăng nhập" | SC-USER-4 |
+
+### 16.7 `core.apikeys.*` — khoá API (Q-U-12) <!-- [2026-12-05 06:20 PM Johnny Chu - Chu Hoàng Anh] USERS-1.2.1 -->
+
+Khoá API (`api_keys`, §1) cũng quản bằng action của lõi, cùng khuôn `bizcity_action@1`; app mount cùng `mountActions` và không tự viết route khoá API.
+
+| Action | HTTP | Quyền | Việc | Idem. |
+|---|---|---|---|---|
+| `core.apikeys.list` | `GET /api/v1/apikeys` | `users:write` (chuyển tiếp) | danh sách: `id`, tên, **tiền tố + 4 ký tự cuối**, `kind`, phạm vi, tạo bởi / lúc, dùng gần nhất, `revoked_at`; không bao giờ trả bí mật hay băm | đọc |
+| `core.apikeys.create` | `POST /api/v1/apikeys` | `users:write` | tạo khoá: tên, phạm vi (trong `api_scopes` đã đăng ký), tuỳ chọn `kind`; trả **bí mật đúng một lần** trong kết quả; CSDL chỉ lưu băm + tiền tố + 4 ký tự cuối | required |
+| `core.apikeys.revoke` | `POST /api/v1/apikeys/:id/revoke` | `users:write` | thu hồi (`revoked_at`, lý do); không xoá dòng; có hiệu lực ngay ở yêu cầu kế | natural |
+| `core.apikeys.scopes` (tuỳ chọn) | `GET /api/v1/apikeys/scopes` | `users:write` | các phạm vi `registerApiScopes` đang có, kèm quyền chúng mở | đọc |
+
+| Luật | Nội dung | Kiểm |
+|---|---|---|
+| R-USER-37 <!-- [2026-12-05 06:20 PM Johnny Chu - Chu Hoàng Anh] USERS-1.2.1 --> | Bí mật khoá API sinh ngẫu nhiên phía máy chủ, **hiện đúng một lần** ở kết quả `core.apikeys.create` và bị che trong `action_requests`, `audit_logs`, sự kiện, log (R-USER-30); CSDL chỉ giữ băm (cùng quy tắc `tokenHash`: `sha256` hex trên chuỗi đúng như gửi), tiền tố và 4 ký tự cuối để nhận diện; mất bí mật ⇒ tạo khoá mới, không có "xem lại" | SC-USER-11 |
+| R-USER-38 <!-- [2026-12-05 06:20 PM Johnny Chu - Chu Hoàng Anh] USERS-1.2.1 --> | Quyền gác `users:write` trong thời kỳ chuyển; chuẩn **không** thêm `apikeys:write` ở 1.2.1 (xem lại khi có số đo). Khoá API **không bao giờ** gọi được action ghi (`AUTHZ_USER_ONLY`, R-USER-18) nên không tự tạo / thu hồi khoá; khoá không bao giờ mang quyền `risk: high` (`api_scopes` chứa quyền cao ⇒ SC-USER-4 chặn; lúc tạo ⇒ `FORBIDDEN` + `AUTHZ_HIGH_RISK_DELEGATION`). Khoá app (ADR-0011) là **cùng bảng**, phân biệt bằng thuộc tính `kind` (`app_key`) — không bảng thứ hai. Tạo / thu hồi để lại bằng chứng (R-USER-10, R-USER-35) kèm lý do khi thu hồi. Không đặt lý do lỗi mới: khoá không có ⇒ `NOT_FOUND`, thiếu quyền ⇒ `FORBIDDEN` + `AUTHZ_NO_ALLOW` | SC-USER-4, SC-USER-11 |
 
 ## 17. Route của lõi, chuyển app và kiểm mới
 
@@ -414,7 +445,7 @@ Ba quyền mới là **quyền nền** (`core_permissions` của `bizcity.authz.
 | SC-USER-7 | CONTRACT | `GET /api/v1/auth/me` trả `MeResult` khớp ma trận; người dùng `is_active = false` ⇒ 401; `must_change_password` ⇒ action khác 403 + `AUTH_PASSWORD_CHANGE_REQUIRED` | đề xuất — `spine-contract` |
 | SC-USER-8 | HOUSE | repo không đăng ký route dưới `/api/v1/auth`, `/api/v1/users`, `/api/v1/roles` (trừ `wp-sso`, `dev-login`); bỏ qua mã giao diện (`web`, `client`, `frontend`), test, mock. Thời kỳ chuyển: cảnh báo; `--strict-routes`: chặn. Bộ mẫu thử ngược `tools/fixtures/users-routes` | `tools/users-check.mjs --repo` |
 | SC-USER-9 | — | vector `schema/users/auth.schema.json` đúng / sai; chuẩn nhắc đủ mọi định nghĩa và mọi lý do; `BIZCITY-ERRORS` có đủ lý do | `tools/users-check.mjs` |
-| SC-USER-10 | — | vector thuật toán §15.3 khớp bản tham chiếu; **thử đột biến**: 8 bản hỏng có chủ ý (không trần 24 giờ, hex chữ hoa, đếm UTF-16, lộ "đã khoá", không đếm email lạ, dùng lại vé chỉ bị từ chối, lý do "hết hạn" riêng, IPv6 không gộp) đều phải bị bắt | `tools/users-check.mjs` |
+| SC-USER-10 | — | vector thuật toán §15.3 khớp bản tham chiếu; **thử đột biến**: 10 bản hỏng có chủ ý (không trần 24 giờ, hex chữ hoa, đếm UTF-16, lộ "đã khoá", không đếm email lạ, dùng lại vé chỉ bị từ chối, lý do "hết hạn" riêng, IPv6 không gộp; 1.2.1: dò mật khẩu sai không đếm, đang khoá vẫn kiểm mật khẩu) đều phải bị bắt | `tools/users-check.mjs` |
 | SC-USER-11 | CONTRACT | HTTP thật trên CSDL thật: email có / không có cùng mã + câu + hình (login, forgot, register, invite inspect); tạm khoá trả `Retry-After`; dùng lại vé làm mới ⇒ cả họ bị thu hồi; khoá ⇒ 401 ở yêu cầu kế; bí mật không có trong `action_requests` / `audit_logs`; RLS: đơn vị A không thấy người của B | đề xuất — `spine-contract`; nghiệm thu ở open-silk PHASE-003 · 50 B10 |
 
 ## 18. Câu hỏi mở (1.2.0)
@@ -430,10 +461,11 @@ Không câu nào chặn hiện thực: mỗi câu có lựa chọn đang dùng t
 | Q-USER-7 | `password_set_at` rỗng mà không có `invited_at` (không xảy ra sau backfill) | xếp `invited` (không đăng nhập được, đặt mật khẩu bằng "đặt lại") |
 | Q-USER-8 | Tên cờ ở `bizcity.authz.json` | `admin_visible` (khoá tệp dạng `snake_case` như `core_permissions`); trong mã TypeScript là `adminVisible` |
 | Q-USER-9 | Kết quả `core.auth.change-password` | `LoginResult` (chứa `accessToken`, `refreshToken` như bản thiết kế, thêm hạn và người dùng) |
-| Q-USER-10 | Id action xác nhận email khi tự đăng ký `open` | chốt ở lõi khi làm B6 (đề xuất `core.auth.register.verify`, `POST /api/v1/auth/register/verify`); tới lúc xác nhận, tài khoản ở `invited` |
+| Q-USER-10 | Id action xác nhận email khi tự đăng ký `open` | **Đã chốt 2026-12-05:** theo id của lõi `core.auth.signup.verify` ở `POST /api/v1/auth/signup/verify` (thay `register.verify` đã đề xuất); tới lúc xác nhận, tài khoản ở `invited` |
 
 ## 19. Lịch sử
 
+- **1.2.1 (2026-12-05, patch):** vá theo chủ chốt sau khi lõi hiện thực 1.2.0. Id xác nhận đăng ký `core.auth.signup.verify` (Q-USER-10); bảng user meta `user_meta_values`; hai bộ hãm `change-password.user` + `stepup.user` (R-USER-36, vector `guess`, 2 đột biến mới, cột `auth_throttle.locked_until`); R-USER-30 che tham số `token` khỏi log, `invite.inspect` giữ GET; `token.ip` áp cho `signup.verify`; §16.5 cơ chế chuyển `users:write` ⇒ `users:read` / `roles:read` / `roles:write` (`risk: high`); §16.7 `core.apikeys.*` (R-USER-37…38); làm rõ `password_min_length` dùng chung và `lockout_threshold` chỉ siết 3…5. `bizcity_errors@1` 1.3.1 (chỉ lời mô tả). <!-- [2026-12-05 06:20 PM Johnny Chu - Chu Hoàng Anh] USERS-1.2.1 -->
 - **1.2.0 (2026-12-04):** mở rộng chuẩn trước (open-silk PHASE-003 · 50, Q-U-1…14 chủ chốt 2026-12-04). Thêm §10–§17: bộ action chuẩn `core.auth.*` (đăng nhập, làm mới, đăng xuất, `me`, đổi / quên / đặt lại mật khẩu, nhận lời mời, tự đăng ký theo cài đặt), `core.users.*`, `core.roles.*`; vé truy cập 30 phút + claim `ssn`, vé làm mới xoay có phát hiện dùng lại (thu hồi cả họ); mã một lần băm sha256 (mời 72 giờ, đặt lại 30 phút); chính sách mật khẩu ≥ 10 ký tự + chặn mật khẩu phổ biến, không luật thành phần; tạm khoá 5 lần ⇒ 15 phút gấp đôi tới 24 giờ; bộ hãm dùng chung; xác thực lại 10 phút; trạng thái suy ra; bảng `user_sessions`, `user_tokens`, `auth_throttle` + cột mới của `users`; quyền nền `users:read`, `roles:read`, `roles:write`; user meta `adminVisible`; R-USER-18…35; SC-USER-8 (app không tự mở route của lõi), SC-USER-9, SC-USER-10 (vector thuật toán + thử đột biến), SC-USER-11 (đề xuất). Lý do `AUTH_*`, `USER_EMAIL_TAKEN`, `EMAIL_CHANNEL_MISSING` ở `bizcity_errors@1` 1.3.0. Câu hỏi mở Q-USER-3…10 (§18). <!-- [2026-12-04 09:14 PM Johnny Chu - Chu Hoàng Anh] USERS-1.2 -->
 - **1.1.0 (2026-11-25):** chủ chỉ đạo "SSO để sau, một khuôn chung cho user · user meta · vai · phân quyền". Thêm khuôn bảng (§1, gồm `user_meta`), khai báo máy đọc `bizcity.authz.json` (§3) + `authzManifest()` ở nền, bộ kiểm `tools/users-check.mjs` (SC-USER-4..6), quy trình tạo người dùng tại app (§5), đo hiện trạng hai app (§7); SSO chuyển xuống §8. R-USER-7 nới: động từ nghiệp vụ tiếng Việt được, chỉ chặn trộn tiếng Anh. <!-- [2026-11-25 10:34 AM Johnny Chu - Chu Hoàng Anh] USERS-1 -->
 - **1.0.0 (2026-11-25):** chủ duyệt; R-USER-12 theo Q-USER-1.

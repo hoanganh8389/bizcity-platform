@@ -194,6 +194,9 @@ function checkAlgorithms(L, id = 'SC-USER-10') {
     const ws = L.windowStart(c.nowSec, ALGO.throttles[c.kind].windowSec);
     if (ws !== c.windowStart) bad(`đầu cửa sổ ${c.kind}`, ws, c.windowStart);
   }
+  // [2026-12-05 06:20 PM Johnny Chu - Chu Hoàng Anh] USERS-1.2.1 — bộ hãm dò mật khẩu (R-USER-36)
+  if (!same(L.GUESS_BUCKETS, ALGO.guessBuckets)) bad('guessBuckets', L.GUESS_BUCKETS, ALGO.guessBuckets);
+  for (const c of ALGO.guess) { const got = L.guessOutcome(c.input); if (!same(got, c.expect)) bad(`dò mật khẩu: ${c.name}`, got, c.expect); }
   for (const c of ALGO.login) { const got = L.loginOutcome(c.input); if (!same(got, c.expect)) bad(`đăng nhập: ${c.name}`, got, c.expect); }
   for (const c of ALGO.refresh) { const got = L.refreshDecision(c.row, c.nowSec); if (!same(got, c.expect)) bad(`làm mới: ${c.name}`, got, c.expect); }
   for (const c of ALGO.oneTimeToken) { const got = L.oneTimeTokenDecision(c.row, c.expectKind, c.nowSec); if (!same(got, c.expect)) bad(`mã một lần: ${c.name}`, got, c.expect); }
@@ -214,6 +217,8 @@ const MUTANTS = {
   'email không có không bị đếm': { loginOutcome: (a) => (!a.userExists ? { http: 401, code: 'UNAUTHORIZED', reason: 'AUTH_INVALID_CREDENTIALS', failuresAfter: a.failuresBefore } : AUTH.loginOutcome(a)) },
   'dùng lại vé đã xoay chỉ bị từ chối': { refreshDecision: (row, now) => (row?.revokedReason === 'rotated' ? { outcome: 'reject', reason: 'AUTH_SESSION_REVOKED' } : AUTH.refreshDecision(row, now)) },
   'mã một lần báo hết hạn riêng': { oneTimeTokenDecision: (row, k, now) => (row && row.expiresAt <= now ? { ok: false, reason: 'AUTH_TOKEN_EXPIRED' } : AUTH.oneTimeTokenDecision(row, k, now)) },
+  'dò mật khẩu: sai không đếm': { guessOutcome: (a) => (!a.passwordOk && !(a.lockedUntil != null && a.lockedUntil > a.nowSec) ? { http: 401, code: 'UNAUTHORIZED', reason: 'AUTH_INVALID_CREDENTIALS', failuresAfter: a.failuresBefore } : AUTH.guessOutcome(a)) },
+  'dò mật khẩu: đang khoá vẫn kiểm mật khẩu': { guessOutcome: (a) => (a.passwordOk && a.lockedUntil != null && a.lockedUntil > a.nowSec ? { http: 200, failuresAfter: 0 } : AUTH.guessOutcome(a)) },
   'IPv6 không gộp /64': { normIp: (ip) => (ip.includes(':') && !ip.includes('.') ? ip.toLowerCase() : AUTH.normIp(ip)) },
 };
 function checkMutants() {

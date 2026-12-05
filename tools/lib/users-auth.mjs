@@ -105,6 +105,33 @@ export function throttleDecision(kind, count, nowSec) {
   return { allowed: false, retryAfterSec: windowStart(nowSec, t.windowSec) + t.windowSec - nowSec };
 }
 
+// [2026-12-05 06:20 PM Johnny Chu - Chu Hoàng Anh] USERS-1.2.1 — bộ hãm dò mật khẩu change-password.user / stepup.user (R-USER-36)
+/* ── 4b. Dò mật khẩu ở người đã đăng nhập (§14.2, R-USER-36) ── */
+
+/**
+ * Hai bộ hãm theo (tenant, người dùng) cho việc dò mật khẩu hiện tại: change-password.user (sai currentPassword khi đổi mật khẩu) và
+ * stepup.user (sai confirmPassword khi xác thực lại). Dùng CHUNG số của tạm khoá đăng nhập (lockoutSeconds: 5 lần ⇒ 15 phút, gấp đôi, trần 24 giờ),
+ * mỗi bộ đếm riêng, không dùng cửa sổ cố định. Khoá đếm = bucketHash(kind, [tenant, userId]).
+ */
+export const GUESS_BUCKETS = Object.freeze({ 'change-password.user': { keyedBy: ['tenant', 'user'] }, 'stepup.user': { keyedBy: ['tenant', 'user'] } });
+
+/**
+ * a = { kind, lockedUntil (giây | null), nowSec, passwordOk, failuresBefore }.
+ * Thứ tự: đang tạm khoá (không kiểm mật khẩu, không đếm) → sai (đếm; lần chạm ngưỡng khoá luôn) → đúng (bộ đếm của bộ này về 0).
+ * Sai mà chưa chạm ngưỡng: 401 AUTH_INVALID_CREDENTIALS (cả hai bộ; không lý do mới).
+ */
+export function guessOutcome(a) {
+  if (!GUESS_BUCKETS[a.kind]) throw new Error('bộ hãm lạ: ' + a.kind);
+  if (a.lockedUntil != null && a.lockedUntil > a.nowSec) {
+    return { http: 429, code: 'RATE_LIMITED', reason: 'AUTH_TEMPORARILY_LOCKED', retryAfterSec: a.lockedUntil - a.nowSec, failuresAfter: a.failuresBefore };
+  }
+  if (a.passwordOk) return { http: 200, failuresAfter: 0 };
+  const failuresAfter = a.failuresBefore + 1;
+  const lock = lockoutSeconds(failuresAfter);
+  if (lock) return { http: 429, code: 'RATE_LIMITED', reason: 'AUTH_TEMPORARILY_LOCKED', retryAfterSec: lock, failuresAfter, lockSeconds: lock };
+  return { http: 401, code: 'UNAUTHORIZED', reason: 'AUTH_INVALID_CREDENTIALS', failuresAfter };
+}
+
 /* ── 5. Kết quả đăng nhập (§10.1, §14.1) ── */
 
 /**
