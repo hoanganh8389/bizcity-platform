@@ -430,10 +430,12 @@ Hai core càng trưởng thành phải càng ổn định và tinh gọn. Busine
 | LDT-06 Stable Contracts | [`bizcity_release@1`](../standard/BIZCITY-RELEASE-v1.md), contracts có phiên bản, migration không sửa tệp đã chạy | open-ketoan SC-DATA-1, `so-tiep-theo.mjs`; open-silk khoá `modules.lock.json`, `bizcity.template.lock.json` | ma trận tương thích chung (TR05 / TR06) |
 | LDT-07 Trust Without Bloat | bốn câu không thương lượng của open-ketoan (sự việc → luật định khoản → `ledgerService.post`, sổ chỉ thêm, `AccountResolver`), [`bizcity_evidence@1`](../standard/BIZCITY-EVIDENCE-v1.md), [`bizcity_security@1`](../standard/BIZCITY-SECURITY-v1.md) | open-ketoan `selfcheck --strict`, `doi-chieu-ke-toan.sql`; open-silk biên nhận `{evidenceId, hash, at}` mỗi lần ghi | gom cổng cứng thành một biên nhận work item (§6.3) |
 
-### 16.2. Câu hỏi chờ chủ quyết
+### 16.2. Quyết định của chủ (câu 1–2) và câu còn mở
 
-1. **§3.1 với open-ketoan R-KER-8.** §3.1 nói số app sử dụng không phải tiêu chí duy nhất để nhận một bất biến thiết yếu vào kernel; R-KER-8 của open-ketoan đòi "≥ 2 phân hệ cần". Đề xuất: giữ R-KER-8 cho *năng lực* mới, miễn cho *bất biến / enforcement* trong vùng tin cậy khi có ADR nêu đủ bảy câu §3.1. Chưa áp cho tới khi chủ chốt.
-2. **Chỗ đặt biên nhận work item (§6.3).** Đề xuất: một tệp JSON cạnh PR (vd `docs/receipts/<work-item>.json`) kiểm bằng một công cụ ở repo này, thay vì dịch vụ mới. Chưa làm.
+<!-- [2026-12-05 06:20 PM Johnny Chu - Chu Hoàng Anh] CANON-LDT — chủ chốt 2026-12-05 ("đồng ý"): câu 1 và câu 2 theo đề xuất. -->
+
+1. **§3.1 với open-ketoan R-KER-8: đã chốt 2026-12-05.** §3.1 nói số app sử dụng không phải tiêu chí duy nhất để nhận một bất biến thiết yếu vào kernel; R-KER-8 của open-ketoan đòi "≥ 2 phân hệ cần". **Chốt:** R-KER-8 giữ nguyên cho *năng lực* mới; *bất biến / enforcement* trong vùng tin cậy được nhận vào kernel khi có ADR trả lời đủ bảy câu §3.1, không cần đủ hai phân hệ. Việc kèm theo: open-ketoan ghi ngoại lệ này cạnh R-KER-8 (PR tài liệu của open-ketoan).
+2. **Chỗ đặt biên nhận work item (§6.3): đã chốt 2026-12-05.** **Chốt:** một tệp JSON cạnh PR (vd `docs/receipts/<work-item>.json`), kiểm bằng một công cụ ở repo này; không dựng dịch vụ mới. Công cụ và schema chưa làm (việc kế tiếp, kèm thẻ chấm review core ở [bản đồ chỉ số](../standard/metrics/LEAN-DUAL-TRUST-SCOREBOARD-MAP.md) §3).
 3. **Ánh xạ LDT-K01..K23** sang danh mục chỉ số: ở [bản đồ chỉ số Lean Dual Trust](../standard/metrics/LEAN-DUAL-TRUST-SCOREBOARD-MAP.md). Chỉ số mới chưa vào danh mục máy đọc cho tới khi có ADR (quy tắc của `bizcity_adoption_scoreboard@1`).
 
 ### 16.3. Repo nào phải sửa gì
