@@ -181,6 +181,13 @@ export function checkApp(app, { strict = false, golden = GOLDEN } = {}) {
     // [2026-12-05 07:04 PM Johnny Chu - Chu Hoàng Anh] UIF-2 — loại của app khai định danh bản ghi: đủ định danh của hồ sơ + của năng lực app bật thêm
     if (!t.keys) bad(w('keys'), 'chưa khai định danh bản ghi vòng đời (keys) — chưa chứng minh xuyên suốt / bóc tách / trace', 'warn');
     else { const k = new Set(t.keys); for (const need of new Set([...p.keys, ...traceKeys(t.capabilities, [], p.nature)])) if (!k.has(need)) bad(w('keys'), `thiếu định danh ${need} trên bản ghi vòng đời`); }
+    // [2026-12-06 01:41 AM Johnny Chu - Chu Hoàng Anh] UIF-OS-5 — trường tuỳ biến theo loại: ràng buộc chéo mà schema không diễn đạt gọn
+    for (const [n, f] of Object.entries(t.fields || {})) {
+      if (!/^[a-z][a-z0-9_]{1,39}$/.test(n)) bad(w('fields › ' + n), 'tên trường: chữ thường, số, _ (2–40 ký tự)');
+      if (f.kind === 'enum' && !f.values) bad(w('fields › ' + n), 'enum cần values');
+      if (f.kind !== 'enum' && f.values) bad(w('fields › ' + n), 'values chỉ dành cho enum');
+      if (f.kind !== 'text' && f.max !== undefined) bad(w('fields › ' + n), 'max chỉ dành cho text');
+    }
     if (!(t.tests || []).length) bad(w('tests'), 'chưa trỏ test chạy luồng (UIF-AT04) — mức UIF-L0', 'warn');
   }
   // [2026-12-06 01:20 AM Johnny Chu - Chu Hoàng Anh] UIF-OS-4c2 — Q-UIF-12: app cấp ITEM_JOURNEY thì phải có test chạy thật
@@ -220,6 +227,8 @@ function selfTest() {
   if (goodFails.length) out.push({ id: 'SC-UIF-SELF', level: 'fail', where: 'app đúng', msg: 'bị chặn sai: ' + goodFails.map((f) => f.msg).join(' | ') });
   const a = (mut, strict = true) => { const x = clone(good); mut(x); return checkApp(x, { strict }); };
   const typ = (x, k) => x.types.find((t) => t.key === k);
+  expect('tên trường sai khuôn', a((x) => { typ(x, 'tool').fields = { 'Bad-Name': { kind: 'text', label: 'x' } }; }), 'tên trường');
+  expect('enum không có values', a((x) => { typ(x, 'tool').fields = { grade: { kind: 'enum', label: 'x' } }; }), 'enum cần values');
   expect('app thiếu khách trả', a((x) => { typ(x, 'goods').transitions = typ(x, 'goods').transitions.filter((t) => t !== 'khach_tra'); }), 'thiếu chuyển bắt buộc khach_tra');
   expect('app dịch vụ bật kho', a((x) => typ(x, 'service').capabilities.push('stock', 'receive')), 'trái bản chất');
   expect('app thiếu hồ sơ TSCĐ (--strict)', a((x) => { x.types = x.types.filter((t) => t.extends !== 'fixed_asset'); }), 'fixed_asset');
