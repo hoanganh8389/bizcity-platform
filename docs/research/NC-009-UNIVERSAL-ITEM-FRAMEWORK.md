@@ -1,7 +1,7 @@
 # NC-009 — Universal Item Framework: trụ cột vật phẩm xuyên app (đề xuất UIF-001)
 <!-- [2026-12-05 06:55 PM Johnny Chu - Chu Hoàng Anh] UIF-1 — chủ chỉ đạo 2026-12-05: "Đảm bảo open-platform lưu ý trụ cột này để open-silk được xây dựng đạt chuẩn Universal Item Master và để open-ketoan có thước đo chuẩn, định hình khuôn cho dev viết nghiệp vụ và làm được 6 vòng đời tiêu chuẩn golden." -->
 
-> **Ngày:** 2026-12-05 · **Mức:** K1 (chuẩn nháp + bộ kiểm khai báo; chưa đổi hành vi app nào) · **Trạng thái:** chủ chốt Q-UIF-1…8 + bốn nguyên tắc master 2026-12-05 (§6) <!-- [2026-12-05 07:04 PM Johnny Chu - Chu Hoàng Anh] UIF-2 -->
+> **Ngày:** 2026-12-05 · **Mức:** K1 (chuẩn nháp + bộ kiểm khai báo; chưa đổi hành vi app nào) · **Trạng thái:** chủ chốt Q-UIF-1…8 + bốn nguyên tắc master, duyệt chuẩn 1.0.0 2026-12-05 (§6) <!-- [2026-12-05 07:09 PM Johnny Chu - Chu Hoàng Anh] UIF-3 — chủ duyệt văn bản 2026-12-05 --> <!-- [2026-12-05 07:04 PM Johnny Chu - Chu Hoàng Anh] UIF-2 -->
 > **Chuẩn sinh ra:** [`bizcity_item_lifecycle@1`](../standard/BIZCITY-ITEM-LIFECYCLE-v1.md) 0.1.0-draft · máy đọc [`schema/item-lifecycle/`](../../schema/item-lifecycle/) · kiểm `node tools/item-lifecycle-check.mjs`
 > **Nguồn:** tài liệu đề xuất *OpenSilk — Universal Item Framework (UIF-001) 0.1.0-draft* (chủ gửi 2026-12-05) + hình "sáu nhóm vòng đời mặc định".
 
@@ -74,4 +74,4 @@ Chủ đánh dấu "Đúng" Q-UIF-1, Q-UIF-4 trên bản này rồi trả lời 
 | Q-UIF-8 | Sáu hồ sơ thay bảy loại DM20 làm bộ nghiệm thu vàng? | **có**; DM20 giữ làm loại của app |
 | Nguyên tắc | Chuẩn hoá theo nguyên tắc nào? | master **xuyên suốt, liền mạch, bóc tách được, trace được** ⇒ chuẩn §2b, R-STD-UIF-13…16: `keys` (định danh mọi bản ghi vòng đời phải mang) trên từng hồ sơ / loại, `link` (vai `document_links`) trên từng chuyển; bộ kiểm chặn khi thiếu |
 
-Tiếp theo: chủ duyệt văn bản chuẩn ⇒ 1.0.0; open-silk mở UIF-00; open-ketoan trả ba mục nợ R-STD-UIF-4 / 6 / 16.
+Chủ duyệt văn bản 2026-12-05 ⇒ chuẩn 1.0.0. Tiếp theo: open-silk mở UIF-00; open-ketoan trả ba mục nợ R-STD-UIF-4 / 6 / 16.

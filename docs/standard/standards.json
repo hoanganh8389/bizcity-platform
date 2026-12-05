@@ -576,8 +576,8 @@
     {
       "id": "bizcity_item_lifecycle@1",
       "file": "BIZCITY-ITEM-LIFECYCLE-v1.md",
-      "version": "0.2.0-draft",
-      "status": "draft",
+      "version": "1.0.0",
+      "status": "accepted",
       "pillar": "axes",
       "reference": [
         "open-silk",

@@ -1,7 +1,7 @@
 # `bizcity_item_lifecycle@1` — Universal Item Framework: loại vật phẩm khai báo, năng lực dùng lại, sáu vòng đời vàng
 <!-- [2026-12-05 06:55 PM Johnny Chu - Chu Hoàng Anh] UIF-1 — chủ chỉ đạo 2026-12-05: open-platform giữ trụ cột Universal Item Framework (đề xuất UIF-001) để open-silk xây đạt chuẩn Universal Item Master và open-ketoan có thước đo chuẩn, khuôn cho dev viết nghiệp vụ, làm được sáu vòng đời vàng. -->
 
-> **Phiên bản:** 0.2.0-draft · 2026-12-05 · **Trạng thái:** Đề xuất — chủ đã chốt Q-UIF-1…8 và bốn nguyên tắc master 2026-12-05 (§9, [NC-009](../research/NC-009-UNIVERSAL-ITEM-FRAMEWORK.md) §6) <!-- [2026-12-05 07:04 PM Johnny Chu - Chu Hoàng Anh] UIF-2 -->; lên 1.0.0 khi chủ duyệt văn bản và có app đạt UIF-L0. Đây là **chuẩn đích và thước đo**, không phải mô tả tính năng đã phát hành.
+> **Phiên bản:** 1.0.0 · 2026-12-05 · **Trạng thái:** **Chấp nhận** — chủ duyệt văn bản, Q-UIF-1…8 và bốn nguyên tắc master 2026-12-05 (§9, [NC-009](../research/NC-009-UNIVERSAL-ITEM-FRAMEWORK.md) §6) <!-- [2026-12-05 07:04 PM Johnny Chu - Chu Hoàng Anh] UIF-2 --> <!-- [2026-12-05 07:09 PM Johnny Chu - Chu Hoàng Anh] UIF-3 — chủ duyệt văn bản 2026-12-05 -->. Chuẩn đã chấp nhận ≠ app đã đạt: chưa app nào đạt mức UIF nào (§7). Đây là **chuẩn đích và thước đo**, không phải mô tả tính năng đã phát hành.
 > **Đứng trên:** [`bizcity_item_master@1`](BIZCITY-ITEM-MASTER-v1.md) (định danh `item_id`, mã có phiên bản, phân loại theo ngày) — chuẩn này **không thay** Item Master, chỉ thêm loại · năng lực · vòng đời lên trên.
 > **Máy đọc:** [`golden-profiles.json`](../../schema/item-lifecycle/golden-profiles.json) (sổ năng lực + sáu hồ sơ vàng) · [`item-lifecycle.schema.json`](../../schema/item-lifecycle/item-lifecycle.schema.json) · **Kiểm:** `node tools/item-lifecycle-check.mjs` ([công cụ](../../tools/item-lifecycle-check.mjs)).
 > **Nghiên cứu, hiện trạng, quyết định của chủ:** [NC-009](../research/NC-009-UNIVERSAL-ITEM-FRAMEWORK.md).
@@ -144,7 +144,7 @@ Mỗi app có nghiệp vụ vật phẩm đặt ở gốc repo một tệp `bizc
 {
   "schema": "bizcity_item_lifecycle_app@1",
   "app": "open-ketoan",
-  "golden_version": "0.2.0-draft",
+  "golden_version": "1.0.0",
   "types": [
     {
       "key": "retail.display_equipment",
@@ -227,6 +227,7 @@ Không bảng danh mục theo loại. Dùng lại: `items` / `cc_items`, `item_c
 
 ## 10. Changelog
 
+- **1.0.0 (2026-12-05):** chủ duyệt văn bản <!-- [2026-12-05 07:09 PM Johnny Chu - Chu Hoàng Anh] UIF-3 — chủ duyệt văn bản 2026-12-05 -->; nội dung như 0.2.0-draft; `golden-profiles.json` 1.0.0.
 - **0.2.0-draft (2026-12-05):** chủ chốt Q-UIF-1…8; §2b bốn nguyên tắc master (R-STD-UIF-13…16); `golden-profiles.json` thêm `keys` mỗi hồ sơ và `link` (vai `DocLink`) mỗi chuyển; tệp khai app thêm `keys`; bộ kiểm thêm phép kiểm định danh / liên kết, tự kiểm 23 ca sai.
 
 - **0.1.0-draft (2026-12-05):** bản đầu từ đề xuất UIF-001 — sáu khái niệm, R-STD-UIF-1..12, sổ 30 năng lực, sáu hồ sơ vàng máy đọc, khuôn `bizcity.item-lifecycle.json`, mức UIF-L0..L3, UIF-AT01..16, `tools/item-lifecycle-check.mjs` (SC-UIF-1..4, `--self-test`). Chưa app nào đạt mức nào.
