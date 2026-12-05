@@ -7,7 +7,7 @@
 <!-- [2026-11-01 04:13 PM Johnny Chu - Chu Hoàng Anh] ADR-0010 — OpenTelemetry từ lõi (PHASE-018 W5): span ở khớp nối Platform + cổng Kernel, lọc thuộc tính, traceparent qua outbox -->
 <!-- [2026-11-02 08:45 PM Johnny Chu - Chu Hoàng Anh] PHASE-021 — 1.2.0-draft: trường tuỳ chọn error.intake (bể chờ) -->
 
-> **Phiên bản:** 1.2.0 · 2026-12-03 (thêm `SYNC_NOT_OWNER`, `SYNC_CURSOR_EXPIRED` — minor) <!-- [2026-12-03 12:02 AM Johnny Chu - Chu Hoàng Anh] SYNC-PULL --> · 1.1.0 · 2026-12-01 (thêm 12 lý do `SYNC_*` ở §4 — minor) · 1.0.0 · 2026-10-30 · **Trạng thái:** Chấp nhận · **Thuộc:** Platform (`packages/platform/src/core/errors.ts`; gói đích `packages/actions`, lộ trình 2.5)
+> **Phiên bản:** 1.3.0 · 2026-12-04 (thêm 13 lý do đăng nhập / phiên / người dùng ở §4d — minor) <!-- [2026-12-04 09:14 PM Johnny Chu - Chu Hoàng Anh] USERS-1.2 --> · 1.2.0 · 2026-12-03 (thêm `SYNC_NOT_OWNER`, `SYNC_CURSOR_EXPIRED` — minor) <!-- [2026-12-03 12:02 AM Johnny Chu - Chu Hoàng Anh] SYNC-PULL --> · 1.1.0 · 2026-12-01 (thêm 12 lý do `SYNC_*` ở §4 — minor) · 1.0.0 · 2026-10-30 · **Trạng thái:** Chấp nhận · **Thuộc:** Platform (`packages/platform/src/core/errors.ts`; gói đích `packages/actions`, lộ trình 2.5)
 > **Nguồn máy đọc (duy nhất):** [`packages/contracts/src/errors.ts`](https://github.com/hoanganh8389/open-ketoan/blob/main/packages/contracts/src/errors.ts) (`ERROR_CATALOG`).
 > - Bảng §3 phải khớp nguồn này; check **SC-ERR-1** chặn khi lệch.
 > - API dùng nó cho thông báo mặc định, MCP dùng cho `hint`, giao diện dùng cho cách xử lý.
@@ -306,6 +306,28 @@ Module thêm mã chi tiết của mình ở mục này (tiền tố = key module
 
 **Thứ tự làm:** (1) duyệt (2026-11-09); (2) S022-21: thêm các mã vào `ERROR_REASONS` + SC-ERR-2 (một PR, chỉ hằng số và check); (3) nối từng vùng ở PR của chủ tệp — phân quyền (PHASE-028), thư viện (PHASE-030), chính sách (PHASE-031), chứng từ / sổ cái / định khoản (PHASE-029 / 004) — mỗi chỗ ném thêm `{ reason }`, không đổi `code` / HTTP / câu chữ.
 
+## 4d. Mã chi tiết đăng nhập, phiên, người dùng (1.3.0) <!-- [2026-12-04 09:14 PM Johnny Chu - Chu Hoàng Anh] USERS-1.2 -->
+
+Lý do của bộ action `core.auth.*` · `core.users.*` · `core.roles.*` ([USERS-ROLES](BIZCITY-USERS-ROLES-v1.md) 1.2.0 §10–§16). Không thêm `code`, không đổi HTTP. Tiền tố = chủ (R-ERR-6): `AUTH_` (phiên, đăng nhập), `USER_` (người dùng), `EMAIL_` (kênh thư). Các lý do ở cửa công khai **không được lộ tài khoản có hay không** (USERS-ROLES R-USER-25): một lý do cho mọi trường hợp sai — không có `AUTH_USER_NOT_FOUND`, `AUTH_TOKEN_EXPIRED`, `AUTH_TOKEN_USED` riêng.
+
+| `reason` | Đi với `code` | Khi nào |
+|---|---|---|
+| `AUTH_INVALID_CREDENTIALS` | `UNAUTHORIZED` | Email / mật khẩu sai, đơn vị không có, chưa đặt mật khẩu — một câu cho mọi trường hợp; tài khoản đã khoá mà **sai** mật khẩu cũng trả lý do này |
+| `AUTH_ACCOUNT_DISABLED` | `UNAUTHORIZED` | **Đúng** mật khẩu nhưng tài khoản đã khoá hoặc đang chờ duyệt |
+| `AUTH_TEMPORARILY_LOCKED` | `RATE_LIMITED` | Tạm khoá do sai mật khẩu liên tiếp (5 lần ⇒ 15 phút, gấp đôi, trần 24 giờ); header `Retry-After` + `details.retryAfter` (giây). Email không có cũng bị tạm khoá như email có |
+| `AUTH_THROTTLED` | `RATE_LIMITED` | Vượt bộ hãm theo IP (đăng nhập, đăng ký, cửa mang mã) hoặc theo email (quên mật khẩu); `Retry-After` = giây tới hết cửa sổ |
+| `AUTH_SESSION_REVOKED` | `UNAUTHORIZED` | Phiên / vé làm mới không có, hết hạn, đã thu hồi (đăng xuất, khoá, đổi vai chính, đổi / đặt lại mật khẩu) |
+| `AUTH_REFRESH_REUSED` | `UNAUTHORIZED` | Vé làm mới đã xoay bị dùng lại ⇒ cả họ phiên đã bị thu hồi; đăng nhập lại |
+| `AUTH_TOKEN_INVALID` | `UNAUTHORIZED` | Mã mời / đặt lại / xác nhận sai, hết hạn, đã dùng, bị huỷ hoặc sai loại — một câu cho mọi trường hợp |
+| `AUTH_PASSWORD_WEAK` | `VALIDATION_ERROR` | Mật khẩu mới không đạt chính sách; `details.rule` ∈ `length_min · length_max · same_as_email · same_as_tenant · common` |
+| `AUTH_PASSWORD_CHANGE_REQUIRED` | `FORBIDDEN` | Đang dùng mật khẩu tạm: chỉ được gọi `me`, đổi mật khẩu, đăng xuất |
+| `AUTH_STEP_UP_REQUIRED` | `FORBIDDEN` | Cần nhập lại mật khẩu (trong 10 phút) trước khi gán vai có quyền rủi ro cao |
+| `AUTH_SIGNUP_DISABLED` | `NOT_FOUND` | Đơn vị tắt tự đăng ký (404 để không lộ) |
+| `USER_EMAIL_TAKEN` | `CONFLICT` | Mời / tạo người dùng với email đã có trong đơn vị; `details.status` = trạng thái suy ra của dòng cũ |
+| `EMAIL_CHANNEL_MISSING` | `VALIDATION_ERROR` | Mời / đặt lại qua thư khi đơn vị chưa cấu hình bộ gửi email (chỉ trả cho quản trị; người dùng ở trang quên mật khẩu vẫn nhận cùng một câu) |
+
+Dùng lại sẵn có ở §4c: `AUTHZ_LAST_OWNER`, `AUTHZ_SELF_ASSIGN`, `AUTHZ_ROLE_EXCEEDS_GRANTOR`, `AUTHZ_USER_ONLY`, `AUTHZ_NO_ALLOW`. Bản thiết kế open-silk ghi `VALIDATION_ERROR` 422 cho hai lý do trên; bảng §3 giữ `VALIDATION_ERROR` = 400 (đổi HTTP là major, R-ERR-1).
+
 ## 5. Ánh xạ lỗi CSDL (R-ERR-8)
 
 | SQLSTATE | Nguồn | `code` (HTTP) | `reason` | `message` |
@@ -338,6 +360,9 @@ Quy tắc đọc bảng §5 (chữ chốt S029-33, 1.3.0-draft):
 | `RATE_LIMITED`, `NOT_READY`, `INTERNAL_ERROR` | thông báo, nút "thử lại" | thử lại có giãn nhịp, giữ `Idempotency-Key` | thử lại một lần, rồi báo |
 
 ## 7. Changelog
+
+<!-- [2026-12-04 09:14 PM Johnny Chu - Chu Hoàng Anh] USERS-1.2 -->
+- **1.3.0 (2026-12-04, đăng nhập / phiên / người dùng — USERS-ROLES 1.2.0):** §4d thêm `AUTH_INVALID_CREDENTIALS`, `AUTH_ACCOUNT_DISABLED`, `AUTH_TEMPORARILY_LOCKED`, `AUTH_THROTTLED`, `AUTH_SESSION_REVOKED`, `AUTH_REFRESH_REUSED`, `AUTH_TOKEN_INVALID`, `AUTH_PASSWORD_WEAK`, `AUTH_PASSWORD_CHANGE_REQUIRED`, `AUTH_STEP_UP_REQUIRED`, `AUTH_SIGNUP_DISABLED`, `USER_EMAIL_TAKEN`, `EMAIL_CHANNEL_MISSING`. Không thêm `code`, không đổi HTTP.
 
 <!-- [2026-11-11 03:30 PM Võ Hoàng] POS-W2 — 1.8.0-draft (đóng góp, chờ chủ dự án duyệt) -->
 <!-- [2026-11-23 10:30 AM Johnny Chu - Chu Hoàng Anh] OKT-SET-1 — 1.23.0-draft (chờ chủ dự án duyệt cùng PR) -->
