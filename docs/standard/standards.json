@@ -142,7 +142,7 @@
     {
       "id": "bizcity_users@1",
       "file": "BIZCITY-USERS-ROLES-v1.md",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "status": "accepted",
       "pillar": "T3",
       "reference": [
@@ -444,7 +444,7 @@
     {
       "id": "bizcity_errors@1",
       "file": "BIZCITY-ERRORS-v1.md",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "status": "accepted",
       "pillar": "T2",
       "reference": [
