@@ -18,6 +18,7 @@
 
 ## open-ketoan — sự thật tài chính và mẫu vàng
 
+- **Đề xuất chi tiết của open-platform:** [40-DE-XUAT-OPEN-KETOAN.md](40-DE-XUAT-OPEN-KETOAN.md) (ánh xạ, khoảng trống, tệp khai nháp) <!-- [2026-12-05 08:30 PM Johnny Chu - Chu Hoàng Anh] UIF-P-5 -->.
 - **Vai:** chứng minh sáu vòng đời trên PostgreSQL thật; giữ định khoản (UIF-R07). **Không:** fork registry, tạo Item Master riêng cho từng phân hệ, đổi tên / bỏ loại DM20 đang chạy.
 - **UIF-KT-1:** `bizcity.item-lifecycle.json` ở gốc: ánh xạ DM20 theo Q-UIF-3 (hàng bán, quà → `goods`; vật tư → `consumable`; CCDC, trưng bày → `tool`; tài sản → `fixed_asset`; dịch vụ → `service`; `raw_material` khai loại mới); khai `keys` cho từng loại; `item-lifecycle-check --app --strict` ĐẠT (**UIF-L0**). Sổ nợ: R-STD-UIF-4.
 - **UIF-KT-2:** sáu test luồng vàng + ca âm + fixture của từng hồ sơ (`golden-profiles.json`), trỏ vào `tests` của tệp khai (**UIF-L1**: AT04, 05, 07, 08). Nguyên vật liệu chưa có module sản xuất ⇒ ghi chặn, **không giả PASS**. Sổ nợ: R-STD-UIF-6.

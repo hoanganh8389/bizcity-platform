@@ -10,6 +10,7 @@
 | UIF-P-1 | bizcity-platform | chuẩn `BIZCITY-ITEM-LIFECYCLE-v1.md` + `standards.json` + bản đồ + CHANGELOG (PR #67 `638fe69`) | W0 | ☑ |
 | UIF-P-2 | bizcity-platform | `schema/item-lifecycle/` golden + schema + vector | W0 | ☑ |
 | UIF-P-3 | bizcity-platform | `tools/item-lifecycle-check.mjs` (SC-UIF-1…4, tự kiểm 23 ca) vào `npm test` | W0 | ☑ |
+| UIF-P-5 | bizcity-platform | đề xuất bàn giao open-ketoan: ánh xạ DM20, khoảng trống `keys`, đường vàng đã có / chưa (tệp 40 + `de-xuat/`) <!-- [2026-12-05 08:30 PM Johnny Chu - Chu Hoàng Anh] UIF-P-5 --> | W1 | ☑ |
 | UIF-OS-1 | open-silk | UIF-00 audit: `31-UNIVERSAL-ITEM-FRAMEWORK.md`, gap matrix ghim commit | W1 | ☐ |
 | UIF-KT-1 | open-ketoan | `bizcity.item-lifecycle.json`: ánh xạ DM20 + `keys`, `--strict` ĐẠT (UIF-L0) | W1 | ☐ |
 | UIF-OS-2 | open-silk | Item Type Registry trên `item_classes` / Common Catalog | W2 | ☐ |
