@@ -58,7 +58,7 @@ export function validate(root, schema, value, path = '$', errs = []) {
     if (schema.additionalProperties === false) {
       for (const k of Object.keys(value)) if (!(schema.properties && k in schema.properties)) errs.push(`${path}: thuộc tính lạ "${k}"`);
     }
-    // [2026-12-05 07:20 PM Johnny Chu - Chu Hoàng Anh] UAR-PR1 — additionalProperties là schema: kiểm các khoá ngoài `properties` (bizcity_app_lock@1 core.packages). Chỉ thêm, không đổi hành vi với `false` hay khi không khai.
+    // [2026-12-05 07:12 PM Johnny Chu - Chu Hoàng Anh] UAR-PR1 — additionalProperties là schema: kiểm các khoá ngoài `properties` (bizcity_app_lock@1 core.packages). Chỉ thêm, không đổi hành vi với `false` hay khi không khai.
     else if (schema.additionalProperties && typeof schema.additionalProperties === 'object') {
       for (const [k, v] of Object.entries(value)) if (!(schema.properties && k in schema.properties)) validate(root, schema.additionalProperties, v, `${path}.${k}`, errs);
     }
