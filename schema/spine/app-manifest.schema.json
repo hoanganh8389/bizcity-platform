@@ -43,9 +43,48 @@
       "additionalProperties": false,
       "properties": { "canon": { "type": "string" }, "public": { "type": "string" } }
     },
-    "notes": { "type": "string", "maxLength": 500 }
+    "notes": { "type": "string", "maxLength": 500 },
+    "runner": { "$ref": "#/$defs/Runner", "$comment": "[2026-12-05 07:12 PM Johnny Chu - Chu Hoàng Anh] UAR-PR1 — chủ duyệt Q-UAR-3 (2026-12-05, theo gợi ý): khối `runner` TUỲ CHỌN trong bizcity_app@1 (bản nhỏ, tương thích ngược). Manifest cũ không có `runner` vẫn hợp lệ. Hợp đồng: open-silk docs/uar/20-HOP-DONG.md §1." }
   },
   "$defs": {
-    "axisList": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]{1,30}$" } }
+    "axisList": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]{1,30}$" } },
+    "Runner": {
+      "type": "object",
+      "required": ["core", "modules"],
+      "additionalProperties": false,
+      "properties": {
+        "core": { "type": "string", "minLength": 1, "$comment": "khoảng semver của lõi; phiên bản đã khoá nằm ở bizcity.lock.json" },
+        "distribution": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "properties": {
+            "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,40}$" },
+            "range": { "type": "string", "minLength": 1 }
+          },
+          "$comment": "null cho app độc lập; { id, range } cho extension của khách dựng trên một Distribution"
+        },
+        "modules": { "type": "string", "pattern": "^\\./[^\\s\\\\]+\\.m?js$", "$comment": "một tệp ES module xuất danh sách module TĨNH; không quét thư mục ở production" },
+        "migrations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "dir"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "type": "string", "pattern": "^[a-z][a-z0-9._-]{0,60}$" },
+              "dir": { "type": "string", "pattern": "^[^\\s\\\\/][^\\s\\\\]*$" },
+              "legacy": { "type": "boolean" }
+            }
+          }
+        },
+        "capabilities": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z][a-z0-9._-]{0,40}$" } },
+        "profile": { "enum": ["standard", "worker", "api-only"], "$comment": "hồ sơ CHẠY máy, không phải hồ sơ giao diện (ui.profile)" },
+        "web": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": { "dist": { "type": "string", "minLength": 1 } }
+        }
+      }
+    }
   }
 }
