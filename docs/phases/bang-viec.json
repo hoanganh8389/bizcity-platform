@@ -1,6 +1,6 @@
 {
   "schema": "bizcity_task_board@1",
-  "generated": "2026-12-05T13:22:00.994Z",
+  "generated": "2026-12-05T15:05:41.858Z",
   "phases": [
     {
       "name": "PHASE-001-LUONG-DON-CRM-POS-KE-TOAN",
@@ -281,81 +281,88 @@
           "line": 13
         },
         {
-          "id": "UIF-OS-1",
-          "group": "Chưa làm",
-          "text": "UIF-00 audit: 31-UNIVERSAL-ITEM-FRAMEWORK.md, gap matrix ghim commit",
+          "id": "UIF-OS-T",
+          "group": "Đang làm / có mã",
+          "text": "máy kiểm UIF của lõi tools/kiem-uif.mjs (bằng chứng cho Trust Engine; không sửa rubric) — open-silk#344, **chờ merge** <!-- [2026-12-05 09:05 PM Johnny Chu - Chu Hoàng Anh] UIF-P-6 — đồng bộ trạng thái theo PR đã merge --> <!-- [2026-12-05 09:05 PM Johnny Chu - Chu Hoàng Anh] UIF-P-6 — đồng bộ trạng thái theo PR đã merge -->",
           "file": "docs/phases/PHASE-002-UNIVERSAL-ITEM-FRAMEWORK/CHECKLIST.md",
           "line": 14
         },
         {
-          "id": "UIF-KT-1",
-          "group": "Chưa làm",
-          "text": "bizcity.item-lifecycle.json: ánh xạ DM20 + keys, --strict ĐẠT (UIF-L0)",
+          "id": "UIF-OS-1",
+          "group": "Xong",
+          "text": "UIF-00 audit: 31-UNIVERSAL-ITEM-FRAMEWORK.md, gap matrix ghim commit (open-silk#339, PHASE-005 · 31)",
           "file": "docs/phases/PHASE-002-UNIVERSAL-ITEM-FRAMEWORK/CHECKLIST.md",
           "line": 15
         },
         {
-          "id": "UIF-OS-2",
-          "group": "Chưa làm",
-          "text": "Item Type Registry trên item_classes / Common Catalog",
+          "id": "UIF-KT-1",
+          "group": "Đang làm / có mã",
+          "text": "bizcity.item-lifecycle.json: ánh xạ DM20 + keys, --strict ĐẠT (UIF-L0) — đã giao: [open-ketoan#928](https://github.com/hoanganh8389/open-ketoan/issues/928), tệp nháp ở de-xuat/",
           "file": "docs/phases/PHASE-002-UNIVERSAL-ITEM-FRAMEWORK/CHECKLIST.md",
           "line": 16
         },
         {
-          "id": "UIF-OS-3",
-          "group": "Chưa làm",
-          "text": "Capability Registry + chặn ở server",
+          "id": "UIF-OS-2",
+          "group": "Đang làm / có mã",
+          "text": "Item Type Registry trên Common Catalog — xong: registry trong tiến trình (#339) + con trỏ cc_items.type_key / type_version (#343, không bảng mới); chưa: loại do người dùng tạo lúc chạy (chỉ khi có app độc lập cần)",
           "file": "docs/phases/PHASE-002-UNIVERSAL-ITEM-FRAMEWORK/CHECKLIST.md",
           "line": 17
+        },
+        {
+          "id": "UIF-OS-3",
+          "group": "Đang làm / có mã",
+          "text": "Capability Registry + chặn ở server — xong ở mức registry trong tiến trình (assertItemCapability, #339); chưa gắn vào action vật phẩm thật",
+          "file": "docs/phases/PHASE-002-UNIVERSAL-ITEM-FRAMEWORK/CHECKLIST.md",
+          "line": 18
         },
         {
           "id": "UIF-KT-2",
           "group": "Chưa làm",
           "text": "sáu test luồng vàng + ca âm + fixture (UIF-L1)",
           "file": "docs/phases/PHASE-002-UNIVERSAL-ITEM-FRAMEWORK/CHECKLIST.md",
-          "line": 18
+          "line": 19
         },
         {
           "id": "UIF-KT-3",
           "group": "Chưa làm",
           "text": "keys + document_links trên bản ghi vòng đời; UIF-AT15",
           "file": "docs/phases/PHASE-002-UNIVERSAL-ITEM-FRAMEWORK/CHECKLIST.md",
-          "line": 19
+          "line": 20
         },
         {
           "id": "UIF-KT-4",
           "group": "Chưa làm",
           "text": "rà 0205 một dòng nhiều thẻ + giá vốn đổi sau ghi tăng",
           "file": "docs/phases/PHASE-002-UNIVERSAL-ITEM-FRAMEWORK/CHECKLIST.md",
-          "line": 20
+          "line": 21
         },
         {
           "id": "UIF-OS-4",
           "group": "Chưa làm",
-          "text": "Lifecycle Policy: guard, link, keys, outbox, idempotency",
+          "text": "Lifecycle Policy: guard, link, keys, outbox, idempotency — xong: kiểm chuyển hợp lệ (itemTransition); chưa: ghi document_links + keys lên bản ghi, outbox",
           "file": "docs/phases/PHASE-002-UNIVERSAL-ITEM-FRAMEWORK/CHECKLIST.md",
-          "line": 21
+          "line": 22
         },
         {
           "id": "UIF-OS-5",
           "group": "Chưa làm",
           "text": "trường tuỳ biến + form / danh sách / nhập xuất / MCP tự sinh",
           "file": "docs/phases/PHASE-002-UNIVERSAL-ITEM-FRAMEWORK/CHECKLIST.md",
-          "line": 22
+          "line": 23
         },
         {
           "id": "UIF-OS-6",
           "group": "Chưa làm",
           "text": "template khai sáu hồ sơ; thử UIF-AT01 (0 mã, 0 DDL)",
           "file": "docs/phases/PHASE-002-UNIVERSAL-ITEM-FRAMEWORK/CHECKLIST.md",
-          "line": 23
+          "line": 24
         },
         {
           "id": "UIF-P-4",
           "group": "Chưa làm",
           "text": "bizcity-platform",
           "file": "docs/phases/PHASE-002-UNIVERSAL-ITEM-FRAMEWORK/CHECKLIST.md",
-          "line": 24
+          "line": 25
         }
       ]
     }

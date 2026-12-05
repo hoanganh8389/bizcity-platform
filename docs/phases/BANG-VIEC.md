@@ -6,24 +6,33 @@
 
 | Cột | Số việc |
 |---|---|
-| Đang làm / có mã | 0 |
+| Đang làm / có mã | 4 |
 | Bị chặn | 0 |
-| Chưa làm | 39 |
+| Chưa làm | 35 |
 | Hoãn | 0 |
-| Xong | 10 |
+| Xong | 11 |
 | Huỷ | 0 |
 | Đã chuyển | 0 |
 | Theo dõi ở repo khác | 0 |
-| **Tổng** | **49** |
+| **Tổng** | **50** |
 
 ## Theo phase
 
 | Phase | Trạng thái phase | Xong | Đang / có mã | Bị chặn | Chưa làm | Tổng |
 |---|---|---|---|---|---|---|
 | [PHASE-001-LUONG-DON-CRM-POS-KE-TOAN](PHASE-001-LUONG-DON-CRM-POS-KE-TOAN/) | Đang làm / có mã | 5 | 0 | 0 | 28 | 33 |
-| [PHASE-002-UNIVERSAL-ITEM-FRAMEWORK](PHASE-002-UNIVERSAL-ITEM-FRAMEWORK/) | Đang làm / có mã | 5 | 0 | 0 | 11 | 16 |
+| [PHASE-002-UNIVERSAL-ITEM-FRAMEWORK](PHASE-002-UNIVERSAL-ITEM-FRAMEWORK/) | Đang làm / có mã | 6 | 4 | 0 | 7 | 17 |
 
-## Chưa làm (39)
+## Đang làm / có mã (4)
+
+| Mã | Phase | Việc |
+|---|---|---|
+| [UIF-OS-T](PHASE-002-UNIVERSAL-ITEM-FRAMEWORK/CHECKLIST.md#L14) | PHASE-002-UNIVERSAL-ITEM-FRAMEWORK | máy kiểm UIF của lõi tools/kiem-uif.mjs (bằng chứng cho Trust Engine; không sửa rubric) — open-silk#344, **chờ merge** <!-- [2026-12-05 09:… |
+| [UIF-KT-1](PHASE-002-UNIVERSAL-ITEM-FRAMEWORK/CHECKLIST.md#L16) | PHASE-002-UNIVERSAL-ITEM-FRAMEWORK | bizcity.item-lifecycle.json: ánh xạ DM20 + keys, --strict ĐẠT (UIF-L0) — đã giao: [open-ketoan#928](https://github.com/hoanganh8389/open-ke… |
+| [UIF-OS-2](PHASE-002-UNIVERSAL-ITEM-FRAMEWORK/CHECKLIST.md#L17) | PHASE-002-UNIVERSAL-ITEM-FRAMEWORK | Item Type Registry trên Common Catalog — xong: registry trong tiến trình (#339) + con trỏ cc_items.type_key / type_version (#343, không bản… |
+| [UIF-OS-3](PHASE-002-UNIVERSAL-ITEM-FRAMEWORK/CHECKLIST.md#L18) | PHASE-002-UNIVERSAL-ITEM-FRAMEWORK | Capability Registry + chặn ở server — xong ở mức registry trong tiến trình (assertItemCapability, #339); chưa gắn vào action vật phẩm thật |
+
+## Chưa làm (35)
 
 | Mã | Phase | Việc |
 |---|---|---|
@@ -55,14 +64,10 @@
 | [LD-CRM-1](PHASE-001-LUONG-DON-CRM-POS-KE-TOAN/CHECKLIST.md#L39) | PHASE-001-LUONG-DON-CRM-POS-KE-TOAN | adapter open_pos |
 | [LD-CRM-2](PHASE-001-LUONG-DON-CRM-POS-KE-TOAN/CHECKLIST.md#L40) | PHASE-001-LUONG-DON-CRM-POS-KE-TOAN | webhook sự kiện POS ⇒ bizcity_ocrm_events |
 | [LD-CRM-3](PHASE-001-LUONG-DON-CRM-POS-KE-TOAN/CHECKLIST.md#L41) | PHASE-001-LUONG-DON-CRM-POS-KE-TOAN | bỏ tồn nhập tay khi đã nối Kế Toán |
-| [UIF-OS-1](PHASE-002-UNIVERSAL-ITEM-FRAMEWORK/CHECKLIST.md#L14) | PHASE-002-UNIVERSAL-ITEM-FRAMEWORK | UIF-00 audit: 31-UNIVERSAL-ITEM-FRAMEWORK.md, gap matrix ghim commit |
-| [UIF-KT-1](PHASE-002-UNIVERSAL-ITEM-FRAMEWORK/CHECKLIST.md#L15) | PHASE-002-UNIVERSAL-ITEM-FRAMEWORK | bizcity.item-lifecycle.json: ánh xạ DM20 + keys, --strict ĐẠT (UIF-L0) |
-| [UIF-OS-2](PHASE-002-UNIVERSAL-ITEM-FRAMEWORK/CHECKLIST.md#L16) | PHASE-002-UNIVERSAL-ITEM-FRAMEWORK | Item Type Registry trên item_classes / Common Catalog |
-| [UIF-OS-3](PHASE-002-UNIVERSAL-ITEM-FRAMEWORK/CHECKLIST.md#L17) | PHASE-002-UNIVERSAL-ITEM-FRAMEWORK | Capability Registry + chặn ở server |
-| [UIF-KT-2](PHASE-002-UNIVERSAL-ITEM-FRAMEWORK/CHECKLIST.md#L18) | PHASE-002-UNIVERSAL-ITEM-FRAMEWORK | sáu test luồng vàng + ca âm + fixture (UIF-L1) |
-| [UIF-KT-3](PHASE-002-UNIVERSAL-ITEM-FRAMEWORK/CHECKLIST.md#L19) | PHASE-002-UNIVERSAL-ITEM-FRAMEWORK | keys + document_links trên bản ghi vòng đời; UIF-AT15 |
-| [UIF-KT-4](PHASE-002-UNIVERSAL-ITEM-FRAMEWORK/CHECKLIST.md#L20) | PHASE-002-UNIVERSAL-ITEM-FRAMEWORK | rà 0205 một dòng nhiều thẻ + giá vốn đổi sau ghi tăng |
-| [UIF-OS-4](PHASE-002-UNIVERSAL-ITEM-FRAMEWORK/CHECKLIST.md#L21) | PHASE-002-UNIVERSAL-ITEM-FRAMEWORK | Lifecycle Policy: guard, link, keys, outbox, idempotency |
-| [UIF-OS-5](PHASE-002-UNIVERSAL-ITEM-FRAMEWORK/CHECKLIST.md#L22) | PHASE-002-UNIVERSAL-ITEM-FRAMEWORK | trường tuỳ biến + form / danh sách / nhập xuất / MCP tự sinh |
-| [UIF-OS-6](PHASE-002-UNIVERSAL-ITEM-FRAMEWORK/CHECKLIST.md#L23) | PHASE-002-UNIVERSAL-ITEM-FRAMEWORK | template khai sáu hồ sơ; thử UIF-AT01 (0 mã, 0 DDL) |
-| [UIF-P-4](PHASE-002-UNIVERSAL-ITEM-FRAMEWORK/CHECKLIST.md#L24) | PHASE-002-UNIVERSAL-ITEM-FRAMEWORK | bizcity-platform |
+| [UIF-KT-2](PHASE-002-UNIVERSAL-ITEM-FRAMEWORK/CHECKLIST.md#L19) | PHASE-002-UNIVERSAL-ITEM-FRAMEWORK | sáu test luồng vàng + ca âm + fixture (UIF-L1) |
+| [UIF-KT-3](PHASE-002-UNIVERSAL-ITEM-FRAMEWORK/CHECKLIST.md#L20) | PHASE-002-UNIVERSAL-ITEM-FRAMEWORK | keys + document_links trên bản ghi vòng đời; UIF-AT15 |
+| [UIF-KT-4](PHASE-002-UNIVERSAL-ITEM-FRAMEWORK/CHECKLIST.md#L21) | PHASE-002-UNIVERSAL-ITEM-FRAMEWORK | rà 0205 một dòng nhiều thẻ + giá vốn đổi sau ghi tăng |
+| [UIF-OS-4](PHASE-002-UNIVERSAL-ITEM-FRAMEWORK/CHECKLIST.md#L22) | PHASE-002-UNIVERSAL-ITEM-FRAMEWORK | Lifecycle Policy: guard, link, keys, outbox, idempotency — xong: kiểm chuyển hợp lệ (itemTransition); chưa: ghi document_links + keys lên b… |
+| [UIF-OS-5](PHASE-002-UNIVERSAL-ITEM-FRAMEWORK/CHECKLIST.md#L23) | PHASE-002-UNIVERSAL-ITEM-FRAMEWORK | trường tuỳ biến + form / danh sách / nhập xuất / MCP tự sinh |
+| [UIF-OS-6](PHASE-002-UNIVERSAL-ITEM-FRAMEWORK/CHECKLIST.md#L24) | PHASE-002-UNIVERSAL-ITEM-FRAMEWORK | template khai sáu hồ sơ; thử UIF-AT01 (0 mã, 0 DDL) |
+| [UIF-P-4](PHASE-002-UNIVERSAL-ITEM-FRAMEWORK/CHECKLIST.md#L25) | PHASE-002-UNIVERSAL-ITEM-FRAMEWORK | bizcity-platform |
