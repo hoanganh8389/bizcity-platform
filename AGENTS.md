@@ -19,7 +19,7 @@ Ba vai nền (canon R-CANON-17, [NC-003](docs/research/NC-003-TACH-OPEN-CORE.md)
 - <!-- [2026-11-28 12:24 AM Johnny Chu - Chu Hoàng Anh] NC-004 — trụ cột xuyên doanh nghiệp, open-core bảo đảm (canon R-CANON-18) --> Trụ cột xuyên doanh nghiệp: [NC-004](docs/research/NC-004-TRU-COT-XUYEN-DOANH-NGHIEP.md) — đổi spine (1.2: `qty` nhỏ nhất, `site` / `tenant`, `doc_ref`) theo R-PLAT-6; chuẩn DOCUMENT / WORKFLOW / MCP / SECRETS / HUB 1.1 dời văn bản từ open-ketoan, giữ mã luật gốc (R-PLAT-7).
 - Đổi chuẩn ⇒ PR ở đây **trước**; open-core hiện thực sau, ghi mức đạt bằng bộ kiểm (không ghi "đạt" khi chưa có phép kiểm).
 
-Đọc: [README](README.md) → [kế hoạch tách](https://github.com/hoanganh8389/open-hub/blob/main/docs/canon/KE-HOACH-GOI-CHUNG-BIZCITY-PLATFORM.md) → [canon chung](https://github.com/hoanganh8389/open-hub/blob/main/docs/canon/README.md).
+Đọc: [README](README.md) → [kế hoạch tách](docs/canon/KE-HOACH-GOI-CHUNG-BIZCITY-PLATFORM.md) → [canon chung](docs/canon/README.md) (dời về đây 2026-12-05) <!-- [2026-12-05 03:14 PM Johnny Chu - Chu Hoàng Anh] CANON-HOME-2 -->.
 
 - **R-PLAT-1** không import gói nghiệp vụ (`@ketoan/*`, `@cake/*`); không chuỗi nghiệp vụ cứng (`ketoan`, `crm`) — đọc từ cấu hình app.
 - **R-PLAT-2** app gắn nghiệp vụ qua cổng đăng ký (`registerLedgerSubmitter`, `registerTouchSubmitter`, `registerCapabilities`, `registerErrorReasons`, `registerRoles`, `registerApiScopes`, `registerModulePermissions`; migration: `sources` + `hooks`) <!-- [2026-11-24 06:20 PM Johnny Chu - Chu Hoàng Anh] P2b-3 -->.

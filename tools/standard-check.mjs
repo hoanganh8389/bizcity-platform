@@ -16,7 +16,9 @@ import { ROOT } from './lib/json-schema.mjs';
 
 const STD_DIR = join(ROOT, 'docs/standard');
 const MAP_LINK = 'bizcity-platform/blob/main/docs/standard/README.md';
-const CANON_LINK = 'open-hub/blob/main/docs/canon';
+// [2026-12-05 03:14 PM Johnny Chu - Chu Hoàng Anh] CANON-HOME-2 — canon dời về bizcity-platform docs/canon (chủ chốt 2026-12-05): liên kết mới là chuẩn; liên kết cũ về open-hub vẫn chạy (tệp trỏ sang) ⇒ chỉ cảnh báo cho tới đợt rollout
+const CANON_LINK = 'bizcity-platform/blob/main/docs/canon';
+const CANON_LINK_OLD = 'open-hub/blob/main/docs/canon';
 // Tệp trỏ canon: app Node dùng docs/canon/README.md; plugin WordPress hiện đặt CANON-SPINE.md ở gốc hoặc docs/developer/.
 const POINTERS = ['docs/canon/README.md', 'docs/00-CANON.md', 'CANON-SPINE.md', 'docs/developer/CANON-SPINE.md'];
 const read = (p) => readFileSync(p, 'utf8');
@@ -78,7 +80,10 @@ function checkRepo(dir) {
   if (!pointer) add('SC-STD-1', 'fail', 'docs/canon/README.md', 'thiếu tệp trỏ canon (' + POINTERS.join(', ') + ')');
   else {
     const t = read(pointer), rel = pointer.slice(resolve(dir).length + 1).replace(/\\/g, '/');
-    if (!t.includes(CANON_LINK)) add('SC-STD-1', 'fail', rel, 'chưa trỏ canon chung ở open-hub');
+    if (!t.includes(CANON_LINK)) {
+      if (t.includes(CANON_LINK_OLD)) add('SC-STD-1', 'warn', rel, 'trỏ canon cũ ở open-hub — canon đã dời về bizcity-platform docs/canon (2026-12-05); đổi liên kết sang https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/canon/');
+      else add('SC-STD-1', 'fail', rel, 'chưa trỏ canon chung (bizcity-platform docs/canon)');
+    }
     if (!t.includes(MAP_LINK)) add('SC-STD-1', 'fail', rel, `chưa trỏ bản đồ chuẩn nền (${MAP_LINK})`);
   }
 
