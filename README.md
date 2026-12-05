@@ -13,6 +13,12 @@
 - **[`bizcity_spine@1`](docs/standard/BIZCITY-SPINE-v1.md)** — định danh và danh mục chuẩn (item, ĐVT, chi nhánh, đối tượng, khách, chứng từ, tenant, người dùng), tự đứng + đồng bộ. Mã app viết bằng gì cũng được; hình trên dây phải giống nhau. Máy đọc: `schema/spine/`. Kiểm: `node tools/spine-check.mjs` (vector) · `--manifest <bizcity.app.json>` (repo app). [ADR-0001](docs/adr/ADR-0001-spine-xuyen-app.md).
 - **Bộ kiểm tương thích** — lane MANIFEST `node tools/spine-check.mjs` · lane CONTRACT (hộp đen) `node tools/spine-contract.mjs --target <url> --api-key <khoá> --profile ledger [--allow-write]`; kết quả theo [`bizcity_conformance_report@1`](docs/standard/BIZCITY-CONFORMANCE-REPORT-v1.md). Hợp đồng kèm: [`bizcity_identity@1`](docs/standard/BIZCITY-IDENTITY-v1.md) (người dùng + SSO từ WordPress), [`bizcity_knowledge@1`](docs/standard/BIZCITY-KNOWLEDGE-v1.md) (công cụ tri thức chỉ đọc cho Twin Brain). <!-- [2026-11-24 08:40 PM Johnny Chu - Chu Hoàng Anh] SPINE-4 --> <!-- [2026-11-24 05:08 PM Johnny Chu - Chu Hoàng Anh] SPINE-1 -->
 
+## Chiến lược và chỉ số
+
+<!-- [2026-12-05 02:58 PM Johnny Chu - Chu Hoàng Anh] SCOREBOARD-0.1 -->
+- **[Chiến lược Agent-Centric](docs/strategy/BIZCITY-AGENT-CENTRIC-STRATEGY.md)** (0.1.0, chủ giao 2026-12-05) — tầm nhìn *The default foundation for AI-built business applications*, sứ mệnh, Zero Friction tám cấp, Business Registry, Growth Flywheel, SEO ba chiều (tìm kiếm · người dùng · agent), lộ trình D0–D365.
+- **[Bảng chỉ số áp dụng](docs/standard/BIZCITY-ADOPTION-SCOREBOARD-v1.md)** (`bizcity_adoption_scoreboard@1` 0.1.0-draft) — 59 chỉ số máy đọc ở [`docs/standard/metrics/opensilk-agent-adoption.json`](docs/standard/metrics/opensilk-agent-adoption.json); mục tiêu là đề xuất R&D, baseline chưa đo; bảng công khai ở opensilk-growth. Kiểm: `node tools/scoreboard-check.mjs`.
+
 ## Kế hoạch và luật
 
 - Kế hoạch P0–P7, quyết định D-PLAT-1..6, luật R-PLAT-1..5: [open-hub/docs/canon/KE-HOACH-GOI-CHUNG-BIZCITY-PLATFORM.md](https://github.com/hoanganh8389/open-hub/blob/main/docs/canon/KE-HOACH-GOI-CHUNG-BIZCITY-PLATFORM.md)

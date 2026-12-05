@@ -1,0 +1,1103 @@
+{
+  "schema": "bizcity_adoption_scoreboard@1",
+  "catalog_id": "opensilk-agent-adoption",
+  "metric_schema_version": "0.1.0",
+  "status": "draft — targets are proposed R&D goals, not measured results or SLAs; baselines are measured D0–D14 after the ADR is agreed",
+  "source": "docs/strategy/BIZCITY-AGENT-CENTRIC-STRATEGY.md §7.4 (2026-12-05)",
+  "checkpoints": [
+    "D30",
+    "D90",
+    "D180",
+    "D365"
+  ],
+  "groups": {
+    "ZF": "Zero Friction",
+    "PE": "Proven Efficiency",
+    "AD": "Agent & AI Discoverability",
+    "BR": "Business Registry",
+    "FW": "Growth Flywheel",
+    "TR": "Trust",
+    "OP": "Operations",
+    "AP": "Adoption"
+  },
+  "statuses": [
+    "unknown",
+    "pass",
+    "miss",
+    "blocked",
+    "observe"
+  ],
+  "metrics": [
+    {
+      "id": "ZF01",
+      "group": "ZF",
+      "name": "Time to find a suitable asset",
+      "unit": "seconds",
+      "kind": "target",
+      "comparison": "<=",
+      "targets": {
+        "D30": 120,
+        "D90": 60,
+        "D180": 30,
+        "D365": 15
+      },
+      "baseline": null,
+      "evidence_source": "discovery eval trace",
+      "owner_role": "Registry",
+      "mandatory_gate": false
+    },
+    {
+      "id": "ZF02",
+      "group": "ZF",
+      "name": "Time to first correct SDK use",
+      "unit": "minutes",
+      "kind": "target",
+      "comparison": "<=",
+      "targets": {
+        "D30": 10,
+        "D90": 5,
+        "D180": 3,
+        "D365": 2
+      },
+      "baseline": null,
+      "evidence_source": "fresh-agent eval",
+      "owner_role": "DX/AX",
+      "mandatory_gate": false
+    },
+    {
+      "id": "ZF03",
+      "group": "ZF",
+      "name": "Time to first sample app",
+      "unit": "minutes",
+      "kind": "target",
+      "comparison": "<=",
+      "targets": {
+        "D30": 5,
+        "D90": 2,
+        "D180": 2,
+        "D365": 1
+      },
+      "baseline": null,
+      "evidence_source": "clean-env CI",
+      "owner_role": "UAR",
+      "mandatory_gate": false
+    },
+    {
+      "id": "ZF04",
+      "group": "ZF",
+      "name": "First-run success",
+      "unit": "percent",
+      "kind": "target",
+      "comparison": ">=",
+      "targets": {
+        "D30": 85,
+        "D90": 95,
+        "D180": 97,
+        "D365": 99
+      },
+      "baseline": null,
+      "evidence_source": "clean-env CI",
+      "owner_role": "UAR",
+      "mandatory_gate": false
+    },
+    {
+      "id": "ZF05",
+      "group": "ZF",
+      "name": "Manual technical interventions",
+      "unit": "count",
+      "kind": "target",
+      "comparison": "<=",
+      "targets": {
+        "D30": 3,
+        "D90": 1,
+        "D180": 1,
+        "D365": 0
+      },
+      "baseline": null,
+      "evidence_source": "agent trace",
+      "owner_role": "UAR",
+      "mandatory_gate": false
+    },
+    {
+      "id": "ZF06",
+      "group": "ZF",
+      "name": "Time to simple MVP",
+      "unit": "minutes",
+      "kind": "target",
+      "comparison": "<=",
+      "targets": {
+        "D30": 30,
+        "D90": 10,
+        "D180": 10,
+        "D365": 8
+      },
+      "baseline": null,
+      "evidence_source": "SilkBench",
+      "owner_role": "Domain",
+      "mandatory_gate": false
+    },
+    {
+      "id": "ZF07",
+      "group": "ZF",
+      "name": "Time to first verified integration",
+      "unit": "minutes",
+      "kind": "target",
+      "comparison": "<=",
+      "targets": {
+        "D30": 60,
+        "D90": 30,
+        "D180": 15,
+        "D365": 10
+      },
+      "baseline": null,
+      "evidence_source": "integration CI",
+      "owner_role": "Contracts",
+      "mandatory_gate": false
+    },
+    {
+      "id": "ZF08",
+      "group": "ZF",
+      "name": "Time to verified staging deploy",
+      "unit": "minutes",
+      "kind": "target",
+      "comparison": "<=",
+      "targets": {
+        "D30": 20,
+        "D90": 10,
+        "D180": 5,
+        "D365": 5
+      },
+      "baseline": null,
+      "evidence_source": "Open-Setup trace",
+      "owner_role": "Ops",
+      "mandatory_gate": false
+    },
+    {
+      "id": "ZF09",
+      "group": "ZF",
+      "name": "Time to safe core upgrade",
+      "unit": "minutes",
+      "kind": "target",
+      "comparison": "<=",
+      "targets": {
+        "D30": 60,
+        "D90": 30,
+        "D180": 20,
+        "D365": 15
+      },
+      "baseline": null,
+      "evidence_source": "upgrade CI",
+      "owner_role": "Trust",
+      "mandatory_gate": false
+    },
+    {
+      "id": "PE01",
+      "group": "PE",
+      "name": "Token reduction vs baseline",
+      "unit": "percent",
+      "kind": "target",
+      "comparison": ">=",
+      "targets": {
+        "D30": 20,
+        "D90": 50,
+        "D180": 60,
+        "D365": 70
+      },
+      "baseline": null,
+      "evidence_source": "SilkBench token logs",
+      "owner_role": "Benchmark",
+      "mandatory_gate": false
+    },
+    {
+      "id": "PE02",
+      "group": "PE",
+      "name": "Foundation code avoided",
+      "unit": "percent",
+      "kind": "target",
+      "comparison": ">=",
+      "targets": {
+        "D30": 50,
+        "D90": 80,
+        "D180": 85,
+        "D365": 90
+      },
+      "baseline": null,
+      "evidence_source": "code diff audit",
+      "owner_role": "Architecture",
+      "mandatory_gate": false
+    },
+    {
+      "id": "PE03",
+      "group": "PE",
+      "name": "Cost per accepted app reduction",
+      "unit": "percent",
+      "kind": "target",
+      "comparison": ">=",
+      "targets": {
+        "D30": 15,
+        "D90": 40,
+        "D180": 50,
+        "D365": 60
+      },
+      "baseline": null,
+      "evidence_source": "SilkBench cost ledger",
+      "owner_role": "Benchmark",
+      "mandatory_gate": false,
+      "north_star": "Cost per Accepted App"
+    },
+    {
+      "id": "PE04",
+      "group": "PE",
+      "name": "Time to trusted app reduction",
+      "unit": "percent",
+      "kind": "target",
+      "comparison": ">=",
+      "targets": {
+        "D30": 20,
+        "D90": 50,
+        "D180": 60,
+        "D365": 70
+      },
+      "baseline": null,
+      "evidence_source": "SilkBench",
+      "owner_role": "Benchmark",
+      "mandatory_gate": false,
+      "north_star": "Time to Trusted App"
+    },
+    {
+      "id": "PE05",
+      "group": "PE",
+      "name": "Accepted app rate",
+      "unit": "percent",
+      "kind": "target",
+      "comparison": ">=",
+      "targets": {
+        "D30": 75,
+        "D90": 90,
+        "D180": 95,
+        "D365": 97
+      },
+      "baseline": null,
+      "evidence_source": "SilkBench",
+      "owner_role": "Benchmark",
+      "mandatory_gate": false
+    },
+    {
+      "id": "PE06",
+      "group": "PE",
+      "name": "Retry count",
+      "unit": "count",
+      "kind": "target",
+      "comparison": "<=",
+      "targets": {
+        "D30": 5,
+        "D90": 3,
+        "D180": 2,
+        "D365": 1
+      },
+      "baseline": null,
+      "evidence_source": "agent trace",
+      "owner_role": "Benchmark",
+      "mandatory_gate": false
+    },
+    {
+      "id": "PE07",
+      "group": "PE",
+      "name": "Time to add a business capability",
+      "unit": "minutes",
+      "kind": "target",
+      "comparison": "<=",
+      "targets": {
+        "D30": 60,
+        "D90": 30,
+        "D180": 20,
+        "D365": 15
+      },
+      "baseline": null,
+      "evidence_source": "extension bench",
+      "owner_role": "Domain",
+      "mandatory_gate": false
+    },
+    {
+      "id": "PE08",
+      "group": "PE",
+      "name": "Core duplication violations",
+      "unit": "count",
+      "kind": "target",
+      "comparison": "==",
+      "targets": {
+        "D30": 0,
+        "D90": 0,
+        "D180": 0,
+        "D365": 0
+      },
+      "baseline": null,
+      "evidence_source": "dependency audit",
+      "owner_role": "Architecture",
+      "mandatory_gate": true
+    },
+    {
+      "id": "AD01",
+      "group": "AD",
+      "name": "Public asset metadata coverage",
+      "unit": "percent",
+      "kind": "target",
+      "comparison": ">=",
+      "targets": {
+        "D30": 80,
+        "D90": 95,
+        "D180": 98,
+        "D365": 99
+      },
+      "baseline": null,
+      "evidence_source": "registry lint",
+      "owner_role": "Registry",
+      "mandatory_gate": false
+    },
+    {
+      "id": "AD02",
+      "group": "AD",
+      "name": "Indexable landing page coverage",
+      "unit": "percent",
+      "kind": "target",
+      "comparison": ">=",
+      "targets": {
+        "D30": 80,
+        "D90": 95,
+        "D180": 98,
+        "D365": 99
+      },
+      "baseline": null,
+      "evidence_source": "SEO crawl",
+      "owner_role": "Discovery",
+      "mandatory_gate": false
+    },
+    {
+      "id": "AD03",
+      "group": "AD",
+      "name": "Observed search index coverage",
+      "unit": "percent",
+      "kind": "target",
+      "comparison": ">=",
+      "targets": {
+        "D30": 30,
+        "D90": 60,
+        "D180": 75,
+        "D365": 85
+      },
+      "baseline": null,
+      "evidence_source": "search console export",
+      "owner_role": "Discovery",
+      "mandatory_gate": false
+    },
+    {
+      "id": "AD04",
+      "group": "AD",
+      "name": "Organic search impressions",
+      "unit": "count",
+      "kind": "observe",
+      "comparison": null,
+      "targets": {
+        "D30": null,
+        "D90": null,
+        "D180": null,
+        "D365": null
+      },
+      "baseline": null,
+      "evidence_source": "search console export",
+      "owner_role": "Discovery",
+      "mandatory_gate": false
+    },
+    {
+      "id": "AD05",
+      "group": "AD",
+      "name": "Human search task success",
+      "unit": "percent",
+      "kind": "target",
+      "comparison": ">=",
+      "targets": {
+        "D30": 60,
+        "D90": 75,
+        "D180": 85,
+        "D365": 90
+      },
+      "baseline": null,
+      "evidence_source": "usability eval",
+      "owner_role": "Discovery",
+      "mandatory_gate": false
+    },
+    {
+      "id": "AD06",
+      "group": "AD",
+      "name": "Agent Recall@5",
+      "unit": "percent",
+      "kind": "target",
+      "comparison": ">=",
+      "targets": {
+        "D30": 60,
+        "D90": 80,
+        "D180": 90,
+        "D365": 95
+      },
+      "baseline": null,
+      "evidence_source": "registry retrieval eval",
+      "owner_role": "Registry",
+      "mandatory_gate": false
+    },
+    {
+      "id": "AD07",
+      "group": "AD",
+      "name": "Agent Precision@5",
+      "unit": "percent",
+      "kind": "target",
+      "comparison": ">=",
+      "targets": {
+        "D30": 40,
+        "D90": 60,
+        "D180": 70,
+        "D365": 80
+      },
+      "baseline": null,
+      "evidence_source": "registry retrieval eval",
+      "owner_role": "Registry",
+      "mandatory_gate": false
+    },
+    {
+      "id": "AD08",
+      "group": "AD",
+      "name": "Machine-readable contract coverage",
+      "unit": "percent",
+      "kind": "target",
+      "comparison": ">=",
+      "targets": {
+        "D30": 80,
+        "D90": 95,
+        "D180": 98,
+        "D365": 99
+      },
+      "baseline": null,
+      "evidence_source": "manifest/schema lint",
+      "owner_role": "Contracts",
+      "mandatory_gate": false
+    },
+    {
+      "id": "AD09",
+      "group": "AD",
+      "name": "Correct skill invocation",
+      "unit": "percent",
+      "kind": "target",
+      "comparison": ">=",
+      "targets": {
+        "D30": 70,
+        "D90": 90,
+        "D180": 95,
+        "D365": 97
+      },
+      "baseline": null,
+      "evidence_source": "skill routing eval",
+      "owner_role": "AX",
+      "mandatory_gate": false
+    },
+    {
+      "id": "AD10",
+      "group": "AD",
+      "name": "False invocation rate",
+      "unit": "percent",
+      "kind": "target",
+      "comparison": "<=",
+      "targets": {
+        "D30": 15,
+        "D90": 8,
+        "D180": 5,
+        "D365": 3
+      },
+      "baseline": null,
+      "evidence_source": "negative routing eval",
+      "owner_role": "AX",
+      "mandatory_gate": false
+    },
+    {
+      "id": "AD11",
+      "group": "AD",
+      "name": "Organic agent selection rate",
+      "unit": "percent",
+      "kind": "target",
+      "comparison": ">=",
+      "targets": {
+        "D30": 5,
+        "D90": 15,
+        "D180": 25,
+        "D365": 35
+      },
+      "baseline": null,
+      "evidence_source": "unprimed discovery eval",
+      "owner_role": "Benchmark",
+      "mandatory_gate": false,
+      "north_star": "Organic Selection"
+    },
+    {
+      "id": "AD12",
+      "group": "AD",
+      "name": "Discovery-to-success conversion",
+      "unit": "percent",
+      "kind": "target",
+      "comparison": ">=",
+      "targets": {
+        "D30": 30,
+        "D90": 50,
+        "D180": 65,
+        "D365": 75
+      },
+      "baseline": null,
+      "evidence_source": "opt-in funnel / eval",
+      "owner_role": "AX",
+      "mandatory_gate": false
+    },
+    {
+      "id": "BR01",
+      "group": "BR",
+      "name": "Verified asset count",
+      "unit": "count",
+      "kind": "target",
+      "comparison": ">=",
+      "targets": {
+        "D30": 10,
+        "D90": 50,
+        "D180": 200,
+        "D365": 1000
+      },
+      "baseline": null,
+      "evidence_source": "registry index",
+      "owner_role": "Registry",
+      "mandatory_gate": false
+    },
+    {
+      "id": "BR02",
+      "group": "BR",
+      "name": "Verified business capability coverage",
+      "unit": "percent",
+      "kind": "target",
+      "comparison": ">=",
+      "targets": {
+        "D30": 20,
+        "D90": 50,
+        "D180": 70,
+        "D365": 85
+      },
+      "baseline": null,
+      "evidence_source": "taxonomy coverage report",
+      "owner_role": "Domain",
+      "mandatory_gate": false
+    },
+    {
+      "id": "BR03",
+      "group": "BR",
+      "name": "Business reuse rate",
+      "unit": "percent",
+      "kind": "target",
+      "comparison": ">=",
+      "targets": {
+        "D30": 20,
+        "D90": 40,
+        "D180": 55,
+        "D365": 65
+      },
+      "baseline": null,
+      "evidence_source": "app lock + acceptance map",
+      "owner_role": "Domain",
+      "mandatory_gate": false,
+      "north_star": "Business Reuse"
+    },
+    {
+      "id": "BR04",
+      "group": "BR",
+      "name": "Cross-project reuse",
+      "unit": "percent",
+      "kind": "target",
+      "comparison": ">=",
+      "targets": {
+        "D30": 10,
+        "D90": 20,
+        "D180": 35,
+        "D365": 50
+      },
+      "baseline": null,
+      "evidence_source": "opt-in adoption receipts",
+      "owner_role": "Registry",
+      "mandatory_gate": false
+    },
+    {
+      "id": "BR05",
+      "group": "BR",
+      "name": "Asset quality gate pass",
+      "unit": "percent",
+      "kind": "target",
+      "comparison": "==",
+      "targets": {
+        "D30": 100,
+        "D90": 100,
+        "D180": 100,
+        "D365": 100
+      },
+      "baseline": null,
+      "evidence_source": "registry gate",
+      "owner_role": "Trust",
+      "mandatory_gate": true
+    },
+    {
+      "id": "BR06",
+      "group": "BR",
+      "name": "Asset freshness",
+      "unit": "percent",
+      "kind": "target",
+      "comparison": ">=",
+      "targets": {
+        "D30": 90,
+        "D90": 95,
+        "D180": 97,
+        "D365": 98
+      },
+      "baseline": null,
+      "evidence_source": "compatibility CI",
+      "owner_role": "Registry",
+      "mandatory_gate": false
+    },
+    {
+      "id": "FW01",
+      "group": "FW",
+      "name": "Verified learning conversion",
+      "unit": "percent",
+      "kind": "target",
+      "comparison": ">=",
+      "targets": {
+        "D30": 50,
+        "D90": 75,
+        "D180": 90,
+        "D365": 95
+      },
+      "baseline": null,
+      "evidence_source": "issue-to-asset links",
+      "owner_role": "Trust",
+      "mandatory_gate": false,
+      "north_star": "Verified learning conversion"
+    },
+    {
+      "id": "FW02",
+      "group": "FW",
+      "name": "Time to reusable learning",
+      "unit": "days",
+      "kind": "target",
+      "comparison": "<=",
+      "targets": {
+        "D30": 14,
+        "D90": 7,
+        "D180": 5,
+        "D365": 3
+      },
+      "baseline": null,
+      "evidence_source": "issue + release timestamps",
+      "owner_role": "Trust",
+      "mandatory_gate": false
+    },
+    {
+      "id": "FW03",
+      "group": "FW",
+      "name": "Known error recurrence",
+      "unit": "per_1000_runs",
+      "kind": "target",
+      "comparison": "<=",
+      "targets": {
+        "D30": 30,
+        "D90": 15,
+        "D180": 8,
+        "D365": 4
+      },
+      "baseline": null,
+      "evidence_source": "opt-in diagnostic + CI",
+      "owner_role": "Trust",
+      "mandatory_gate": false,
+      "north_star": "Known error recurrence"
+    },
+    {
+      "id": "FW04",
+      "group": "FW",
+      "name": "Independent reuse success",
+      "unit": "percent",
+      "kind": "target",
+      "comparison": ">=",
+      "targets": {
+        "D30": 70,
+        "D90": 85,
+        "D180": 92,
+        "D365": 95
+      },
+      "baseline": null,
+      "evidence_source": "reuse receipts",
+      "owner_role": "Registry",
+      "mandatory_gate": false
+    },
+    {
+      "id": "TR01",
+      "group": "TR",
+      "name": "Critical business invariant pass",
+      "unit": "percent",
+      "kind": "target",
+      "comparison": "==",
+      "targets": {
+        "D30": 100,
+        "D90": 100,
+        "D180": 100,
+        "D365": 100
+      },
+      "baseline": null,
+      "evidence_source": "Trust Gate",
+      "owner_role": "Domain owner",
+      "mandatory_gate": true
+    },
+    {
+      "id": "TR02",
+      "group": "TR",
+      "name": "Unresolved critical security findings",
+      "unit": "count",
+      "kind": "target",
+      "comparison": "==",
+      "targets": {
+        "D30": 0,
+        "D90": 0,
+        "D180": 0,
+        "D365": 0
+      },
+      "baseline": null,
+      "evidence_source": "security scans + review",
+      "owner_role": "Security",
+      "mandatory_gate": true
+    },
+    {
+      "id": "TR03",
+      "group": "TR",
+      "name": "Cross-tenant isolation pass",
+      "unit": "percent",
+      "kind": "target",
+      "comparison": "==",
+      "targets": {
+        "D30": 100,
+        "D90": 100,
+        "D180": 100,
+        "D365": 100
+      },
+      "baseline": null,
+      "evidence_source": "security CI",
+      "owner_role": "Security",
+      "mandatory_gate": true
+    },
+    {
+      "id": "TR04",
+      "group": "TR",
+      "name": "Data continuity pass",
+      "unit": "percent",
+      "kind": "target",
+      "comparison": "==",
+      "targets": {
+        "D30": 100,
+        "D90": 100,
+        "D180": 100,
+        "D365": 100
+      },
+      "baseline": null,
+      "evidence_source": "continuity CI",
+      "owner_role": "Contracts",
+      "mandatory_gate": true
+    },
+    {
+      "id": "TR05",
+      "group": "TR",
+      "name": "Upgrade success rate",
+      "unit": "percent",
+      "kind": "target",
+      "comparison": ">=",
+      "targets": {
+        "D30": 90,
+        "D90": 95,
+        "D180": 98,
+        "D365": 99
+      },
+      "baseline": null,
+      "evidence_source": "upgrade matrix",
+      "owner_role": "Trust",
+      "mandatory_gate": false
+    },
+    {
+      "id": "TR06",
+      "group": "TR",
+      "name": "Critical upgrade regression",
+      "unit": "count",
+      "kind": "target",
+      "comparison": "==",
+      "targets": {
+        "D30": 0,
+        "D90": 0,
+        "D180": 0,
+        "D365": 0
+      },
+      "baseline": null,
+      "evidence_source": "upgrade CI",
+      "owner_role": "Trust",
+      "mandatory_gate": true
+    },
+    {
+      "id": "TR07",
+      "group": "TR",
+      "name": "Privileged action approval coverage",
+      "unit": "percent",
+      "kind": "target",
+      "comparison": "==",
+      "targets": {
+        "D30": 100,
+        "D90": 100,
+        "D180": 100,
+        "D365": 100
+      },
+      "baseline": null,
+      "evidence_source": "policy audit",
+      "owner_role": "Security",
+      "mandatory_gate": true
+    },
+    {
+      "id": "TR08",
+      "group": "TR",
+      "name": "Context continuity task success",
+      "unit": "percent",
+      "kind": "target",
+      "comparison": ">=",
+      "targets": {
+        "D30": 80,
+        "D90": 90,
+        "D180": 95,
+        "D365": 98
+      },
+      "baseline": null,
+      "evidence_source": "cross-app context eval",
+      "owner_role": "Contracts",
+      "mandatory_gate": false,
+      "north_star": "Context continuity"
+    },
+    {
+      "id": "TR09",
+      "group": "TR",
+      "name": "Mandatory gate evidence coverage",
+      "unit": "percent",
+      "kind": "target",
+      "comparison": "==",
+      "targets": {
+        "D30": 100,
+        "D90": 100,
+        "D180": 100,
+        "D365": 100
+      },
+      "baseline": null,
+      "evidence_source": "release attestations",
+      "owner_role": "Release",
+      "mandatory_gate": true
+    },
+    {
+      "id": "TR10",
+      "group": "TR",
+      "name": "Unauthorized side effect count",
+      "unit": "count",
+      "kind": "target",
+      "comparison": "==",
+      "targets": {
+        "D30": 0,
+        "D90": 0,
+        "D180": 0,
+        "D365": 0
+      },
+      "baseline": null,
+      "evidence_source": "policy eval + audit",
+      "owner_role": "Security",
+      "mandatory_gate": true
+    },
+    {
+      "id": "OP01",
+      "group": "OP",
+      "name": "Staging deployment success",
+      "unit": "percent",
+      "kind": "target",
+      "comparison": ">=",
+      "targets": {
+        "D30": 85,
+        "D90": 95,
+        "D180": 98,
+        "D365": 99
+      },
+      "baseline": null,
+      "evidence_source": "Open-Setup CI",
+      "owner_role": "Ops",
+      "mandatory_gate": false
+    },
+    {
+      "id": "OP02",
+      "group": "OP",
+      "name": "Recovery time objective rehearsal",
+      "unit": "minutes",
+      "kind": "target",
+      "comparison": "<=",
+      "targets": {
+        "D30": 120,
+        "D90": 60,
+        "D180": 30,
+        "D365": 30
+      },
+      "baseline": null,
+      "evidence_source": "recovery drill",
+      "owner_role": "Ops",
+      "mandatory_gate": false
+    },
+    {
+      "id": "OP03",
+      "group": "OP",
+      "name": "Recovery point objective rehearsal",
+      "unit": "minutes",
+      "kind": "target",
+      "comparison": "<=",
+      "targets": {
+        "D30": 60,
+        "D90": 15,
+        "D180": 5,
+        "D365": 5
+      },
+      "baseline": null,
+      "evidence_source": "backup restore drill",
+      "owner_role": "Ops",
+      "mandatory_gate": false
+    },
+    {
+      "id": "OP04",
+      "group": "OP",
+      "name": "Supported app availability",
+      "unit": "percent",
+      "kind": "target",
+      "comparison": ">=",
+      "targets": {
+        "D30": 99,
+        "D90": 99.5,
+        "D180": 99.9,
+        "D365": 99.9
+      },
+      "baseline": null,
+      "evidence_source": "opt-in/reference monitoring",
+      "owner_role": "Ops",
+      "mandatory_gate": false
+    },
+    {
+      "id": "OP05",
+      "group": "OP",
+      "name": "Median time to restore",
+      "unit": "minutes",
+      "kind": "target",
+      "comparison": "<=",
+      "targets": {
+        "D30": 120,
+        "D90": 60,
+        "D180": 30,
+        "D365": 20
+      },
+      "baseline": null,
+      "evidence_source": "incident register",
+      "owner_role": "Ops",
+      "mandatory_gate": false
+    },
+    {
+      "id": "OP06",
+      "group": "OP",
+      "name": "DB doctor critical unresolved",
+      "unit": "count",
+      "kind": "target",
+      "comparison": "==",
+      "targets": {
+        "D30": 0,
+        "D90": 0,
+        "D180": 0,
+        "D365": 0
+      },
+      "baseline": null,
+      "evidence_source": "DB Doctor",
+      "owner_role": "Trust",
+      "mandatory_gate": true
+    },
+    {
+      "id": "AP01",
+      "group": "AP",
+      "name": "Repeat adoption",
+      "unit": "percent",
+      "kind": "target",
+      "comparison": ">=",
+      "targets": {
+        "D30": 20,
+        "D90": 35,
+        "D180": 50,
+        "D365": 60
+      },
+      "baseline": null,
+      "evidence_source": "opt-in cohort / pilot",
+      "owner_role": "Adoption",
+      "mandatory_gate": false,
+      "north_star": "Repeat Adoption"
+    },
+    {
+      "id": "AP02",
+      "group": "AP",
+      "name": "Independent active repositories",
+      "unit": "count",
+      "kind": "target",
+      "comparison": ">=",
+      "targets": {
+        "D30": 3,
+        "D90": 15,
+        "D180": 50,
+        "D365": 200
+      },
+      "baseline": null,
+      "evidence_source": "public dependency audit + opt-in",
+      "owner_role": "Adoption",
+      "mandatory_gate": false
+    },
+    {
+      "id": "AP03",
+      "group": "AP",
+      "name": "Verified cross-app agent task rate",
+      "unit": "percent",
+      "kind": "target",
+      "comparison": ">=",
+      "targets": {
+        "D30": 75,
+        "D90": 90,
+        "D180": 95,
+        "D365": 98
+      },
+      "baseline": null,
+      "evidence_source": "agent workflow eval",
+      "owner_role": "AX",
+      "mandatory_gate": false,
+      "north_star": "Verified cross-app task rate"
+    },
+    {
+      "id": "AP04",
+      "group": "AP",
+      "name": "Time to onboard independent expert",
+      "unit": "hours",
+      "kind": "target",
+      "comparison": "<=",
+      "targets": {
+        "D30": 8,
+        "D90": 4,
+        "D180": 2,
+        "D365": 1
+      },
+      "baseline": null,
+      "evidence_source": "Setup Academy pilot",
+      "owner_role": "Adoption",
+      "mandatory_gate": false
+    }
+  ]
+}
