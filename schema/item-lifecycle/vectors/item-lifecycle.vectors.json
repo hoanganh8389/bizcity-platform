@@ -156,6 +156,54 @@
               ]
             }
           ]
+        },
+        {
+          "schema": "bizcity_item_lifecycle_app@1",
+          "app": "open-ketoan",
+          "golden_version": "1.0.0",
+          "types": [
+            {
+              "key": "retail.display_equipment",
+              "label": "Thiết bị trưng bày",
+              "extends": "tool",
+              "capabilities": [
+                "purchase",
+                "receive",
+                "issue"
+              ],
+              "transitions": [
+                "mua",
+                "nhan",
+                "cap_phat"
+              ],
+              "tests": [
+                "apps/api/test/uif-tool.test.ts"
+              ],
+              "keys": [
+                "tenant",
+                "item_id",
+                "type_version",
+                "purpose",
+                "doc_ref",
+                "qty",
+                "uom",
+                "location",
+                "serial",
+                "holder"
+              ]
+            }
+          ],
+          "journey": {
+            "provides": true,
+            "fields": [
+              "actor",
+              "stateVerified",
+              "partial"
+            ],
+            "tests": [
+              "apps/api/test/journey.test.ts"
+            ]
+          }
         }
       ],
       "invalid": [
@@ -252,6 +300,135 @@
               ]
             }
           ]
+        },
+        {
+          "schema": "bizcity_item_lifecycle_app@1",
+          "app": "open-ketoan",
+          "golden_version": "1.0.0",
+          "types": [
+            {
+              "key": "retail.display_equipment",
+              "label": "Thiết bị trưng bày",
+              "extends": "tool",
+              "capabilities": [
+                "purchase",
+                "receive",
+                "issue"
+              ],
+              "transitions": [
+                "mua",
+                "nhan",
+                "cap_phat"
+              ],
+              "tests": [
+                "apps/api/test/uif-tool.test.ts"
+              ],
+              "keys": [
+                "tenant",
+                "item_id",
+                "type_version",
+                "purpose",
+                "doc_ref",
+                "qty",
+                "uom",
+                "location",
+                "serial",
+                "holder"
+              ]
+            }
+          ],
+          "journey": {
+            "provides": true,
+            "fields": [
+              "price"
+            ]
+          }
+        },
+        {
+          "schema": "bizcity_item_lifecycle_app@1",
+          "app": "open-ketoan",
+          "golden_version": "1.0.0",
+          "types": [
+            {
+              "key": "retail.display_equipment",
+              "label": "Thiết bị trưng bày",
+              "extends": "tool",
+              "capabilities": [
+                "purchase",
+                "receive",
+                "issue"
+              ],
+              "transitions": [
+                "mua",
+                "nhan",
+                "cap_phat"
+              ],
+              "tests": [
+                "apps/api/test/uif-tool.test.ts"
+              ],
+              "keys": [
+                "tenant",
+                "item_id",
+                "type_version",
+                "purpose",
+                "doc_ref",
+                "qty",
+                "uom",
+                "location",
+                "serial",
+                "holder"
+              ]
+            }
+          ],
+          "journey": {
+            "fields": [
+              "actor"
+            ]
+          }
+        },
+        {
+          "schema": "bizcity_item_lifecycle_app@1",
+          "app": "open-ketoan",
+          "golden_version": "1.0.0",
+          "types": [
+            {
+              "key": "retail.display_equipment",
+              "label": "Thiết bị trưng bày",
+              "extends": "tool",
+              "capabilities": [
+                "purchase",
+                "receive",
+                "issue"
+              ],
+              "transitions": [
+                "mua",
+                "nhan",
+                "cap_phat"
+              ],
+              "tests": [
+                "apps/api/test/uif-tool.test.ts"
+              ],
+              "keys": [
+                "tenant",
+                "item_id",
+                "type_version",
+                "purpose",
+                "doc_ref",
+                "qty",
+                "uom",
+                "location",
+                "serial",
+                "holder"
+              ]
+            }
+          ],
+          "journey": {
+            "provides": true,
+            "fields": [
+              "actor",
+              "actor"
+            ]
+          }
         }
       ]
     }

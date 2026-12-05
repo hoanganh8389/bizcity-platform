@@ -57,6 +57,9 @@ export function checkGolden(g) {
       for (const r of def.conflicts || []) if (all.has(r)) bad(w(), `${c} xung đột ${r}`);
     }
     const states = new Set(p.states);
+    // [2026-12-06 01:20 AM Johnny Chu - Chu Hoàng Anh] UIF-OS-4c2 — Q-UIF-14: nhãn trạng thái đủ cho MỌI trạng thái của hồ sơ, không nhãn thừa
+    for (const s of p.states) if (!p.state_labels?.[s]) bad(w(), `thiếu nhãn trạng thái ${s} (state_labels)`);
+    for (const s of Object.keys(p.state_labels || {})) if (!states.has(s)) bad(w(), `nhãn cho trạng thái lạ ${s}`);
     if (!states.has(p.initial)) bad(w(), `trạng thái đầu ${p.initial} không có`);
     for (const t of p.terminal) if (!states.has(t)) bad(w(), `trạng thái cuối ${t} không có`);
     const ids = new Set();
@@ -180,6 +183,8 @@ export function checkApp(app, { strict = false, golden = GOLDEN } = {}) {
     else { const k = new Set(t.keys); for (const need of new Set([...p.keys, ...traceKeys(t.capabilities, [], p.nature)])) if (!k.has(need)) bad(w('keys'), `thiếu định danh ${need} trên bản ghi vòng đời`); }
     if (!(t.tests || []).length) bad(w('tests'), 'chưa trỏ test chạy luồng (UIF-AT04) — mức UIF-L0', 'warn');
   }
+  // [2026-12-06 01:20 AM Johnny Chu - Chu Hoàng Anh] UIF-OS-4c2 — Q-UIF-12: app cấp ITEM_JOURNEY thì phải có test chạy thật
+  if (app.journey?.provides && !(app.journey.tests || []).length) bad('journey', 'khai cấp ITEM_JOURNEY nhưng chưa trỏ test (công bố trung thực cần bằng chứng)', 'warn');
   for (const p of golden.profiles) if (!app.types.some((t) => t.extends === p.id)) bad('phủ', `chưa khai loại nào theo hồ sơ vàng ${p.id}`, strict ? 'fail' : 'warn');
   return out;
 }
@@ -199,6 +204,8 @@ function selfTest() {
   expect('tiêu hao rồi thu hồi', g((x) => prof(x, 'consumable').terminal.push('in_use')), 'trạng thái cuối');
   expect('năng lực lạ', g((x) => prof(x, 'goods').optional.push('melt_gold')), 'không có trong sổ năng lực');
   expect('khấu hao + phân bổ', g((x) => prof(x, 'fixed_asset').optional.push('allocate_cost')), 'xung đột');
+  expect('thiếu nhãn trạng thái', g((x) => { delete prof(x, 'goods').state_labels.sold; }), 'thiếu nhãn trạng thái sold');
+  expect('nhãn cho trạng thái lạ', g((x) => { prof(x, 'goods').state_labels.ghost = { vi: 'Ma', en: 'Ghost' }; }), 'nhãn cho trạng thái lạ');
   expect('trạng thái mồ côi', g((x) => prof(x, 'raw_material').states.push('lost')), 'không tới được');
   expect('tuỳ chọn trên chuyển bắt buộc', g((x) => { delete prof(x, 'goods').transitions.find((t) => t.id === 'xuat_huy').optional; }), 'đánh dấu optional');
   // [2026-12-05 07:04 PM Johnny Chu - Chu Hoàng Anh] UIF-2 — bốn nguyên tắc master

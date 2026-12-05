@@ -193,6 +193,33 @@
           },
           "uniqueItems": true
         },
+        "state_labels": {
+          "type": "object",
+          "minProperties": 2,
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "vi",
+              "en"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "vi": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 60
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 60
+              }
+            }
+          },
+          "propertyNames": {
+            "$ref": "#/$defs/key"
+          }
+        },
         "initial": {
           "$ref": "#/$defs/key"
         },
@@ -363,6 +390,36 @@
           "minItems": 1,
           "items": {
             "$ref": "#/$defs/appType"
+          }
+        },
+        "journey": {
+          "type": "object",
+          "required": [
+            "provides"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "provides": {
+              "type": "boolean"
+            },
+            "fields": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "actor",
+                  "stateVerified",
+                  "partial"
+                ]
+              }
+            },
+            "tests": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 3
+              }
+            }
           }
         }
       }

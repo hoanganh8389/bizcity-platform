@@ -1,7 +1,7 @@
 # `bizcity_item_lifecycle@1` — Universal Item Framework: loại vật phẩm khai báo, năng lực dùng lại, sáu vòng đời vàng
 <!-- [2026-12-05 06:55 PM Johnny Chu - Chu Hoàng Anh] UIF-1 — chủ chỉ đạo 2026-12-05: open-platform giữ trụ cột Universal Item Framework (đề xuất UIF-001) để open-silk xây đạt chuẩn Universal Item Master và open-ketoan có thước đo chuẩn, khuôn cho dev viết nghiệp vụ, làm được sáu vòng đời vàng. -->
 
-> **Phiên bản:** 1.0.0 · 2026-12-05 · **Trạng thái:** **Chấp nhận** — chủ duyệt văn bản, Q-UIF-1…8 và bốn nguyên tắc master 2026-12-05 (§9, [NC-009](../research/NC-009-UNIVERSAL-ITEM-FRAMEWORK.md) §6) <!-- [2026-12-05 07:04 PM Johnny Chu - Chu Hoàng Anh] UIF-2 --> <!-- [2026-12-05 07:09 PM Johnny Chu - Chu Hoàng Anh] UIF-3 — chủ duyệt văn bản 2026-12-05 -->. Chuẩn đã chấp nhận ≠ app đã đạt: chưa app nào đạt mức UIF nào (§7). Đây là **chuẩn đích và thước đo**, không phải mô tả tính năng đã phát hành.
+> **Phiên bản:** 1.1.0 · 2026-12-06 (thêm tuỳ chọn `state_labels` và `journey`, <!-- [2026-12-06 12:45 AM Johnny Chu - Chu Hoàng Anh] UIF-OS-4c2 -->) · 1.0.0 · 2026-12-05 · **Trạng thái:** **Chấp nhận** — chủ duyệt văn bản, Q-UIF-1…8 và bốn nguyên tắc master 2026-12-05 (§9, [NC-009](../research/NC-009-UNIVERSAL-ITEM-FRAMEWORK.md) §6) <!-- [2026-12-05 07:04 PM Johnny Chu - Chu Hoàng Anh] UIF-2 --> <!-- [2026-12-05 07:09 PM Johnny Chu - Chu Hoàng Anh] UIF-3 — chủ duyệt văn bản 2026-12-05 -->. Chuẩn đã chấp nhận ≠ app đã đạt: chưa app nào đạt mức UIF nào (§7). Đây là **chuẩn đích và thước đo**, không phải mô tả tính năng đã phát hành.
 > **Đứng trên:** [`bizcity_item_master@1`](BIZCITY-ITEM-MASTER-v1.md) (định danh `item_id`, mã có phiên bản, phân loại theo ngày) — chuẩn này **không thay** Item Master, chỉ thêm loại · năng lực · vòng đời lên trên.
 > **Máy đọc:** [`golden-profiles.json`](../../schema/item-lifecycle/golden-profiles.json) (sổ năng lực + sáu hồ sơ vàng) · [`item-lifecycle.schema.json`](../../schema/item-lifecycle/item-lifecycle.schema.json) · **Kiểm:** `node tools/item-lifecycle-check.mjs` ([công cụ](../../tools/item-lifecycle-check.mjs)).
 > **Nghiên cứu, hiện trạng, quyết định của chủ:** [NC-009](../research/NC-009-UNIVERSAL-ITEM-FRAMEWORK.md).
@@ -144,7 +144,7 @@ Mỗi app có nghiệp vụ vật phẩm đặt ở gốc repo một tệp `bizc
 {
   "schema": "bizcity_item_lifecycle_app@1",
   "app": "open-ketoan",
-  "golden_version": "1.0.0",
+  "golden_version": "1.1.0",
   "types": [
     {
       "key": "retail.display_equipment",
@@ -165,6 +165,10 @@ Dev làm theo bốn bước:
 2. **Bật năng lực** từ sổ (§5): đủ năng lực `Y` của hồ sơ; năng lực `O` khi nghiệp vụ cần. Năng lực chưa có trong sổ ⇒ đề nghị năng lực mới ở open-silk (đường A của CORE-FIRST), không viết tắt trong app.
 3. **Hiện thực chuyển** bằng action + chứng từ có sẵn: đủ mọi chuyển bắt buộc; chuyển riêng của app khai ở `extra_transitions`, có `link` tới chứng từ bước trước, không đi ra từ trạng thái cuối. Khai `keys` = định danh mọi bản ghi vòng đời của loại mang theo (§2b).
 4. **Trỏ test** chạy đường vàng + ca âm (`negatives`) + fixture của hồ sơ trên PostgreSQL thật; chạy `node <bizcity-platform>/tools/item-lifecycle-check.mjs --app bizcity.item-lifecycle.json --strict`.
+
+**Khai hành trình (tuỳ chọn, 1.1.0).** App cấp cổng `ITEM_JOURNEY` (hành trình theo mặt hàng, chủ chốt Q-UIF-12 = C) thì khai ở gốc tệp: `"journey": { "provides": true, "fields": ["actor", "stateVerified", "partial"], "tests": ["…"] }`. `fields` chỉ nhận ba trường tuỳ chọn trên mục / kết quả (Q-UIF-15/16); không trường tiền. `provides = true` mà không có `tests` ⇒ cảnh báo (công bố trung thực cần bằng chứng). Không khai = app không có hành trình theo mặt hàng, màn hiện `docs-only`.
+
+**Nhãn trạng thái (1.1.0, Q-UIF-14).** Mỗi hồ sơ vàng có `state_labels` (`vi`, `en`) cho **mọi** trạng thái; bộ kiểm chặn thiếu hoặc nhãn thừa. Màn hình dùng nhãn này, app không tự đặt nhãn khác cho trạng thái vàng.
 
 ## 7. Mức đạt và nghiệm thu
 
@@ -226,6 +230,8 @@ Không bảng danh mục theo loại. Dùng lại: `items` / `cc_items`, `item_c
 | Nguyên tắc | master **xuyên suốt, liền mạch, bóc tách được, trace được** (§2b, R-STD-UIF-13…16) |
 
 ## 10. Changelog
+
+- **1.1.0 (2026-12-06):** chủ duyệt Q-UIF-14…17 <!-- [2026-12-06 12:45 AM Johnny Chu - Chu Hoàng Anh] UIF-OS-4c2 -->; `golden-profiles.json` 1.1.0 thêm `state_labels`; tệp khai app thêm `journey` tuỳ chọn; bộ kiểm thêm kiểm nhãn trạng thái + cảnh báo journey không test; thêm vector. Thay đổi cộng thêm, không phá app khai 1.0.0 (chỉ cảnh báo lệch `golden_version`).
 
 - **1.0.0 (2026-12-05):** chủ duyệt văn bản <!-- [2026-12-05 07:09 PM Johnny Chu - Chu Hoàng Anh] UIF-3 — chủ duyệt văn bản 2026-12-05 -->; nội dung như 0.2.0-draft; `golden-profiles.json` 1.0.0.
 - **0.2.0-draft (2026-12-05):** chủ chốt Q-UIF-1…8; §2b bốn nguyên tắc master (R-STD-UIF-13…16); `golden-profiles.json` thêm `keys` mỗi hồ sơ và `link` (vai `DocLink`) mỗi chuyển; tệp khai app thêm `keys`; bộ kiểm thêm phép kiểm định danh / liên kết, tự kiểm 23 ca sai.

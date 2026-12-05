@@ -2,7 +2,7 @@
   "$comment": "[2026-12-05 08:30 PM Johnny Chu - Chu Hoàng Anh] UIF-P-5 — ĐỀ XUẤT (bản nháp để lane open-ketoan nhận, UIF-KT-1; chưa có trong open-ketoan). Ánh xạ bảy loại DM20 (item_classes kind=type, 0201) vào sáu hồ sơ vàng. KHÔNG khai raw_material: chưa có loại DM20 tương ứng và chưa có module sản xuất (năng lực produce) — khai sẽ là tuyên bố sai; --strict vì thế chưa thể ĐẠT cho tới khi có. KHÔNG trỏ tests: các test hiện có của open-ketoan (muc-dich-mua-8, ghi-tang-tu-chung-tu-mua, the-nguoi-giu…) chứng minh từng khúc, chưa phải đường vàng + ca âm của hồ sơ (UIF-KT-2). Bỏ dòng này khi chép vào gốc repo open-ketoan.",
   "schema": "bizcity_item_lifecycle_app@1",
   "app": "open-ketoan",
-  "golden_version": "1.0.0",
+  "golden_version": "1.1.0",
   "types": [
     {
       "key": "ketoan.hang_ban",
