@@ -1,4 +1,6 @@
-# PHASE-002-UNIVERSAL-ITEM-FRAMEWORK — checklist
+| ◐ (sáu hồ sơ đăng ký được bằng cấu hình, 0 mã 0 DDL — UIF-C2; chưa có template khai sẵn) || ☑ (4a–4d: `recordItemStep(s)`, `core.item.journey`, hướng dẫn + ví dụ; UIF-C7…C10; còn đăng ký loại sự kiện vào registry chung — lane R) || ☑ (cổng năng lực / chuyển ở server; UIF-C4) || ☑ (loại bằng cấu hình + cột `type_key` trên `cc_items`, chủ chốt không thêm bảng loại; UIF-C2, C6) || ☑ (`31-UNIVERSAL-ITEM-FRAMEWORK.md`) |# PHASE-002-UNIVERSAL-ITEM-FRAMEWORK — checklist
+
+<!-- [2026-12-06 01:30 AM Johnny Chu - Chu Hoàng Anh] UIF — cập nhật theo bản đã làm ở open-silk -->
 
 <!-- [2026-12-05 07:13 PM Johnny Chu - Chu Hoàng Anh] UIF-4 — phase xuyên repo thứ hai: giao việc Universal Item Framework -->
 
