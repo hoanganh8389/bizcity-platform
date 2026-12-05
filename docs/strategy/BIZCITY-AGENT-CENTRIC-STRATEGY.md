@@ -539,3 +539,11 @@ Bản giao nhắc `opensilk-agent-adoption-scoreboard.yaml` đi kèm; tệp YAML
 - **Baseline: chưa đo.** D0 bắt đầu sau khi ADR được thống nhất (§7); mọi chỉ số ở trạng thái `unknown` cho tới khi có số đo đúng giao thức (cold / warm, n, p50 / p95, cấu hình máy).
 - **Quan sát đã có** (open-silk, không phải baseline — một máy Windows, kho pnpm ấm, mỗi phép đo một lần): bản clone sạch → app mẫu chạy 45 s thời gian máy (P1-B, #284); tạo app từ khuôn mẫu → qua test nghiệm thu khoảng 53 s (#303); khởi động lại backend 4,4 s. Được ghi vào actuals với `n` và ghi chú phạm vi, trạng thái vẫn là `unknown` vì chưa đủ mẫu.
 - **Rủi ro đo trên máy dev Windows:** `node.exe` sập native ở khoảng một tệp test mỗi lượt (open-silk LOI-DA-GAP L-160; Linux không sập) — số đo tốc độ / tỷ lệ thành công phải tách hồ sơ Windows và Linux.
+
+### 12.4. Canon đi kèm (2026-12-05)
+
+<!-- [2026-12-05 05:57 PM Johnny Chu - Chu Hoàng Anh] CANON-LDT — nối chiến lược với canon Lean Dual Trust, Failure Ledger, Dual Trust UI, đặc tả DX/AX. -->
+
+Chiến lược này là *tầm nhìn*. Ràng buộc kiến trúc và trải nghiệm đi kèm nằm ở canon: [Lean Dual Trust](../canon/LEAN-DUAL-TRUST-CANON.md) (USP "AI nhanh. Nghiệp vụ chuẩn. Số liệu có căn cứ.", bảy luật LDT-01..07), [Failure Ledger](../canon/FAILURE-LEDGER-CANON.md) (Growth Flywheel §5 ở dạng luật FL-01..12), [Dual Trust UI](../canon/DUAL-TRUST-UI-STANDARD.md), và đặc tả [DX/AX Foundation](OPENSILK-DX-AX-FOUNDATION.md) (Zero Friction ZF2–ZF4 ở mức repo). Chỉ số đề xuất của các canon được ánh xạ trước sang danh mục §7 ở [bản đồ chỉ số Lean Dual Trust](../standard/metrics/LEAN-DUAL-TRUST-SCOREBOARD-MAP.md); chưa có chỉ số mới nào vào danh mục máy đọc.
+
+**Số đo đầu tiên theo giao thức:** ZF03 / ZF04 trên hồ sơ `windows-dev` (10 ấm + 10 lạnh, 20/20 thành công, trung vị 62,8 s / 74,3 s; opensilk-growth #12). Mục 12.3 ở trên là trạng thái trước loạt đo này.
