@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bizcity.vn/schema/spine/app-lock.schema.json",
+  "title": "bizcity_app_lock@1 — bizcity.lock.json: khoá SINH RA từ đúng tham số chạy app (UAR-02a, ADR-0012 D4)",
+  "$comment": "[2026-12-05 07:12 PM Johnny Chu - Chu Hoàng Anh] UAR-PR1 — chủ duyệt Q-UAR-3 (2026-12-05, theo gợi ý): lockfile là chuẩn riêng, tệp sinh ra, không viết tay. Hình dạng khớp mã đã merge: open-silk packages/server/src/lock.ts (computeLock / verifyLock, open-silk #329). Trường chưa sinh (app.sourceCommit, core.packages, distribution, configSchema, registry) được khai tuỳ chọn để mở rộng không phải đổi chuẩn.",
+  "type": "object",
+  "required": ["schema", "app", "core", "modules", "migrations", "toolchain", "digest"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "bizcity_app_lock@1" },
+    "app": {
+      "type": "object",
+      "required": ["id", "version"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,40}$" },
+        "version": { "type": "string", "minLength": 1 },
+        "sourceCommit": { "type": "string", "pattern": "^[0-9a-f]{7,40}$" }
+      }
+    },
+    "core": {
+      "type": "object",
+      "required": ["version"],
+      "additionalProperties": false,
+      "properties": {
+        "version": { "type": "string", "minLength": 1 },
+        "packages": {
+          "type": "object",
+          "$comment": "Chưa sinh ở UAR-02a. Khi có: tên gói → { url, integrity } lấy từ pnpm-lock và bản phát hành.",
+          "additionalProperties": { "$ref": "#/$defs/CorePackage" }
+        }
+      }
+    },
+    "distribution": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,40}$" },
+        "range": { "type": "string", "minLength": 1 }
+      }
+    },
+    "modules": { "type": "array", "items": { "$ref": "#/$defs/LockModule" } },
+    "migrations": { "type": "array", "items": { "$ref": "#/$defs/LockMigration" } },
+    "toolchain": {
+      "type": "object",
+      "required": ["node"],
+      "additionalProperties": false,
+      "properties": {
+        "node": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]+){0,2}$" },
+        "pnpm": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]+){0,2}$" }
+      }
+    },
+    "configSchema": { "$ref": "#/$defs/Sha256" },
+    "registry": { "$ref": "#/$defs/Sha256" },
+    "digest": { "$ref": "#/$defs/Sha256" },
+    "generatedAt": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z$" }
+  },
+  "$defs": {
+    "Sha256": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "CorePackage": {
+      "type": "object",
+      "required": ["integrity"],
+      "additionalProperties": false,
+      "properties": {
+        "url": { "type": "string", "pattern": "^https://" },
+        "integrity": { "type": "string", "pattern": "^sha(256|384|512)-[A-Za-z0-9+/=]+$" }
+      }
+    },
+    "LockModule": {
+      "type": "object",
+      "required": ["key", "version", "hash", "requires"],
+      "additionalProperties": false,
+      "properties": {
+        "key": { "type": "string", "pattern": "^[a-z][a-z0-9._-]{0,60}$" },
+        "version": { "type": "string", "minLength": 1 },
+        "hash": { "type": ["string", "null"], "pattern": "^sha256:[0-9a-f]{64}$" },
+        "requires": { "type": "object" }
+      }
+    },
+    "LockMigration": {
+      "type": "object",
+      "required": ["source", "file", "sha256"],
+      "additionalProperties": false,
+      "properties": {
+        "source": { "type": "string", "pattern": "^[a-z][a-z0-9._-]{0,60}$" },
+        "file": { "type": "string", "pattern": "^[0-9A-Za-z_.-]+\\.sql$" },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    }
+  }
+}

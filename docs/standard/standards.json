@@ -731,6 +731,18 @@
       "tool": "tools/scoreboard-check.mjs"
     },
     {
+      "id": "bizcity_app_lock@1",
+      "file": "BIZCITY-APP-LOCK-v1.md",
+      "version": "0.1.0-draft",
+      "status": "draft",
+      "pillar": "T1",
+      "reference": [
+        "open-core"
+      ],
+      "checks": [],
+      "tool": "tools/spine-check.mjs"
+    },
+    {
       "id": "bizcity_template@1",
       "file": "BIZCITY-TEMPLATE-v1.md",
       "version": "0.1.0-draft",

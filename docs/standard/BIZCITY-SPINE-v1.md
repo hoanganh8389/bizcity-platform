@@ -153,6 +153,8 @@ Mỗi repo app đặt ở gốc — **kể cả plugin WordPress** (Q-SPINE-4, c
 
 Luật manifest (kiểm bằng `spine-check --manifest`): `owns` ∩ `uses` = ∅ · trục chuẩn (§2) chỉ được `owns` bởi đúng chủ · `replica` ⊆ `uses` · `local` ⊆ `uses` và phải có `sync.reconcile` tương ứng · `paid: false` khi `license` là GPL và app thuộc bộ Bizcity Open (mọi ứng dụng 0đ, chủ chốt 2026-11-24).
 
+<!-- [2026-12-05 07:12 PM Johnny Chu - Chu Hoàng Anh] UAR-PR1 — manifest nhận thêm khối `runner` TUỲ CHỌN (tương thích ngược) và có lockfile sinh ra `bizcity_app_lock@1`: xem [APP-LOCK](BIZCITY-APP-LOCK-v1.md). -->
+
 ## 6. Kiểm (`SC-SPINE-*`, chạy ở bizcity-platform, mọi repo)
 
 | Mã | Lane | Kiểm | Trạng thái |

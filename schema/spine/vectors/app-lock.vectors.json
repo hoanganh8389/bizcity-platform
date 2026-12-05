@@ -1,0 +1,70 @@
+{
+  "$comment": "[2026-12-05 07:12 PM Johnny Chu - Chu Hoàng Anh] UAR-PR1 — vector cho bizcity_app_lock@1 (bizcity.lock.json) và khối `runner` của bizcity_app@1. Hợp lệ = đúng hình dạng mã đã merge ở open-silk #329 (lock.ts) và hợp đồng docs/uar/20-HOP-DONG.md §1; không hợp lệ = lỗi thường gặp (sửa tay, thiếu digest, băm sai dạng, secret / đường tuyệt đối trong runner).",
+  "cases": [
+    {
+      "name": "bizcity_app_lock@1 (bizcity.lock.json)",
+      "schema": "app-lock.schema.json",
+      "valid": [
+        {
+          "schema": "bizcity_app_lock@1",
+          "app": { "id": "minimal-app", "version": "0.1.0" },
+          "core": { "version": "0.8.0-beta.3" },
+          "modules": [],
+          "migrations": [],
+          "toolchain": { "node": "24" },
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "schema": "bizcity_app_lock@1",
+          "app": { "id": "personal-assets", "version": "0.2.0", "sourceCommit": "89cf459" },
+          "core": { "version": "0.9.0", "packages": { "@bizcity/platform": { "url": "https://github.com/hoanganh8389/open-silk/releases/download/v0.9.0/bizcity-platform-0.9.0.tgz", "integrity": "sha512-AAAA" } } },
+          "distribution": null,
+          "modules": [
+            { "key": "insurance", "version": "1.0.0", "hash": "sha256:1111111111111111111111111111111111111111111111111111111111111111", "requires": {} },
+            { "key": "cake.crm", "version": "1.2.0", "hash": null, "requires": { "insurance": "^1.0.0" } }
+          ],
+          "migrations": [
+            { "source": "core", "file": "0020_audit.sql", "sha256": "2222222222222222222222222222222222222222222222222222222222222222" }
+          ],
+          "toolchain": { "node": "24", "pnpm": "9.15.9" },
+          "configSchema": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+          "registry": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+          "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+          "generatedAt": "2026-12-05T12:00:00.000Z"
+        }
+      ],
+      "invalid": [
+        { "schema": "bizcity_app_lock@1", "app": { "id": "x-app", "version": "1" }, "core": { "version": "0.9.0" }, "modules": [], "migrations": [], "toolchain": { "node": "24" } },
+        { "schema": "bizcity_app_lock@2", "app": { "id": "x-app", "version": "1" }, "core": { "version": "0.9.0" }, "modules": [], "migrations": [], "toolchain": { "node": "24" }, "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000" },
+        { "schema": "bizcity_app_lock@1", "app": { "id": "x-app", "version": "1" }, "core": { "version": "0.9.0" }, "modules": [], "migrations": [], "toolchain": { "node": "24" }, "digest": "abc123" },
+        { "schema": "bizcity_app_lock@1", "app": { "id": "x-app", "version": "1" }, "core": { "version": "0.9.0" }, "modules": [{ "key": "a", "version": "1", "hash": "deadbeef", "requires": {} }], "migrations": [], "toolchain": { "node": "24" }, "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000" },
+        { "schema": "bizcity_app_lock@1", "app": { "id": "x-app", "version": "1" }, "core": { "version": "0.9.0" }, "modules": [], "migrations": [{ "source": "core", "file": "0020_audit.sql" }], "toolchain": { "node": "24" }, "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000" },
+        { "schema": "bizcity_app_lock@1", "app": { "id": "x-app", "version": "1" }, "core": { "version": "0.9.0" }, "modules": [], "migrations": [], "toolchain": { "node": "24" }, "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000", "dsn": "postgres://u:p@h/db" },
+        { "schema": "bizcity_app_lock@1", "app": { "id": "x-app", "version": "1" }, "core": { "version": "0.9.0", "packages": { "@bizcity/platform": { "url": "http://insecure.example/x.tgz", "integrity": "sha512-AAAA" } } }, "modules": [], "migrations": [], "toolchain": { "node": "24" }, "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000" }
+      ]
+    },
+    {
+      "name": "bizcity_app@1 › runner (tuỳ chọn)",
+      "schema": "app-manifest.schema.json", "def": "Runner",
+      "valid": [
+        { "core": "^0.9.0", "modules": "./modules.mjs" },
+        {
+          "core": "^0.9.0", "distribution": null, "modules": "./modules.mjs",
+          "migrations": [{ "name": "cake", "dir": "db/migrations", "legacy": true }],
+          "capabilities": ["documents", "storage", "scheduler"], "profile": "standard", "web": { "dist": "apps/web/dist" }
+        },
+        { "core": "^0.9.0", "distribution": { "id": "open-ketoan", "range": "^1.4.0" }, "modules": "./modules.mjs", "profile": "api-only" }
+      ],
+      "invalid": [
+        { "modules": "./modules.mjs" },
+        { "core": "^0.9.0" },
+        { "core": "^0.9.0", "modules": "modules" },
+        { "core": "^0.9.0", "modules": "/abs/modules.mjs" },
+        { "core": "^0.9.0", "modules": "./modules.mjs", "profile": "personal" },
+        { "core": "^0.9.0", "modules": "./modules.mjs", "databaseUrl": "postgres://u:p@h/db" },
+        { "core": "^0.9.0", "modules": "./modules.mjs", "migrations": [{ "dir": "db/migrations" }] },
+        { "core": "^0.9.0", "modules": "./modules.mjs", "capabilities": ["documents", "documents"] }
+      ]
+    }
+  ]
+}
