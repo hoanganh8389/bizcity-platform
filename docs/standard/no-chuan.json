@@ -1,7 +1,7 @@
 {
   "$comment": "[2026-11-25 01:16 PM Johnny Chu - Chu Hoàng Anh] STD-5 — sổ NỢ CHUẨN NỀN đã biết của từng repo (từ rà soát 2026-11-24 / 25), làm nguồn cho tools/no-chuan.mjs sinh docs/NO-CHUAN-NEN.md ở mỗi repo. Chủ chỉ đạo 2026-11-25: bizcity-platform giữ khuôn; việc từng repo ghi thành nợ cho dev repo đó cải thiện, tuân định hướng. Mỗi mục: rule = mã luật của chuẩn, std = tệp chuẩn, todo = việc phải làm (một câu, làm được), note = ràng buộc khi làm. Trả xong ⇒ xoá mục ở đây và chạy lại công cụ.",
   "schema": "bizcity_debt_register@1",
-  "updated": "2026-11-25",
+  "updated": "2026-12-05",
   "repos": {
     "open-ketoan": [
       {
@@ -123,6 +123,24 @@
         "std": "BIZCITY-FEEDBACK-LOOP-v1.md",
         "todo": "Job gom nhật ký từ chối hằng ngày thành gói chỉ mã (loi.mjs --export) và đưa ba danh sách (chưa có trong bản đồ · bị bấm không hiểu · màn bị chặn nhiều) vào bảng việc",
         "note": "không xuất khoá bản ghi, tên người, câu lỗi gốc (R-SEC-10)"
+      },
+      {
+        "rule": "R-STD-UIF-4",
+        "std": "BIZCITY-ITEM-LIFECYCLE-v1.md",
+        "todo": "Khai `bizcity.item-lifecycle.json` ở gốc repo: ánh xạ bảy loại DM20 vào sáu hồ sơ vàng (goods, service, consumable, raw_material, tool, fixed_asset), khai `keys` định danh bản ghi vòng đời cho từng loại, chạy `item-lifecycle-check --app --strict` tới ĐẠT (mức UIF-L0)",
+        "note": "ánh xạ theo Q-UIF-3 đã chốt 2026-12-05; không đổi tên / bỏ loại DM20 đang chạy; raw_material chưa có loại DM20 thì khai loại mới extends raw_material"
+      },
+      {
+        "rule": "R-STD-UIF-6",
+        "std": "BIZCITY-ITEM-LIFECYCLE-v1.md",
+        "todo": "Viết sáu test luồng vàng + ca âm (negatives) + fixture của từng hồ sơ trên PostgreSQL thật và trỏ vào trường `tests` của tệp khai (mức UIF-L1: UIF-AT04, AT05, AT07, AT08)",
+        "note": "nguyên vật liệu chưa có module sản xuất thì ghi chặn, không giả PASS; xét khoá 0205 với một dòng mua nhiều thẻ (UIF-AT06, Q-UIF-5) trước khi đổi"
+      },
+      {
+        "rule": "R-STD-UIF-16",
+        "std": "BIZCITY-ITEM-LIFECYCLE-v1.md",
+        "todo": "Bảo đảm mọi bản ghi vòng đời vật phẩm (dòng chứng từ, inventory_movements, asset_events, thẻ, dòng sổ) mang đủ định danh §2b (purpose, location, lot/serial, holder, asset_id, type_version) và mỗi bước sau bước đầu ghi document_links tới chứng từ bước trước đúng vai (source / reverses / adjusts / ledger) — đo bằng UIF-AT15 truy ngược từ thanh lý / trả hàng về chứng từ mua",
+        "note": "bổ sung cột theo luật trục cứng (R-STD-UIF-9), migration additive + backfill idempotent; không sửa bút toán đã ghi"
       }
     ],
     "open-cake": [
