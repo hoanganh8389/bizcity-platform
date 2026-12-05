@@ -1,7 +1,7 @@
 {
   "$comment": "[2026-12-05 06:51 PM Johnny Chu - Chu Hoàng Anh] UIF-1 — sáu hồ sơ vòng đời vàng của bizcity_item_lifecycle@1 (docs/standard/BIZCITY-ITEM-LIFECYCLE-v1.md, đề xuất UIF-001). Đây là THƯỚC ĐO: open-silk hiện thực registry để khai được sáu hồ sơ này bằng cấu hình; open-ketoan (và app khác) khai bizcity.item-lifecycle.json trỏ về đây và chạy sáu luồng vàng trong test. Trạng thái ở đây là chiều VẬT LÝ / CUSTODY của một lượng hoặc một đơn vị (§7 của chuẩn) — không phải trạng thái danh mục, chứng từ hay ghi sổ. Đổi tệp này ⇒ đổi chuẩn §4–§6 + vector cùng PR, chạy node tools/item-lifecycle-check.mjs. [2026-12-05 07:04 PM Johnny Chu - Chu Hoàng Anh] UIF-2 — bốn nguyên tắc master (chủ chốt 2026-12-05): keys = định danh mọi bản ghi vòng đời của hồ sơ phải mang (xuyên suốt, bóc tách được); link = vai document_links nối chứng từ của bước với chứng từ bước trước (trace được, liền mạch).",
   "schema": "bizcity_item_lifecycle_golden@1",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "capabilities": [
     { "id": "purchase", "group": "mua_nhan", "nature": "any", "label": "Mua" },
     { "id": "receive", "group": "mua_nhan", "nature": "physical", "label": "Nhận / nhập kho / nghiệm thu vật lý" },
@@ -49,6 +49,16 @@
       "required": ["purchase", "receive", "stock", "sell", "transfer", "return_customer", "return_supplier"],
       "optional": ["reserve", "release", "lot_tracking", "serial_tracking", "consume", "issue", "assign_holder", "recall", "dispose", "write_off", "reverse"],
       "states": ["new", "ordered", "received", "in_stock", "sold", "returned_inspect", "returned_supplier", "disposed"],
+      "state_labels": {
+        "new": { "vi": "Mới", "en": "New" },
+        "ordered": { "vi": "Đã đặt mua", "en": "Ordered" },
+        "received": { "vi": "Đã nhận", "en": "Received" },
+        "in_stock": { "vi": "Trong kho", "en": "In stock" },
+        "sold": { "vi": "Đã bán", "en": "Sold" },
+        "returned_inspect": { "vi": "Hàng trả — chờ kiểm", "en": "Returned — inspecting" },
+        "returned_supplier": { "vi": "Đã trả nhà cung cấp", "en": "Returned to supplier" },
+        "disposed": { "vi": "Đã thanh lý", "en": "Disposed" }
+      },
       "initial": "new",
       "terminal": ["returned_supplier", "disposed"],
       "transitions": [
@@ -85,6 +95,15 @@
       "required": ["purchase", "accept_service", "use", "sell", "reverse"],
       "optional": ["allocate_cost", "settle"],
       "states": ["new", "ordered", "accepted", "used", "sold", "delivered", "cancelled"],
+      "state_labels": {
+        "new": { "vi": "Mới", "en": "New" },
+        "ordered": { "vi": "Đã đặt mua", "en": "Ordered" },
+        "accepted": { "vi": "Đã nghiệm thu", "en": "Accepted" },
+        "used": { "vi": "Đã sử dụng", "en": "Used" },
+        "sold": { "vi": "Đã bán", "en": "Sold" },
+        "delivered": { "vi": "Đã cung ứng", "en": "Delivered" },
+        "cancelled": { "vi": "Đã huỷ", "en": "Cancelled" }
+      },
       "initial": "new",
       "terminal": ["used", "delivered", "cancelled"],
       "transitions": [
@@ -118,6 +137,15 @@
       "required": ["purchase", "receive", "stock", "transfer", "consume"],
       "optional": ["issue", "recall", "lot_tracking", "dispose", "write_off", "allocate_cost", "return_supplier", "reverse"],
       "states": ["new", "ordered", "received", "in_stock", "in_use", "consumed", "disposed"],
+      "state_labels": {
+        "new": { "vi": "Mới", "en": "New" },
+        "ordered": { "vi": "Đã đặt mua", "en": "Ordered" },
+        "received": { "vi": "Đã nhận", "en": "Received" },
+        "in_stock": { "vi": "Trong kho", "en": "In stock" },
+        "in_use": { "vi": "Đang sử dụng", "en": "In use" },
+        "consumed": { "vi": "Đã tiêu hao", "en": "Consumed" },
+        "disposed": { "vi": "Đã thanh lý", "en": "Disposed" }
+      },
       "initial": "new",
       "terminal": ["consumed", "disposed"],
       "transitions": [
@@ -152,6 +180,15 @@
       "required": ["purchase", "receive", "stock", "transfer", "issue", "produce"],
       "optional": ["recall", "lot_tracking", "write_off", "return_supplier", "allocate_cost", "reverse"],
       "states": ["new", "ordered", "received", "in_stock", "in_production", "produced", "written_off"],
+      "state_labels": {
+        "new": { "vi": "Mới", "en": "New" },
+        "ordered": { "vi": "Đã đặt mua", "en": "Ordered" },
+        "received": { "vi": "Đã nhận", "en": "Received" },
+        "in_stock": { "vi": "Trong kho", "en": "In stock" },
+        "in_production": { "vi": "Trong sản xuất", "en": "In production" },
+        "produced": { "vi": "Đã thành phẩm", "en": "Produced" },
+        "written_off": { "vi": "Đã ghi giảm", "en": "Written off" }
+      },
       "initial": "new",
       "terminal": ["produced", "written_off"],
       "transitions": [
@@ -185,6 +222,16 @@
       "required": ["purchase", "receive", "issue", "assign_holder", "handover", "transfer", "recall", "dispose"],
       "optional": ["stock", "reissue", "repair", "inspect", "serial_tracking", "allocate_cost", "sell", "reverse"],
       "states": ["new", "ordered", "received", "in_stock", "in_use", "recalled", "in_repair", "disposed"],
+      "state_labels": {
+        "new": { "vi": "Mới", "en": "New" },
+        "ordered": { "vi": "Đã đặt mua", "en": "Ordered" },
+        "received": { "vi": "Đã nhận", "en": "Received" },
+        "in_stock": { "vi": "Trong kho", "en": "In stock" },
+        "in_use": { "vi": "Đang sử dụng", "en": "In use" },
+        "recalled": { "vi": "Đã thu hồi", "en": "Recalled" },
+        "in_repair": { "vi": "Đang sửa chữa", "en": "In repair" },
+        "disposed": { "vi": "Đã thanh lý", "en": "Disposed" }
+      },
       "initial": "new",
       "terminal": ["disposed"],
       "transitions": [
@@ -224,6 +271,17 @@
       "required": ["purchase", "receive", "recognize_asset", "use", "assign_holder", "transfer", "recall", "depreciate", "dispose"],
       "optional": ["handover", "inspect", "repair", "reissue", "write_off", "serial_tracking", "stock", "sell", "reverse"],
       "states": ["new", "ordered", "accepted", "recognized", "in_use", "recalled", "in_repair", "disposed", "written_off"],
+      "state_labels": {
+        "new": { "vi": "Mới", "en": "New" },
+        "ordered": { "vi": "Đã đặt mua", "en": "Ordered" },
+        "accepted": { "vi": "Đã nghiệm thu", "en": "Accepted" },
+        "recognized": { "vi": "Đã ghi tăng", "en": "Recognized" },
+        "in_use": { "vi": "Đang sử dụng", "en": "In use" },
+        "recalled": { "vi": "Đã thu hồi", "en": "Recalled" },
+        "in_repair": { "vi": "Đang sửa chữa", "en": "In repair" },
+        "disposed": { "vi": "Đã thanh lý", "en": "Disposed" },
+        "written_off": { "vi": "Đã ghi giảm", "en": "Written off" }
+      },
       "initial": "new",
       "terminal": ["disposed", "written_off"],
       "transitions": [
