@@ -6,4 +6,5 @@
 |---|---|---|
 | [PHASE-001 — Luồng đơn CRM → POS → Kế Toán](PHASE-001-LUONG-DON-CRM-POS-KE-TOAN/README.md) | open-ketoan · open-pos · open-pos-backend · open-ketoan-bridge · open-cake · open-crm | ◐ chờ chủ chốt Q-ORD |
 
+| [PHASE-002 — Universal Item Framework: khung ở open-silk, sáu vòng đời vàng ở open-ketoan](PHASE-002-UNIVERSAL-ITEM-FRAMEWORK/README.md) | open-silk · open-ketoan · bizcity-platform | ◐ <!-- [2026-12-05 07:13 PM Johnny Chu - Chu Hoàng Anh] UIF-4 --> |
 Bảng việc (tệp sinh): [BANG-VIEC.md](BANG-VIEC.md).
