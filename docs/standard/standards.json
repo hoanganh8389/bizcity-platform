@@ -701,6 +701,18 @@
       "tool": "tools/standard-check.mjs"
     },
     {
+      "id": "bizcity_adoption_scoreboard@1",
+      "file": "BIZCITY-ADOPTION-SCOREBOARD-v1.md",
+      "version": "0.1.0-draft",
+      "status": "draft",
+      "pillar": "T5",
+      "reference": [
+        "open-core"
+      ],
+      "checks": [],
+      "tool": "tools/scoreboard-check.mjs"
+    },
+    {
       "id": "bizcity_template@1",
       "file": "BIZCITY-TEMPLATE-v1.md",
       "version": "0.1.0-draft",

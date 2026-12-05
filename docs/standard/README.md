@@ -49,6 +49,7 @@ Mỗi trụ cột có một tệp chuẩn, một bản mẫu tham chiếu đang 
 | T4 | Bảo mật | [SECURITY](BIZCITY-SECURITY-v1.md) | open-ketoan R-SEC / R-TEN | đạt |
 | T5 | Quan sát và truy lỗi (OpenTelemetry, Tempo, Loki, Grafana, Prometheus) · vòng phản hồi lỗi tới dev và người dùng | [OBSERVABILITY](BIZCITY-OBSERVABILITY-v1.md) · [FEEDBACK-LOOP](BIZCITY-FEEDBACK-LOOP-v1.md) (nháp) | open-ketoan `infrastructure/monitoring/`, nhật ký từ chối HT19 · `tools/loi.mjs`, skill `skills/tu-duy-nguoc` | đạt (quan sát) · nháp (vòng phản hồi) <!-- [2026-11-25 06:12 PM Johnny Chu - Chu Hoàng Anh] STD-11 --> |
 | T5 | Gói truy vết một lỗi, không dữ liệu khách (bản nháp) | [TRACE-PACK](BIZCITY-TRACE-PACK-v1.md) | open-core ADR-0006 | tài liệu |
+| T5 | Bảng chỉ số áp dụng: danh mục 59 chỉ số + quy tắc đo, không số giả, cổng bắt buộc fail-closed (bản nháp) <!-- [2026-12-05 02:58 PM Johnny Chu - Chu Hoàng Anh] SCOREBOARD-0.1 --> | [ADOPTION-SCOREBOARD](BIZCITY-ADOPTION-SCOREBOARD-v1.md) · chiến lược [Agent-Centric](../strategy/BIZCITY-AGENT-CENTRIC-STRATEGY.md) | opensilk-growth (bảng công khai) · kiểm `tools/scoreboard-check.mjs` | tài liệu + bộ kiểm |
 | T6 | Bộ nhớ đệm, hàng đợi (Redis tuỳ chọn) | [CACHE](BIZCITY-CACHE-v1.md) | open-ketoan R-CACHE (chưa có Redis) | tài liệu |
 | T7 | Kiểm thử, selfcheck, bằng chứng | [TESTING](BIZCITY-TESTING-v1.md) | open-ketoan `tests/conformance/` | đạt |
 | T8 | Phiên bản, migration SQL, sao lưu, nâng cấp, phát hành | [RELEASE](BIZCITY-RELEASE-v1.md) | open-ketoan R-REL / R-DB / R-BAK | một phần |
