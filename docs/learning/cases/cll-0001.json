@@ -25,11 +25,40 @@
     "open-kiot"
   ],
   "potential_apps": [],
-  "asset_refs": [],
-  "evidence_refs": [],
+  "asset_refs": [
+    "open-silk packages/platform/src/db/runtime-role.ts (@bizcity/platform/db/runtime-role)",
+    "open-silk @bizcity/server migrate({ runtimeRole }) · env APP_RUNTIME_ROLE",
+    "open-silk v0.8.0-beta.8 — https://github.com/hoanganh8389/open-silk/releases/tag/v0.8.0-beta.8 (CHANGELOG: \"Đến từ app: open-cake, open-kiot\")"
+  ],
+  "evidence_refs": [
+    {
+      "kind": "test",
+      "ref": "open-silk packages/server/test/cll0001-runtime-role.test.mjs @ 6896a2c (6/6 — ADR-0013 §4: vai sạch, /ready pass + DDL 42501 + RLS, chạy lại, tên sai trước kết nối, createServer không tạo vai)",
+      "result": "pass",
+      "env": "local",
+      "sha": "6896a2c6209a21cc884c1d72d54c648f081fc06b",
+      "note": "Postgres thật (container thử), tiến trình con; CI của tài khoản đang khoá thanh toán"
+    },
+    {
+      "kind": "pr",
+      "ref": "open-silk #432",
+      "result": "pass",
+      "env": "local",
+      "sha": "6896a2c6209a21cc884c1d72d54c648f081fc06b",
+      "note": "pnpm test: đỏ thêm 0 so với main"
+    },
+    {
+      "kind": "release",
+      "ref": "open-silk v0.8.0-beta.8 (#433) — trust-scoreboard --gate ĐẠT, core 93.0",
+      "result": "pass",
+      "env": "local",
+      "sha": "214e490efe736fb7dbbc6a57b7ec00b6d16148d1",
+      "note": "dong-goi tự kiểm ĐẠT; SHA256SUMS khớp tệp tải về"
+    }
+  ],
   "adoption_refs": [],
   "failure_refs": [],
-  "status": "decided",
+  "status": "published",
   "merged_into": null,
   "superseded_by": null,
   "history": [
@@ -53,6 +82,27 @@
       "reason": "chủ duyệt CAP-3, đường A; ghi ADR-0013 trước khi code",
       "refs": [
         "open-silk docs/adr/ADR-0013-vai-chay-cua-app.md (ADR-0013) @ c207a15"
+      ]
+    },
+    {
+      "at": "2026-12-06T23:02:32+07:00",
+      "actor": "nhóm Lõi",
+      "from": "decided",
+      "to": "verified",
+      "reason": "ADR-0013 làm xong; test tiến trình thật theo §4 đạt 6/6 (bằng chứng local)",
+      "refs": [
+        "open-silk #432"
+      ]
+    },
+    {
+      "at": "2026-12-06T23:29:15+07:00",
+      "actor": "nhóm Lõi",
+      "from": "verified",
+      "to": "published",
+      "reason": "phát hành trong lõi 0.8.0-beta.8 theo chỉ đạo chủ dự án; CHANGELOG ghi \"Đến từ app: open-cake, open-kiot\"",
+      "refs": [
+        "open-silk #433",
+        "open-silk v0.8.0-beta.8"
       ]
     }
   ]
