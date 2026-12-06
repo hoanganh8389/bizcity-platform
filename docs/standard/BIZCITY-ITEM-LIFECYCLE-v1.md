@@ -1,7 +1,7 @@
 # `bizcity_item_lifecycle@1` — Universal Item Framework: loại vật phẩm khai báo, năng lực dùng lại, sáu vòng đời vàng
 <!-- [2026-12-05 06:55 PM Johnny Chu - Chu Hoàng Anh] UIF-1 — chủ chỉ đạo 2026-12-05: open-platform giữ trụ cột Universal Item Framework (đề xuất UIF-001) để open-silk xây đạt chuẩn Universal Item Master và open-ketoan có thước đo chuẩn, khuôn cho dev viết nghiệp vụ, làm được sáu vòng đời vàng. -->
 
-> **Phiên bản:** 1.2.0 · 2026-12-06 (thêm trường tuỳ biến theo loại `fields`, <!-- [2026-12-06 01:41 AM Johnny Chu - Chu Hoàng Anh] UIF-OS-5 -->) · 1.1.0 · 2026-12-06 (thêm tuỳ chọn `state_labels` và `journey`, <!-- [2026-12-06 12:45 AM Johnny Chu - Chu Hoàng Anh] UIF-OS-4c2 -->) · 1.0.0 · 2026-12-05 · **Trạng thái:** **Chấp nhận** — chủ duyệt văn bản, Q-UIF-1…8 và bốn nguyên tắc master 2026-12-05 (§9, [NC-009](../research/NC-009-UNIVERSAL-ITEM-FRAMEWORK.md) §6) <!-- [2026-12-05 07:04 PM Johnny Chu - Chu Hoàng Anh] UIF-2 --> <!-- [2026-12-05 07:09 PM Johnny Chu - Chu Hoàng Anh] UIF-3 — chủ duyệt văn bản 2026-12-05 -->. Chuẩn đã chấp nhận ≠ app đã đạt: chưa app nào đạt mức UIF nào (§7). Đây là **chuẩn đích và thước đo**, không phải mô tả tính năng đã phát hành.
+> **Phiên bản:** 1.3.0 · 2026-12-06 (thêm §2c canon cho nghiệp vụ viết thêm R-STD-UIF-17…22, <!-- [2026-12-06 12:52 PM Johnny Chu - Chu Hoàng Anh] UIF-CANON-1 -->; golden-profiles giữ 1.2.0) · 1.2.0 · 2026-12-06 (thêm trường tuỳ biến theo loại `fields`, <!-- [2026-12-06 01:41 AM Johnny Chu - Chu Hoàng Anh] UIF-OS-5 -->) · 1.1.0 · 2026-12-06 (thêm tuỳ chọn `state_labels` và `journey`, <!-- [2026-12-06 12:45 AM Johnny Chu - Chu Hoàng Anh] UIF-OS-4c2 -->) · 1.0.0 · 2026-12-05 · **Trạng thái:** **Chấp nhận** — chủ duyệt văn bản, Q-UIF-1…8 và bốn nguyên tắc master 2026-12-05 (§9, [NC-009](../research/NC-009-UNIVERSAL-ITEM-FRAMEWORK.md) §6) <!-- [2026-12-05 07:04 PM Johnny Chu - Chu Hoàng Anh] UIF-2 --> <!-- [2026-12-05 07:09 PM Johnny Chu - Chu Hoàng Anh] UIF-3 — chủ duyệt văn bản 2026-12-05 -->. Chuẩn đã chấp nhận ≠ app đã đạt: chưa app nào đạt mức UIF nào (§7). Đây là **chuẩn đích và thước đo**, không phải mô tả tính năng đã phát hành.
 > **Đứng trên:** [`bizcity_item_master@1`](BIZCITY-ITEM-MASTER-v1.md) (định danh `item_id`, mã có phiên bản, phân loại theo ngày) — chuẩn này **không thay** Item Master, chỉ thêm loại · năng lực · vòng đời lên trên.
 > **Máy đọc:** [`golden-profiles.json`](../../schema/item-lifecycle/golden-profiles.json) (sổ năng lực + sáu hồ sơ vàng) · [`item-lifecycle.schema.json`](../../schema/item-lifecycle/item-lifecycle.schema.json) · **Kiểm:** `node tools/item-lifecycle-check.mjs` ([công cụ](../../tools/item-lifecycle-check.mjs)).
 > **Nghiên cứu, hiện trạng, quyết định của chủ:** [NC-009](../research/NC-009-UNIVERSAL-ITEM-FRAMEWORK.md).
@@ -61,6 +61,25 @@ Mã trong ngoặc là mã ở đề xuất UIF-001. Luật gốc về định da
 | bật `produce` | `production_order` |
 
 Đây là định danh trên bản ghi, **không phải bảng mới**: phần lớn đã có cột (`item_id` trên `ledger_lines`, `inventory_movements` — [ITEM-MASTER](BIZCITY-ITEM-MASTER-v1.md) §3a); thiếu thì bổ sung theo luật trục cứng (R-STD-UIF-9). App bật thêm năng lực thì thêm định danh tương ứng (hàng hoá bật cấp phát ⇒ phải ghi người giữ).
+
+## 2c. Canon cho nghiệp vụ viết thêm — kế toán và mọi app dùng vật phẩm (R-STD-UIF-17…22)
+
+<!-- [2026-12-06 12:50 PM Johnny Chu - Chu Hoàng Anh] UIF-CANON-1 — chủ chỉ đạo 2026-12-06: nghiệp vụ kế toán viết thêm từ giờ phải dùng UIF từ lõi open-silk; có khuôn + canon. -->
+
+Mười sáu luật trên nói cho **chuẩn**. Mục này nói cho **mã nghiệp vụ viết từ nay** (open-ketoan là app đầu tiên; kho, POS, tài sản làm cùng cách). Bộ kiểm chạy được: `tools/kiem-uif-ung-dung.mjs` của open-silk (mã AC-x ở cột cuối). Khuôn: `templates/item-business-app` của open-silk.
+
+| Mã | Luật | Kiểm |
+|---|---|---|
+| **R-STD-UIF-17** | **Khai, không dựng.** Mọi thứ có vòng đời vật phẩm (hàng, vật tư, công cụ, tài sản, dịch vụ: mua, nhập, xuất, cấp phát, ghi tăng, thanh lý) viết **mới** thì khai thành loại trong `bizcity.item-lifecycle.json`. Không bảng theo loại, không enum trạng thái vòng đời riêng của app. | AC-1, AC-2 |
+| **R-STD-UIF-18** | **Tiền ở sổ của app, không ở lõi.** App kế toán ghi sổ từ chứng từ nguồn của mình, khi nhận sự kiện `<module>.item.stepped` (liên kết bằng `doc_ref` + `item_id` + `type_version`). Người nhận idempotent theo id sự kiện. Không đọc tiền từ lõi, không ghi tiền vào khai báo hay sự kiện bước. | AC-4, AC-6 |
+| **R-STD-UIF-19** | **Thuộc tính riêng là `fields` của loại.** Không `ALTER` bảng mặt hàng, không bảng phụ cho trường đơn giản. | AC-1 |
+| **R-STD-UIF-20** | **Năng lực / chuyển mới đề xuất lên chuẩn**, không thêm cục bộ trong app (R-STD-UIF-4). Cần gấp thì dùng `extra_transitions` có `link`. | AC-1 (strict) |
+| **R-STD-UIF-21** | **Cũ được nợ, mới không được.** Mã có trước canon ghi số vi phạm vào sổ nợ `bizcity.uif-no.json` (theo luật, theo tệp); số chỉ được giảm, tệp mới vi phạm là chặn. Mã viết từ ngày canon có hiệu lực: sổ nợ rỗng, kiểm `--strict`. | mọi AC |
+| **R-STD-UIF-22** | **Phát hành chỉ qua cổng:** khai báo qua `item-lifecycle-check --strict`; có test đường vàng chạy cổng ghi thật trên PostgreSQL (test bị bỏ qua không tính); mọi bước ghi qua `recordItemSteps`, không `UPDATE` thẳng trạng thái / người giữ (R-STD-UIF-6, 12); không chép runtime của lõi (R-STD-UIF-11, UIF-AT16). | AC-1…AC-7 |
+
+**Cổng đo gì và không đo gì.** Cổng là kiểm **tĩnh theo mẫu chữ** (bảng theo loại, UPDATE thẳng trạng thái, chép runtime, khoá tiền trong khai báo, có khai báo / test đường vàng / khai sự kiện). Nó bắt lối đi tắt phổ biến; **không chứng minh nghiệp vụ đúng** — bằng chứng là test đường vàng của app trên PostgreSQL thật (UIF-L1). Thiếu bộ kiểm khai báo (open-platform) ⇒ `SKIP`, không `PASS`.
+
+**Với AI agent:** repo nghiệp vụ nào dùng UIF chép `AGENTS.md` của khuôn `item-business-app` vào gốc repo (bảy luật trên, viết cho người và agent); agent không thêm bảng vòng đời, không ghi tắt trạng thái, không đưa tiền vào lõi.
 
 ## 3. Sáu khái niệm, không trộn
 
@@ -232,6 +251,8 @@ Không bảng danh mục theo loại. Dùng lại: `items` / `cc_items`, `item_c
 | Nguyên tắc | master **xuyên suốt, liền mạch, bóc tách được, trace được** (§2b, R-STD-UIF-13…16) |
 
 ## 10. Changelog
+
+- **1.3.0 (2026-12-06):** chủ chỉ đạo UIF-CANON-1 <!-- [2026-12-06 12:52 PM Johnny Chu - Chu Hoàng Anh] UIF-CANON-1 -->; thêm §2c — R-STD-UIF-17…22 cho nghiệp vụ viết thêm (kế toán đầu tiên): khai không dựng, tiền ở sổ app, trường tuỳ biến là `fields`, năng lực mới đề xuất lên chuẩn, cũ được nợ / mới không, phát hành chỉ qua cổng `kiem-uif-ung-dung` của open-silk. Chỉ văn bản: `golden-profiles.json`, schema, vector không đổi (vẫn 1.2.0).
 
 - **1.2.0 (2026-12-06):** chủ duyệt UIF-OS-5 <!-- [2026-12-06 01:41 AM Johnny Chu - Chu Hoàng Anh] UIF-OS-5 -->; `appType.fields` tuỳ chọn (`$defs.itemField`); bộ kiểm thêm ràng buộc chéo enum / values / max; vector. Cộng thêm, không phá app khai 1.0.0 / 1.1.0.
 
