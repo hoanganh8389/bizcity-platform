@@ -2,7 +2,7 @@
 
 <!-- [2026-12-07 03:00 PM Johnny Chu - Chu Hoàng Anh] FL-07 — đề xuất quy ước "người sửa ghi, người review duyệt" cho nguyên nhân gốc `confirmed`; chỉ tài liệu, chưa sửa công cụ. -->
 
-> **Trạng thái:** ĐỀ XUẤT, chờ chữ chốt. Chủ dự án đã chọn hướng "người sửa ghi, người review duyệt" (2026-12-07); tài liệu này cụ thể hoá hướng đó và nêu các câu còn mở.
+> **Trạng thái:** ĐÃ CHỐT 2026-12-07 (§6b: chủ dự án "đồng ý theo đề xuất" cả năm câu). Công cụ làm ở open-silk, cần claim riêng. Chủ dự án đã chọn hướng "người sửa ghi, người review duyệt" (2026-12-07); tài liệu này cụ thể hoá hướng đó và nêu các câu còn mở.
 > **Người đọc:** chủ dự án (quyết) và người viết công cụ ở open-silk (lane I) sau khi chốt.
 > **Nguồn:** Canon `BIZCITY-CANON-FL-001` §FL-02, §FL-05, §12 (thẻ điểm); `tools/kiem-loi-da-gap.mjs` của open-silk (`--d0`).
 
@@ -65,6 +65,16 @@ Không xoá, không sửa mục cũ; rút lại = mục mới `revoked: true` k�
 | Q-FL7-3 | Ca cũ (159 dòng, đo 2026-12-07) có nạp hồi tố không? | Không nạp hồi tố hàng loạt; chỉ nạp khi có người duyệt từng ca, bắt đầu từ L-82. |
 | Q-FL7-4 | Có cần kiểm danh tính bằng API GitHub (lượt duyệt thật của PR) khi chạy công cụ, hay chấp nhận kiểm hình thức? | Chấp nhận kiểm hình thức trước (công cụ chạy offline, đúng tinh thần "không gọi mạng"); cân nhắc kiểm danh tính ở bước sau, ngoài phạm vi này. |
 | Q-FL7-5 | Quy ước này áp cho mọi repo có sổ lỗi hay chỉ open-silk trước? | Chỉ open-silk trước; open-ketoan có sổ riêng, chốt riêng. |
+
+## 6b. Quyết định (2026-12-07, chủ dự án: "đồng ý theo đề xuất")
+
+| Mã | Quyết định |
+|---|---|
+| Q-FL7-1 | Người review hợp lệ: **chỉ Nhóm Lõi hoặc chủ dự án**, cho tới khi có ≥ 2 người review đều đặn; mở rộng bằng PR tài liệu. |
+| Q-FL7-2 | Bắt buộc có đề nghị xác nhận: **ca P0/P1 và ca có đối chứng đỏ/xanh**; các ca còn lại tuỳ chọn (để `hypothesis` không phải lỗi). |
+| Q-FL7-3 | **Không nạp hồi tố hàng loạt**; chỉ nạp từng ca có người duyệt, bắt đầu từ L-82. |
+| Q-FL7-4 | **Kiểm hình thức** (công cụ chạy offline); kiểm danh tính bằng API GitHub để bước sau, ngoài phạm vi này. |
+| Q-FL7-5 | **Chỉ open-silk trước**; open-ketoan có sổ riêng, chốt riêng. |
 
 ## 7. Việc theo sau khi chốt (mỗi việc một PR; chưa làm)
 
