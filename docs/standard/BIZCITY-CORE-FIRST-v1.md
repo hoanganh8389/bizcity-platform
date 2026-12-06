@@ -5,7 +5,7 @@
 <!-- [2026-12-06 08:05 PM Johnny Chu - Chu Hoàng Anh] CLL-01 — 1.1.0, chủ chốt Q-CLL-4 (2026-12-06): đường A theo LDT §16.2.1 (năng lực ≥ 2 app, bất biến được nhận qua ADR bảy câu); ghi rõ công cụ bước ① ② chưa có; mỗi bước để lại bản ghi theo bizcity_capability_learning@1; open-core = open-silk. -->
 <!-- [2026-12-06 09:10 PM Johnny Chu - Chu Hoàng Anh] CLL-03 — 1.2.0, chủ chốt giữ dấu @1 (2026-12-06): khối AGENTS + mẫu PR thêm phần sổ học năng lực; SC-STD-4 thêm hai cảnh báo "bản cũ", không đổi cách tính mức S. -->
 
-> **Phiên bản:** 1.2.0 · 2026-12-06 · **Trạng thái:** Chấp nhận — chủ chốt 2026-11-29; 1.1 chủ chốt Q-CLL-4 2026-12-06; 1.2 chủ chốt giữ dấu `@1` 2026-12-06
+> **Phiên bản:** 1.3.0 · 2026-12-06 · **Trạng thái:** Chấp nhận — chủ chốt 2026-11-29; 1.1 chủ chốt Q-CLL-4 2026-12-06; 1.2 chủ chốt giữ dấu `@1` 2026-12-06; 1.3 công cụ bước ① ② đã có (open-silk #428), khối AGENTS trỏ công cụ thật <!-- [2026-12-06 09:19 PM Johnny Chu - Chu Hoàng Anh] CLL-06 -->
 > **Bộ kiểm:** `tools/standard-check.mjs --repo <thư mục>` — **SC-STD-4**
 > **Ghi bản ghi:** [`bizcity_capability_learning@1`](BIZCITY-CAPABILITY-LEARNING-v1.md) (1.0.0 <!-- [2026-12-06 10:05 PM Johnny Chu - Chu Hoàng Anh] CLL-01c -->) · **Tên repo:** "open-core" trong chuẩn này = repo **open-silk** (cùng remote, đổi tên)
 > **Mẫu:** [khối AGENTS](../../templates/loi-truoc/AGENTS-khoi.md) · [mẫu PR](../../templates/loi-truoc/pull_request_template.md)
@@ -19,8 +19,8 @@
 
 | Bước | Ai | Bắt buộc | Công cụ |
 |---|---|---|---|
-| ① App phát triển | dev / agent ở repo app | tra lõi trước khi viết thứ phổ thông; chọn đúng một đường **A / B / C** và ghi ô "Lõi hay app?" trong PR | `bizcity doctor --tim` (open-core S005-BX-2 — **chưa có**; tạm: `core.meta.registry`, đọc `packages/*/src` + CHANGELOG lõi) · mẫu PR |
-| ② Phát hiện năng lực chung | open-core | dò ứng viên đã đánh dấu + mã trùng ≥ 2 app, xếp điểm | `open-core/tools/ung-vien-loi.mjs` (S005-BX-1 — **chưa có**; tạm: quan sát CLL do người / agent ghi) |
+| ① App phát triển | dev / agent ở repo app | tra lõi trước khi viết thứ phổ thông; chọn đúng một đường **A / B / C** và ghi ô "Lõi hay app?" trong PR | `open-silk/tools/tim-loi.mjs` (S005-BX-2 phần tra, open-silk #428; `bizcity doctor --tim` gói lại khi có CLI lõi — S005-ML-3, ADR-0014) · `core.meta.registry` khi app đang chạy · mẫu PR <!-- [2026-12-06 09:19 PM Johnny Chu - Chu Hoàng Anh] CLL-06 --> |
+| ② Phát hiện năng lực chung | open-core | dò ứng viên đã đánh dấu + mã trùng ≥ 2 app, xếp điểm | `open-silk/tools/ung-vien-loi.mjs` (S005-BX-1, open-silk #428; bảng `docs/scoreboard/UNG-VIEN-LOI.md`) + quan sát CLL do người / agent ghi <!-- [2026-12-06 09:19 PM Johnny Chu - Chu Hoàng Anh] CLL-06 --> |
 | ③ Rút lên lõi | open-core (lane theo LANES) | PR khuôn "rút": tệp gốc, bỏ chuỗi nghiệp vụ, test chạy thật, CHANGELOG ghi app nguồn; duyệt ≤ 1 ngày làm việc (nhãn `rut-len-loi`) | `bizcity dev link-core` (core-dev chỉ ở máy dev; CI dùng tgz ghim) · `ma-tran-app.mjs` |
 | ④ App dùng lại | repo app | lên bản lõi kế tiếp, đổi sang API lõi, **xoá** bản riêng / `core-candidate` | codemod `open-core/tools/doi-nguon/<app>-<bản>.mjs` |
 

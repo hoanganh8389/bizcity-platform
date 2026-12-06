@@ -1,4 +1,4 @@
-<!-- bizcity:loi-truoc@1 — mẫu PR chung (bizcity_core_first@1 1.2, bizcity_capability_learning@1); chép vào .github/pull_request_template.md -->
+<!-- bizcity:loi-truoc@1 — mẫu PR chung (bizcity_core_first@1 1.3, bizcity_capability_learning@1); chép vào .github/pull_request_template.md -->
 ## Thay đổi
 
 <!-- một hai câu: làm gì, vì sao -->
@@ -10,7 +10,7 @@
 - [ ] **C — nghiệp vụ riêng của app** — lý do: <!-- vì sao chỉ app này cần -->
 - [ ] Không thêm thứ phổ thông (danh sách, form, nhập / xuất, cài đặt, quyền, chứng từ, sự kiện, đồng bộ, thông báo, báo cáo…)
 
-Đã tra lõi bằng: <!-- tệp / phiên bản đã đọc, ca CLL, sổ lỗi đã tra -->
+Đã tra lõi bằng: <!-- `node open-silk/tools/tim-loi.mjs <từ khoá>`, tệp / phiên bản đã đọc, ca CLL, sổ lỗi đã tra -->
 
 <!-- Chọn A / B / C hoặc chạm thư mục lõi ⇒ điền đủ các dòng CLL dưới đây (bizcity_capability_learning@1). PR khác xoá khối này. -->
 - Lõi đổi: <!-- yes / no / unknown — không đoán "no" -->
