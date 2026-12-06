@@ -2,7 +2,7 @@
 
 <!-- [2026-12-07 12:00 PM Johnny Chu - Chu Hoàng Anh] FL-06c — đề xuất làm rõ khối `bizcity:failure-ledger@1` cho repo không có `kiem-loi-da-gap`; chỉ tài liệu, chưa sửa mẫu. -->
 
-> **Trạng thái:** ĐỀ XUẤT, chờ chữ chốt. PR này **không** sửa `templates/failure-ledger/AGENTS-khoi.md`.
+> **Trạng thái:** ĐÃ CHỐT 2026-12-07 (§6b). PR #82 là đề xuất; mẫu được sửa ở PR sau.
 > **Người đọc:** chủ dự án (quyết) và người chép khối vào repo khác.
 > **Gốc vấn đề:** open-setup (bizcity-open-setup #78) đã chép nguyên khối; khối dẫn `node tools/kiem-loi-da-gap.mjs`, repo đó không có tệp này. Chú thích trong khối ("repo khác trỏ tới bản của open-silk") chỉ là gợi ý, không nói agent phải làm gì khi không gọi được lệnh.
 
@@ -42,6 +42,13 @@ Hai câu chỉ **làm rõ** điều khối đã nói (`unavailable` không là p
 |---|---|
 | Q-FL6C-1 | Giữ `@1` (đề xuất) hay tăng `@2` kèm sửa check của open-setup? |
 | Q-FL6C-2 | Có muốn một check `SC-*` kiểm khối agent đồng bộ với mẫu (hiện chưa có; sẽ là đề xuất riêng, không làm ở đây)? |
+
+## 6b. Quyết định (2026-12-07, chủ dự án)
+
+- **Q-FL6C-1: giữ `@1`.**
+- **Q-FL6C-2: check `SC-*` đồng bộ khối agent làm ở phase khác**, không trong FL-06c.
+- Đề xuất §2 được duyệt; PR sửa mẫu ghi ở CHANGELOG.
+- Khối đang giữ ở repo khác (kiểm `origin/main` 2026-12-07): chỉ open-setup (#78); open-silk, open-ketoan, open-cake, open-kiot chưa chép.
 
 ## 7. Giới hạn
 
