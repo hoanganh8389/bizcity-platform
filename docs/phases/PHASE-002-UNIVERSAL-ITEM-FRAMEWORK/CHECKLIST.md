@@ -21,6 +21,6 @@
 | UIF-KT-3 | open-ketoan | `keys` + `document_links` trên bản ghi vòng đời; UIF-AT15 | W2 | ☐ |
 | UIF-KT-4 | open-ketoan | rà 0205 một dòng nhiều thẻ + giá vốn đổi sau ghi tăng | W2 | ☐ |
 | UIF-OS-4 | open-silk | Lifecycle Policy: guard, `link`, `keys`, outbox, idempotency | W3 | ☐ |
-| UIF-OS-5 | open-silk | trường tuỳ biến + form / danh sách / nhập xuất / MCP tự sinh | W3 | ☐ |
-| UIF-OS-6 | open-silk | template khai sáu hồ sơ; thử UIF-AT01 (0 mã, 0 DDL) | W3 | ☐ |
+| UIF-OS-5 | open-silk | trường tuỳ biến + form / danh sách / nhập xuất / MCP tự sinh | W3 | ◐ lõi xong (open-silk #371, chuẩn 1.2.0); còn cột danh sách + nhập/xuất, form UI <!-- [2026-12-06 10:11 AM Johnny Chu - Chu Hoàng Anh] UIF-OS-5 --> |
+| UIF-OS-6 | open-silk | template khai sáu hồ sơ; thử UIF-AT01 (0 mã, 0 DDL) | W3 | ◐ template xong (open-silk #377, 8/8 PG thật); chưa thử trên app thật <!-- [2026-12-06 10:11 AM Johnny Chu - Chu Hoàng Anh] UIF-OS-6 --> |
 | UIF-P-4 | bizcity-platform | phiếu nghiệm thu UIF + BAN-GIAO khi có app đạt UIF-L1 | W4 | ☐ |
