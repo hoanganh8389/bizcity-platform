@@ -23,6 +23,8 @@ Việc không liên quan (đổi chữ, sửa màu…): ghi `not_applicable` kè
 node tools/kiem-loi-da-gap.mjs --tra "<năng lực / mã lỗi / mã bài học>" --rui-ro   # lệnh của open-silk; repo khác gọi qua đường tới open-silk
 ```
 
+Repo không có công cụ này (hoặc không gọi được) ⇒ coi như `unavailable`: việc rủi ro dừng và báo người dùng; không tự suy "sổ không có gì nên an toàn". Có bộ tra riêng của repo (vd `ops/preflight/`) thì dùng nó, vẫn theo cùng luật.
+
 Đọc `search_status`, rồi từng ca: `learningState`, `controlProof`, `evidenceState`.
 
 | Kết quả | Việc phải làm |
