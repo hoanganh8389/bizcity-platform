@@ -111,6 +111,9 @@ function checkRepo(dir) {
   if (!agentsText.includes('bizcity:loi-truoc@1')) add('SC-STD-4', 'warn', 'AGENTS.md', 'thiếu khối "Lõi trước" (R-CORE-10) — chép templates/loi-truoc/AGENTS-khoi.md của bizcity-platform');
   const prTpl = ['.github/pull_request_template.md', '.github/PULL_REQUEST_TEMPLATE.md'].find((f) => has(p(f)));
   if (!prTpl || !/Lõi hay app\?/.test(read(p(prTpl)))) add('SC-STD-4', 'warn', '.github/pull_request_template.md', 'mẫu PR chưa có ô "Lõi hay app?" — chép templates/loi-truoc/pull_request_template.md');
+  // [2026-12-06 09:10 PM Johnny Chu - Chu Hoàng Anh] CLL-03 — SC-STD-4 (bizcity_core_first@1 1.2): khối / mẫu PR đã chép bản có sổ học năng lực (bizcity_capability_learning@1). Chỉ cảnh báo; `where` không kết thúc bằng /AGENTS.md nên không hạ mức S1 của repo đã có dấu @1 (chủ chốt giữ @1, 2026-12-06).
+  else if (!/CLL \(quan sát \/ ca\)/.test(read(p(prTpl)))) add('SC-STD-4', 'warn', `${prTpl}#cll`, 'mẫu PR chưa có các dòng CLL (Lõi đổi, CLL, Failure Ledger, Admission / ADR, Dùng lại) — chép lại templates/loi-truoc/pull_request_template.md');
+  if (agentsText.includes('bizcity:loi-truoc@1') && !agentsText.includes('sổ học năng lực')) add('SC-STD-4', 'warn', 'AGENTS.md#loi-truoc', 'khối "Lõi trước" là bản trước CLL-03 — chép lại nguyên khối templates/loi-truoc/AGENTS-khoi.md');
 
   // SC-STD-REL-1 — changelog và phiên bản
   if (has(p('CHANGELOG.md')) && !/Chưa phát hành|Unreleased/i.test(read(p('CHANGELOG.md')))) add('SC-STD-REL-1', 'warn', 'CHANGELOG.md', 'thiếu mục "Chưa phát hành"');
