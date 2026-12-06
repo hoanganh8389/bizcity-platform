@@ -1,0 +1,58 @@
+{
+  "schema": "bizcity_capability_learning@1",
+  "record_type": "case",
+  "id": "cll:0002",
+  "capability_key": "dev.cli",
+  "aliases": [],
+  "observation_refs": [
+    "open-ketoan:obs-0001"
+  ],
+  "classification": "CAP-3",
+  "decision": {
+    "state": "approved",
+    "target": "open-silk",
+    "layer": "extension_contract",
+    "reason": "Lõi thiếu gói CLI (S005-ML-3) trong khi open-ketoan đã có @bizcity/cli trộn lệnh chung với lệnh kế toán, và trùng tên gói. Rút phần chung lên open-silk (doctor, doctor --tim, dev link-core, module, migrate), lệnh kế toán ở lại open-ketoan và cắm vào CLI lõi; lane R nhận ML-3.",
+    "core_change": "yes",
+    "adr_ref": "open-silk docs/adr/ADR-0014-cli-loi.md (ADR-0014) @ c207a15",
+    "reviewer": "Johnny Chu - Chu Hoàng Anh",
+    "decided_at": "2026-12-06T21:15:00+07:00"
+  },
+  "owner": "lane R — open-silk",
+  "confirmed_apps": [
+    "open-ketoan"
+  ],
+  "potential_apps": [
+    "open-cake",
+    "open-kiot"
+  ],
+  "asset_refs": [],
+  "evidence_refs": [],
+  "adoption_refs": [],
+  "failure_refs": [],
+  "status": "decided",
+  "merged_into": null,
+  "superseded_by": null,
+  "history": [
+    {
+      "at": "2026-12-06T21:05:00+07:00",
+      "actor": "nhóm Lõi",
+      "from": null,
+      "to": "triaged",
+      "reason": "PHASE-005 · 95 §5 của open-silk nêu packages/cli của open-ketoan là ứng viên; CLL-05 chờ gói CLI lõi; đề xuất CAP-3 đường B → rút lên",
+      "refs": [
+        "open-ketoan:obs-0001"
+      ]
+    },
+    {
+      "at": "2026-12-06T21:15:00+07:00",
+      "actor": "Johnny Chu - Chu Hoàng Anh",
+      "from": "triaged",
+      "to": "decided",
+      "reason": "chủ duyệt CAP-3, đường B → rút lên; lane R nhận S005-ML-3; ghi ADR-0014 trước khi code",
+      "refs": [
+        "open-silk docs/adr/ADR-0014-cli-loi.md (ADR-0014) @ c207a15"
+      ]
+    }
+  ]
+}
