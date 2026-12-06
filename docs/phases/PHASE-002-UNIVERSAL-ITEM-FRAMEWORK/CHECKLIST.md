@@ -23,4 +23,4 @@
 | UIF-OS-4 | open-silk | Lifecycle Policy: guard, `link`, `keys`, outbox, idempotency | W3 | ☑ cổng ghi `recordItemSteps` (#357), `core.item.journey` (#359), hướng dẫn + sự kiện bước (#369) <!-- [2026-12-06 01:23 PM Johnny Chu - Chu Hoàng Anh] UIF-OS-4 --> |
 | UIF-OS-5 | open-silk | trường tuỳ biến + form / danh sách / nhập xuất / MCP tự sinh | W3 | ☑ lõi (#371) + bảng / xuất .xlsx / nhập hàng loạt (#380), chuẩn 1.2.0; màn hình thuộc lane I <!-- [2026-12-06 10:11 AM Johnny Chu - Chu Hoàng Anh] UIF-OS-5 --> |
 | UIF-OS-6 | open-silk | template khai sáu hồ sơ; thử UIF-AT01 (0 mã, 0 DDL) | W3 | ◐ template xong (open-silk #377, 8/8 PG thật); chưa thử trên app thật <!-- [2026-12-06 10:11 AM Johnny Chu - Chu Hoàng Anh] UIF-OS-6 --> |
-| UIF-P-4 | bizcity-platform | phiếu nghiệm thu UIF + BAN-GIAO khi có app đạt UIF-L1 | W4 | ☐ |
+| UIF-P-4 | bizcity-platform | phiếu nghiệm thu UIF + BAN-GIAO khi có app đạt UIF-L1 | W4 | ◐ phiếu [50-PHIEU-NGHIEM-THU-UIF.md](50-PHIEU-NGHIEM-THU-UIF.md) có, phần lõi đã điền (open-silk #391); phần app + BAN-GIAO chờ app đạt UIF-L1 <!-- [2026-12-06 06:00 PM Johnny Chu - Chu Hoàng Anh] UIF-P-4 --> |
