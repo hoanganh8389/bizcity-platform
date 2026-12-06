@@ -4,9 +4,11 @@
 
 <!-- [2026-12-06 08:30 PM Johnny Chu - Chu Hoàng Anh] CLL-01b — 0.2.0-draft, chủ chốt Q-CLL-5…7 (2026-12-06): phạm vi chỉ repo dùng lõi open-silk (repo PHP / WordPress ngoài phạm vi); mảnh biên nhận bắt buộc khi PR chọn A / B / C hoặc chạm lõi; nhóm Lõi xử lý ca theo nhịp rà PR, chủ dự án duyệt CAP-2 / CAP-3. -->
 
-> **Phiên bản:** 0.2.0-draft · 2026-12-06 · **Trạng thái:** Nháp — chờ chủ dự án duyệt văn bản · **Trụ cột:** T1 (cạnh [CORE-FIRST](BIZCITY-CORE-FIRST-v1.md))
+<!-- [2026-12-06 08:50 PM Johnny Chu - Chu Hoàng Anh] CLL-02 — 0.3.0-draft: schema máy đọc + vector (12 đúng / 40 sai), SC-CLL-1 chạy được; quan sát có thêm case_ref, status chỉ observed / triaged. -->
+
+> **Phiên bản:** 0.3.0-draft · 2026-12-06 · **Trạng thái:** Nháp — chờ chủ dự án duyệt văn bản · **Trụ cột:** T1 (cạnh [CORE-FIRST](BIZCITY-CORE-FIRST-v1.md))
 > **Đứng dưới:** [Lean Dual Trust](../canon/LEAN-DUAL-TRUST-CANON.md) (LDT-01 Zero Core Duplication, §3.1 Core Admission, §6 orchestrator) · **Đứng cạnh:** [Failure Ledger](../canon/FAILURE-LEDGER-CANON.md) · [chuẩn tái sử dụng năng lực](../canon/CHUAN-TAI-SU-DUNG-NANG-LUC.md)
-> **Phase:** [PHASE-004](../phases/PHASE-004-CAPABILITY-LEARNING/README.md) · **Kiểm:** chưa có — `tools/capability-check.mjs` là việc CLL-04; schema là việc CLL-02. Không ghi mức "đạt" cho tới khi có phép kiểm chạy được.
+> **Phase:** [PHASE-004](../phases/PHASE-004-CAPABILITY-LEARNING/README.md) · **Máy đọc:** [`schema/capability-learning/capability-learning.schema.json`](../../schema/capability-learning/capability-learning.schema.json) + [vector](../../schema/capability-learning/vectors/capability-learning.vectors.json) · **Kiểm:** `node tools/capability-check.mjs --self-test` (SC-CLL-1); SC-CLL-2…4 trên repo thật là việc CLL-04. Chưa repo nào có bản ghi; không ghi mức "đạt" cho repo nào.
 
 ## 0. Một câu
 
@@ -43,7 +45,13 @@ Failure Ledger giúp hệ ít sai; sổ học năng lực giúp hệ ít phải 
 
 Chỉ mục và báo cáo là **bản sinh** từ ba bản ghi trên, không sửa tay số liệu. Bằng chứng (test, commit, release) nằm ở repo thực hiện; ca chỉ giữ liên kết cố định theo SHA / tag.
 
-**Mảnh biên nhận** (tối thiểu, minh hoạ — schema chính thức ở CLL-02):
+Hình chính thức của ba bản ghi là ba định nghĩa trong schema: **`CapabilityLearningFragment`** (mảnh biên nhận), **`Observation`** (quan sát), **`Case`** (ca, gồm `Decision`). Tên trường dưới đây khớp schema; ví dụ này được `capability-check --self-test` kiểm, sửa chữ ở đây mà lệch schema là bộ kiểm báo.
+
+- Quan sát chỉ có `status` = `observed` hoặc `triaged`; `triaged` phải có `case_ref` và nguồn kiểm chứng được (`source.ref` là SHA hoặc `source.work_item`). Các bậc cao hơn là trạng thái của **ca**.
+- Ca không bao giờ ở `observed`; mỗi bậc §5 cần trường bằng chứng tương ứng (`evidence_refs`, `asset_refs`, `adoption_refs`), `merged` / `superseded` phải trỏ ca kia.
+- Schema chỉ kiểm **hình**. Kiểm **nghĩa** (bằng chứng `skip` / `unknown` không đủ cho `verified`, app nguồn tự dùng lại không tính, liên kết tồn tại, không vòng `aliases`) là SC-CLL-2…3 (§8).
+
+**Mảnh biên nhận** (minh hoạ):
 
 ```json
 {
@@ -152,11 +160,13 @@ Sửa nóng lỗi lõi / bảo mật đi cơ chế hotfix hiện hành, liên k�
 - **R-STD-CLL-8 (dọn bản trùng).** Đã dùng tài sản chung thì xoá bản riêng / `core-candidate`; ghi vào `cleanup` của mảnh biên nhận.
 - **R-STD-CLL-9 (không hệ mới).** Không thêm dịch vụ, bảng, gói, phụ thuộc hay registry chạy nền cho CLL; công cụ đọc tệp, không gọi mạng mặc định.
 
-## 8. Kiểm (dự kiến — chưa có)
+## 8. Kiểm
+
+SC-CLL-1 chạy được từ 0.3.0 (`capability-check --self-test`, trong `npm test`); SC-CLL-2…4 là dự kiến (CLL-04).
 
 | Mã | Kiểm | Gói |
 |---|---|---|
-| SC-CLL-1 | quan sát / ca / mảnh biên nhận đúng schema; enum, ngày RFC 3339 có múi giờ, không trường lạ | CLL-02, CLL-04 |
+| SC-CLL-1 | quan sát / ca / mảnh biên nhận đúng schema; enum, ngày RFC 3339 có múi giờ, không trường lạ; ràng buộc cấu trúc theo bậc. **Có:** vector đúng / sai + ví dụ §2 (CLL-02); áp lên tệp của repo thật ở CLL-04 | CLL-02 ✔, CLL-04 |
 | SC-CLL-2 | định danh duy nhất; liên kết tồn tại; không ca mồ côi, không vòng `aliases` / `superseded_by` | CLL-04 |
 | SC-CLL-3 | trạng thái ↔ bằng chứng (§5); SKIP / UNKNOWN không lên `verified` | CLL-04 |
 | SC-CLL-4 | PR đổi lõi trong phạm vi thiếu ca `approved` ⇒ chặn khi `--strict` (cần SHA base / head từ CI; thiếu ⇒ BLOCKED / UNKNOWN, không PASS) | CLL-04 |

@@ -1,0 +1,267 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bizcity.vn/schema/capability-learning/capability-learning.schema.json",
+  "title": "bizcity_capability_learning@1 — sổ học năng lực (máy đọc)",
+  "$comment": "[2026-12-06 08:50 PM Johnny Chu - Chu Hoàng Anh] CLL-02 — hình JSON của ba bản ghi trong BIZCITY-CAPABILITY-LEARNING-v1.md §2: mảnh biên nhận (CapabilityLearningFragment), quan sát (Observation), ca (Case). Ràng buộc cấu trúc theo bậc (§5) viết bằng anyOf vì bộ kiểm tools/lib/json-schema.mjs không có if/then. Phần ngữ nghĩa — SKIP / UNKNOWN không lên verified, app nguồn tự dùng lại không tính, liên kết tồn tại, không vòng aliases — là SC-CLL-2 / SC-CLL-3 của tools/capability-check.mjs (CLL-04), không ở đây. Vector: vectors/capability-learning.vectors.json.",
+  "$defs": {
+    "schemaId": { "const": "bizcity_capability_learning@1" },
+    "repo": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,49}$" },
+    "observationId": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,49}:obs-[0-9]{4,}$" },
+    "caseId": { "type": "string", "pattern": "^cll:[0-9]{4,}$" },
+    "capabilityKey": { "type": "string", "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9_-]*)+$", "maxLength": 120 },
+    "dateTime": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}(:[0-9]{2}(\\.[0-9]+)?)?(Z|[+-][0-9]{2}:[0-9]{2})$" },
+    "sha": { "type": "string", "pattern": "^[0-9a-f]{7,40}$" },
+    "text": { "type": "string", "minLength": 1, "maxLength": 2000 },
+    "nullableText": { "type": ["string", "null"], "maxLength": 2000 },
+    "refList": { "type": "array", "items": { "$ref": "#/$defs/text" }, "uniqueItems": true },
+    "repoList": { "type": "array", "items": { "$ref": "#/$defs/repo" }, "uniqueItems": true },
+    "trigger": { "enum": ["duplicate", "not_found", "foundation_gap", "extension_gap", "shared_business", "pattern", "verification_gap", "core_change_request"] },
+    "classification": { "enum": ["CAP-1", "CAP-2", "CAP-3", "CAP-4", "CAP-5", "CAP-6", "CAP-7", "CAP-8"] },
+    "route": { "enum": ["A", "B", "C", "none"] },
+    "coreChange": { "enum": ["yes", "no", "unknown"] },
+    "status": { "enum": ["observed", "triaged", "decided", "verified", "published", "reused", "institutionalized", "closed_no_action", "merged", "superseded"] },
+    "decisionState": { "enum": ["pending", "needs_evidence", "approved", "rejected", "redirected"] },
+    "layer": { "enum": ["kernel", "extension_contract", "shared_module", "business_package", "app", "docs_skill", "test"] },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "ref", "result"],
+      "properties": {
+        "kind": { "enum": ["test", "commit", "pr", "release", "registry", "skill", "adr", "other"] },
+        "ref": { "$ref": "#/$defs/text" },
+        "result": { "enum": ["pass", "fail", "skip", "unknown", "not_applicable"] },
+        "env": { "enum": ["ci", "local"] },
+        "sha": { "$ref": "#/$defs/sha" },
+        "note": { "$ref": "#/$defs/nullableText" }
+      }
+    },
+    "evidenceList": { "type": "array", "items": { "$ref": "#/$defs/evidence" } },
+    "adoption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["app", "version", "ref", "scope", "at"],
+      "properties": {
+        "app": { "$ref": "#/$defs/repo" },
+        "version": { "$ref": "#/$defs/text" },
+        "ref": { "$ref": "#/$defs/text" },
+        "scope": { "$ref": "#/$defs/text" },
+        "at": { "$ref": "#/$defs/dateTime" },
+        "evidence": { "$ref": "#/$defs/evidenceList" }
+      }
+    },
+    "historyEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["at", "actor", "to", "reason"],
+      "properties": {
+        "at": { "$ref": "#/$defs/dateTime" },
+        "actor": { "$ref": "#/$defs/text" },
+        "from": { "anyOf": [{ "$ref": "#/$defs/status" }, { "type": "null" }] },
+        "to": { "$ref": "#/$defs/status" },
+        "reason": { "$ref": "#/$defs/text" },
+        "refs": { "$ref": "#/$defs/refList" }
+      }
+    },
+
+    "CapabilityLearningFragment": {
+      "$comment": "Mảnh capability_learning trong biên nhận work item (chuẩn §2). Bắt buộc khi PR chọn A / B / C hoặc chạm lõi (Q-CLL-5). not_applicable phải có lý do; applicable phải ghi đã tra gì (R-STD-CLL-1).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["applicability", "reason", "searched", "core_first_route", "core_change", "reused_assets", "observation_refs", "case_refs", "admission_ref", "cleanup"],
+      "properties": {
+        "applicability": { "enum": ["applicable", "not_applicable"] },
+        "reason": { "$ref": "#/$defs/nullableText" },
+        "searched": { "$ref": "#/$defs/refList" },
+        "core_first_route": { "$ref": "#/$defs/route" },
+        "core_change": { "$ref": "#/$defs/coreChange" },
+        "reused_assets": { "$ref": "#/$defs/refList" },
+        "observation_refs": { "type": "array", "items": { "$ref": "#/$defs/observationId" }, "uniqueItems": true },
+        "case_refs": { "type": "array", "items": { "$ref": "#/$defs/caseId" }, "uniqueItems": true },
+        "admission_ref": { "$ref": "#/$defs/nullableText" },
+        "cleanup": { "$ref": "#/$defs/refList" }
+      },
+      "anyOf": [
+        { "properties": { "applicability": { "const": "applicable" }, "searched": { "minItems": 1 } } },
+        { "properties": { "applicability": { "const": "not_applicable" }, "reason": { "type": "string", "minLength": 3 } } }
+      ]
+    },
+
+    "Observation": {
+      "$comment": "Quan sát ở repo nguồn, docs/learning/obs-<NNNN>.json (chuẩn §2, §3). Rời 'observed' phải có ca và nguồn kiểm chứng được (commit hoặc work item).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "record_type", "id", "observed_at", "source", "capability_key", "trigger", "problem", "discovery", "classification_proposed", "core_first_route_proposed", "scope", "impact", "evidence_refs", "failure_refs", "status", "case_ref"],
+      "properties": {
+        "schema": { "$ref": "#/$defs/schemaId" },
+        "record_type": { "const": "observation" },
+        "id": { "$ref": "#/$defs/observationId" },
+        "observed_at": { "$ref": "#/$defs/dateTime" },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["repo", "ref", "work_item", "author"],
+          "properties": {
+            "repo": { "$ref": "#/$defs/repo" },
+            "ref": { "anyOf": [{ "$ref": "#/$defs/sha" }, { "type": "null" }] },
+            "work_item": { "$ref": "#/$defs/nullableText" },
+            "author": { "$ref": "#/$defs/nullableText" }
+          }
+        },
+        "capability_key": { "$ref": "#/$defs/capabilityKey" },
+        "trigger": { "$ref": "#/$defs/trigger" },
+        "problem": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "context": { "$ref": "#/$defs/nullableText" },
+        "discovery": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["searched", "existing_assets", "result", "why_not_reuse"],
+          "properties": {
+            "searched": { "type": "array", "items": { "$ref": "#/$defs/text" }, "minItems": 1, "uniqueItems": true },
+            "existing_assets": { "$ref": "#/$defs/refList" },
+            "result": { "enum": ["found", "not_found", "unconfirmed"] },
+            "why_not_reuse": { "$ref": "#/$defs/nullableText" }
+          }
+        },
+        "classification_proposed": { "anyOf": [{ "$ref": "#/$defs/classification" }, { "type": "null" }] },
+        "core_first_route_proposed": { "$ref": "#/$defs/route" },
+        "scope": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["confirmed_apps", "potential_apps"],
+          "properties": {
+            "confirmed_apps": { "$ref": "#/$defs/repoList" },
+            "potential_apps": { "$ref": "#/$defs/repoList" }
+          }
+        },
+        "alternatives": { "$ref": "#/$defs/refList" },
+        "impact": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["core_change", "new_tables", "new_dependencies"],
+          "properties": {
+            "core_change": { "$ref": "#/$defs/coreChange" },
+            "new_tables": { "type": ["integer", "null"], "minimum": 0 },
+            "new_dependencies": { "type": ["integer", "null"], "minimum": 0 }
+          }
+        },
+        "evidence_refs": { "$ref": "#/$defs/evidenceList" },
+        "failure_refs": { "$ref": "#/$defs/refList" },
+        "status": { "enum": ["observed", "triaged"] },
+        "case_ref": { "anyOf": [{ "$ref": "#/$defs/caseId" }, { "type": "null" }] }
+      },
+      "anyOf": [
+        { "properties": { "status": { "const": "observed" } } },
+        {
+          "properties": {
+            "status": { "const": "triaged" },
+            "case_ref": { "$ref": "#/$defs/caseId" },
+            "source": { "anyOf": [
+              { "properties": { "ref": { "$ref": "#/$defs/sha" } } },
+              { "properties": { "work_item": { "$ref": "#/$defs/text" } } }
+            ] }
+          }
+        }
+      ]
+    },
+
+    "Decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state", "target", "layer", "reason", "core_change", "adr_ref", "reviewer", "decided_at"],
+      "properties": {
+        "state": { "$ref": "#/$defs/decisionState" },
+        "target": { "anyOf": [{ "$ref": "#/$defs/repo" }, { "type": "null" }] },
+        "layer": { "anyOf": [{ "$ref": "#/$defs/layer" }, { "type": "null" }] },
+        "reason": { "$ref": "#/$defs/nullableText" },
+        "core_change": { "$ref": "#/$defs/coreChange" },
+        "adr_ref": { "$ref": "#/$defs/nullableText" },
+        "reviewer": { "$ref": "#/$defs/nullableText" },
+        "decided_at": { "anyOf": [{ "$ref": "#/$defs/dateTime" }, { "type": "null" }] }
+      },
+      "allOf": [
+        { "$comment": "Đã quyết (approved / rejected / redirected) ⇒ có người duyệt, thời điểm, lý do, đích (§6).",
+          "anyOf": [
+            { "properties": { "state": { "enum": ["pending", "needs_evidence"] } } },
+            { "properties": { "reviewer": { "$ref": "#/$defs/text" }, "decided_at": { "$ref": "#/$defs/dateTime" }, "reason": { "$ref": "#/$defs/text" }, "target": { "$ref": "#/$defs/repo" } } }
+          ] },
+        { "$comment": "Duyệt đổi kernel / hợp đồng ⇒ có ADR (R-STD-CLL-4).",
+          "anyOf": [
+            { "properties": { "state": { "enum": ["pending", "needs_evidence", "rejected", "redirected"] } } },
+            { "properties": { "layer": { "enum": ["shared_module", "business_package", "app", "docs_skill", "test"] } } },
+            { "properties": { "adr_ref": { "$ref": "#/$defs/text" } } }
+          ] },
+        { "$comment": "Duyệt ⇒ có tầng; duyệt mà core_change = yes thì tầng phải là kernel / extension_contract.",
+          "anyOf": [
+            { "properties": { "state": { "enum": ["pending", "needs_evidence", "rejected", "redirected"] } } },
+            { "properties": { "layer": { "$ref": "#/$defs/layer" }, "core_change": { "enum": ["no", "unknown"] } } },
+            { "properties": { "core_change": { "const": "yes" }, "layer": { "enum": ["kernel", "extension_contract"] } } }
+          ] }
+      ]
+    },
+
+    "Case": {
+      "$comment": "Ca ở bizcity-platform, docs/learning/cases/cll-<NNNN>.json (chuẩn §2, §5, §6). Bậc nào cần bằng chứng của bậc đó.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "record_type", "id", "capability_key", "aliases", "observation_refs", "classification", "decision", "owner", "confirmed_apps", "potential_apps", "asset_refs", "evidence_refs", "adoption_refs", "failure_refs", "status", "merged_into", "superseded_by", "history"],
+      "properties": {
+        "schema": { "$ref": "#/$defs/schemaId" },
+        "record_type": { "const": "case" },
+        "id": { "$ref": "#/$defs/caseId" },
+        "capability_key": { "$ref": "#/$defs/capabilityKey" },
+        "aliases": { "type": "array", "items": { "$ref": "#/$defs/capabilityKey" }, "uniqueItems": true },
+        "observation_refs": { "type": "array", "items": { "$ref": "#/$defs/observationId" }, "minItems": 1, "uniqueItems": true },
+        "classification": { "$ref": "#/$defs/classification" },
+        "tags": { "type": "array", "items": { "$ref": "#/$defs/classification" }, "uniqueItems": true },
+        "decision": { "$ref": "#/$defs/Decision" },
+        "owner": { "$ref": "#/$defs/nullableText" },
+        "confirmed_apps": { "$ref": "#/$defs/repoList" },
+        "potential_apps": { "$ref": "#/$defs/repoList" },
+        "asset_refs": { "$ref": "#/$defs/refList" },
+        "evidence_refs": { "$ref": "#/$defs/evidenceList" },
+        "adoption_refs": { "type": "array", "items": { "$ref": "#/$defs/adoption" } },
+        "failure_refs": { "$ref": "#/$defs/refList" },
+        "status": { "$ref": "#/$defs/status" },
+        "merged_into": { "anyOf": [{ "$ref": "#/$defs/caseId" }, { "type": "null" }] },
+        "superseded_by": { "anyOf": [{ "$ref": "#/$defs/caseId" }, { "type": "null" }] },
+        "history": { "type": "array", "items": { "$ref": "#/$defs/historyEntry" }, "minItems": 1 }
+      },
+      "allOf": [
+        { "$comment": "Bậc 1 trở lên (mọi ca) ⇒ có chủ.", "properties": { "owner": { "$ref": "#/$defs/text" } } },
+        { "$comment": "Bậc 2+ ⇒ quyết định approved hoặc redirected.",
+          "anyOf": [
+            { "properties": { "status": { "enum": ["triaged", "closed_no_action", "merged", "superseded"] } } },
+            { "properties": { "decision": { "properties": { "state": { "enum": ["approved", "redirected"] } } } } }
+          ] },
+        { "$comment": "Bậc 3+ ⇒ có bằng chứng.",
+          "anyOf": [
+            { "properties": { "status": { "enum": ["triaged", "decided", "closed_no_action", "merged", "superseded"] } } },
+            { "properties": { "evidence_refs": { "minItems": 1 } } }
+          ] },
+        { "$comment": "Bậc 4+ ⇒ có tài sản.",
+          "anyOf": [
+            { "properties": { "status": { "enum": ["triaged", "decided", "verified", "closed_no_action", "merged", "superseded"] } } },
+            { "properties": { "asset_refs": { "minItems": 1 } } }
+          ] },
+        { "$comment": "Bậc 5+ ⇒ có lần dùng lại.",
+          "anyOf": [
+            { "properties": { "status": { "enum": ["triaged", "decided", "verified", "published", "closed_no_action", "merged", "superseded"] } } },
+            { "properties": { "adoption_refs": { "minItems": 1 } } }
+          ] },
+        { "$comment": "merged ⇔ merged_into; superseded ⇔ superseded_by.",
+          "anyOf": [
+            { "properties": { "status": { "const": "merged" }, "merged_into": { "$ref": "#/$defs/caseId" }, "superseded_by": { "type": "null" } } },
+            { "properties": { "status": { "const": "superseded" }, "superseded_by": { "$ref": "#/$defs/caseId" }, "merged_into": { "type": "null" } } },
+            { "properties": { "status": { "enum": ["triaged", "decided", "verified", "published", "reused", "institutionalized", "closed_no_action"] }, "merged_into": { "type": "null" }, "superseded_by": { "type": "null" } } }
+          ] },
+        { "$comment": "Ca đóng không làm ⇒ có lý do quyết định.",
+          "anyOf": [
+            { "properties": { "status": { "enum": ["triaged", "decided", "verified", "published", "reused", "institutionalized", "merged", "superseded"] } } },
+            { "properties": { "decision": { "properties": { "reason": { "$ref": "#/$defs/text" } } } } }
+          ] },
+        { "$comment": "Ca không có bậc 'observed' — quan sát mới là observed; ca sinh ra đã là triaged trở lên.",
+          "properties": { "status": { "not": { "const": "observed" } } } }
+      ]
+    }
+  }
+}
