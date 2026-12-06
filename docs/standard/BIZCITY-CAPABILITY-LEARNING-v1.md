@@ -6,8 +6,9 @@
 
 <!-- [2026-12-06 08:50 PM Johnny Chu - Chu Hoàng Anh] CLL-02 — 0.3.0-draft: schema máy đọc + vector (12 đúng / 40 sai), SC-CLL-1 chạy được; quan sát có thêm case_ref, status chỉ observed / triaged. -->
 <!-- [2026-12-06 09:40 PM Johnny Chu - Chu Hoàng Anh] CLL-04 — 0.4.0-draft: SC-CLL-1…4 chạy được trên repo thật (--repo / --strict / --collect / --report), nhận phạm vi theo ghim lõi open-silk, báo cáo tất định có mã băm; đang ở nấc 1 (chỉ báo cáo). -->
+<!-- [2026-12-06 10:05 PM Johnny Chu - Chu Hoàng Anh] CLL-01c — 1.0.0, chấp nhận: chủ duyệt văn bản 2026-12-06 ("duyệt còn lại"), cùng nhận lane CLL-05 ở open-silk và nhận LOCAL làm bằng chứng khi Actions khoá. Bỏ hậu tố -draft; tên trường schema từ nay đóng băng trong @1. -->
 
-> **Phiên bản:** 0.4.0-draft · 2026-12-06 · **Trạng thái:** Nháp — chờ chủ dự án duyệt văn bản · **Trụ cột:** T1 (cạnh [CORE-FIRST](BIZCITY-CORE-FIRST-v1.md))
+> **Phiên bản:** 1.0.0 · 2026-12-06 · **Trạng thái:** **Chấp nhận** — chủ duyệt văn bản 2026-12-06 · Chuẩn đã chấp nhận ≠ repo đã áp dụng: đang ở nấc 1 (§8), chưa repo nào có bản ghi · **Trụ cột:** T1 (cạnh [CORE-FIRST](BIZCITY-CORE-FIRST-v1.md))
 > **Đứng dưới:** [Lean Dual Trust](../canon/LEAN-DUAL-TRUST-CANON.md) (LDT-01 Zero Core Duplication, §3.1 Core Admission, §6 orchestrator) · **Đứng cạnh:** [Failure Ledger](../canon/FAILURE-LEDGER-CANON.md) · [chuẩn tái sử dụng năng lực](../canon/CHUAN-TAI-SU-DUNG-NANG-LUC.md)
 > **Phase:** [PHASE-004](../phases/PHASE-004-CAPABILITY-LEARNING/README.md) · **Máy đọc:** [`schema/capability-learning/capability-learning.schema.json`](../../schema/capability-learning/capability-learning.schema.json) + [vector](../../schema/capability-learning/vectors/capability-learning.vectors.json) · **Kiểm:** `node tools/capability-check.mjs` (SC-CLL-1…4, §8) · **Báo cáo:** [docs/learning/BAO-CAO.md](../learning/BAO-CAO.md) (tệp sinh). Chưa repo nào có bản ghi; "ĐẠT" trên repo không bản ghi **không** có nghĩa là đã áp dụng.
 
@@ -211,8 +212,11 @@ Không lấy số bản ghi CLL, số PR vào lõi hay số dòng mã làm thư�
 | Q-CLL-6 | Repo PHP / WordPress có thuộc CLL không? | **Không.** Chỉ repo dùng lõi open-silk (§1) |
 | Q-CLL-7 | Ai xử lý ca, nhịp rà? | nhóm Lõi theo nhịp rà PR hiện có; chủ dự án duyệt CAP-2 / CAP-3 (§6) |
 
+| Q-CLL-8 | Văn bản chuẩn | **Chấp nhận, 1.0.0** (chủ duyệt 2026-12-06) <!-- [2026-12-06 10:05 PM Johnny Chu - Chu Hoàng Anh] CLL-01c --> |
+| Q-CLL-9 | Bằng chứng khi CI không chạy | Nhận kết quả chạy máy có nhãn `LOCAL` (lệnh, Node, hệ điều hành, SHA) cho tới khi Actions mở lại; không ghi "CI ĐẠT" khi CI không chạy <!-- [2026-12-06 10:05 PM Johnny Chu - Chu Hoàng Anh] CLL-01c --> |
+
 Không còn câu hỏi mở ở bản này.
 
 ## 11. Đổi chuẩn
 
-Như mọi chuẩn ở đây (bản đồ §7, R-PLAT-7): PR sửa tệp này + `standards.json` + bản đồ + CHANGELOG; `node tools/standard-check.mjs` ĐẠT. Bản 0.x còn đổi được tên trường; bản 1.0.0 cần chủ duyệt và có bộ kiểm chạy được.
+Như mọi chuẩn ở đây (bản đồ §7, R-PLAT-7): PR sửa tệp này + `standards.json` + bản đồ + CHANGELOG; `node tools/standard-check.mjs` ĐẠT. Bản 0.x còn đổi được tên trường; bản 1.0.0 cần chủ duyệt và có bộ kiểm chạy được. **Từ 1.0.0** (2026-12-06): trong `@1` chỉ thêm trường tuỳ chọn / giá trị enum mới (MINOR); đổi tên, bỏ trường, đổi nghĩa trạng thái ⇒ `@2` kèm ADR. <!-- [2026-12-06 10:05 PM Johnny Chu - Chu Hoàng Anh] CLL-01c -->

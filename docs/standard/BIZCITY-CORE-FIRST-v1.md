@@ -7,7 +7,7 @@
 
 > **Phiên bản:** 1.2.0 · 2026-12-06 · **Trạng thái:** Chấp nhận — chủ chốt 2026-11-29; 1.1 chủ chốt Q-CLL-4 2026-12-06; 1.2 chủ chốt giữ dấu `@1` 2026-12-06
 > **Bộ kiểm:** `tools/standard-check.mjs --repo <thư mục>` — **SC-STD-4**
-> **Ghi bản ghi:** [`bizcity_capability_learning@1`](BIZCITY-CAPABILITY-LEARNING-v1.md) (nháp) · **Tên repo:** "open-core" trong chuẩn này = repo **open-silk** (cùng remote, đổi tên)
+> **Ghi bản ghi:** [`bizcity_capability_learning@1`](BIZCITY-CAPABILITY-LEARNING-v1.md) (1.0.0 <!-- [2026-12-06 10:05 PM Johnny Chu - Chu Hoàng Anh] CLL-01c -->) · **Tên repo:** "open-core" trong chuẩn này = repo **open-silk** (cùng remote, đổi tên)
 > **Mẫu:** [khối AGENTS](../../templates/loi-truoc/AGENTS-khoi.md) · [mẫu PR](../../templates/loi-truoc/pull_request_template.md)
 > **Liên quan:** [APP-SKELETON](BIZCITY-APP-SKELETON-v1.md) · [MODULE](BIZCITY-MODULE-v1.md) · [RELEASE](BIZCITY-RELEASE-v1.md) · open-core [PHASE-005 · 95](https://github.com/hoanganh8389/open-core/blob/main/docs/phases/PHASE-005-KHUNG-UNG-DUNG-KHAI-BAO/95-BANH-XE-DONG-GOP.md)
 
