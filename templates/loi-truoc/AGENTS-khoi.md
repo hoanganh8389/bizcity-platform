@@ -1,4 +1,4 @@
-<!-- bizcity:loi-truoc@1 — khối chung do bizcity-platform phát (bizcity_core_first@1 1.2, bizcity_capability_learning@1). Sửa ở bizcity-platform/templates/loi-truoc/AGENTS-khoi.md rồi chép lại nguyên khối; SC-STD-4 kiểm dấu này. -->
+<!-- bizcity:loi-truoc@1 — khối chung do bizcity-platform phát (bizcity_core_first@1 1.3, bizcity_capability_learning@1). Sửa ở bizcity-platform/templates/loi-truoc/AGENTS-khoi.md rồi chép lại nguyên khối; SC-STD-4 kiểm dấu này. -->
 ## Lõi trước — bánh xe đóng góp
 
 Làm app thì lõi lớn lên: tối ưu open-ketoan, open-cake, open-kiot… là đồng thời hoàn thiện lõi **open-silk** (tên cũ open-core); app làm sau hưởng toàn bộ thành quả.
@@ -9,12 +9,12 @@ Làm app thì lõi lớn lên: tối ưu open-ketoan, open-cake, open-kiot… l�
         └──────────────────────────────── app sau viết ít hơn ◄────────────────────────────────────────────────────────────────┘
 ```
 
-1. **Trước khi viết thứ phổ thông** (danh sách, form, nhập / xuất, cài đặt, meta, quyền, chứng từ, sự kiện, đồng bộ, thông báo, báo cáo, CLI…): tra lõi, ca học năng lực và sổ lỗi — đọc `open-silk/packages/*/src` + `open-silk/CHANGELOG.md`, ca ở `bizcity-platform/docs/learning/cases/`, bài học ở `open-silk/docs/LOI-DA-GAP.md`. (`bizcity doctor --tim` và `ung-vien-loi.mjs` **chưa có**.) Lõi có ⇒ **dùng**, không viết lại.
+1. **Trước khi viết thứ phổ thông** (danh sách, form, nhập / xuất, cài đặt, meta, quyền, chứng từ, sự kiện, đồng bộ, thông báo, báo cáo, CLI…): tra lõi, ca học năng lực và sổ lỗi — `node open-silk/tools/tim-loi.mjs <từ khoá>` (action, export + đường import, CHANGELOG; gõ tiếng Việt được), ca ở `bizcity-platform/docs/learning/cases/`, bài học ở `open-silk/docs/LOI-DA-GAP.md`; ứng viên đã dò ở `open-silk/docs/scoreboard/UNG-VIEN-LOI.md`. (`bizcity doctor --tim` sẽ gói `tim-loi` khi có gói CLI lõi.) Lõi có ⇒ **dùng**, không viết lại.
 2. **Lõi chưa có ⇒ chọn đúng một đường**, ghi vào ô **"Lõi hay app?"** của mẫu PR:
    - **A — đề xuất vào lõi:** *năng lực* mới khi ≥ 2 app cần, hoặc hạ tầng chung; *bất biến / enforcement* trong vùng tin cậy khi có ADR trả lời đủ bảy câu Core Admission (LDT §3.1), dù mới một app phát hiện. A là **đề xuất**: chỉ sửa lõi khi ca đã được duyệt; mở PR ở open-silk (nhãn `rut-len-loi`), app dùng chế độ `core-dev` (`bizcity dev link-core`) trong lúc chờ bản phát hành.
    - **B — ứng viên lõi:** mới một app cần nhưng rõ là phổ thông ⇒ viết trong `src/core-candidate/`, đầu tệp `@bizcity-core-candidate <mô tả>`, không chuỗi nghiệp vụ cứng — để rút lên được nguyên tệp.
    - **C — nghiệp vụ:** chỉ app này có nghĩa ⇒ viết ở app như thường.
-3. **Ghi lại để app sau không phải làm lại** (sổ học năng lực):
+3. **Ghi lại để app sau không phải làm lại** (sổ học năng lực; lõi dò ứng viên bằng `open-silk/tools/ung-vien-loi.mjs`):
    - PR chọn A / B / C hoặc chạm thư mục lõi ⇒ điền đủ các dòng CLL trong ô "Lõi hay app?" của mẫu PR (đã tra gì, lõi có đổi không — `yes` / `no` / `unknown`, không đoán `no`); repo đã có biên nhận work item thì ghi thêm mảnh `capability_learning`.
    - Gặp **tín hiệu học** — làm trùng thứ đã có, không tìm ra năng lực, thiếu nền tảng / điểm mở rộng, nghiệp vụ dùng chung, cách làm đáng dùng lại (kể cả khi việc thành công), thiếu kiểm chứng, cần sửa lõi ⇒ ghi một quan sát `docs/learning/obs-<NNNN>.json` theo schema `bizcity-platform/schema/capability-learning/`.
    - **Không** ghi cho thao tác nhỏ; sửa lỗi thuần đi sổ lỗi (Failure Ledger), có cả hai thì liên kết. Agent **không** tự phân loại chính thức, không tự duyệt, không tự cấp mã ca, không giả bằng chứng (SKIP / UNKNOWN không phải PASS).
