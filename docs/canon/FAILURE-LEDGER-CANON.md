@@ -1,16 +1,17 @@
 ---
 id: BIZCITY-CANON-FL-001
 version: 0.1.0
-status: proposed-for-repository-adoption
+status: adopted
 proposed_date: 2026-12-05
 scope: bizcity-platform
 extends: BIZCITY-CANON-LDT-001@1.0.0
 normative_on_adoption: true
 owner: bizcity-platform
 implementation: reuse-existing-trust-engine
-scoreboard: ./failure-ledger-scoreboard.yaml
+scoreboard: ../standard/metrics/opensilk-agent-adoption.json
 ---
 
+<!-- [2026-12-06 01:57 PM Johnny Chu - Chu Hoàng Anh] FL-00 — chủ duyệt adoption Canon FL-001 0.1.0 (2026-12-06): status → adopted; scoreboard trỏ registry FW01–04 đã có (không lập tệp thứ hai); thêm hai dòng §17.1. Đường dẫn / API / ngưỡng trong thân vẫn là đề xuất, chỉ thành chuẩn khi có phép kiểm chạy được. -->
 <!-- [2026-12-05 05:57 PM Johnny Chu - Chu Hoàng Anh] CANON-FL — chủ giao 2026-12-05: Failure Ledger (BIZCITY-CANON-FL-001 0.1.0, mở rộng LDT-001), nguyên văn + §17 dùng lại sổ lỗi đang có. -->
 > **Bản chuẩn trên `main` của bizcity-platform** (R-FLOW-7: artifact, chat, nhánh chưa merge là bản làm việc). Thân tài liệu giữ **nguyên văn** bản chủ giao ngày 2026-12-05; mọi API, lệnh, đường dẫn, schema, ngưỡng trong đó là **đề xuất**, chưa phải mã đã có. Phần bổ sung của nền tảng nằm ở mục cuối (bản đồ sang cơ chế đang có, khoảng trống, việc từng repo).
 
@@ -344,6 +345,8 @@ Suggested canonical location: `docs/canon/FAILURE-LEDGER-CANON.md`; scoreboard b
 | Truy vết lỗi runtime | [`bizcity_observability@1`](../standard/BIZCITY-OBSERVABILITY-v1.md), open-ketoan DEV02 / DEV04 | bằng chứng occurrence; không phải tri thức đã kiểm chứng |
 | Phương án khắc phục có cấu trúc | [`bizcity_remedy@1`](../standard/BIZCITY-REMEDY-v1.md); open-silk `inspect/repair.ts` (planRepair / applyRepair) | gốc cho SelfFix R0–R1 (§9) |
 | Engineering Memory | open-silk `docs/trust/TE-0-KIEM-KE.md` (kiểm kê Trust Engine) | đặc tả Trust Engine 2026-12-03 chưa commit |
+| Nguồn observation (occurrence, chưa phải bài học) | open-ketoan PHASE-038 nhật ký lỗi cố định (R-LOG, `tests/conformance/checks/release/nhat-ky-loi.check.mjs`) | bổ sung theo FL-00 (2026-12-06); chỉ là bằng chứng lần xảy ra |
+| Tri thức có cấu trúc sinh từ sổ | open-silk `tools/kiem-loi-da-gap.mjs` (`--json` / `--tim` / `--app`) | `lifecycle` suy từ chữ + mức P, **chưa** là bằng chứng chạy; xem [báo cáo FL-00](../phases/PHASE-003-FAILURE-LEDGER/20-KIEM-KE-FL-00.md) |
 
 ### 17.2. Khoảng trống (chưa làm)
 
