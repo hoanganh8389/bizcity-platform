@@ -1,0 +1,2388 @@
+{
+  "$comment": "[2026-12-06 08:50 PM Johnny Chu - Chu Hoàng Anh] CLL-02 — vector bizcity_capability_learning@1: mỗi ca sai lệch đúng một điểm so với ca đúng gốc. Dữ liệu minh hoạ, không phải phát hiện thật. Sửa trực tiếp tệp này (ca sai thêm trường why); kiểm: node tools/capability-check.mjs --self-test (SC-CLL-1).",
+  "cases": [
+    {
+      "name": "CapabilityLearningFragment — mảnh biên nhận",
+      "def": "CapabilityLearningFragment",
+      "valid": [
+        {
+          "applicability": "applicable",
+          "reason": null,
+          "searched": [
+            "core.meta.registry: list",
+            "open-silk CHANGELOG 0.9",
+            "docs/learning/cases"
+          ],
+          "core_first_route": "B",
+          "core_change": "unknown",
+          "reused_assets": [],
+          "observation_refs": [
+            "open-ketoan:obs-0001"
+          ],
+          "case_refs": [],
+          "admission_ref": null,
+          "cleanup": []
+        },
+        {
+          "applicability": "not_applicable",
+          "reason": "C thuần nghiệp vụ, không chạm thứ phổ thông",
+          "searched": [],
+          "core_first_route": "C",
+          "core_change": "no",
+          "reused_assets": [],
+          "observation_refs": [],
+          "case_refs": [],
+          "admission_ref": null,
+          "cleanup": []
+        },
+        {
+          "applicability": "applicable",
+          "reason": null,
+          "searched": [
+            "core.meta.registry: list",
+            "open-silk CHANGELOG 0.9",
+            "docs/learning/cases"
+          ],
+          "core_first_route": "none",
+          "core_change": "no",
+          "reused_assets": [
+            "@bizcity/platform@0.7.8 core.list.export"
+          ],
+          "observation_refs": [],
+          "case_refs": [
+            "cll:0001"
+          ],
+          "admission_ref": null,
+          "cleanup": [
+            "apps/api/src/xuat-csv.ts"
+          ]
+        }
+      ],
+      "invalid": [
+        {
+          "why": "applicable mà không ghi đã tra gì (R-STD-CLL-1)",
+          "value": {
+            "applicability": "applicable",
+            "reason": null,
+            "searched": [],
+            "core_first_route": "B",
+            "core_change": "unknown",
+            "reused_assets": [],
+            "observation_refs": [
+              "open-ketoan:obs-0001"
+            ],
+            "case_refs": [],
+            "admission_ref": null,
+            "cleanup": []
+          }
+        },
+        {
+          "why": "not_applicable không có lý do",
+          "value": {
+            "applicability": "not_applicable",
+            "reason": null,
+            "searched": [],
+            "core_first_route": "C",
+            "core_change": "no",
+            "reused_assets": [],
+            "observation_refs": [],
+            "case_refs": [],
+            "admission_ref": null,
+            "cleanup": []
+          }
+        },
+        {
+          "why": "core_change ngoài yes / no / unknown",
+          "value": {
+            "applicability": "applicable",
+            "reason": null,
+            "searched": [
+              "core.meta.registry: list",
+              "open-silk CHANGELOG 0.9",
+              "docs/learning/cases"
+            ],
+            "core_first_route": "B",
+            "core_change": "maybe",
+            "reused_assets": [],
+            "observation_refs": [
+              "open-ketoan:obs-0001"
+            ],
+            "case_refs": [],
+            "admission_ref": null,
+            "cleanup": []
+          }
+        },
+        {
+          "why": "đường Core First lạ",
+          "value": {
+            "applicability": "applicable",
+            "reason": null,
+            "searched": [
+              "core.meta.registry: list",
+              "open-silk CHANGELOG 0.9",
+              "docs/learning/cases"
+            ],
+            "core_first_route": "D",
+            "core_change": "unknown",
+            "reused_assets": [],
+            "observation_refs": [
+              "open-ketoan:obs-0001"
+            ],
+            "case_refs": [],
+            "admission_ref": null,
+            "cleanup": []
+          }
+        },
+        {
+          "why": "trường lạ",
+          "value": {
+            "applicability": "applicable",
+            "reason": null,
+            "searched": [
+              "core.meta.registry: list",
+              "open-silk CHANGELOG 0.9",
+              "docs/learning/cases"
+            ],
+            "core_first_route": "B",
+            "core_change": "unknown",
+            "reused_assets": [],
+            "observation_refs": [
+              "open-ketoan:obs-0001"
+            ],
+            "case_refs": [],
+            "admission_ref": null,
+            "cleanup": [],
+            "note": "x"
+          }
+        },
+        {
+          "why": "mã quan sát sai khuôn",
+          "value": {
+            "applicability": "applicable",
+            "reason": null,
+            "searched": [
+              "core.meta.registry: list",
+              "open-silk CHANGELOG 0.9",
+              "docs/learning/cases"
+            ],
+            "core_first_route": "B",
+            "core_change": "unknown",
+            "reused_assets": [],
+            "observation_refs": [
+              "obs-0001"
+            ],
+            "case_refs": [],
+            "admission_ref": null,
+            "cleanup": []
+          }
+        },
+        {
+          "why": "mã ca theo khuôn gói việc",
+          "value": {
+            "applicability": "applicable",
+            "reason": null,
+            "searched": [
+              "core.meta.registry: list",
+              "open-silk CHANGELOG 0.9",
+              "docs/learning/cases"
+            ],
+            "core_first_route": "B",
+            "core_change": "unknown",
+            "reused_assets": [],
+            "observation_refs": [
+              "open-ketoan:obs-0001"
+            ],
+            "case_refs": [
+              "CLL-0001"
+            ],
+            "admission_ref": null,
+            "cleanup": []
+          }
+        },
+        {
+          "why": "thiếu cleanup",
+          "value": {
+            "applicability": "applicable",
+            "reason": null,
+            "searched": [
+              "core.meta.registry: list",
+              "open-silk CHANGELOG 0.9",
+              "docs/learning/cases"
+            ],
+            "core_first_route": "B",
+            "core_change": "unknown",
+            "reused_assets": [],
+            "observation_refs": [
+              "open-ketoan:obs-0001"
+            ],
+            "case_refs": [],
+            "admission_ref": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "Observation — quan sát ở repo nguồn",
+      "def": "Observation",
+      "valid": [
+        {
+          "schema": "bizcity_capability_learning@1",
+          "record_type": "observation",
+          "id": "open-ketoan:obs-0001",
+          "observed_at": "2026-12-06T10:00:00+07:00",
+          "source": {
+            "repo": "open-ketoan",
+            "ref": null,
+            "work_item": null,
+            "author": "vi-du"
+          },
+          "capability_key": "view.form.extension",
+          "trigger": "extension_gap",
+          "problem": "Module cần thêm trường vào form có sẵn mà không sửa màn gốc (ví dụ minh hoạ).",
+          "context": null,
+          "discovery": {
+            "searched": [
+              "defineScreen",
+              "extension slots",
+              "module-sdk"
+            ],
+            "existing_assets": [],
+            "result": "unconfirmed",
+            "why_not_reuse": "Chưa xác minh contract hiện có."
+          },
+          "classification_proposed": "CAP-3",
+          "core_first_route_proposed": "B",
+          "scope": {
+            "confirmed_apps": [],
+            "potential_apps": [
+              "open-ketoan",
+              "open-cake",
+              "open-kiot"
+            ]
+          },
+          "alternatives": [
+            "Dùng slot hiện có",
+            "Mở điểm mở rộng tối thiểu"
+          ],
+          "impact": {
+            "core_change": "unknown",
+            "new_tables": null,
+            "new_dependencies": null
+          },
+          "evidence_refs": [],
+          "failure_refs": [],
+          "status": "observed",
+          "case_ref": null
+        },
+        {
+          "schema": "bizcity_capability_learning@1",
+          "record_type": "observation",
+          "id": "open-ketoan:obs-0001",
+          "observed_at": "2026-12-06T10:00:00+07:00",
+          "source": {
+            "repo": "open-ketoan",
+            "ref": "85854c5f",
+            "work_item": null,
+            "author": "vi-du"
+          },
+          "capability_key": "view.form.extension",
+          "trigger": "extension_gap",
+          "problem": "Module cần thêm trường vào form có sẵn mà không sửa màn gốc (ví dụ minh hoạ).",
+          "context": null,
+          "discovery": {
+            "searched": [
+              "defineScreen",
+              "extension slots",
+              "module-sdk"
+            ],
+            "existing_assets": [],
+            "result": "unconfirmed",
+            "why_not_reuse": "Chưa xác minh contract hiện có."
+          },
+          "classification_proposed": "CAP-3",
+          "core_first_route_proposed": "B",
+          "scope": {
+            "confirmed_apps": [],
+            "potential_apps": [
+              "open-ketoan",
+              "open-cake",
+              "open-kiot"
+            ]
+          },
+          "alternatives": [
+            "Dùng slot hiện có",
+            "Mở điểm mở rộng tối thiểu"
+          ],
+          "impact": {
+            "core_change": "unknown",
+            "new_tables": null,
+            "new_dependencies": null
+          },
+          "evidence_refs": [],
+          "failure_refs": [],
+          "status": "triaged",
+          "case_ref": "cll:0001"
+        },
+        {
+          "schema": "bizcity_capability_learning@1",
+          "record_type": "observation",
+          "id": "open-ketoan:obs-0001",
+          "observed_at": "2026-12-06T10:00:00+07:00",
+          "source": {
+            "repo": "open-ketoan",
+            "ref": null,
+            "work_item": "open-ketoan#1234",
+            "author": "vi-du"
+          },
+          "capability_key": "view.form.extension",
+          "trigger": "extension_gap",
+          "problem": "Module cần thêm trường vào form có sẵn mà không sửa màn gốc (ví dụ minh hoạ).",
+          "context": null,
+          "discovery": {
+            "searched": [
+              "defineScreen",
+              "extension slots",
+              "module-sdk"
+            ],
+            "existing_assets": [],
+            "result": "unconfirmed",
+            "why_not_reuse": "Chưa xác minh contract hiện có."
+          },
+          "classification_proposed": "CAP-3",
+          "core_first_route_proposed": "B",
+          "scope": {
+            "confirmed_apps": [],
+            "potential_apps": [
+              "open-ketoan",
+              "open-cake",
+              "open-kiot"
+            ]
+          },
+          "alternatives": [
+            "Dùng slot hiện có",
+            "Mở điểm mở rộng tối thiểu"
+          ],
+          "impact": {
+            "core_change": "unknown",
+            "new_tables": null,
+            "new_dependencies": null
+          },
+          "evidence_refs": [],
+          "failure_refs": [],
+          "status": "triaged",
+          "case_ref": "cll:0001"
+        }
+      ],
+      "invalid": [
+        {
+          "why": "triaged mà chưa có ca",
+          "value": {
+            "schema": "bizcity_capability_learning@1",
+            "record_type": "observation",
+            "id": "open-ketoan:obs-0001",
+            "observed_at": "2026-12-06T10:00:00+07:00",
+            "source": {
+              "repo": "open-ketoan",
+              "ref": "85854c5f",
+              "work_item": null,
+              "author": "vi-du"
+            },
+            "capability_key": "view.form.extension",
+            "trigger": "extension_gap",
+            "problem": "Module cần thêm trường vào form có sẵn mà không sửa màn gốc (ví dụ minh hoạ).",
+            "context": null,
+            "discovery": {
+              "searched": [
+                "defineScreen",
+                "extension slots",
+                "module-sdk"
+              ],
+              "existing_assets": [],
+              "result": "unconfirmed",
+              "why_not_reuse": "Chưa xác minh contract hiện có."
+            },
+            "classification_proposed": "CAP-3",
+            "core_first_route_proposed": "B",
+            "scope": {
+              "confirmed_apps": [],
+              "potential_apps": [
+                "open-ketoan",
+                "open-cake",
+                "open-kiot"
+              ]
+            },
+            "alternatives": [
+              "Dùng slot hiện có",
+              "Mở điểm mở rộng tối thiểu"
+            ],
+            "impact": {
+              "core_change": "unknown",
+              "new_tables": null,
+              "new_dependencies": null
+            },
+            "evidence_refs": [],
+            "failure_refs": [],
+            "status": "triaged",
+            "case_ref": null
+          }
+        },
+        {
+          "why": "triaged mà không có nguồn kiểm chứng (commit / work item)",
+          "value": {
+            "schema": "bizcity_capability_learning@1",
+            "record_type": "observation",
+            "id": "open-ketoan:obs-0001",
+            "observed_at": "2026-12-06T10:00:00+07:00",
+            "source": {
+              "repo": "open-ketoan",
+              "ref": null,
+              "work_item": null,
+              "author": "vi-du"
+            },
+            "capability_key": "view.form.extension",
+            "trigger": "extension_gap",
+            "problem": "Module cần thêm trường vào form có sẵn mà không sửa màn gốc (ví dụ minh hoạ).",
+            "context": null,
+            "discovery": {
+              "searched": [
+                "defineScreen",
+                "extension slots",
+                "module-sdk"
+              ],
+              "existing_assets": [],
+              "result": "unconfirmed",
+              "why_not_reuse": "Chưa xác minh contract hiện có."
+            },
+            "classification_proposed": "CAP-3",
+            "core_first_route_proposed": "B",
+            "scope": {
+              "confirmed_apps": [],
+              "potential_apps": [
+                "open-ketoan",
+                "open-cake",
+                "open-kiot"
+              ]
+            },
+            "alternatives": [
+              "Dùng slot hiện có",
+              "Mở điểm mở rộng tối thiểu"
+            ],
+            "impact": {
+              "core_change": "unknown",
+              "new_tables": null,
+              "new_dependencies": null
+            },
+            "evidence_refs": [],
+            "failure_refs": [],
+            "status": "triaged",
+            "case_ref": "cll:0001"
+          }
+        },
+        {
+          "why": "thời điểm không có múi giờ",
+          "value": {
+            "schema": "bizcity_capability_learning@1",
+            "record_type": "observation",
+            "id": "open-ketoan:obs-0001",
+            "observed_at": "2026-12-06T10:00:00",
+            "source": {
+              "repo": "open-ketoan",
+              "ref": null,
+              "work_item": null,
+              "author": "vi-du"
+            },
+            "capability_key": "view.form.extension",
+            "trigger": "extension_gap",
+            "problem": "Module cần thêm trường vào form có sẵn mà không sửa màn gốc (ví dụ minh hoạ).",
+            "context": null,
+            "discovery": {
+              "searched": [
+                "defineScreen",
+                "extension slots",
+                "module-sdk"
+              ],
+              "existing_assets": [],
+              "result": "unconfirmed",
+              "why_not_reuse": "Chưa xác minh contract hiện có."
+            },
+            "classification_proposed": "CAP-3",
+            "core_first_route_proposed": "B",
+            "scope": {
+              "confirmed_apps": [],
+              "potential_apps": [
+                "open-ketoan",
+                "open-cake",
+                "open-kiot"
+              ]
+            },
+            "alternatives": [
+              "Dùng slot hiện có",
+              "Mở điểm mở rộng tối thiểu"
+            ],
+            "impact": {
+              "core_change": "unknown",
+              "new_tables": null,
+              "new_dependencies": null
+            },
+            "evidence_refs": [],
+            "failure_refs": [],
+            "status": "observed",
+            "case_ref": null
+          }
+        },
+        {
+          "why": "phân loại theo ký hiệu cũ C03",
+          "value": {
+            "schema": "bizcity_capability_learning@1",
+            "record_type": "observation",
+            "id": "open-ketoan:obs-0001",
+            "observed_at": "2026-12-06T10:00:00+07:00",
+            "source": {
+              "repo": "open-ketoan",
+              "ref": null,
+              "work_item": null,
+              "author": "vi-du"
+            },
+            "capability_key": "view.form.extension",
+            "trigger": "extension_gap",
+            "problem": "Module cần thêm trường vào form có sẵn mà không sửa màn gốc (ví dụ minh hoạ).",
+            "context": null,
+            "discovery": {
+              "searched": [
+                "defineScreen",
+                "extension slots",
+                "module-sdk"
+              ],
+              "existing_assets": [],
+              "result": "unconfirmed",
+              "why_not_reuse": "Chưa xác minh contract hiện có."
+            },
+            "classification_proposed": "C03",
+            "core_first_route_proposed": "B",
+            "scope": {
+              "confirmed_apps": [],
+              "potential_apps": [
+                "open-ketoan",
+                "open-cake",
+                "open-kiot"
+              ]
+            },
+            "alternatives": [
+              "Dùng slot hiện có",
+              "Mở điểm mở rộng tối thiểu"
+            ],
+            "impact": {
+              "core_change": "unknown",
+              "new_tables": null,
+              "new_dependencies": null
+            },
+            "evidence_refs": [],
+            "failure_refs": [],
+            "status": "observed",
+            "case_ref": null
+          }
+        },
+        {
+          "why": "tên repo không phải slug",
+          "value": {
+            "schema": "bizcity_capability_learning@1",
+            "record_type": "observation",
+            "id": "open-ketoan:obs-0001",
+            "observed_at": "2026-12-06T10:00:00+07:00",
+            "source": {
+              "repo": "open-ketoan",
+              "ref": null,
+              "work_item": null,
+              "author": "vi-du"
+            },
+            "capability_key": "view.form.extension",
+            "trigger": "extension_gap",
+            "problem": "Module cần thêm trường vào form có sẵn mà không sửa màn gốc (ví dụ minh hoạ).",
+            "context": null,
+            "discovery": {
+              "searched": [
+                "defineScreen",
+                "extension slots",
+                "module-sdk"
+              ],
+              "existing_assets": [],
+              "result": "unconfirmed",
+              "why_not_reuse": "Chưa xác minh contract hiện có."
+            },
+            "classification_proposed": "CAP-3",
+            "core_first_route_proposed": "B",
+            "scope": {
+              "confirmed_apps": [],
+              "potential_apps": [
+                "Open Ketoan"
+              ]
+            },
+            "alternatives": [
+              "Dùng slot hiện có",
+              "Mở điểm mở rộng tối thiểu"
+            ],
+            "impact": {
+              "core_change": "unknown",
+              "new_tables": null,
+              "new_dependencies": null
+            },
+            "evidence_refs": [],
+            "failure_refs": [],
+            "status": "observed",
+            "case_ref": null
+          }
+        },
+        {
+          "why": "mô tả vấn đề quá ngắn",
+          "value": {
+            "schema": "bizcity_capability_learning@1",
+            "record_type": "observation",
+            "id": "open-ketoan:obs-0001",
+            "observed_at": "2026-12-06T10:00:00+07:00",
+            "source": {
+              "repo": "open-ketoan",
+              "ref": null,
+              "work_item": null,
+              "author": "vi-du"
+            },
+            "capability_key": "view.form.extension",
+            "trigger": "extension_gap",
+            "problem": "thiếu",
+            "context": null,
+            "discovery": {
+              "searched": [
+                "defineScreen",
+                "extension slots",
+                "module-sdk"
+              ],
+              "existing_assets": [],
+              "result": "unconfirmed",
+              "why_not_reuse": "Chưa xác minh contract hiện có."
+            },
+            "classification_proposed": "CAP-3",
+            "core_first_route_proposed": "B",
+            "scope": {
+              "confirmed_apps": [],
+              "potential_apps": [
+                "open-ketoan",
+                "open-cake",
+                "open-kiot"
+              ]
+            },
+            "alternatives": [
+              "Dùng slot hiện có",
+              "Mở điểm mở rộng tối thiểu"
+            ],
+            "impact": {
+              "core_change": "unknown",
+              "new_tables": null,
+              "new_dependencies": null
+            },
+            "evidence_refs": [],
+            "failure_refs": [],
+            "status": "observed",
+            "case_ref": null
+          }
+        },
+        {
+          "why": "số bảng mới âm",
+          "value": {
+            "schema": "bizcity_capability_learning@1",
+            "record_type": "observation",
+            "id": "open-ketoan:obs-0001",
+            "observed_at": "2026-12-06T10:00:00+07:00",
+            "source": {
+              "repo": "open-ketoan",
+              "ref": null,
+              "work_item": null,
+              "author": "vi-du"
+            },
+            "capability_key": "view.form.extension",
+            "trigger": "extension_gap",
+            "problem": "Module cần thêm trường vào form có sẵn mà không sửa màn gốc (ví dụ minh hoạ).",
+            "context": null,
+            "discovery": {
+              "searched": [
+                "defineScreen",
+                "extension slots",
+                "module-sdk"
+              ],
+              "existing_assets": [],
+              "result": "unconfirmed",
+              "why_not_reuse": "Chưa xác minh contract hiện có."
+            },
+            "classification_proposed": "CAP-3",
+            "core_first_route_proposed": "B",
+            "scope": {
+              "confirmed_apps": [],
+              "potential_apps": [
+                "open-ketoan",
+                "open-cake",
+                "open-kiot"
+              ]
+            },
+            "alternatives": [
+              "Dùng slot hiện có",
+              "Mở điểm mở rộng tối thiểu"
+            ],
+            "impact": {
+              "core_change": "unknown",
+              "new_tables": -1,
+              "new_dependencies": null
+            },
+            "evidence_refs": [],
+            "failure_refs": [],
+            "status": "observed",
+            "case_ref": null
+          }
+        },
+        {
+          "why": "mã quan sát theo khuôn cũ",
+          "value": {
+            "schema": "bizcity_capability_learning@1",
+            "record_type": "observation",
+            "id": "open-ketoan:CLL-0001",
+            "observed_at": "2026-12-06T10:00:00+07:00",
+            "source": {
+              "repo": "open-ketoan",
+              "ref": null,
+              "work_item": null,
+              "author": "vi-du"
+            },
+            "capability_key": "view.form.extension",
+            "trigger": "extension_gap",
+            "problem": "Module cần thêm trường vào form có sẵn mà không sửa màn gốc (ví dụ minh hoạ).",
+            "context": null,
+            "discovery": {
+              "searched": [
+                "defineScreen",
+                "extension slots",
+                "module-sdk"
+              ],
+              "existing_assets": [],
+              "result": "unconfirmed",
+              "why_not_reuse": "Chưa xác minh contract hiện có."
+            },
+            "classification_proposed": "CAP-3",
+            "core_first_route_proposed": "B",
+            "scope": {
+              "confirmed_apps": [],
+              "potential_apps": [
+                "open-ketoan",
+                "open-cake",
+                "open-kiot"
+              ]
+            },
+            "alternatives": [
+              "Dùng slot hiện có",
+              "Mở điểm mở rộng tối thiểu"
+            ],
+            "impact": {
+              "core_change": "unknown",
+              "new_tables": null,
+              "new_dependencies": null
+            },
+            "evidence_refs": [],
+            "failure_refs": [],
+            "status": "observed",
+            "case_ref": null
+          }
+        },
+        {
+          "why": "không tra gì",
+          "value": {
+            "schema": "bizcity_capability_learning@1",
+            "record_type": "observation",
+            "id": "open-ketoan:obs-0001",
+            "observed_at": "2026-12-06T10:00:00+07:00",
+            "source": {
+              "repo": "open-ketoan",
+              "ref": null,
+              "work_item": null,
+              "author": "vi-du"
+            },
+            "capability_key": "view.form.extension",
+            "trigger": "extension_gap",
+            "problem": "Module cần thêm trường vào form có sẵn mà không sửa màn gốc (ví dụ minh hoạ).",
+            "context": null,
+            "discovery": {
+              "searched": [],
+              "existing_assets": [],
+              "result": "unconfirmed",
+              "why_not_reuse": "Chưa xác minh contract hiện có."
+            },
+            "classification_proposed": "CAP-3",
+            "core_first_route_proposed": "B",
+            "scope": {
+              "confirmed_apps": [],
+              "potential_apps": [
+                "open-ketoan",
+                "open-cake",
+                "open-kiot"
+              ]
+            },
+            "alternatives": [
+              "Dùng slot hiện có",
+              "Mở điểm mở rộng tối thiểu"
+            ],
+            "impact": {
+              "core_change": "unknown",
+              "new_tables": null,
+              "new_dependencies": null
+            },
+            "evidence_refs": [],
+            "failure_refs": [],
+            "status": "observed",
+            "case_ref": null
+          }
+        },
+        {
+          "why": "khoá năng lực không namespaced",
+          "value": {
+            "schema": "bizcity_capability_learning@1",
+            "record_type": "observation",
+            "id": "open-ketoan:obs-0001",
+            "observed_at": "2026-12-06T10:00:00+07:00",
+            "source": {
+              "repo": "open-ketoan",
+              "ref": null,
+              "work_item": null,
+              "author": "vi-du"
+            },
+            "capability_key": "ViewForm",
+            "trigger": "extension_gap",
+            "problem": "Module cần thêm trường vào form có sẵn mà không sửa màn gốc (ví dụ minh hoạ).",
+            "context": null,
+            "discovery": {
+              "searched": [
+                "defineScreen",
+                "extension slots",
+                "module-sdk"
+              ],
+              "existing_assets": [],
+              "result": "unconfirmed",
+              "why_not_reuse": "Chưa xác minh contract hiện có."
+            },
+            "classification_proposed": "CAP-3",
+            "core_first_route_proposed": "B",
+            "scope": {
+              "confirmed_apps": [],
+              "potential_apps": [
+                "open-ketoan",
+                "open-cake",
+                "open-kiot"
+              ]
+            },
+            "alternatives": [
+              "Dùng slot hiện có",
+              "Mở điểm mở rộng tối thiểu"
+            ],
+            "impact": {
+              "core_change": "unknown",
+              "new_tables": null,
+              "new_dependencies": null
+            },
+            "evidence_refs": [],
+            "failure_refs": [],
+            "status": "observed",
+            "case_ref": null
+          }
+        },
+        {
+          "why": "quan sát không tự lên verified (trạng thái thuộc ca)",
+          "value": {
+            "schema": "bizcity_capability_learning@1",
+            "record_type": "observation",
+            "id": "open-ketoan:obs-0001",
+            "observed_at": "2026-12-06T10:00:00+07:00",
+            "source": {
+              "repo": "open-ketoan",
+              "ref": null,
+              "work_item": null,
+              "author": "vi-du"
+            },
+            "capability_key": "view.form.extension",
+            "trigger": "extension_gap",
+            "problem": "Module cần thêm trường vào form có sẵn mà không sửa màn gốc (ví dụ minh hoạ).",
+            "context": null,
+            "discovery": {
+              "searched": [
+                "defineScreen",
+                "extension slots",
+                "module-sdk"
+              ],
+              "existing_assets": [],
+              "result": "unconfirmed",
+              "why_not_reuse": "Chưa xác minh contract hiện có."
+            },
+            "classification_proposed": "CAP-3",
+            "core_first_route_proposed": "B",
+            "scope": {
+              "confirmed_apps": [],
+              "potential_apps": [
+                "open-ketoan",
+                "open-cake",
+                "open-kiot"
+              ]
+            },
+            "alternatives": [
+              "Dùng slot hiện có",
+              "Mở điểm mở rộng tối thiểu"
+            ],
+            "impact": {
+              "core_change": "unknown",
+              "new_tables": null,
+              "new_dependencies": null
+            },
+            "evidence_refs": [],
+            "failure_refs": [],
+            "status": "verified",
+            "case_ref": null
+          }
+        },
+        {
+          "why": "ref không phải SHA",
+          "value": {
+            "schema": "bizcity_capability_learning@1",
+            "record_type": "observation",
+            "id": "open-ketoan:obs-0001",
+            "observed_at": "2026-12-06T10:00:00+07:00",
+            "source": {
+              "repo": "open-ketoan",
+              "ref": "main",
+              "work_item": null,
+              "author": "vi-du"
+            },
+            "capability_key": "view.form.extension",
+            "trigger": "extension_gap",
+            "problem": "Module cần thêm trường vào form có sẵn mà không sửa màn gốc (ví dụ minh hoạ).",
+            "context": null,
+            "discovery": {
+              "searched": [
+                "defineScreen",
+                "extension slots",
+                "module-sdk"
+              ],
+              "existing_assets": [],
+              "result": "unconfirmed",
+              "why_not_reuse": "Chưa xác minh contract hiện có."
+            },
+            "classification_proposed": "CAP-3",
+            "core_first_route_proposed": "B",
+            "scope": {
+              "confirmed_apps": [],
+              "potential_apps": [
+                "open-ketoan",
+                "open-cake",
+                "open-kiot"
+              ]
+            },
+            "alternatives": [
+              "Dùng slot hiện có",
+              "Mở điểm mở rộng tối thiểu"
+            ],
+            "impact": {
+              "core_change": "unknown",
+              "new_tables": null,
+              "new_dependencies": null
+            },
+            "evidence_refs": [],
+            "failure_refs": [],
+            "status": "observed",
+            "case_ref": null
+          }
+        },
+        {
+          "why": "thiếu impact.core_change (không ngầm định \"no\")",
+          "value": {
+            "schema": "bizcity_capability_learning@1",
+            "record_type": "observation",
+            "id": "open-ketoan:obs-0001",
+            "observed_at": "2026-12-06T10:00:00+07:00",
+            "source": {
+              "repo": "open-ketoan",
+              "ref": null,
+              "work_item": null,
+              "author": "vi-du"
+            },
+            "capability_key": "view.form.extension",
+            "trigger": "extension_gap",
+            "problem": "Module cần thêm trường vào form có sẵn mà không sửa màn gốc (ví dụ minh hoạ).",
+            "context": null,
+            "discovery": {
+              "searched": [
+                "defineScreen",
+                "extension slots",
+                "module-sdk"
+              ],
+              "existing_assets": [],
+              "result": "unconfirmed",
+              "why_not_reuse": "Chưa xác minh contract hiện có."
+            },
+            "classification_proposed": "CAP-3",
+            "core_first_route_proposed": "B",
+            "scope": {
+              "confirmed_apps": [],
+              "potential_apps": [
+                "open-ketoan",
+                "open-cake",
+                "open-kiot"
+              ]
+            },
+            "alternatives": [
+              "Dùng slot hiện có",
+              "Mở điểm mở rộng tối thiểu"
+            ],
+            "impact": {
+              "new_tables": null,
+              "new_dependencies": null
+            },
+            "evidence_refs": [],
+            "failure_refs": [],
+            "status": "observed",
+            "case_ref": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "Case — ca ở bizcity-platform",
+      "def": "Case",
+      "valid": [
+        {
+          "schema": "bizcity_capability_learning@1",
+          "record_type": "case",
+          "id": "cll:0001",
+          "capability_key": "view.form.extension",
+          "aliases": [],
+          "observation_refs": [
+            "open-ketoan:obs-0001"
+          ],
+          "classification": "CAP-3",
+          "decision": {
+            "state": "pending",
+            "target": null,
+            "layer": null,
+            "reason": null,
+            "core_change": "unknown",
+            "adr_ref": null,
+            "reviewer": null,
+            "decided_at": null
+          },
+          "owner": "nhom-loi",
+          "confirmed_apps": [
+            "open-ketoan"
+          ],
+          "potential_apps": [
+            "open-cake",
+            "open-kiot"
+          ],
+          "asset_refs": [],
+          "evidence_refs": [],
+          "adoption_refs": [],
+          "failure_refs": [],
+          "status": "triaged",
+          "merged_into": null,
+          "superseded_by": null,
+          "history": [
+            {
+              "at": "2026-12-06T10:00:00+07:00",
+              "actor": "nhom-loi",
+              "from": null,
+              "to": "triaged",
+              "reason": "gom quan sát",
+              "refs": [
+                "open-ketoan:obs-0001"
+              ]
+            }
+          ]
+        },
+        {
+          "schema": "bizcity_capability_learning@1",
+          "record_type": "case",
+          "id": "cll:0001",
+          "capability_key": "view.form.extension",
+          "aliases": [],
+          "observation_refs": [
+            "open-ketoan:obs-0001"
+          ],
+          "classification": "CAP-3",
+          "decision": {
+            "state": "approved",
+            "target": "open-silk",
+            "layer": "extension_contract",
+            "reason": "Thiếu slot thêm trường; mở điểm mở rộng tối thiểu.",
+            "core_change": "yes",
+            "adr_ref": "open-silk ADR-0020",
+            "reviewer": "chu-du-an",
+            "decided_at": "2026-12-06T10:00:00+07:00"
+          },
+          "owner": "nhom-loi",
+          "confirmed_apps": [
+            "open-ketoan"
+          ],
+          "potential_apps": [
+            "open-cake",
+            "open-kiot"
+          ],
+          "asset_refs": [],
+          "evidence_refs": [],
+          "adoption_refs": [],
+          "failure_refs": [],
+          "status": "decided",
+          "merged_into": null,
+          "superseded_by": null,
+          "history": [
+            {
+              "at": "2026-12-06T10:00:00+07:00",
+              "actor": "nhom-loi",
+              "from": null,
+              "to": "triaged",
+              "reason": "gom quan sát",
+              "refs": [
+                "open-ketoan:obs-0001"
+              ]
+            }
+          ]
+        },
+        {
+          "schema": "bizcity_capability_learning@1",
+          "record_type": "case",
+          "id": "cll:0001",
+          "capability_key": "view.form.extension",
+          "aliases": [],
+          "observation_refs": [
+            "open-ketoan:obs-0001"
+          ],
+          "classification": "CAP-3",
+          "decision": {
+            "state": "approved",
+            "target": "open-silk",
+            "layer": "extension_contract",
+            "reason": "Thiếu slot thêm trường; mở điểm mở rộng tối thiểu.",
+            "core_change": "yes",
+            "adr_ref": "open-silk ADR-0020",
+            "reviewer": "chu-du-an",
+            "decided_at": "2026-12-06T10:00:00+07:00"
+          },
+          "owner": "nhom-loi",
+          "confirmed_apps": [
+            "open-ketoan"
+          ],
+          "potential_apps": [
+            "open-cake",
+            "open-kiot"
+          ],
+          "asset_refs": [
+            "@bizcity/web-shell@0.8.0 form slot"
+          ],
+          "evidence_refs": [
+            {
+              "kind": "test",
+              "ref": "open-silk packages/web-shell/test/form-slot.test.mjs",
+              "result": "pass",
+              "env": "local",
+              "sha": "2aca3b6"
+            }
+          ],
+          "adoption_refs": [
+            {
+              "app": "open-cake",
+              "version": "0.8.0",
+              "ref": "open-cake#500",
+              "scope": "form khách hàng",
+              "at": "2026-12-06T10:00:00+07:00",
+              "evidence": [
+                {
+                  "kind": "test",
+                  "ref": "open-silk packages/web-shell/test/form-slot.test.mjs",
+                  "result": "pass",
+                  "env": "local",
+                  "sha": "2aca3b6"
+                }
+              ]
+            }
+          ],
+          "failure_refs": [],
+          "status": "reused",
+          "merged_into": null,
+          "superseded_by": null,
+          "history": [
+            {
+              "at": "2026-12-06T10:00:00+07:00",
+              "actor": "nhom-loi",
+              "from": null,
+              "to": "triaged",
+              "reason": "gom quan sát",
+              "refs": [
+                "open-ketoan:obs-0001"
+              ]
+            }
+          ]
+        },
+        {
+          "schema": "bizcity_capability_learning@1",
+          "record_type": "case",
+          "id": "cll:0001",
+          "capability_key": "view.form.extension",
+          "aliases": [],
+          "observation_refs": [
+            "open-ketoan:obs-0001"
+          ],
+          "classification": "CAP-5",
+          "decision": {
+            "state": "rejected",
+            "target": "open-ketoan",
+            "layer": "app",
+            "reason": "Quy tắc riêng một ngành (CAP-5), giữ ở app.",
+            "core_change": "no",
+            "adr_ref": null,
+            "reviewer": "chu-du-an",
+            "decided_at": "2026-12-06T10:00:00+07:00"
+          },
+          "owner": "nhom-loi",
+          "confirmed_apps": [
+            "open-ketoan"
+          ],
+          "potential_apps": [
+            "open-cake",
+            "open-kiot"
+          ],
+          "asset_refs": [],
+          "evidence_refs": [],
+          "adoption_refs": [],
+          "failure_refs": [],
+          "status": "closed_no_action",
+          "merged_into": null,
+          "superseded_by": null,
+          "history": [
+            {
+              "at": "2026-12-06T10:00:00+07:00",
+              "actor": "nhom-loi",
+              "from": null,
+              "to": "triaged",
+              "reason": "gom quan sát",
+              "refs": [
+                "open-ketoan:obs-0001"
+              ]
+            }
+          ]
+        },
+        {
+          "schema": "bizcity_capability_learning@1",
+          "record_type": "case",
+          "id": "cll:0002",
+          "capability_key": "view.form.extension",
+          "aliases": [],
+          "observation_refs": [
+            "open-ketoan:obs-0001"
+          ],
+          "classification": "CAP-3",
+          "decision": {
+            "state": "pending",
+            "target": null,
+            "layer": null,
+            "reason": null,
+            "core_change": "unknown",
+            "adr_ref": null,
+            "reviewer": null,
+            "decided_at": null
+          },
+          "owner": "nhom-loi",
+          "confirmed_apps": [
+            "open-ketoan"
+          ],
+          "potential_apps": [
+            "open-cake",
+            "open-kiot"
+          ],
+          "asset_refs": [],
+          "evidence_refs": [],
+          "adoption_refs": [],
+          "failure_refs": [],
+          "status": "merged",
+          "merged_into": "cll:0001",
+          "superseded_by": null,
+          "history": [
+            {
+              "at": "2026-12-06T10:00:00+07:00",
+              "actor": "nhom-loi",
+              "from": null,
+              "to": "triaged",
+              "reason": "gom quan sát",
+              "refs": [
+                "open-ketoan:obs-0001"
+              ]
+            }
+          ]
+        },
+        {
+          "schema": "bizcity_capability_learning@1",
+          "record_type": "case",
+          "id": "cll:0001",
+          "capability_key": "view.form.extension",
+          "aliases": [],
+          "observation_refs": [
+            "open-ketoan:obs-0001"
+          ],
+          "classification": "CAP-6",
+          "decision": {
+            "state": "approved",
+            "target": "open-silk",
+            "layer": "docs_skill",
+            "reason": "Đã có API, thiếu hướng dẫn.",
+            "core_change": "no",
+            "adr_ref": null,
+            "reviewer": "nhom-loi",
+            "decided_at": "2026-12-06T10:00:00+07:00"
+          },
+          "owner": "nhom-loi",
+          "confirmed_apps": [
+            "open-ketoan"
+          ],
+          "potential_apps": [
+            "open-cake",
+            "open-kiot"
+          ],
+          "asset_refs": [],
+          "evidence_refs": [],
+          "adoption_refs": [],
+          "failure_refs": [],
+          "status": "decided",
+          "merged_into": null,
+          "superseded_by": null,
+          "history": [
+            {
+              "at": "2026-12-06T10:00:00+07:00",
+              "actor": "nhom-loi",
+              "from": null,
+              "to": "triaged",
+              "reason": "gom quan sát",
+              "refs": [
+                "open-ketoan:obs-0001"
+              ]
+            }
+          ]
+        }
+      ],
+      "invalid": [
+        {
+          "why": "decided mà quyết định còn pending",
+          "value": {
+            "schema": "bizcity_capability_learning@1",
+            "record_type": "case",
+            "id": "cll:0001",
+            "capability_key": "view.form.extension",
+            "aliases": [],
+            "observation_refs": [
+              "open-ketoan:obs-0001"
+            ],
+            "classification": "CAP-3",
+            "decision": {
+              "state": "pending",
+              "target": null,
+              "layer": null,
+              "reason": null,
+              "core_change": "unknown",
+              "adr_ref": null,
+              "reviewer": null,
+              "decided_at": null
+            },
+            "owner": "nhom-loi",
+            "confirmed_apps": [
+              "open-ketoan"
+            ],
+            "potential_apps": [
+              "open-cake",
+              "open-kiot"
+            ],
+            "asset_refs": [],
+            "evidence_refs": [],
+            "adoption_refs": [],
+            "failure_refs": [],
+            "status": "decided",
+            "merged_into": null,
+            "superseded_by": null,
+            "history": [
+              {
+                "at": "2026-12-06T10:00:00+07:00",
+                "actor": "nhom-loi",
+                "from": null,
+                "to": "triaged",
+                "reason": "gom quan sát",
+                "refs": [
+                  "open-ketoan:obs-0001"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "why": "approved không có người duyệt",
+          "value": {
+            "schema": "bizcity_capability_learning@1",
+            "record_type": "case",
+            "id": "cll:0001",
+            "capability_key": "view.form.extension",
+            "aliases": [],
+            "observation_refs": [
+              "open-ketoan:obs-0001"
+            ],
+            "classification": "CAP-3",
+            "decision": {
+              "state": "approved",
+              "target": "open-silk",
+              "layer": "extension_contract",
+              "reason": "Thiếu slot thêm trường; mở điểm mở rộng tối thiểu.",
+              "core_change": "yes",
+              "adr_ref": "open-silk ADR-0020",
+              "reviewer": null,
+              "decided_at": "2026-12-06T10:00:00+07:00"
+            },
+            "owner": "nhom-loi",
+            "confirmed_apps": [
+              "open-ketoan"
+            ],
+            "potential_apps": [
+              "open-cake",
+              "open-kiot"
+            ],
+            "asset_refs": [],
+            "evidence_refs": [],
+            "adoption_refs": [],
+            "failure_refs": [],
+            "status": "decided",
+            "merged_into": null,
+            "superseded_by": null,
+            "history": [
+              {
+                "at": "2026-12-06T10:00:00+07:00",
+                "actor": "nhom-loi",
+                "from": null,
+                "to": "triaged",
+                "reason": "gom quan sát",
+                "refs": [
+                  "open-ketoan:obs-0001"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "why": "approved không có thời điểm",
+          "value": {
+            "schema": "bizcity_capability_learning@1",
+            "record_type": "case",
+            "id": "cll:0001",
+            "capability_key": "view.form.extension",
+            "aliases": [],
+            "observation_refs": [
+              "open-ketoan:obs-0001"
+            ],
+            "classification": "CAP-3",
+            "decision": {
+              "state": "approved",
+              "target": "open-silk",
+              "layer": "extension_contract",
+              "reason": "Thiếu slot thêm trường; mở điểm mở rộng tối thiểu.",
+              "core_change": "yes",
+              "adr_ref": "open-silk ADR-0020",
+              "reviewer": "chu-du-an",
+              "decided_at": null
+            },
+            "owner": "nhom-loi",
+            "confirmed_apps": [
+              "open-ketoan"
+            ],
+            "potential_apps": [
+              "open-cake",
+              "open-kiot"
+            ],
+            "asset_refs": [],
+            "evidence_refs": [],
+            "adoption_refs": [],
+            "failure_refs": [],
+            "status": "decided",
+            "merged_into": null,
+            "superseded_by": null,
+            "history": [
+              {
+                "at": "2026-12-06T10:00:00+07:00",
+                "actor": "nhom-loi",
+                "from": null,
+                "to": "triaged",
+                "reason": "gom quan sát",
+                "refs": [
+                  "open-ketoan:obs-0001"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "why": "duyệt đổi kernel mà không có ADR",
+          "value": {
+            "schema": "bizcity_capability_learning@1",
+            "record_type": "case",
+            "id": "cll:0001",
+            "capability_key": "view.form.extension",
+            "aliases": [],
+            "observation_refs": [
+              "open-ketoan:obs-0001"
+            ],
+            "classification": "CAP-3",
+            "decision": {
+              "state": "approved",
+              "target": "open-silk",
+              "layer": "kernel",
+              "reason": "Thiếu slot thêm trường; mở điểm mở rộng tối thiểu.",
+              "core_change": "yes",
+              "adr_ref": null,
+              "reviewer": "chu-du-an",
+              "decided_at": "2026-12-06T10:00:00+07:00"
+            },
+            "owner": "nhom-loi",
+            "confirmed_apps": [
+              "open-ketoan"
+            ],
+            "potential_apps": [
+              "open-cake",
+              "open-kiot"
+            ],
+            "asset_refs": [],
+            "evidence_refs": [],
+            "adoption_refs": [],
+            "failure_refs": [],
+            "status": "decided",
+            "merged_into": null,
+            "superseded_by": null,
+            "history": [
+              {
+                "at": "2026-12-06T10:00:00+07:00",
+                "actor": "nhom-loi",
+                "from": null,
+                "to": "triaged",
+                "reason": "gom quan sát",
+                "refs": [
+                  "open-ketoan:obs-0001"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "why": "core_change = yes nhưng tầng là app",
+          "value": {
+            "schema": "bizcity_capability_learning@1",
+            "record_type": "case",
+            "id": "cll:0001",
+            "capability_key": "view.form.extension",
+            "aliases": [],
+            "observation_refs": [
+              "open-ketoan:obs-0001"
+            ],
+            "classification": "CAP-3",
+            "decision": {
+              "state": "approved",
+              "target": "open-silk",
+              "layer": "app",
+              "reason": "Thiếu slot thêm trường; mở điểm mở rộng tối thiểu.",
+              "core_change": "yes",
+              "adr_ref": "open-silk ADR-0020",
+              "reviewer": "chu-du-an",
+              "decided_at": "2026-12-06T10:00:00+07:00"
+            },
+            "owner": "nhom-loi",
+            "confirmed_apps": [
+              "open-ketoan"
+            ],
+            "potential_apps": [
+              "open-cake",
+              "open-kiot"
+            ],
+            "asset_refs": [],
+            "evidence_refs": [],
+            "adoption_refs": [],
+            "failure_refs": [],
+            "status": "decided",
+            "merged_into": null,
+            "superseded_by": null,
+            "history": [
+              {
+                "at": "2026-12-06T10:00:00+07:00",
+                "actor": "nhom-loi",
+                "from": null,
+                "to": "triaged",
+                "reason": "gom quan sát",
+                "refs": [
+                  "open-ketoan:obs-0001"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "why": "verified không có bằng chứng",
+          "value": {
+            "schema": "bizcity_capability_learning@1",
+            "record_type": "case",
+            "id": "cll:0001",
+            "capability_key": "view.form.extension",
+            "aliases": [],
+            "observation_refs": [
+              "open-ketoan:obs-0001"
+            ],
+            "classification": "CAP-3",
+            "decision": {
+              "state": "approved",
+              "target": "open-silk",
+              "layer": "extension_contract",
+              "reason": "Thiếu slot thêm trường; mở điểm mở rộng tối thiểu.",
+              "core_change": "yes",
+              "adr_ref": "open-silk ADR-0020",
+              "reviewer": "chu-du-an",
+              "decided_at": "2026-12-06T10:00:00+07:00"
+            },
+            "owner": "nhom-loi",
+            "confirmed_apps": [
+              "open-ketoan"
+            ],
+            "potential_apps": [
+              "open-cake",
+              "open-kiot"
+            ],
+            "asset_refs": [],
+            "evidence_refs": [],
+            "adoption_refs": [],
+            "failure_refs": [],
+            "status": "verified",
+            "merged_into": null,
+            "superseded_by": null,
+            "history": [
+              {
+                "at": "2026-12-06T10:00:00+07:00",
+                "actor": "nhom-loi",
+                "from": null,
+                "to": "triaged",
+                "reason": "gom quan sát",
+                "refs": [
+                  "open-ketoan:obs-0001"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "why": "published không có tài sản",
+          "value": {
+            "schema": "bizcity_capability_learning@1",
+            "record_type": "case",
+            "id": "cll:0001",
+            "capability_key": "view.form.extension",
+            "aliases": [],
+            "observation_refs": [
+              "open-ketoan:obs-0001"
+            ],
+            "classification": "CAP-3",
+            "decision": {
+              "state": "approved",
+              "target": "open-silk",
+              "layer": "extension_contract",
+              "reason": "Thiếu slot thêm trường; mở điểm mở rộng tối thiểu.",
+              "core_change": "yes",
+              "adr_ref": "open-silk ADR-0020",
+              "reviewer": "chu-du-an",
+              "decided_at": "2026-12-06T10:00:00+07:00"
+            },
+            "owner": "nhom-loi",
+            "confirmed_apps": [
+              "open-ketoan"
+            ],
+            "potential_apps": [
+              "open-cake",
+              "open-kiot"
+            ],
+            "asset_refs": [],
+            "evidence_refs": [
+              {
+                "kind": "test",
+                "ref": "open-silk packages/web-shell/test/form-slot.test.mjs",
+                "result": "pass",
+                "env": "local",
+                "sha": "2aca3b6"
+              }
+            ],
+            "adoption_refs": [],
+            "failure_refs": [],
+            "status": "published",
+            "merged_into": null,
+            "superseded_by": null,
+            "history": [
+              {
+                "at": "2026-12-06T10:00:00+07:00",
+                "actor": "nhom-loi",
+                "from": null,
+                "to": "triaged",
+                "reason": "gom quan sát",
+                "refs": [
+                  "open-ketoan:obs-0001"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "why": "reused không có lần dùng lại",
+          "value": {
+            "schema": "bizcity_capability_learning@1",
+            "record_type": "case",
+            "id": "cll:0001",
+            "capability_key": "view.form.extension",
+            "aliases": [],
+            "observation_refs": [
+              "open-ketoan:obs-0001"
+            ],
+            "classification": "CAP-3",
+            "decision": {
+              "state": "approved",
+              "target": "open-silk",
+              "layer": "extension_contract",
+              "reason": "Thiếu slot thêm trường; mở điểm mở rộng tối thiểu.",
+              "core_change": "yes",
+              "adr_ref": "open-silk ADR-0020",
+              "reviewer": "chu-du-an",
+              "decided_at": "2026-12-06T10:00:00+07:00"
+            },
+            "owner": "nhom-loi",
+            "confirmed_apps": [
+              "open-ketoan"
+            ],
+            "potential_apps": [
+              "open-cake",
+              "open-kiot"
+            ],
+            "asset_refs": [
+              "@bizcity/web-shell@0.8.0 form slot"
+            ],
+            "evidence_refs": [
+              {
+                "kind": "test",
+                "ref": "open-silk packages/web-shell/test/form-slot.test.mjs",
+                "result": "pass",
+                "env": "local",
+                "sha": "2aca3b6"
+              }
+            ],
+            "adoption_refs": [],
+            "failure_refs": [],
+            "status": "reused",
+            "merged_into": null,
+            "superseded_by": null,
+            "history": [
+              {
+                "at": "2026-12-06T10:00:00+07:00",
+                "actor": "nhom-loi",
+                "from": null,
+                "to": "triaged",
+                "reason": "gom quan sát",
+                "refs": [
+                  "open-ketoan:obs-0001"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "why": "merged không trỏ ca giữ lại",
+          "value": {
+            "schema": "bizcity_capability_learning@1",
+            "record_type": "case",
+            "id": "cll:0002",
+            "capability_key": "view.form.extension",
+            "aliases": [],
+            "observation_refs": [
+              "open-ketoan:obs-0001"
+            ],
+            "classification": "CAP-3",
+            "decision": {
+              "state": "pending",
+              "target": null,
+              "layer": null,
+              "reason": null,
+              "core_change": "unknown",
+              "adr_ref": null,
+              "reviewer": null,
+              "decided_at": null
+            },
+            "owner": "nhom-loi",
+            "confirmed_apps": [
+              "open-ketoan"
+            ],
+            "potential_apps": [
+              "open-cake",
+              "open-kiot"
+            ],
+            "asset_refs": [],
+            "evidence_refs": [],
+            "adoption_refs": [],
+            "failure_refs": [],
+            "status": "merged",
+            "merged_into": null,
+            "superseded_by": null,
+            "history": [
+              {
+                "at": "2026-12-06T10:00:00+07:00",
+                "actor": "nhom-loi",
+                "from": null,
+                "to": "triaged",
+                "reason": "gom quan sát",
+                "refs": [
+                  "open-ketoan:obs-0001"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "why": "superseded không trỏ ca thay thế",
+          "value": {
+            "schema": "bizcity_capability_learning@1",
+            "record_type": "case",
+            "id": "cll:0001",
+            "capability_key": "view.form.extension",
+            "aliases": [],
+            "observation_refs": [
+              "open-ketoan:obs-0001"
+            ],
+            "classification": "CAP-3",
+            "decision": {
+              "state": "pending",
+              "target": null,
+              "layer": null,
+              "reason": null,
+              "core_change": "unknown",
+              "adr_ref": null,
+              "reviewer": null,
+              "decided_at": null
+            },
+            "owner": "nhom-loi",
+            "confirmed_apps": [
+              "open-ketoan"
+            ],
+            "potential_apps": [
+              "open-cake",
+              "open-kiot"
+            ],
+            "asset_refs": [],
+            "evidence_refs": [],
+            "adoption_refs": [],
+            "failure_refs": [],
+            "status": "superseded",
+            "merged_into": null,
+            "superseded_by": null,
+            "history": [
+              {
+                "at": "2026-12-06T10:00:00+07:00",
+                "actor": "nhom-loi",
+                "from": null,
+                "to": "triaged",
+                "reason": "gom quan sát",
+                "refs": [
+                  "open-ketoan:obs-0001"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "why": "ca đang mở mà có superseded_by",
+          "value": {
+            "schema": "bizcity_capability_learning@1",
+            "record_type": "case",
+            "id": "cll:0001",
+            "capability_key": "view.form.extension",
+            "aliases": [],
+            "observation_refs": [
+              "open-ketoan:obs-0001"
+            ],
+            "classification": "CAP-3",
+            "decision": {
+              "state": "pending",
+              "target": null,
+              "layer": null,
+              "reason": null,
+              "core_change": "unknown",
+              "adr_ref": null,
+              "reviewer": null,
+              "decided_at": null
+            },
+            "owner": "nhom-loi",
+            "confirmed_apps": [
+              "open-ketoan"
+            ],
+            "potential_apps": [
+              "open-cake",
+              "open-kiot"
+            ],
+            "asset_refs": [],
+            "evidence_refs": [],
+            "adoption_refs": [],
+            "failure_refs": [],
+            "status": "triaged",
+            "merged_into": null,
+            "superseded_by": "cll:0002",
+            "history": [
+              {
+                "at": "2026-12-06T10:00:00+07:00",
+                "actor": "nhom-loi",
+                "from": null,
+                "to": "triaged",
+                "reason": "gom quan sát",
+                "refs": [
+                  "open-ketoan:obs-0001"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "why": "ca không có bậc observed",
+          "value": {
+            "schema": "bizcity_capability_learning@1",
+            "record_type": "case",
+            "id": "cll:0001",
+            "capability_key": "view.form.extension",
+            "aliases": [],
+            "observation_refs": [
+              "open-ketoan:obs-0001"
+            ],
+            "classification": "CAP-3",
+            "decision": {
+              "state": "pending",
+              "target": null,
+              "layer": null,
+              "reason": null,
+              "core_change": "unknown",
+              "adr_ref": null,
+              "reviewer": null,
+              "decided_at": null
+            },
+            "owner": "nhom-loi",
+            "confirmed_apps": [
+              "open-ketoan"
+            ],
+            "potential_apps": [
+              "open-cake",
+              "open-kiot"
+            ],
+            "asset_refs": [],
+            "evidence_refs": [],
+            "adoption_refs": [],
+            "failure_refs": [],
+            "status": "observed",
+            "merged_into": null,
+            "superseded_by": null,
+            "history": [
+              {
+                "at": "2026-12-06T10:00:00+07:00",
+                "actor": "nhom-loi",
+                "from": null,
+                "to": "triaged",
+                "reason": "gom quan sát",
+                "refs": [
+                  "open-ketoan:obs-0001"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "why": "ca không có chủ",
+          "value": {
+            "schema": "bizcity_capability_learning@1",
+            "record_type": "case",
+            "id": "cll:0001",
+            "capability_key": "view.form.extension",
+            "aliases": [],
+            "observation_refs": [
+              "open-ketoan:obs-0001"
+            ],
+            "classification": "CAP-3",
+            "decision": {
+              "state": "pending",
+              "target": null,
+              "layer": null,
+              "reason": null,
+              "core_change": "unknown",
+              "adr_ref": null,
+              "reviewer": null,
+              "decided_at": null
+            },
+            "owner": null,
+            "confirmed_apps": [
+              "open-ketoan"
+            ],
+            "potential_apps": [
+              "open-cake",
+              "open-kiot"
+            ],
+            "asset_refs": [],
+            "evidence_refs": [],
+            "adoption_refs": [],
+            "failure_refs": [],
+            "status": "triaged",
+            "merged_into": null,
+            "superseded_by": null,
+            "history": [
+              {
+                "at": "2026-12-06T10:00:00+07:00",
+                "actor": "nhom-loi",
+                "from": null,
+                "to": "triaged",
+                "reason": "gom quan sát",
+                "refs": [
+                  "open-ketoan:obs-0001"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "why": "lịch sử rỗng",
+          "value": {
+            "schema": "bizcity_capability_learning@1",
+            "record_type": "case",
+            "id": "cll:0001",
+            "capability_key": "view.form.extension",
+            "aliases": [],
+            "observation_refs": [
+              "open-ketoan:obs-0001"
+            ],
+            "classification": "CAP-3",
+            "decision": {
+              "state": "pending",
+              "target": null,
+              "layer": null,
+              "reason": null,
+              "core_change": "unknown",
+              "adr_ref": null,
+              "reviewer": null,
+              "decided_at": null
+            },
+            "owner": "nhom-loi",
+            "confirmed_apps": [
+              "open-ketoan"
+            ],
+            "potential_apps": [
+              "open-cake",
+              "open-kiot"
+            ],
+            "asset_refs": [],
+            "evidence_refs": [],
+            "adoption_refs": [],
+            "failure_refs": [],
+            "status": "triaged",
+            "merged_into": null,
+            "superseded_by": null,
+            "history": []
+          }
+        },
+        {
+          "why": "ca không có quan sát nào",
+          "value": {
+            "schema": "bizcity_capability_learning@1",
+            "record_type": "case",
+            "id": "cll:0001",
+            "capability_key": "view.form.extension",
+            "aliases": [],
+            "observation_refs": [],
+            "classification": "CAP-3",
+            "decision": {
+              "state": "pending",
+              "target": null,
+              "layer": null,
+              "reason": null,
+              "core_change": "unknown",
+              "adr_ref": null,
+              "reviewer": null,
+              "decided_at": null
+            },
+            "owner": "nhom-loi",
+            "confirmed_apps": [
+              "open-ketoan"
+            ],
+            "potential_apps": [
+              "open-cake",
+              "open-kiot"
+            ],
+            "asset_refs": [],
+            "evidence_refs": [],
+            "adoption_refs": [],
+            "failure_refs": [],
+            "status": "triaged",
+            "merged_into": null,
+            "superseded_by": null,
+            "history": [
+              {
+                "at": "2026-12-06T10:00:00+07:00",
+                "actor": "nhom-loi",
+                "from": null,
+                "to": "triaged",
+                "reason": "gom quan sát",
+                "refs": [
+                  "open-ketoan:obs-0001"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "why": "đóng không làm mà không có lý do",
+          "value": {
+            "schema": "bizcity_capability_learning@1",
+            "record_type": "case",
+            "id": "cll:0001",
+            "capability_key": "view.form.extension",
+            "aliases": [],
+            "observation_refs": [
+              "open-ketoan:obs-0001"
+            ],
+            "classification": "CAP-3",
+            "decision": {
+              "state": "pending",
+              "target": null,
+              "layer": null,
+              "reason": null,
+              "core_change": "unknown",
+              "adr_ref": null,
+              "reviewer": null,
+              "decided_at": null
+            },
+            "owner": "nhom-loi",
+            "confirmed_apps": [
+              "open-ketoan"
+            ],
+            "potential_apps": [
+              "open-cake",
+              "open-kiot"
+            ],
+            "asset_refs": [],
+            "evidence_refs": [],
+            "adoption_refs": [],
+            "failure_refs": [],
+            "status": "closed_no_action",
+            "merged_into": null,
+            "superseded_by": null,
+            "history": [
+              {
+                "at": "2026-12-06T10:00:00+07:00",
+                "actor": "nhom-loi",
+                "from": null,
+                "to": "triaged",
+                "reason": "gom quan sát",
+                "refs": [
+                  "open-ketoan:obs-0001"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "why": "kết quả bằng chứng lạ",
+          "value": {
+            "schema": "bizcity_capability_learning@1",
+            "record_type": "case",
+            "id": "cll:0001",
+            "capability_key": "view.form.extension",
+            "aliases": [],
+            "observation_refs": [
+              "open-ketoan:obs-0001"
+            ],
+            "classification": "CAP-3",
+            "decision": {
+              "state": "approved",
+              "target": "open-silk",
+              "layer": "extension_contract",
+              "reason": "Thiếu slot thêm trường; mở điểm mở rộng tối thiểu.",
+              "core_change": "yes",
+              "adr_ref": "open-silk ADR-0020",
+              "reviewer": "chu-du-an",
+              "decided_at": "2026-12-06T10:00:00+07:00"
+            },
+            "owner": "nhom-loi",
+            "confirmed_apps": [
+              "open-ketoan"
+            ],
+            "potential_apps": [
+              "open-cake",
+              "open-kiot"
+            ],
+            "asset_refs": [
+              "@bizcity/web-shell@0.8.0 form slot"
+            ],
+            "evidence_refs": [
+              {
+                "kind": "test",
+                "ref": "x",
+                "result": "ok"
+              }
+            ],
+            "adoption_refs": [
+              {
+                "app": "open-cake",
+                "version": "0.8.0",
+                "ref": "open-cake#500",
+                "scope": "form khách hàng",
+                "at": "2026-12-06T10:00:00+07:00",
+                "evidence": [
+                  {
+                    "kind": "test",
+                    "ref": "open-silk packages/web-shell/test/form-slot.test.mjs",
+                    "result": "pass",
+                    "env": "local",
+                    "sha": "2aca3b6"
+                  }
+                ]
+              }
+            ],
+            "failure_refs": [],
+            "status": "reused",
+            "merged_into": null,
+            "superseded_by": null,
+            "history": [
+              {
+                "at": "2026-12-06T10:00:00+07:00",
+                "actor": "nhom-loi",
+                "from": null,
+                "to": "triaged",
+                "reason": "gom quan sát",
+                "refs": [
+                  "open-ketoan:obs-0001"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "why": "lần dùng lại thiếu phiên bản",
+          "value": {
+            "schema": "bizcity_capability_learning@1",
+            "record_type": "case",
+            "id": "cll:0001",
+            "capability_key": "view.form.extension",
+            "aliases": [],
+            "observation_refs": [
+              "open-ketoan:obs-0001"
+            ],
+            "classification": "CAP-3",
+            "decision": {
+              "state": "approved",
+              "target": "open-silk",
+              "layer": "extension_contract",
+              "reason": "Thiếu slot thêm trường; mở điểm mở rộng tối thiểu.",
+              "core_change": "yes",
+              "adr_ref": "open-silk ADR-0020",
+              "reviewer": "chu-du-an",
+              "decided_at": "2026-12-06T10:00:00+07:00"
+            },
+            "owner": "nhom-loi",
+            "confirmed_apps": [
+              "open-ketoan"
+            ],
+            "potential_apps": [
+              "open-cake",
+              "open-kiot"
+            ],
+            "asset_refs": [
+              "@bizcity/web-shell@0.8.0 form slot"
+            ],
+            "evidence_refs": [
+              {
+                "kind": "test",
+                "ref": "open-silk packages/web-shell/test/form-slot.test.mjs",
+                "result": "pass",
+                "env": "local",
+                "sha": "2aca3b6"
+              }
+            ],
+            "adoption_refs": [
+              {
+                "app": "open-cake",
+                "ref": "open-cake#500",
+                "scope": "form",
+                "at": "2026-12-06T10:00:00+07:00"
+              }
+            ],
+            "failure_refs": [],
+            "status": "reused",
+            "merged_into": null,
+            "superseded_by": null,
+            "history": [
+              {
+                "at": "2026-12-06T10:00:00+07:00",
+                "actor": "nhom-loi",
+                "from": null,
+                "to": "triaged",
+                "reason": "gom quan sát",
+                "refs": [
+                  "open-ketoan:obs-0001"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "why": "mã ca sai khuôn",
+          "value": {
+            "schema": "bizcity_capability_learning@1",
+            "record_type": "case",
+            "id": "CLL-0001",
+            "capability_key": "view.form.extension",
+            "aliases": [],
+            "observation_refs": [
+              "open-ketoan:obs-0001"
+            ],
+            "classification": "CAP-3",
+            "decision": {
+              "state": "pending",
+              "target": null,
+              "layer": null,
+              "reason": null,
+              "core_change": "unknown",
+              "adr_ref": null,
+              "reviewer": null,
+              "decided_at": null
+            },
+            "owner": "nhom-loi",
+            "confirmed_apps": [
+              "open-ketoan"
+            ],
+            "potential_apps": [
+              "open-cake",
+              "open-kiot"
+            ],
+            "asset_refs": [],
+            "evidence_refs": [],
+            "adoption_refs": [],
+            "failure_refs": [],
+            "status": "triaged",
+            "merged_into": null,
+            "superseded_by": null,
+            "history": [
+              {
+                "at": "2026-12-06T10:00:00+07:00",
+                "actor": "nhom-loi",
+                "from": null,
+                "to": "triaged",
+                "reason": "gom quan sát",
+                "refs": [
+                  "open-ketoan:obs-0001"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
