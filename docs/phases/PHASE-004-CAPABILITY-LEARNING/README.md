@@ -12,7 +12,7 @@
 
 Không thêm dịch vụ, bảng, gói, kho chạy nền hay registry thứ hai: Markdown / JSON trong Git + một bộ kiểm không phụ thuộc gói ngoài, như Failure Ledger (PHASE-003).
 
-## 1. Quyết định đã chốt (2026-12-06)
+## 1. Quyết định đã chốt (2026-12-06 — Q-CLL-1…7)
 
 | Mã | Câu hỏi | Quyết định |
 |---|---|---|
@@ -20,6 +20,9 @@ Không thêm dịch vụ, bảng, gói, kho chạy nền hay registry thứ hai:
 | Q-CLL-2 | Bản ghi theo việc là tệp observation riêng hay một mảnh của biên nhận work item? | **Mảnh `capability_learning` trong biên nhận work item** (LDT §6.3, chỗ đặt chốt ở LDT §16.2.2: `docs/receipts/<work-item>.json`), cạnh mảnh `failure_ledger`. Mảnh ghi: đã tra gì, đường A / B / C, `core_change` yes / no / unknown, tài sản dùng lại, hoặc N/A kèm lý do. **Tệp observation riêng chỉ khi có tín hiệu học thật**; mảnh trỏ sang nó. Một bộ kiểm cho cả hai, trả luôn nợ "công cụ biên nhận" của LDT §16.2.2. |
 | Q-CLL-3 | Ký hiệu phân loại, mức trưởng thành, mã phase | Phân loại **`CAP-1…CAP-8`** (thay C01–C08 của đặc tả, vì trùng mắt với mức C0–C3 của SPINE). **Không thêm thang mức riêng**: thứ tự của `status` (observed → triaged → decided → verified → published → reused → institutionalized) chính là mức; tránh cả `L-NNN` (mã bài học LOI-DA-GAP) lẫn `M1…M5` (mức trưởng thành của `kiem-loi-da-gap`). Phase **PHASE-004**, gói việc **CLL-00…08**; mã ca khác khuôn mã gói (vd `cll:0001`, chốt ở CLL-01). |
 | Q-CLL-4 | Core First đường A ("≥ 2 app") lệch LDT §3.1 | **Core First lên 1.1 trong PR CLL-01**: đường A theo quyết định LDT §16.2.1 — *năng lực* mới vẫn cần ≥ 2 app; *bất biến / enforcement* trong vùng tin cậy được nhận khi có ADR trả lời đủ bảy câu LDT §3.1, dù mới một app phát hiện. Ghi rõ công cụ dò ứng viên và `doctor --tim` là **chưa có**. |
+| Q-CLL-5 | Mảnh biên nhận bắt buộc với PR nào? | PR chọn A / B / C ở ô "Lõi hay app?" hoặc chạm thư mục lõi; PR khác không cần. <!-- [2026-12-06 08:30 PM Johnny Chu - Chu Hoàng Anh] CLL-01b --> |
+| Q-CLL-6 | Repo PHP / WordPress? | **Ngoài phạm vi.** CLL chỉ áp cho repo dùng lõi open-silk: open-silk, bizcity-platform, open-ketoan, open-cake, open-kiot (đều ghim `@bizcity/*` từ bản phát hành open-silk). |
+| Q-CLL-7 | Ai xử lý ca, nhịp rà? | Nhóm Lõi theo nhịp rà PR hiện có; chủ dự án duyệt CAP-2 / CAP-3. |
 
 ## 2. Việc theo gói (theo cổng thoát, không hẹn thời lượng)
 
