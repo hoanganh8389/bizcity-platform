@@ -721,7 +721,7 @@
     {
       "id": "bizcity_capability_learning@1",
       "file": "BIZCITY-CAPABILITY-LEARNING-v1.md",
-      "version": "0.1.0-draft",
+      "version": "0.2.0-draft",
       "status": "draft",
       "pillar": "T1",
       "reference": [

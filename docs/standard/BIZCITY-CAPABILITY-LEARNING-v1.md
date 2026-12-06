@@ -2,7 +2,9 @@
 
 <!-- [2026-12-06 08:05 PM Johnny Chu - Chu Hoàng Anh] CLL-01 — chuẩn mới, trụ cột T1 cạnh bizcity_core_first@1 (Q-CLL-1). Chủ giao đặc tả CLL 0.1 (2026-12-06) và duyệt Q-CLL-1…4 theo báo cáo kiểm kê PHASE-004 · 20. Dùng lại Core Admission của LDT §3.1, vòng đời học của Failure Ledger, biên nhận work item của LDT §6.3; không dịch vụ, bảng, gói hay registry mới. -->
 
-> **Phiên bản:** 0.1.0-draft · 2026-12-06 · **Trạng thái:** Nháp — chờ chủ dự án duyệt văn bản · **Trụ cột:** T1 (cạnh [CORE-FIRST](BIZCITY-CORE-FIRST-v1.md))
+<!-- [2026-12-06 08:30 PM Johnny Chu - Chu Hoàng Anh] CLL-01b — 0.2.0-draft, chủ chốt Q-CLL-5…7 (2026-12-06): phạm vi chỉ repo dùng lõi open-silk (repo PHP / WordPress ngoài phạm vi); mảnh biên nhận bắt buộc khi PR chọn A / B / C hoặc chạm lõi; nhóm Lõi xử lý ca theo nhịp rà PR, chủ dự án duyệt CAP-2 / CAP-3. -->
+
+> **Phiên bản:** 0.2.0-draft · 2026-12-06 · **Trạng thái:** Nháp — chờ chủ dự án duyệt văn bản · **Trụ cột:** T1 (cạnh [CORE-FIRST](BIZCITY-CORE-FIRST-v1.md))
 > **Đứng dưới:** [Lean Dual Trust](../canon/LEAN-DUAL-TRUST-CANON.md) (LDT-01 Zero Core Duplication, §3.1 Core Admission, §6 orchestrator) · **Đứng cạnh:** [Failure Ledger](../canon/FAILURE-LEDGER-CANON.md) · [chuẩn tái sử dụng năng lực](../canon/CHUAN-TAI-SU-DUNG-NANG-LUC.md)
 > **Phase:** [PHASE-004](../phases/PHASE-004-CAPABILITY-LEARNING/README.md) · **Kiểm:** chưa có — `tools/capability-check.mjs` là việc CLL-04; schema là việc CLL-02. Không ghi mức "đạt" cho tới khi có phép kiểm chạy được.
 
@@ -20,6 +22,8 @@ Failure Ledger giúp hệ ít sai; sổ học năng lực giúp hệ ít phải 
 | ghi khi có **tín hiệu học** (§3) ảnh hưởng tái sử dụng, kiến trúc, bộ kiểm hay chất lượng tài sản | ghi mọi thao tác nhỏ, mọi PR |
 | bản ghi ở repo nguồn + ca / quyết định ở repo này + chỉ mục sinh | dịch vụ, bảng SQL, broker, dashboard chạy nền, CSDL vector, phụ thuộc mới |
 
+**Repo trong phạm vi (Q-CLL-6):** chỉ repo **dùng lõi open-silk** — open-silk tự thân, bizcity-platform (giữ ca), và repo app ghim gói `@bizcity/*` từ bản phát hành open-silk (trong `package.json` hoặc `opensilk.lock.json`). Kiểm kê 2026-12-06: open-ketoan (lõi v0.7.8), open-cake (v0.7.4), open-kiot (v0.7.7). Repo PHP / WordPress (bản `bizcity-open-kiot` cũ, plugin `bizcity-*`) **ngoài phạm vi**: không ghi biên nhận, quan sát hay ca CLL, bộ kiểm không quét; khi một repo chuyển sang lõi open-silk thì vào phạm vi từ PR chuyển đó.
+
 **Bốn tài sản, bốn câu hỏi, không chép nội dung của nhau** — CLL chỉ giữ mã và liên kết tới chúng:
 
 | Tài sản | Câu hỏi | Chủ |
@@ -33,7 +37,7 @@ Failure Ledger giúp hệ ít sai; sổ học năng lực giúp hệ ít phải 
 
 | Bản ghi | Khi nào | Ở đâu | Chủ |
 |---|---|---|---|
-| **Mảnh `capability_learning`** của biên nhận work item | mọi PR thêm / đổi thứ phổ thông hoặc chạm lõi; PR không có tín hiệu ghi `not_applicable` kèm lý do | trong biên nhận `docs/receipts/<work-item>.json` ([LDT](../canon/LEAN-DUAL-TRUST-CANON.md) §6.3, chỗ đặt chốt §16.2.2), cạnh mảnh `failure_ledger` | repo nguồn |
+| **Mảnh `capability_learning`** của biên nhận work item | **bắt buộc** khi PR chọn đường A, B hoặc C ở ô "Lõi hay app?", hoặc chạm thư mục lõi (open-silk `packages/*`; ở repo app: `src/core-candidate/`) — Q-CLL-5; PR khác không cần mảnh này | trong biên nhận `docs/receipts/<work-item>.json` ([LDT](../canon/LEAN-DUAL-TRUST-CANON.md) §6.3, chỗ đặt chốt §16.2.2), cạnh mảnh `failure_ledger` | repo nguồn |
 | **Quan sát** (observation) | chỉ khi có tín hiệu học thật (§3) | `docs/learning/obs-<NNNN>.json` ở repo nguồn, **một tệp một quan sát** (tránh xung đột) | repo nguồn |
 | **Ca** (case) | khi repo này phân loại một hay nhiều quan sát cùng năng lực | `docs/learning/cases/cll-<NNNN>.json` ở bizcity-platform | bizcity-platform |
 
@@ -58,7 +62,7 @@ Chỉ mục và báo cáo là **bản sinh** từ ba bản ghi trên, không s�
 }
 ```
 
-`applicability`: `applicable` · `not_applicable` (phải có `reason`). `core_first_route`: `A` · `B` · `C` · `none`. `core_change`: `yes` · `no` · `unknown` — **không đổi `unknown` thành `no`**.
+`applicability`: `applicable` · `not_applicable` (phải có `reason` — dùng khi PR đã chọn A / B / C nhưng không có gì để ghi thêm, vd C thuần nghiệp vụ không tra được gì liên quan). `core_first_route`: `A` · `B` · `C` · `none`. `core_change`: `yes` · `no` · `unknown` — **không đổi `unknown` thành `no`**.
 
 ### 2.1. Định danh
 
@@ -126,6 +130,8 @@ Lịch sử chỉ thêm (như FL-09): mảng `history` ghi từng lần đổi t
 
 ## 6. Core Admission — dùng lại LDT §3.1
 
+**Ai xử lý (Q-CLL-7):** nhóm Lõi gom quan sát thành ca, phân loại và đề xuất quyết định theo nhịp rà PR đang có (không lập lịch họp riêng); ca CAP-2 / CAP-3 (đổi lõi hoặc điểm mở rộng) do **chủ dự án** duyệt. Agent không tự phân loại chính thức, không tự quyết (R-STD-CLL-3).
+
 Không viết bộ câu thứ hai. Thay đổi kernel / API nền do nhu cầu app phát sinh phải có **ca CLL** + quyết định trả lời đủ **bảy câu** của [LDT §3.1](../canon/LEAN-DUAL-TRUST-CANON.md), kết luận theo LDT §6.4 (PASS · BLOCK · REVIEW · EXPERIMENTAL). Ngưỡng nhận theo quyết định LDT §16.2.1: *năng lực* mới cần ≥ 2 app; *bất biến / enforcement* trong vùng tin cậy được nhận khi có ADR trả lời đủ bảy câu, dù mới một app phát hiện. Hai app cùng cần là tín hiệu, **không** là điều kiện đủ.
 
 `decision.state`: `pending` · `needs_evidence` · `approved` · `rejected` · `redirected`. `approved` chỉ cho phép một hướng giải quyết, **không** chứng minh đã làm; cần `reviewer`, `decided_at`, `reason`, `owner`, `target` (repo), `layer` (`kernel` · `extension_contract` · `shared_module` · `business_package` · `app` · `docs_skill` · `test`) và ADR khi đổi kernel / hợp đồng. Ca bị từ chối / chuyển chủ giữ lý do để agent sau không đề xuất lại vô ích.
@@ -175,13 +181,15 @@ Dùng danh mục [`opensilk-agent-adoption.json`](metrics/opensilk-agent-adoptio
 
 Không lấy số bản ghi CLL, số PR vào lõi hay số dòng mã làm thước đo giá trị chính.
 
-## 10. Câu hỏi mở
+## 10. Quyết định đã chốt (2026-12-06)
 
-| Mã | Câu hỏi | Đề xuất |
+| Mã | Câu hỏi | Quyết định |
 |---|---|---|
-| Q-CLL-5 | Mảnh biên nhận bắt buộc với PR nào? | PR có ô "Lõi hay app?" chọn A / B / C hoặc chạm thư mục lõi; PR khác được bỏ trống |
-| Q-CLL-6 | Repo PHP / WordPress (open-kiot cũ, plugin `bizcity-*`) ghi biên nhận thế nào? | cùng tệp JSON; "lõi" = hợp đồng + vector ở repo này (như Core First §1) |
-| Q-CLL-7 | Ai xử lý ca (phân loại, quyết định) và nhịp rà? | nhóm Lõi rà theo nhịp rà PR hiện có; kiến trúc sư duyệt CAP-2 / CAP-3 |
+| Q-CLL-5 | Mảnh biên nhận bắt buộc với PR nào? | PR chọn A / B / C ở ô "Lõi hay app?" hoặc chạm thư mục lõi; PR khác không cần (§2) |
+| Q-CLL-6 | Repo PHP / WordPress có thuộc CLL không? | **Không.** Chỉ repo dùng lõi open-silk (§1) |
+| Q-CLL-7 | Ai xử lý ca, nhịp rà? | nhóm Lõi theo nhịp rà PR hiện có; chủ dự án duyệt CAP-2 / CAP-3 (§6) |
+
+Không còn câu hỏi mở ở bản này.
 
 ## 11. Đổi chuẩn
 

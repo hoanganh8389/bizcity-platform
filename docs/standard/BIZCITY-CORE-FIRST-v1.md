@@ -39,7 +39,7 @@ App PHP / WordPress: "lõi" = hợp đồng + vector ở repo này và PHP SDK c
 | ③ | PR lõi trỏ ca có quyết định `approved` (+ ADR khi đổi kernel / hợp đồng) |
 | ④ | ca lên `reused` khi app độc lập khác dùng có bằng chứng; app ghi bản trùng đã xoá vào `cleanup` |
 
-Bảng A / B / C ↔ CAP-1…8: chuẩn CLL §4. Khối AGENTS và mẫu PR cập nhật theo ở gói CLL-03; tới lúc đó khối `@1` hiện hành vẫn hợp lệ.
+Bảng A / B / C ↔ CAP-1…8: chuẩn CLL §4. Bản ghi CLL chỉ áp cho repo dùng lõi open-silk (CLL §1, Q-CLL-6); app PHP / WordPress vẫn theo bốn bước ở §1 nhưng không ghi CLL. <!-- [2026-12-06 08:30 PM Johnny Chu - Chu Hoàng Anh] CLL-01b — làm rõ phạm vi CLL, không đổi luật Core First --> Khối AGENTS và mẫu PR cập nhật theo ở gói CLL-03; tới lúc đó khối `@1` hiện hành vẫn hợp lệ.
 
 ## 2. Luật
 
