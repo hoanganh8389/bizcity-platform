@@ -3,7 +3,7 @@
 <!-- [2026-12-06 07:50 PM Johnny Chu - Chu Hoàng Anh] CLL-00 — phase xuyên repo thứ tư: chủ giao đặc tả CLL 0.1 (2026-12-06), duyệt bốn quyết định Q-CLL-1…4 theo đề xuất của báo cáo kiểm kê. -->
 
 > **Áp dụng cho:** bizcity-platform (chuẩn, schema, bộ kiểm, chỉ mục, mẫu) · open-silk (tra năng lực, công cụ dò ứng viên, rút lên lõi) · open-ketoan · open-cake · open-kiot (ca thử thật)
-> **Trạng thái:** ◐ — CLL-00 xong ([20-KIEM-KE-CLL-00](20-KIEM-KE-CLL-00.md)); bốn quyết định Q-CLL-1…4 chốt 2026-12-06; CLL-01 kế tiếp.
+> **Trạng thái:** ◐ — CLL-00 xong ([20-KIEM-KE-CLL-00](20-KIEM-KE-CLL-00.md)); bốn quyết định Q-CLL-1…4 chốt 2026-12-06; CLL-01 ◐ ([`bizcity_capability_learning@1`](../../standard/BIZCITY-CAPABILITY-LEARNING-v1.md) 0.1 nháp, Core First 1.1).
 > **Nguồn yêu cầu:** `BIZCITY-CLL-IMPLEMENTATION-SPEC.md` v0.1 (đề xuất của chủ, 2026-12-06; không chép vào repo). Tên schema, mã chỉ số, mã nghiệm thu `CLL-ATxx` trong đặc tả là đề xuất; chỉ thành chuẩn khi có tệp chuẩn trên `main` và phép kiểm chạy được.
 
 ## 0. Một câu
@@ -26,7 +26,7 @@ Không thêm dịch vụ, bảng, gói, kho chạy nền hay registry thứ hai:
 | Gói | Repo chủ trì | Việc | Cổng thoát | Trạng thái |
 |---|---|---|---|---|
 | CLL-00 | bizcity-platform | kiểm kê HEAD, chuẩn, công cụ, chỉ số đang có; khoảng trống, trùng tên, quyết định | chủ duyệt Q-CLL-1…4 | ✔ PR này |
-| CLL-01 | bizcity-platform | `BIZCITY-CAPABILITY-LEARNING-v1.md` 0.1 nháp (phân loại CAP-1…8 ↔ A / B / C, vòng đời, luật riêng tư / lịch sử theo FL-09, FL-10); Core First 1.1 (Q-CLL-4); dòng T1 ở bản đồ chuẩn; `standards.json`; CHANGELOG | `standard-check` ĐẠT; chủ duyệt văn bản | ☐ |
+| CLL-01 | bizcity-platform | `BIZCITY-CAPABILITY-LEARNING-v1.md` 0.1 nháp (phân loại CAP-1…8 ↔ A / B / C, vòng đời, luật riêng tư / lịch sử theo FL-09, FL-10); Core First 1.1 (Q-CLL-4); dòng T1 ở bản đồ chuẩn; `standards.json`; CHANGELOG | `standard-check` ĐẠT; chủ duyệt văn bản | ◐ chuẩn 0.1 nháp + Core First 1.1 (PR này), chờ chủ duyệt văn bản <!-- [2026-12-06 08:05 PM Johnny Chu - Chu Hoàng Anh] CLL-01 --> |
 | CLL-02 | bizcity-platform | `schema/capability-learning/` (mảnh biên nhận, observation, case) + `vectors/` đúng / sai | vector sai bị bắt hết | ☐ |
 | CLL-03 | bizcity-platform | khối AGENTS `templates/loi-truoc/` + ô CLL trong mẫu PR (không mở form song song); SC-STD-4 nhận dấu cũ và mới, cảnh báo thiếu dòng CLL | repo đang có khối `@1` không rớt mức S1 | ☐ |
 | CLL-04 | bizcity-platform | `tools/capability-check.mjs` (`--repo`, `--strict`, `--collect`, `--report`, `--self-test`), fixtures, vào `npm test`; không gọi mạng, không phụ thuộc | tự kiểm ca âm: trùng id, thiếu nguồn, trạng thái vượt bằng chứng, SKIP coi là PASS, app tiềm năng đếm như đã xác nhận | ☐ |

@@ -1,0 +1,188 @@
+# `bizcity_capability_learning@1` — Sổ học năng lực (Capability Learning Ledger)
+
+<!-- [2026-12-06 08:05 PM Johnny Chu - Chu Hoàng Anh] CLL-01 — chuẩn mới, trụ cột T1 cạnh bizcity_core_first@1 (Q-CLL-1). Chủ giao đặc tả CLL 0.1 (2026-12-06) và duyệt Q-CLL-1…4 theo báo cáo kiểm kê PHASE-004 · 20. Dùng lại Core Admission của LDT §3.1, vòng đời học của Failure Ledger, biên nhận work item của LDT §6.3; không dịch vụ, bảng, gói hay registry mới. -->
+
+> **Phiên bản:** 0.1.0-draft · 2026-12-06 · **Trạng thái:** Nháp — chờ chủ dự án duyệt văn bản · **Trụ cột:** T1 (cạnh [CORE-FIRST](BIZCITY-CORE-FIRST-v1.md))
+> **Đứng dưới:** [Lean Dual Trust](../canon/LEAN-DUAL-TRUST-CANON.md) (LDT-01 Zero Core Duplication, §3.1 Core Admission, §6 orchestrator) · **Đứng cạnh:** [Failure Ledger](../canon/FAILURE-LEDGER-CANON.md) · [chuẩn tái sử dụng năng lực](../canon/CHUAN-TAI-SU-DUNG-NANG-LUC.md)
+> **Phase:** [PHASE-004](../phases/PHASE-004-CAPABILITY-LEARNING/README.md) · **Kiểm:** chưa có — `tools/capability-check.mjs` là việc CLL-04; schema là việc CLL-02. Không ghi mức "đạt" cho tới khi có phép kiểm chạy được.
+
+## 0. Một câu
+
+**Làm app mà thấy năng lực thiếu, mã trùng, điểm mở rộng bất tiện, cách làm đáng dùng lại hay nhu cầu sửa lõi thì để lại một dấu vết có cấu trúc — được phân loại, có người quyết, theo tới khi tài sản được app khác dùng lại thật hoặc có quyết định giữ ngoài lõi.**
+
+Failure Ledger giúp hệ ít sai; sổ học năng lực giúp hệ ít phải làm lại. Lõi không cần lớn hơn; tài sản dùng lại được phải nhiều hơn, dễ tìm hơn.
+
+## 1. Phạm vi
+
+| Là | Không là |
+|---|---|
+| tài sản tri thức kỹ thuật / nghiệp vụ có cấu trúc, JSON trong Git, có phiên bản | sổ kế toán, log chạy, issue tracker mới, kho dữ liệu khách, engine AI riêng |
+| ghi khi có **tín hiệu học** (§3) ảnh hưởng tái sử dụng, kiến trúc, bộ kiểm hay chất lượng tài sản | ghi mọi thao tác nhỏ, mọi PR |
+| bản ghi ở repo nguồn + ca / quyết định ở repo này + chỉ mục sinh | dịch vụ, bảng SQL, broker, dashboard chạy nền, CSDL vector, phụ thuộc mới |
+
+**Bốn tài sản, bốn câu hỏi, không chép nội dung của nhau** — CLL chỉ giữ mã và liên kết tới chúng:
+
+| Tài sản | Câu hỏi | Chủ |
+|---|---|---|
+| Failure Ledger | sai gì, gốc lỗi, sửa và phòng tái diễn ra sao? | theo [FL canon](../canon/FAILURE-LEDGER-CANON.md) |
+| **CLL** | học được gì, thiếu năng lực gì, dùng lại / điều phối ra sao? | repo nguồn ghi quan sát; **repo này** giữ ca, quyết định, chỉ mục |
+| Sổ năng lực | năng lực nào thực sự có, hợp đồng và phiên bản nào? | chủ năng lực: open-silk `core.meta.registry` (facade chỉ đọc), open-ketoan `bizcity-standard.json` |
+| ADR | vì sao một quyết định kiến trúc được nhận / bác? | repo có thẩm quyền theo canon |
+
+## 2. Ba bản ghi (Q-CLL-2)
+
+| Bản ghi | Khi nào | Ở đâu | Chủ |
+|---|---|---|---|
+| **Mảnh `capability_learning`** của biên nhận work item | mọi PR thêm / đổi thứ phổ thông hoặc chạm lõi; PR không có tín hiệu ghi `not_applicable` kèm lý do | trong biên nhận `docs/receipts/<work-item>.json` ([LDT](../canon/LEAN-DUAL-TRUST-CANON.md) §6.3, chỗ đặt chốt §16.2.2), cạnh mảnh `failure_ledger` | repo nguồn |
+| **Quan sát** (observation) | chỉ khi có tín hiệu học thật (§3) | `docs/learning/obs-<NNNN>.json` ở repo nguồn, **một tệp một quan sát** (tránh xung đột) | repo nguồn |
+| **Ca** (case) | khi repo này phân loại một hay nhiều quan sát cùng năng lực | `docs/learning/cases/cll-<NNNN>.json` ở bizcity-platform | bizcity-platform |
+
+Chỉ mục và báo cáo là **bản sinh** từ ba bản ghi trên, không sửa tay số liệu. Bằng chứng (test, commit, release) nằm ở repo thực hiện; ca chỉ giữ liên kết cố định theo SHA / tag.
+
+**Mảnh biên nhận** (tối thiểu, minh hoạ — schema chính thức ở CLL-02):
+
+```json
+{
+  "capability_learning": {
+    "applicability": "applicable",
+    "reason": null,
+    "searched": ["core.meta.registry: list", "open-silk CHANGELOG 0.9", "docs/learning/cases"],
+    "core_first_route": "B",
+    "core_change": "unknown",
+    "reused_assets": [],
+    "observation_refs": ["open-ketoan:obs-0001"],
+    "case_refs": [],
+    "admission_ref": null,
+    "cleanup": []
+  }
+}
+```
+
+`applicability`: `applicable` · `not_applicable` (phải có `reason`). `core_first_route`: `A` · `B` · `C` · `none`. `core_change`: `yes` · `no` · `unknown` — **không đổi `unknown` thành `no`**.
+
+### 2.1. Định danh
+
+- Quan sát: `<repo>:obs-<NNNN>`, duy nhất trong repo nguồn, do repo nguồn cấp; không tái dùng số đã xoá.
+- Ca: `cll:<NNNN>`, duy nhất ở repo này, chỉ repo này cấp (khác khuôn mã gói việc `CLL-NN` — Q-CLL-3).
+- Tên tệp bỏ tiền tố repo và đổi `:` thành `-` (dấu `:` không hợp lệ trong tên tệp Windows): `open-ketoan:obs-0001` ⇒ `docs/learning/obs-0001.json`; `cll:0001` ⇒ `docs/learning/cases/cll-0001.json`. Trường `id` trong tệp giữ mã đầy đủ.
+- `capability_key`: `<nhóm>.<tên>` như định danh năng lực ở [chuẩn tái sử dụng](../canon/CHUAN-TAI-SU-DUNG-NANG-LUC.md) §1 (vd `view.form.extension`, `item.lot`); ổn định, không chứa tên khách; đổi khoá ⇒ giữ `aliases`.
+
+## 3. Tín hiệu học — khi nào ghi quan sát
+
+| `trigger` | Dấu hiệu |
+|---|---|
+| `duplicate` | đang viết / đã viết thứ mà lõi hoặc app khác đã có |
+| `not_found` | không tìm ra năng lực dù có thể đã có (tài liệu, skill, khám phá kém) |
+| `foundation_gap` | thiếu bất biến / enforcement cần nằm trong vùng tin cậy |
+| `extension_gap` | nhu cầu phổ thông nhưng điểm mở rộng / hợp đồng hiện có không đủ |
+| `shared_business` | nghiệp vụ cùng nghĩa ở nhiều app, không cần kernel |
+| `pattern` | cách làm tốt đã nghiệm thu, đáng dùng lại — **ghi cả khi không có lỗi** |
+| `verification_gap` | thiếu test nghiệm thu, bằng chứng hay phép kiểm |
+| `core_change_request` | app cần đổi lõi |
+
+**Không ghi:** sửa lỗi thuần (đi Failure Ledger); nếu lỗi bộc lộ lỗ hổng nền tảng hoặc mã trùng thì ghi cả hai và liên kết hai chiều (`failure_refs` ↔ mã CLL). Không ghi thao tác nhỏ, không tách một nhu cầu thành nhiều quan sát.
+
+## 4. Phân loại CAP-1…CAP-8 (Q-CLL-3)
+
+Mỗi ca một phân loại chính; thẻ phụ tuỳ chọn. Repo nguồn chỉ **đề xuất** (`classification_proposed`); repo này xác nhận hoặc sửa kèm lý do.
+
+| Mã | Tên | Dấu hiệu | Đích mặc định | Đường Core First |
+|---|---|---|---|---|
+| CAP-1 | Năng lực đã có | lõi / tài sản có, app chưa dùng hoặc viết trùng | dùng lại, xoá bản trùng | — (không đổi lõi) |
+| CAP-2 | Thiếu nền tảng | thiếu bất biến / enforcement ở vùng tin cậy | Core Admission (§6) → Technical Core hoặc Accounting Core | A (sau duyệt) |
+| CAP-3 | Thiếu điểm mở rộng | nhu cầu phổ thông, điểm mở rộng không đủ | điểm mở rộng **tối thiểu**; nghiệp vụ ở ngoài lõi | A hoặc B |
+| CAP-4 | Nghiệp vụ dùng chung | cùng nghĩa ở nhiều app, không cần kernel | module / gói nghiệp vụ dùng chung | C (dùng chung) |
+| CAP-5 | Nghiệp vụ đặc thù | quy tắc ngành / pháp vực / khách | gói nghiệp vụ hoặc phần mở rộng của app | C |
+| CAP-6 | Thiếu tri thức | đã có nhưng người / AI không biết dùng | tài liệu, skill, metadata sổ năng lực | — (sửa tài liệu, không đổi kernel) |
+| CAP-7 | Cách làm đáng dùng lại | giải pháp đã thử, đáng lặp lại | pattern / template / playbook | C hoặc B |
+| CAP-8 | Thiếu kiểm chứng | thiếu test, bằng chứng, phép kiểm | test / bộ kiểm / chủ trust | — |
+
+Giữ tương thích A / B / C của [Core First](BIZCITY-CORE-FIRST-v1.md) §1:
+
+- **A là đề xuất vào lõi, không phải phê duyệt.** Chỉ CAP-2 hoặc CAP-3 cần đổi lõi mới đi đường này, sau Core Admission.
+- **B là ứng viên cần bằng chứng**; có thể thành A hoặc thành phần mở rộng dùng chung, không mặc định vào lõi.
+- **C là nghiệp vụ ngoài lõi**, vẫn có thể thành tài sản dùng chung (CAP-4, CAP-5, CAP-7).
+- CAP-1, CAP-6, CAP-8 có thể sửa tài liệu / test ở repo lõi mà không mở rộng kernel: phân biệt **thay đổi repo** với **thay đổi kernel**.
+
+## 5. Vòng đời
+
+Không có thang mức riêng (Q-CLL-3): thứ tự của `status` chính là mức trưởng thành. Mỗi bậc cần bằng chứng của bậc đó; **không có trạng thái cao hơn bằng chứng**.
+
+| # | `status` | Đạt khi | Bằng chứng bắt buộc |
+|---|---|---|---|
+| 0 | `observed` | tín hiệu được ghi | quan sát + nguồn (repo; PR / commit có thể còn trống) |
+| 1 | `triaged` | có ca, phân loại, chủ | ca + lý do phân loại; nguồn kiểm chứng được (PR hoặc commit) |
+| 2 | `decided` | có quyết định và phương án đúng ranh giới | `decision` đủ trường (§6); ADR nếu đổi kernel / hợp đồng |
+| 3 | `verified` | giải pháp được làm và kiểm theo phạm vi | test chạy thật, PR / commit; **SKIP / UNKNOWN không lên bậc này** |
+| 4 | `published` | tài sản có phiên bản, hướng dẫn, tìm được | release / tag / mục sổ năng lực / skill, hoặc commit ổn định |
+| 5 | `reused` | app / yêu cầu **độc lập khác** dùng thành công | app, phiên bản ghim, PR / test, phạm vi; app nguồn tự dùng lại không tính |
+| 6 | `institutionalized` | kinh nghiệm thành nếp mặc định | khối AGENTS / mẫu / bộ kiểm / skill đã cập nhật + bằng chứng áp dụng |
+
+Trạng thái đóng: `closed_no_action` (có lý do — vd giữ ở app, CAP-5), `merged` (trỏ ca giữ lại), `superseded` (trỏ ca thay thế). Ca bị từ chối hoặc giữ riêng tại app đóng được mà không cần bậc 5–6, và **không** tính là tài sản dùng lại.
+
+Lịch sử chỉ thêm (như FL-09): mảng `history` ghi từng lần đổi trạng thái / quyết định (thời điểm, người, lý do, liên kết); không xoá, không sửa mục cũ. Mở lại khi có bằng chứng mới: thêm mục, không xoá lịch sử. `unknown` giữ nguyên; không ép kết luận.
+
+**Ca có liên kết Failure Ledger:** CLL không chép nguyên nhân gốc; `failure_refs` trỏ ca FL. Trạng thái học của phần lỗi theo `learning_state` của FL; trạng thái của phần năng lực theo bảng trên. Hai trục độc lập, không suy trục này từ trục kia.
+
+## 6. Core Admission — dùng lại LDT §3.1
+
+Không viết bộ câu thứ hai. Thay đổi kernel / API nền do nhu cầu app phát sinh phải có **ca CLL** + quyết định trả lời đủ **bảy câu** của [LDT §3.1](../canon/LEAN-DUAL-TRUST-CANON.md), kết luận theo LDT §6.4 (PASS · BLOCK · REVIEW · EXPERIMENTAL). Ngưỡng nhận theo quyết định LDT §16.2.1: *năng lực* mới cần ≥ 2 app; *bất biến / enforcement* trong vùng tin cậy được nhận khi có ADR trả lời đủ bảy câu, dù mới một app phát hiện. Hai app cùng cần là tín hiệu, **không** là điều kiện đủ.
+
+`decision.state`: `pending` · `needs_evidence` · `approved` · `rejected` · `redirected`. `approved` chỉ cho phép một hướng giải quyết, **không** chứng minh đã làm; cần `reviewer`, `decided_at`, `reason`, `owner`, `target` (repo), `layer` (`kernel` · `extension_contract` · `shared_module` · `business_package` · `app` · `docs_skill` · `test`) và ADR khi đổi kernel / hợp đồng. Ca bị từ chối / chuyển chủ giữ lý do để agent sau không đề xuất lại vô ích.
+
+**Cấm:** mở rộng kernel chỉ vì hai app chép mã; thêm nhánh nghiệp vụ vào lõi; fork lõi; vòng qua trust / quyền; sửa lõi trong repo app; lấy số thứ đưa vào lõi làm KPI.
+
+Sửa nóng lỗi lõi / bảo mật đi cơ chế hotfix hiện hành, liên kết FL / sự cố, rà CLL / ADR hậu kiểm nếu đổi phạm vi năng lực. Không có lối vòng thường trực.
+
+## 7. Luật
+
+- **R-STD-CLL-1 (tra trước).** Trước khi viết thứ phổ thông: tra sổ năng lực, ca CLL, Failure Ledger và tài sản đang có (bậc 0–3 của [chuẩn tái sử dụng](../canon/CHUAN-TAI-SU-DUNG-NANG-LUC.md) §3); ghi đã tra gì vào mảnh biên nhận (`searched`).
+- **R-STD-CLL-2 (ghi khi có tín hiệu).** Gặp tín hiệu §3 thì ghi quan sát, kể cả khi việc thành công. Không ghi cho thao tác nhỏ; không giả bằng chứng.
+- **R-STD-CLL-3 (đề xuất ≠ duyệt).** Repo nguồn và agent chỉ đề xuất phân loại / đường đi; không tự nâng đề xuất thành `approved`, không tự cấp mã ca.
+- **R-STD-CLL-4 (không sửa lõi khi chưa nhận).** PR lõi do nhu cầu app phải trỏ ca có `decision.state = approved` (+ ADR khi đổi kernel / hợp đồng); PR app trỏ quan sát / ca.
+- **R-STD-CLL-5 (bằng chứng theo bậc).** Trạng thái không cao hơn bằng chứng (§5); SKIP / UNKNOWN không là PASS; `potential_apps` không bao giờ tính như `confirmed_apps`; nhiều commit / lần thử của cùng một yêu cầu là một nhu cầu.
+- **R-STD-CLL-6 (lịch sử chỉ thêm).** Không xoá ca hay lịch sử quyết định; gộp / thay thế có liên kết; mở lại bằng mục mới.
+- **R-STD-CLL-7 (riêng tư).** Không đưa dữ liệu khách, bí mật, PII, mã nguồn riêng tư vào bản ghi công khai (FL-10); repo riêng tư chỉ công bố metadata được phép.
+- **R-STD-CLL-8 (dọn bản trùng).** Đã dùng tài sản chung thì xoá bản riêng / `core-candidate`; ghi vào `cleanup` của mảnh biên nhận.
+- **R-STD-CLL-9 (không hệ mới).** Không thêm dịch vụ, bảng, gói, phụ thuộc hay registry chạy nền cho CLL; công cụ đọc tệp, không gọi mạng mặc định.
+
+## 8. Kiểm (dự kiến — chưa có)
+
+| Mã | Kiểm | Gói |
+|---|---|---|
+| SC-CLL-1 | quan sát / ca / mảnh biên nhận đúng schema; enum, ngày RFC 3339 có múi giờ, không trường lạ | CLL-02, CLL-04 |
+| SC-CLL-2 | định danh duy nhất; liên kết tồn tại; không ca mồ côi, không vòng `aliases` / `superseded_by` | CLL-04 |
+| SC-CLL-3 | trạng thái ↔ bằng chứng (§5); SKIP / UNKNOWN không lên `verified` | CLL-04 |
+| SC-CLL-4 | PR đổi lõi trong phạm vi thiếu ca `approved` ⇒ chặn khi `--strict` (cần SHA base / head từ CI; thiếu ⇒ BLOCKED / UNKNOWN, không PASS) | CLL-04 |
+
+Triển khai theo nấc: (1) chỉ báo cáo với repo cũ, ghi nợ qua `no-chuan.mjs`, không dựng bản ghi giả cho quá khứ; (2) chặn bản ghi mới sai và PR đổi lõi thiếu ca; (3) chặn nợ trùng lặp mới đã xác nhận; (4) chỉ siết toàn hệ sau khi repo thử đã tích hợp. Không chặn chạy sản xuất vì một báo cáo học thiếu dữ liệu. Không dùng LLM làm cổng cứng; heuristic dò mã trùng chỉ sinh ứng viên.
+
+## 9. Chỉ số
+
+Dùng danh mục [`opensilk-agent-adoption.json`](metrics/opensilk-agent-adoption.json); chỉ số mới vào danh mục cần ADR (`bizcity_adoption_scoreboard@1`). Thiếu mẫu số ⇒ `not_measured`.
+
+| Ý của CLL | Chỉ số đang có | Ghi chú |
+|---|---|---|
+| Mã trùng lõi | PE08 (cổng, đếm) | |
+| Dùng lại liên app | BR04, FW04 | chỉ tính `reused` có bằng chứng |
+| Tỉ lệ chuyển thành tài sản | FW01 | báo cohort CLL tách khỏi cohort FL |
+| Thời gian tới dùng lại | FW02 | trung vị từ quan sát đầu tới `reused` |
+| Lặp lại vấn đề đã biết | FW03 (lỗi) | phần năng lực: đề xuất mới |
+| Độ phủ tra trước khi viết | gần ZF01 | đề xuất mới |
+| Mở rộng không đổi lõi | LDT-K08 (đề xuất) | |
+| Dấu chân lõi | LDT-K09, K10 (đề xuất) | |
+| Tỉ lệ đổi lõi, dọn bản trùng | **chưa có** | chờ ADR |
+
+Không lấy số bản ghi CLL, số PR vào lõi hay số dòng mã làm thước đo giá trị chính.
+
+## 10. Câu hỏi mở
+
+| Mã | Câu hỏi | Đề xuất |
+|---|---|---|
+| Q-CLL-5 | Mảnh biên nhận bắt buộc với PR nào? | PR có ô "Lõi hay app?" chọn A / B / C hoặc chạm thư mục lõi; PR khác được bỏ trống |
+| Q-CLL-6 | Repo PHP / WordPress (open-kiot cũ, plugin `bizcity-*`) ghi biên nhận thế nào? | cùng tệp JSON; "lõi" = hợp đồng + vector ở repo này (như Core First §1) |
+| Q-CLL-7 | Ai xử lý ca (phân loại, quyết định) và nhịp rà? | nhóm Lõi rà theo nhịp rà PR hiện có; kiến trúc sư duyệt CAP-2 / CAP-3 |
+
+## 11. Đổi chuẩn
+
+Như mọi chuẩn ở đây (bản đồ §7, R-PLAT-7): PR sửa tệp này + `standards.json` + bản đồ + CHANGELOG; `node tools/standard-check.mjs` ĐẠT. Bản 0.x còn đổi được tên trường; bản 1.0.0 cần chủ duyệt và có bộ kiểm chạy được.
