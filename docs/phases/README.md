@@ -5,6 +5,8 @@
 | Phase | Áp dụng cho | Trạng thái |
 |---|---|---|
 | [PHASE-001 — Luồng đơn CRM → POS → Kế Toán](PHASE-001-LUONG-DON-CRM-POS-KE-TOAN/README.md) | open-ketoan · open-pos · open-pos-backend · open-ketoan-bridge · open-cake · open-crm | ◐ chờ chủ chốt Q-ORD |
-
 | [PHASE-002 — Universal Item Framework: khung ở open-silk, sáu vòng đời vàng ở open-ketoan](PHASE-002-UNIVERSAL-ITEM-FRAMEWORK/README.md) | open-silk · open-ketoan · bizcity-platform | ◐ <!-- [2026-12-05 07:13 PM Johnny Chu - Chu Hoàng Anh] UIF-4 --> |
+| [PHASE-003 — Failure Ledger: vòng học tự tiến hoá trên công cụ sẵn có](PHASE-003-FAILURE-LEDGER/README.md) | bizcity-platform · open-silk · open-ketoan · open-setup | ◐ <!-- [2026-12-06 07:50 PM Johnny Chu - Chu Hoàng Anh] CLL-00 --> |
+| [PHASE-004 — Capability Learning Ledger: làm app nào cũng để lại tài sản dùng lại được](PHASE-004-CAPABILITY-LEARNING/README.md) | bizcity-platform · open-silk · open-ketoan · open-cake · open-kiot | ◐ <!-- [2026-12-06 07:50 PM Johnny Chu - Chu Hoàng Anh] CLL-00 --> |
+
 Bảng việc (tệp sinh): [BANG-VIEC.md](BANG-VIEC.md).
