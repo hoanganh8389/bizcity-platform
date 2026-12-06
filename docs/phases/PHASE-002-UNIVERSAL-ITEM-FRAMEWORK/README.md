@@ -4,7 +4,7 @@
 
 > **Áp dụng cho:** open-silk (open-core) · open-ketoan · bizcity-platform; open-kiot, open-cake, app Business Spec khi có nghiệp vụ vật phẩm
 > **Trạng thái:** ◐ — chuẩn [`bizcity_item_lifecycle@1`](../../standard/BIZCITY-ITEM-LIFECYCLE-v1.md) 1.0.0 đã chấp nhận (PR #67, 2026-12-05); chờ hai repo giữ chỗ việc.
-> **Trạng thái từng việc:** [CHECKLIST.md](CHECKLIST.md) · **Giao việc theo repo:** [30-GIAO-VIEC-THEO-REPO.md](30-GIAO-VIEC-THEO-REPO.md) · **Nghiên cứu:** [NC-009](../../research/NC-009-UNIVERSAL-ITEM-FRAMEWORK.md)
+> **Trạng thái từng việc:** [CHECKLIST.md](CHECKLIST.md) · **Phiếu nghiệm thu:** [50-PHIEU-NGHIEM-THU-UIF.md](50-PHIEU-NGHIEM-THU-UIF.md) · **Giao việc theo repo:** [30-GIAO-VIEC-THEO-REPO.md](30-GIAO-VIEC-THEO-REPO.md) · **Nghiên cứu:** [NC-009](../../research/NC-009-UNIVERSAL-ITEM-FRAMEWORK.md)
 
 ## 0. Một câu
 
