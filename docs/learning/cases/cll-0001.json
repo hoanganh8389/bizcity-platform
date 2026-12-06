@@ -1,0 +1,59 @@
+{
+  "schema": "bizcity_capability_learning@1",
+  "record_type": "case",
+  "id": "cll:0001",
+  "capability_key": "db.runtime-role",
+  "aliases": [],
+  "observation_refs": [
+    "open-cake:obs-0001",
+    "open-kiot:obs-0001"
+  ],
+  "classification": "CAP-3",
+  "decision": {
+    "state": "approved",
+    "target": "open-silk",
+    "layer": "extension_contract",
+    "reason": "Hai app chép cùng hàm ensureAppRole để RLS có hiệu lực; lõi đã chặn chạy sai vai (/ready) nhưng chưa cấp vai chạy cho app một CSDL. Thêm điểm tối thiểu: migrate({ runtimeRole }) của @bizcity/server, chỉ ở bước migrate; app xoá bản chép.",
+    "core_change": "yes",
+    "adr_ref": "open-silk docs/adr/ADR-0013-vai-chay-cua-app.md (ADR-0013) @ c207a15",
+    "reviewer": "Johnny Chu - Chu Hoàng Anh",
+    "decided_at": "2026-12-06T21:15:00+07:00"
+  },
+  "owner": "lane R — open-silk",
+  "confirmed_apps": [
+    "open-cake",
+    "open-kiot"
+  ],
+  "potential_apps": [],
+  "asset_refs": [],
+  "evidence_refs": [],
+  "adoption_refs": [],
+  "failure_refs": [],
+  "status": "decided",
+  "merged_into": null,
+  "superseded_by": null,
+  "history": [
+    {
+      "at": "2026-12-06T20:32:00+07:00",
+      "actor": "nhóm Lõi",
+      "from": null,
+      "to": "triaged",
+      "reason": "ung-vien-loi (open-silk #428) bắt UV-ee5c62267a: cùng hàm ở open-cake và open-kiot; gom hai quan sát, đề xuất CAP-3 đường A",
+      "refs": [
+        "open-silk docs/scoreboard/UNG-VIEN-LOI.md",
+        "open-cake:obs-0001",
+        "open-kiot:obs-0001"
+      ]
+    },
+    {
+      "at": "2026-12-06T21:15:00+07:00",
+      "actor": "Johnny Chu - Chu Hoàng Anh",
+      "from": "triaged",
+      "to": "decided",
+      "reason": "chủ duyệt CAP-3, đường A; ghi ADR-0013 trước khi code",
+      "refs": [
+        "open-silk docs/adr/ADR-0013-vai-chay-cua-app.md (ADR-0013) @ c207a15"
+      ]
+    }
+  ]
+}
