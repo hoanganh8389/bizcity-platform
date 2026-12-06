@@ -3,7 +3,7 @@
 <!-- [2026-12-06 07:50 PM Johnny Chu - Chu Hoàng Anh] CLL-00 — phase xuyên repo thứ tư: chủ giao đặc tả CLL 0.1 (2026-12-06), duyệt bốn quyết định Q-CLL-1…4 theo đề xuất của báo cáo kiểm kê. -->
 
 > **Áp dụng cho:** bizcity-platform (chuẩn, schema, bộ kiểm, chỉ mục, mẫu) · open-silk (tra năng lực, công cụ dò ứng viên, rút lên lõi) · open-ketoan · open-cake · open-kiot (ca thử thật)
-> **Trạng thái:** ◐ — CLL-00 xong ([20-KIEM-KE-CLL-00](20-KIEM-KE-CLL-00.md)); bốn quyết định Q-CLL-1…4 chốt 2026-12-06; CLL-01 ◐ ([`bizcity_capability_learning@1`](../../standard/BIZCITY-CAPABILITY-LEARNING-v1.md) 0.1 nháp, Core First 1.1).
+> **Trạng thái:** ◐ — CLL-00 xong ([20-KIEM-KE-CLL-00](20-KIEM-KE-CLL-00.md)); bốn quyết định Q-CLL-1…4 chốt 2026-12-06; CLL-01…04 ✔ ([`bizcity_capability_learning@1`](../../standard/BIZCITY-CAPABILITY-LEARNING-v1.md) **1.0.0 chấp nhận** 2026-12-06, Core First 1.2); còn CLL-05…08 <!-- [2026-12-06 10:05 PM Johnny Chu - Chu Hoàng Anh] CLL-01c -->.
 > **Nguồn yêu cầu:** `BIZCITY-CLL-IMPLEMENTATION-SPEC.md` v0.1 (đề xuất của chủ, 2026-12-06; không chép vào repo). Tên schema, mã chỉ số, mã nghiệm thu `CLL-ATxx` trong đặc tả là đề xuất; chỉ thành chuẩn khi có tệp chuẩn trên `main` và phép kiểm chạy được.
 
 ## 0. Một câu
@@ -29,11 +29,11 @@ Không thêm dịch vụ, bảng, gói, kho chạy nền hay registry thứ hai:
 | Gói | Repo chủ trì | Việc | Cổng thoát | Trạng thái |
 |---|---|---|---|---|
 | CLL-00 | bizcity-platform | kiểm kê HEAD, chuẩn, công cụ, chỉ số đang có; khoảng trống, trùng tên, quyết định | chủ duyệt Q-CLL-1…4 | ✔ PR này |
-| CLL-01 | bizcity-platform | `BIZCITY-CAPABILITY-LEARNING-v1.md` 0.1 nháp (phân loại CAP-1…8 ↔ A / B / C, vòng đời, luật riêng tư / lịch sử theo FL-09, FL-10); Core First 1.1 (Q-CLL-4); dòng T1 ở bản đồ chuẩn; `standards.json`; CHANGELOG | `standard-check` ĐẠT; chủ duyệt văn bản | ✔ #86, #87 (chuẩn nháp, Q-CLL-5…7); văn bản chờ chủ duyệt để lên 1.0.0 <!-- [2026-12-06 08:05 PM Johnny Chu - Chu Hoàng Anh] CLL-01 --> |
+| CLL-01 | bizcity-platform | `BIZCITY-CAPABILITY-LEARNING-v1.md` 0.1 nháp (phân loại CAP-1…8 ↔ A / B / C, vòng đời, luật riêng tư / lịch sử theo FL-09, FL-10); Core First 1.1 (Q-CLL-4); dòng T1 ở bản đồ chuẩn; `standards.json`; CHANGELOG | `standard-check` ĐẠT; chủ duyệt văn bản | ✔ #86, #87 (chuẩn nháp, Q-CLL-5…7); chủ duyệt văn bản 2026-12-06 ⇒ 1.0.0 (CLL-01c) <!-- [2026-12-06 08:05 PM Johnny Chu - Chu Hoàng Anh] CLL-01 --> |
 | CLL-02 | bizcity-platform | `schema/capability-learning/` (mảnh biên nhận, observation, case) + `vectors/` đúng / sai | vector sai bị bắt hết | ✔ 12 đúng / 40 sai, SC-CLL-1 trong `npm test` <!-- [2026-12-06 08:50 PM Johnny Chu - Chu Hoàng Anh] CLL-02 --> |
 | CLL-03 | bizcity-platform | khối AGENTS `templates/loi-truoc/` + ô CLL trong mẫu PR (không mở form song song); SC-STD-4 nhận dấu cũ và mới, cảnh báo thiếu dòng CLL | repo đang có khối `@1` không rớt mức S1 | ✔ ở platform: mẫu + SC-STD-4 (giữ `@1`, thử 4 repo không đổi mức) — chép vào repo app ở CLL-06 <!-- [2026-12-06 09:10 PM Johnny Chu - Chu Hoàng Anh] CLL-03 --> |
 | CLL-04 | bizcity-platform | `tools/capability-check.mjs` (`--repo`, `--strict`, `--collect`, `--report`, `--self-test`), fixtures, vào `npm test`; không gọi mạng, không phụ thuộc | tự kiểm ca âm: trùng id, thiếu nguồn, trạng thái vượt bằng chứng, SKIP coi là PASS, app tiềm năng đếm như đã xác nhận | ✔ SC-CLL-1…4 + báo cáo, chạy thật trên 5 repo (0 bản ghi); nấc 1, strict chưa bật CI <!-- [2026-12-06 09:40 PM Johnny Chu - Chu Hoàng Anh] CLL-04 --> |
-| CLL-05 | open-silk | công cụ dò ứng viên (S005-BX-1, lane T), `doctor --tim` (S005-BX-2, lane R), nối tra năng lực với `core.meta.registry`; PR lõi trỏ case | theo CLAIMS / LANES của open-silk | ☐ (chưa giữ chỗ) |
+| CLL-05 | open-silk | công cụ dò ứng viên (S005-BX-1, lane T), `doctor --tim` (S005-BX-2, lane R), nối tra năng lực với `core.meta.registry`; PR lõi trỏ case | theo CLAIMS / LANES của open-silk | ☐ chủ nhận lane 2026-12-06 (BX-1 lane T, BX-2 lane R); giữ chỗ ở CLAIMS open-silk trước khi code <!-- [2026-12-06 10:05 PM Johnny Chu - Chu Hoàng Anh] CLL-01c --> |
 | CLL-06 | open-ketoan · open-cake · open-kiot | mỗi repo ít nhất một ca thật (gap / dùng lại / pattern) có bằng chứng; chép khối mới | ca end-to-end có PR, test, phiên bản; không dùng fixture làm bằng chứng | ☐ |
 | CLL-07 | bizcity-platform | ánh xạ chỉ số CLL sang danh mục đang có (bản đồ LDT); chỉ số mới chỉ sau ADR | báo cáo có tử / mẫu số, thiếu ⇒ `not_measured` | ☐ |
 | CLL-08 | chủ skill / Business Registry | đóng gói pattern đã kiểm thành skill / template có phiên bản, nghiệm thu | theo chủ sở hữu tài sản | ☐ |
@@ -51,6 +51,9 @@ Không thêm dịch vụ, bảng, gói, kho chạy nền hay registry thứ hai:
 
 ## 4. Việc còn chờ chủ
 
-1. Duyệt văn bản chuẩn CLL-01 khi PR mở.
-2. Lane nhận CLL-05 ở open-silk (BX-1 lane T, BX-2 lane R — đang ☐ từ 2026-11-29).
-3. Mở khoá Actions, hoặc chấp nhận `LOCAL` làm bằng chứng cho CLL-04.
+<!-- [2026-12-06 10:05 PM Johnny Chu - Chu Hoàng Anh] CLL-01c — chủ duyệt ba mục 2026-12-06 ("duyệt còn lại"). -->
+1. ~~Duyệt văn bản chuẩn CLL-01~~ — **duyệt 2026-12-06**, chuẩn 1.0.0.
+2. ~~Lane nhận CLL-05 ở open-silk~~ — **duyệt 2026-12-06**: BX-1 lane T, BX-2 lane R; vẫn giữ chỗ theo CLAIMS / LANES của open-silk trước khi code.
+3. ~~Bằng chứng CLL-04~~ — **nhận `LOCAL`** cho tới khi Actions mở lại (chuẩn §10, Q-CLL-9).
+
+Không còn việc chờ chủ ở phase này; việc tiếp theo: CLL-05 (open-silk), CLL-06 (ca thật ở ba repo app), CLL-07, CLL-08.
