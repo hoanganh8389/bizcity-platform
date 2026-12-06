@@ -3,8 +3,9 @@
 <!-- [2026-11-29 01:19 AM Johnny Chu - Chu Hoàng Anh] STD-CORE-FIRST — chủ (2026-11-29): "khi developer tối ưu Open Kế Toán, Open Cake, Open Kiot thì đồng thời làm cho Core tốt hơn; ứng dụng tiếp theo hưởng toàn bộ thành quả — bổ sung luật này vào AGENTS.md của mọi repo Bizcity và đưa vào bộ kiểm chuẩn cấp hệ". Đặc tả gốc: open-core PHASE-005 · 95 (YC-P5-15, Q-P5-14 chốt). -->
 
 <!-- [2026-12-06 08:05 PM Johnny Chu - Chu Hoàng Anh] CLL-01 — 1.1.0, chủ chốt Q-CLL-4 (2026-12-06): đường A theo LDT §16.2.1 (năng lực ≥ 2 app, bất biến được nhận qua ADR bảy câu); ghi rõ công cụ bước ① ② chưa có; mỗi bước để lại bản ghi theo bizcity_capability_learning@1; open-core = open-silk. -->
+<!-- [2026-12-06 09:10 PM Johnny Chu - Chu Hoàng Anh] CLL-03 — 1.2.0, chủ chốt giữ dấu @1 (2026-12-06): khối AGENTS + mẫu PR thêm phần sổ học năng lực; SC-STD-4 thêm hai cảnh báo "bản cũ", không đổi cách tính mức S. -->
 
-> **Phiên bản:** 1.1.0 · 2026-12-06 · **Trạng thái:** Chấp nhận — chủ chốt 2026-11-29; 1.1 chủ chốt Q-CLL-4 2026-12-06
+> **Phiên bản:** 1.2.0 · 2026-12-06 · **Trạng thái:** Chấp nhận — chủ chốt 2026-11-29; 1.1 chủ chốt Q-CLL-4 2026-12-06; 1.2 chủ chốt giữ dấu `@1` 2026-12-06
 > **Bộ kiểm:** `tools/standard-check.mjs --repo <thư mục>` — **SC-STD-4**
 > **Ghi bản ghi:** [`bizcity_capability_learning@1`](BIZCITY-CAPABILITY-LEARNING-v1.md) (nháp) · **Tên repo:** "open-core" trong chuẩn này = repo **open-silk** (cùng remote, đổi tên)
 > **Mẫu:** [khối AGENTS](../../templates/loi-truoc/AGENTS-khoi.md) · [mẫu PR](../../templates/loi-truoc/pull_request_template.md)
@@ -54,5 +55,9 @@ Bảng A / B / C ↔ CAP-1…8: chuẩn CLL §4. Bản ghi CLL chỉ áp cho rep
 |---|---|
 | `AGENTS.md` hoặc `CLAUDE.md` có dấu `bizcity:loi-truoc@1` | **cảnh báo**; thiếu ⇒ repo **không lên được mức S1** |
 | `.github/pull_request_template.md` có ô "Lõi hay app?" | cảnh báo |
+| mẫu PR có các dòng CLL (dòng "CLL (quan sát / ca)") — 1.2 | cảnh báo "mẫu PR bản cũ"; **không** ảnh hưởng mức S |
+| khối có dấu `@1` là bản từ 1.2 (có phần "sổ học năng lực") — 1.2 | cảnh báo "khối bản cũ"; **không** ảnh hưởng mức S |
 
-Bản 1.1 chưa đổi mức kiểm. Nâng thiếu khối thành **chặn** để bản sau, khi mọi repo đang hoạt động đã có khối (kiểm kê CLL-00 2026-12-06: open-ketoan, open-cake, open-kiot, open-silk đều đã có khối và ô PR).
+**Giữ dấu `@1` (chủ chốt 2026-12-06):** bản 1.2 chỉ thêm phần ghi lại vào khối và mẫu PR, không đổi luật, nên dấu vẫn là `bizcity:loi-truoc@1`; repo chưa chép lại giữ nguyên mức S, chỉ thấy hai cảnh báo cho tới khi chép (đã thử trên `main` của open-ketoan, open-cake, open-kiot, open-silk: mức không đổi; chép xong thì hết cảnh báo). Chép vào từng repo app là việc của repo đó, theo luật nhận việc của repo (PHASE-004 CLL-06).
+
+Bản 1.1 và 1.2 chưa đổi mức chặn. Nâng thiếu khối thành **chặn** để bản sau, khi mọi repo đang hoạt động đã có khối (kiểm kê CLL-00 2026-12-06: open-ketoan, open-cake, open-kiot, open-silk đều đã có khối và ô PR).
