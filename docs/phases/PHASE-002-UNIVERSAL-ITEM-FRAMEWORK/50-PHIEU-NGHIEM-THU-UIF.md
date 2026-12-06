@@ -34,7 +34,7 @@
 | Sự kiện `<module>.item.stepped` khai (AC-6) | CHƯA | |
 | UIF-AT09 liên tục giá trị (tiền ở app, UIF-R07) | CHƯA | |
 | UIF-AT13 nâng cấp / khôi phục | CHƯA | |
-| UIF-AT14 hiệu năng theo tải công bố | CHƯA | |
+| UIF-AT14 hiệu năng theo tải công bố của app (đo cùng cách UIF-C16, trên máy chủ thật) | CHƯA | |
 
 ## 4. Phần của lõi — bằng chứng đã có (kiem-uif, open-silk)
 
@@ -52,7 +52,8 @@ Máy: `node tools/kiem-uif.mjs` với `TEST_DATABASE_URL` (PostgreSQL thật) v�
 | UIF-AT12 giao nhận liên app | UIF-C8.record | có (đối soát receipt giữa hai app thật: CHƯA) |
 | UIF-AT15 truy vết | UIF-C8.record, UIF-C9.journey | có |
 | UIF-AT16 không lõi trùng | UIF-C13.app-gate (AC-7) | có (mức tĩnh, không phải chứng minh đúng) |
-| UIF-AT09, AT13, AT14 | — | **CHƯA** ở lõi (tiền ở app; chưa có app L1; chưa có bộ đo) |
+| UIF-AT14 gọn CSDL + hiệu năng (cổng ghi) | UIF-C16.perf (open-silk #395): PG thật, 210 lần gọi — không N+1 (lô 7 bước 27 truy vấn / 10 cho 1 bước), trễ không xấu đi theo kích thước, 4 truy vấn có chỉ mục dùng được, 0 bảng mới | có — số tuyệt đối (p95 ~560 ms) là mốc máy Windows+Docker, **không phải SLA**; số theo tải công bố của app: CHƯA |
+| UIF-AT09, AT13 | — | **CHƯA** ở lõi (tiền ở app; chưa có app L1) |
 
 Ghi chú trung thực: cổng canon là kiểm mẫu mã tĩnh, **không** chứng minh app đúng; chỉ bắt các lối tắt đã biết.
 
