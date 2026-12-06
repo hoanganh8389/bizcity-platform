@@ -5,10 +5,11 @@
 <!-- [2026-12-06 08:30 PM Johnny Chu - Chu Hoàng Anh] CLL-01b — 0.2.0-draft, chủ chốt Q-CLL-5…7 (2026-12-06): phạm vi chỉ repo dùng lõi open-silk (repo PHP / WordPress ngoài phạm vi); mảnh biên nhận bắt buộc khi PR chọn A / B / C hoặc chạm lõi; nhóm Lõi xử lý ca theo nhịp rà PR, chủ dự án duyệt CAP-2 / CAP-3. -->
 
 <!-- [2026-12-06 08:50 PM Johnny Chu - Chu Hoàng Anh] CLL-02 — 0.3.0-draft: schema máy đọc + vector (12 đúng / 40 sai), SC-CLL-1 chạy được; quan sát có thêm case_ref, status chỉ observed / triaged. -->
+<!-- [2026-12-06 09:40 PM Johnny Chu - Chu Hoàng Anh] CLL-04 — 0.4.0-draft: SC-CLL-1…4 chạy được trên repo thật (--repo / --strict / --collect / --report), nhận phạm vi theo ghim lõi open-silk, báo cáo tất định có mã băm; đang ở nấc 1 (chỉ báo cáo). -->
 
-> **Phiên bản:** 0.3.0-draft · 2026-12-06 · **Trạng thái:** Nháp — chờ chủ dự án duyệt văn bản · **Trụ cột:** T1 (cạnh [CORE-FIRST](BIZCITY-CORE-FIRST-v1.md))
+> **Phiên bản:** 0.4.0-draft · 2026-12-06 · **Trạng thái:** Nháp — chờ chủ dự án duyệt văn bản · **Trụ cột:** T1 (cạnh [CORE-FIRST](BIZCITY-CORE-FIRST-v1.md))
 > **Đứng dưới:** [Lean Dual Trust](../canon/LEAN-DUAL-TRUST-CANON.md) (LDT-01 Zero Core Duplication, §3.1 Core Admission, §6 orchestrator) · **Đứng cạnh:** [Failure Ledger](../canon/FAILURE-LEDGER-CANON.md) · [chuẩn tái sử dụng năng lực](../canon/CHUAN-TAI-SU-DUNG-NANG-LUC.md)
-> **Phase:** [PHASE-004](../phases/PHASE-004-CAPABILITY-LEARNING/README.md) · **Máy đọc:** [`schema/capability-learning/capability-learning.schema.json`](../../schema/capability-learning/capability-learning.schema.json) + [vector](../../schema/capability-learning/vectors/capability-learning.vectors.json) · **Kiểm:** `node tools/capability-check.mjs --self-test` (SC-CLL-1); SC-CLL-2…4 trên repo thật là việc CLL-04. Chưa repo nào có bản ghi; không ghi mức "đạt" cho repo nào.
+> **Phase:** [PHASE-004](../phases/PHASE-004-CAPABILITY-LEARNING/README.md) · **Máy đọc:** [`schema/capability-learning/capability-learning.schema.json`](../../schema/capability-learning/capability-learning.schema.json) + [vector](../../schema/capability-learning/vectors/capability-learning.vectors.json) · **Kiểm:** `node tools/capability-check.mjs` (SC-CLL-1…4, §8) · **Báo cáo:** [docs/learning/BAO-CAO.md](../learning/BAO-CAO.md) (tệp sinh). Chưa repo nào có bản ghi; "ĐẠT" trên repo không bản ghi **không** có nghĩa là đã áp dụng.
 
 ## 0. Một câu
 
@@ -162,14 +163,25 @@ Sửa nóng lỗi lõi / bảo mật đi cơ chế hotfix hiện hành, liên k�
 
 ## 8. Kiểm
 
-SC-CLL-1 chạy được từ 0.3.0 (`capability-check --self-test`, trong `npm test`); SC-CLL-2…4 là dự kiến (CLL-04).
+```text
+node tools/capability-check.mjs --self-test                                  # vector + 20 đột biến + 9 ca cổng + fixture (trong npm test)
+node tools/capability-check.mjs --repo <thư mục> [--platform <dir>]           # SC-CLL-1…3 trên bản ghi của một repo
+node tools/capability-check.mjs --repo <thư mục> --strict --base <sha> --head <sha>   # + SC-CLL-4
+node tools/capability-check.mjs --collect --repos <a,b,…> --report [--out <tệp.md>] [--json]
+```
 
-| Mã | Kiểm | Gói |
+Đọc tệp, không gọi mạng, không chạy mã của repo. Ca lấy từ `docs/learning/cases/` của bizcity-platform (mặc định repo chứa công cụ). **Phạm vi** (§1) nhận tự động: `platform` (repo này), `core` (có `packages/platform` tên `@bizcity/platform`; id cũ `open-core` quy về `open-silk`), `app` (ghim `@bizcity/*` từ `github.com/hoanganh8389/open-silk/releases/download/` trong `package.json` gốc, `apps/*`, `modules/*`, `packages/*` hoặc `opensilk.lock.json`), còn lại `out` ⇒ KHÔNG ÁP DỤNG (gọi theo tên remote git để không trùng repo thật). Thư mục không có ⇒ KHÔNG ĐẠT, không bao giờ "ngoài phạm vi".
+
+| Mã | Kiểm | Có từ |
 |---|---|---|
-| SC-CLL-1 | quan sát / ca / mảnh biên nhận đúng schema; enum, ngày RFC 3339 có múi giờ, không trường lạ; ràng buộc cấu trúc theo bậc. **Có:** vector đúng / sai + ví dụ §2 (CLL-02); áp lên tệp của repo thật ở CLL-04 | CLL-02 ✔, CLL-04 |
-| SC-CLL-2 | định danh duy nhất; liên kết tồn tại; không ca mồ côi, không vòng `aliases` / `superseded_by` | CLL-04 |
-| SC-CLL-3 | trạng thái ↔ bằng chứng (§5); SKIP / UNKNOWN không lên `verified` | CLL-04 |
-| SC-CLL-4 | PR đổi lõi trong phạm vi thiếu ca `approved` ⇒ chặn khi `--strict` (cần SHA base / head từ CI; thiếu ⇒ BLOCKED / UNKNOWN, không PASS) | CLL-04 |
+| SC-CLL-1 | tệp đúng schema; tên tệp ↔ `id` ↔ repo (`<repo>:obs-NNNN` ở `obs-NNNN.json`, `source.repo` = repo); ca chỉ ở bizcity-platform; tệp sai khuôn tên trong `docs/learning/`; mảnh `capability_learning` trong `docs/receipts/*.json` đúng schema | 0.3 (vector), 0.4 (repo thật) |
+| SC-CLL-2 | id duy nhất; quan sát ↔ ca hai chiều; ca trỏ quan sát có thật; `merged_into` / `superseded_by` có thật, không trỏ chính nó, không vòng; alias không trùng khoá chính, không hai ca cùng alias, không là khoá chính của ca đang mở khác; biên nhận trỏ bản ghi có thật. Repo nguồn không có trong lượt chạy ⇒ cảnh báo "không kiểm được", **không** ngầm ĐẠT | 0.4 |
+| SC-CLL-3 | `verified`+ cần ít nhất một bằng chứng `pass` (skip / unknown / fail không đủ); `reused`+ cần lần dùng lại của app **khác** app nguồn, lần dùng lại có bằng chứng thì phải có `pass`; `confirmed_apps` phải có quan sát của app đó; lịch sử bắt đầu từ `null`, theo thời gian, nối liền, mục cuối = trạng thái hiện tại | 0.4 |
+| SC-CLL-4 | `--strict` với SHA base / head do CI cấp: diff chạm lõi (`core`: `packages/`; `app`: `…/core-candidate/`) phải có mảnh `capability_learning` hợp lệ trong biên nhận đổi cùng PR; mảnh `core_change = yes` + đường A phải trỏ ca `approved`. Thiếu base / head, git không đọc được diff, không có ca để đối chiếu ⇒ KHÔNG ĐẠT (BLOCKED) — không suy ra từ mô tả PR | 0.4 |
+
+Báo cáo `--collect`: độ phủ từng repo (HEAD, có trùng `origin/main` không, repo thiếu = `missing`, ngoài phạm vi = `out_of_scope`), gom quan sát theo `capability_key` + alias, ca theo trạng thái / phân loại, quan sát chờ phân loại, ba chỉ số có tử / mẫu (mẫu số 0 ⇒ `not_measured`). Phần ổn định có mã băm sha256; thời điểm chạy để riêng — cùng đầu vào, đảo thứ tự repo vẫn cùng mã băm.
+
+**Nấc hiện tại: (1) — chỉ báo cáo.** `--strict` chưa bật trong CI của repo nào: thử trên 5 commit gần nhất của open-silk `main`, SC-CLL-4 chặn ngay (12 tệp `packages/` đổi, chưa có biên nhận) — đúng luật nhưng repo chưa có biên nhận work item. Lên nấc (2) khi repo đó đã ghi biên nhận (CLL-06) và CI đọc được (Actions đang khoá billing).
 
 Triển khai theo nấc: (1) chỉ báo cáo với repo cũ, ghi nợ qua `no-chuan.mjs`, không dựng bản ghi giả cho quá khứ; (2) chặn bản ghi mới sai và PR đổi lõi thiếu ca; (3) chặn nợ trùng lặp mới đã xác nhận; (4) chỉ siết toàn hệ sau khi repo thử đã tích hợp. Không chặn chạy sản xuất vì một báo cáo học thiếu dữ liệu. Không dùng LLM làm cổng cứng; heuristic dò mã trùng chỉ sinh ứng viên.
 

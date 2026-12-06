@@ -721,14 +721,17 @@
     {
       "id": "bizcity_capability_learning@1",
       "file": "BIZCITY-CAPABILITY-LEARNING-v1.md",
-      "version": "0.3.0-draft",
+      "version": "0.4.0-draft",
       "status": "draft",
       "pillar": "T1",
       "reference": [
         "bizcity-platform"
       ],
       "checks": [
-        "SC-CLL-1"
+        "SC-CLL-1",
+        "SC-CLL-2",
+        "SC-CLL-3",
+        "SC-CLL-4"
       ],
       "tool": "tools/capability-check.mjs"
     },
