@@ -1,7 +1,7 @@
 # `bizcity_item_lifecycle@1` — Universal Item Framework: loại vật phẩm khai báo, năng lực dùng lại, sáu vòng đời vàng
 <!-- [2026-12-05 06:55 PM Johnny Chu - Chu Hoàng Anh] UIF-1 — chủ chỉ đạo 2026-12-05: open-platform giữ trụ cột Universal Item Framework (đề xuất UIF-001) để open-silk xây đạt chuẩn Universal Item Master và open-ketoan có thước đo chuẩn, khuôn cho dev viết nghiệp vụ, làm được sáu vòng đời vàng. -->
 
-> **Phiên bản:** 1.1.0 · 2026-12-06 (thêm tuỳ chọn `state_labels` và `journey`, <!-- [2026-12-06 12:45 AM Johnny Chu - Chu Hoàng Anh] UIF-OS-4c2 -->) · 1.0.0 · 2026-12-05 · **Trạng thái:** **Chấp nhận** — chủ duyệt văn bản, Q-UIF-1…8 và bốn nguyên tắc master 2026-12-05 (§9, [NC-009](../research/NC-009-UNIVERSAL-ITEM-FRAMEWORK.md) §6) <!-- [2026-12-05 07:04 PM Johnny Chu - Chu Hoàng Anh] UIF-2 --> <!-- [2026-12-05 07:09 PM Johnny Chu - Chu Hoàng Anh] UIF-3 — chủ duyệt văn bản 2026-12-05 -->. Chuẩn đã chấp nhận ≠ app đã đạt: chưa app nào đạt mức UIF nào (§7). Đây là **chuẩn đích và thước đo**, không phải mô tả tính năng đã phát hành.
+> **Phiên bản:** 1.2.0 · 2026-12-06 (thêm trường tuỳ biến theo loại `fields`, <!-- [2026-12-06 01:41 AM Johnny Chu - Chu Hoàng Anh] UIF-OS-5 -->) · 1.1.0 · 2026-12-06 (thêm tuỳ chọn `state_labels` và `journey`, <!-- [2026-12-06 12:45 AM Johnny Chu - Chu Hoàng Anh] UIF-OS-4c2 -->) · 1.0.0 · 2026-12-05 · **Trạng thái:** **Chấp nhận** — chủ duyệt văn bản, Q-UIF-1…8 và bốn nguyên tắc master 2026-12-05 (§9, [NC-009](../research/NC-009-UNIVERSAL-ITEM-FRAMEWORK.md) §6) <!-- [2026-12-05 07:04 PM Johnny Chu - Chu Hoàng Anh] UIF-2 --> <!-- [2026-12-05 07:09 PM Johnny Chu - Chu Hoàng Anh] UIF-3 — chủ duyệt văn bản 2026-12-05 -->. Chuẩn đã chấp nhận ≠ app đã đạt: chưa app nào đạt mức UIF nào (§7). Đây là **chuẩn đích và thước đo**, không phải mô tả tính năng đã phát hành.
 > **Đứng trên:** [`bizcity_item_master@1`](BIZCITY-ITEM-MASTER-v1.md) (định danh `item_id`, mã có phiên bản, phân loại theo ngày) — chuẩn này **không thay** Item Master, chỉ thêm loại · năng lực · vòng đời lên trên.
 > **Máy đọc:** [`golden-profiles.json`](../../schema/item-lifecycle/golden-profiles.json) (sổ năng lực + sáu hồ sơ vàng) · [`item-lifecycle.schema.json`](../../schema/item-lifecycle/item-lifecycle.schema.json) · **Kiểm:** `node tools/item-lifecycle-check.mjs` ([công cụ](../../tools/item-lifecycle-check.mjs)).
 > **Nghiên cứu, hiện trạng, quyết định của chủ:** [NC-009](../research/NC-009-UNIVERSAL-ITEM-FRAMEWORK.md).
@@ -170,6 +170,8 @@ Dev làm theo bốn bước:
 
 **Nhãn trạng thái (1.1.0, Q-UIF-14).** Mỗi hồ sơ vàng có `state_labels` (`vi`, `en`) cho **mọi** trạng thái; bộ kiểm chặn thiếu hoặc nhãn thừa. Màn hình dùng nhãn này, app không tự đặt nhãn khác cho trạng thái vàng.
 
+**Trường tuỳ biến theo loại (tuỳ chọn, 1.2.0).** Loại có thể khai `fields` — tối đa 20, mỗi trường `{ kind: text | number | date | bool | enum, label, required?, max? (text), values? (enum) }`. **Không có `money` và không có quan hệ** (UIF-R07; định khoản là của app). Loại con kế thừa và chỉ được thêm, không đổi kiểu trường của cha; phiên bản mới của loại chỉ được thêm trường (giá trị đã lưu không được mồ côi). `number` lưu và trao đổi là **chuỗi thập phân chính xác**, không float; `date` là `YYYY-MM-DD`. Giá trị đọc theo loại + phiên bản **đã ghim** của mặt hàng. Khuôn hiện thực tham chiếu: open-silk `catalog.item.fields[.set]`.
+
 ## 7. Mức đạt và nghiệm thu
 
 | Mức | Nghĩa | Kiểm |
@@ -230,6 +232,8 @@ Không bảng danh mục theo loại. Dùng lại: `items` / `cc_items`, `item_c
 | Nguyên tắc | master **xuyên suốt, liền mạch, bóc tách được, trace được** (§2b, R-STD-UIF-13…16) |
 
 ## 10. Changelog
+
+- **1.2.0 (2026-12-06):** chủ duyệt UIF-OS-5 <!-- [2026-12-06 01:41 AM Johnny Chu - Chu Hoàng Anh] UIF-OS-5 -->; `appType.fields` tuỳ chọn (`$defs.itemField`); bộ kiểm thêm ràng buộc chéo enum / values / max; vector. Cộng thêm, không phá app khai 1.0.0 / 1.1.0.
 
 - **1.1.0 (2026-12-06):** chủ duyệt Q-UIF-14…17 <!-- [2026-12-06 12:45 AM Johnny Chu - Chu Hoàng Anh] UIF-OS-4c2 -->; `golden-profiles.json` 1.1.0 thêm `state_labels`; tệp khai app thêm `journey` tuỳ chọn; bộ kiểm thêm kiểm nhãn trạng thái + cảnh báo journey không test; thêm vector. Thay đổi cộng thêm, không phá app khai 1.0.0 (chỉ cảnh báo lệch `golden_version`).
 
