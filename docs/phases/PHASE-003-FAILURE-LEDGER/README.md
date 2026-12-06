@@ -14,13 +14,15 @@
 
 | Gói | Repo chủ trì | Việc | Cổng thoát | Trạng thái |
 |---|---|---|---|---|
-| FL-00 | bizcity-platform | audit SHA / CI / khoảng trống, adopt Canon, sửa tham chiếu thẻ điểm | chủ duyệt | ✔ PR này |
-| FL-01 | open-silk | adapter `--json` sạch (G11), id `open-silk:L-xxx` + alias, chỉ mục sinh tất định, `legacy_lifecycle` giữ nguyên | round-trip, dựng lại cùng kết quả, mã cũ giữ | chưa giữ chỗ |
-| FL-02 | open-silk | tách *đã khai* khỏi *đã chạy*: biên nhận (đường dẫn đầy đủ + run id + commit), sửa suy VERIFIED, nợ học | ca âm: thiếu / cũ / trùng tên / test không chạm lỗi ⇒ không VERIFIED | chưa giữ chỗ |
-| FL-03 | platform + open-silk (UAR) | tra trước khi lập kế hoạch việc rủi ro, biên nhận việc; offline = degraded, không giả đạt | cổng cứng không được miễn | chưa |
-| FL-04 | open-ketoan | một golden tài chính + một reuse độc lập (retry sau commit mất ACK) | chuyên gia kế toán duyệt oracle | chưa |
-| FL-05 | platform + open-silk | FW01–04 / LDT-K22 D0 (`not_measured` nếu thiếu mẫu số), tái diễn, thu hồi | báo cáo có tử/mẫu số | chưa |
-| FL-06 | open-setup / cộng đồng | preflight, agent eval | chỉ sau FL-01..05 | chưa |
+| FL-00 | bizcity-platform | audit SHA / CI / khoảng trống, adopt Canon, sửa tham chiếu thẻ điểm | chủ duyệt | ✔ #78 |
+| FL-01 | open-silk | id `open-silk:L-xxx` + alias, `--json` sạch, `legacyLifecycle` giữ nguyên | round-trip, dựng lại cùng kết quả, mã cũ giữ | ✔ open-silk #392 |
+| FL-02 | open-silk | tách *đã khai* khỏi *đã chạy*: biên nhận từ `trust-evidence.json` có sẵn, `learningState`, đối chứng đỏ/xanh (`controlProof`) | ca âm: thiếu / cũ / trùng tên / test không chạm lỗi ⇒ không verified | ✔ open-silk #393, #394 (L-82 red-green) |
+| FL-03 | open-silk (lõi tra cứu) | `--tra`: tra trước khi làm, mảnh `failure_ledger` của biên nhận việc, chặn việc rủi ro không miễn được | không-có-kết quả ≠ an toàn; stale / unavailable chặn việc rủi ro; chữ sổ không tin cậy | ◐ open-silk #400 (chưa gắn runner / UAR start) |
+| FL-04 | **nghiệp vụ** (open-ketoan) | ca tài chính + oracle kế toán | chuyên gia kế toán duyệt oracle | giao lane nghiệp vụ — lõi đã có test tổng hợp open-ketoan #961, **không** làm thêm ở lõi |
+| FL-05 | open-silk | D0: FW01–04 / LDT-K22 / nợ học, `not_measured` khi thiếu mẫu số | báo cáo có tử / mẫu số | ✔ open-silk #397 (baseline: tất cả `not_measured`) |
+| FL-06 | bizcity-platform (lõi) | khối AGENTS dùng chung `bizcity:failure-ledger@1`, skill `failure-ledger`, bộ eval cho người chấm | rà soát footprint + riêng tư; không package / service mới | ◐ PR này (preflight thiết lập thuộc open-setup — chưa làm) |
+
+> **Nguyên tắc phân vai (chủ chốt 2026-12-06):** nghiệp vụ làm ca nghiệp vụ (FL-04 và các golden tài chính); nhóm Lõi làm cơ chế lõi — tra cứu, biên nhận, đối chứng, thẻ điểm, khối chỉ dẫn cho agent. Lõi không tự đặt oracle kế toán, nghiệp vụ không vá cơ chế lõi.
 
 ## 2. Ràng buộc đã chốt
 
