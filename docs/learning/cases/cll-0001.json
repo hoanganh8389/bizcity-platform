@@ -56,7 +56,42 @@
       "note": "dong-goi tự kiểm ĐẠT; SHA256SUMS khớp tệp tải về"
     }
   ],
-  "adoption_refs": [],
+  "adoption_refs": [
+    {
+      "app": "open-cake",
+      "version": "0.8.0-beta.8",
+      "ref": "open-cake #24 @ 4bf6c85",
+      "scope": "xoá ensureAppRole; job migrate + freshDb gọi ensureRuntimeRole của lõi (CAKE_APP_ROLE). App nguồn — không tính dùng lại độc lập (SC-CLL-3)",
+      "at": "2026-12-07T00:14:16+07:00",
+      "evidence": [
+        {
+          "kind": "pr",
+          "ref": "open-cake #24",
+          "result": "pass",
+          "env": "local",
+          "sha": "4bf6c8582bd964c4b7d59ac3c13ae0541707896b",
+          "note": "typecheck, 209/209 test trên Postgres thật"
+        }
+      ]
+    },
+    {
+      "app": "open-kiot",
+      "version": "0.8.0-beta.8",
+      "ref": "open-kiot #12 @ 42b2915",
+      "scope": "xoá ensureAppRole; migrateInstance gọi ensureRuntimeRole của lõi (KIOT_APP_ROLE). App nguồn — không tính dùng lại độc lập (SC-CLL-3)",
+      "at": "2026-12-07T00:17:42+07:00",
+      "evidence": [
+        {
+          "kind": "pr",
+          "ref": "open-kiot #12",
+          "result": "pass",
+          "env": "local",
+          "sha": "42b29157f02ef6d51c9bd128f00bad5277c2ec5e",
+          "note": "typecheck, 61/61 test trên Postgres thật, kiem-loi sha256 khớp"
+        }
+      ]
+    }
+  ],
   "failure_refs": [],
   "status": "published",
   "merged_into": null,
