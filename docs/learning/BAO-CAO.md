@@ -1,34 +1,36 @@
 # Báo cáo sổ học năng lực (`bizcity_capability_learning@1`)
 
 > **Tệp sinh — không sửa tay.** Sinh lại: `node tools/capability-check.mjs --collect --repos <thư mục,…> --report --out <tệp>`.
-> Mã băm phần ổn định: `12c5a27fb97d7e4e` · chạy lúc 2026-12-06T13:15:41.343Z (thời điểm không nằm trong mã băm).
+> Mã băm phần ổn định: `9f1f1c8da062abec` · chạy lúc 2026-12-06T14:31:03.726Z (thời điểm không nằm trong mã băm).
 
 ## Độ phủ
 
 | Repo | Loại | HEAD | Trùng origin/main | Quan sát | Biên nhận | Tình trạng |
 |---|---|---|---|---|---|---|
-| bizcity-open-kiot | out | `ebe19888` | **không** | 0 | 0 | out_of_scope |
-| bizcity-platform | platform | `78c13e90` | có | 0 | 0 | ok |
-| open-cake | app | `89cf4597` | có | 0 | 0 | ok |
-| open-ketoan | app | `9896de8a` | có | 0 | 0 | ok |
-| open-kiot | app | `4345fee4` | có | 0 | 0 | ok |
-| open-silk | core | `cb982647` | có | 0 | 0 | ok |
+| bizcity-platform | platform | `9fda1611` | có | 0 | 0 | ok |
+| open-cake | app | `6b5022fb` | có | 1 | 0 | ok |
+| open-ketoan | app | `4ba3fd3a` | có | 1 | 0 | ok |
+| open-kiot | app | `54d8d2cc` | có | 1 | 0 | ok |
+| open-silk | core | `c207a159` | có | 0 | 1 | ok |
 
 ## Theo năng lực
 
-Chưa có quan sát hay ca nào.
+| capability_key | Quan sát | Repo | Ca |
+|---|---|---|---|
+| `db.runtime-role` | open-cake:obs-0001, open-kiot:obs-0001 | open-cake, open-kiot | cll:0001 (decided) |
+| `dev.cli` | open-ketoan:obs-0001 | open-ketoan | cll:0002 (decided) |
 
 ## Ca
 
-- Theo trạng thái: 0
-- Theo phân loại: 0
+- Theo trạng thái: decided 2
+- Theo phân loại: CAP-3 2
 - Quan sát chờ phân loại: không
 
 ## Chỉ số (thiếu mẫu số ⇒ `not_measured`, không ghi 0 %)
 
 | Chỉ số | Giá trị | Tử / mẫu | Ghi chú |
 |---|---|---|---|
-| learning_conversion | not_measured | 0 / 0 | ca đang mở đã ≥ verified / ca đang mở (cohort CLL, tách FW01 của FL) |
+| learning_conversion | 0 | 0 / 2 | ca đang mở đã ≥ verified / ca đang mở (cohort CLL, tách FW01 của FL) |
 | cross_app_reuse | not_measured | 0 / 0 | ca có app độc lập dùng lại / ca đã published (BR04 / FW04) |
 | time_to_reuse_days | not_measured | mẫu 0 | trung vị ngày từ quan sát đầu tới lần dùng lại độc lập (FW02) |
 
