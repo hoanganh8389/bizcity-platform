@@ -26,11 +26,56 @@
     "open-cake",
     "open-kiot"
   ],
-  "asset_refs": [],
-  "evidence_refs": [],
+  "asset_refs": [
+    "open-silk packages/cli (@bizcity/cli — bizcity / opensilk): status, module list | enable | disable | install | uninstall | new | check, migrate plan | apply, doctor, doctor --tim, dev link-core, template list | check | digest | create, lệnh app (D3)",
+    "open-silk docs/adr/ADR-0014-cli-loi.md §4 — đủ các ô nghiệm thu",
+    "open-silk v0.8.0-beta.10 — https://github.com/hoanganh8389/open-silk/releases/tag/v0.8.0-beta.10 (bizcity-cli-0.8.0-beta.10.tgz; CHANGELOG: \"From apps: open-ketoan\")"
+  ],
+  "evidence_refs": [
+    {
+      "kind": "test",
+      "ref": "open-silk packages/cli/test/at35-cli.test.mjs @ 324c122 (đợt 1 #439 — lệnh từ xa cùng action REST / MCP, migrate / module install --dry-run, lệnh app qua D3, mã thoát 0 / 1 / 2)",
+      "result": "pass",
+      "env": "local",
+      "sha": "324c12296766dd7ee119f84295647a2b385a2401",
+      "note": "tiến trình thật + Postgres thật (container thử); CI của tài khoản đang khoá thanh toán"
+    },
+    {
+      "kind": "test",
+      "ref": "open-silk packages/cli/test/doctor.test.mjs @ 344e856 (đợt 2 #442 — doctor đủ check, sổ lỗi FL-03b, check của app; doctor --tim trùng tools/tim-loi.mjs --json)",
+      "result": "pass",
+      "env": "local",
+      "sha": "344e856791e1183836642775d0306dd4721f2486",
+      "note": "tiến trình thật"
+    },
+    {
+      "kind": "test",
+      "ref": "open-silk packages/cli/test/{link-core,module-new}.test.mjs @ cd5235c (đợt 3 #444 — dev link-core chỉ đổi máy dev, git sạch, --undo; module new qua inspectModuleDir + migration chạy thật đạt D4)",
+      "result": "pass",
+      "env": "local",
+      "sha": "cd5235c4c1e76bda107f51c8039088477b635980",
+      "note": "thử thêm trên open-cake thật"
+    },
+    {
+      "kind": "test",
+      "ref": "open-silk packages/cli/test/template.test.mjs @ a60373d (đợt 4 #447 — template list / check / digest / create trùng kết quả tools/opensilk-template.mjs; TPL-3 / 4 / 6 / 7)",
+      "result": "pass",
+      "env": "local",
+      "sha": "a60373d1d66648680dfe49f41338a22534a89461",
+      "note": "tiến trình thật; công cụ lane I không sửa"
+    },
+    {
+      "kind": "release",
+      "ref": "open-silk v0.8.0-beta.10 (#458) — trust-scoreboard --gate ĐẠT, core 97.0; 8 gói gồm @bizcity/cli",
+      "result": "pass",
+      "env": "local",
+      "sha": "f070a0017620980ae7c29a7b2e26d36069071a9d",
+      "note": "dong-goi tự kiểm ĐẠT; tải lại khớp SHA256SUMS, kiem-ban-phat-hanh ĐẠT; cài @bizcity/cli từ URL Release kéo đúng @bizcity/server 0.8.0-beta.10, module new chạy"
+    }
+  ],
   "adoption_refs": [],
   "failure_refs": [],
-  "status": "decided",
+  "status": "published",
   "merged_into": null,
   "superseded_by": null,
   "history": [
@@ -52,6 +97,30 @@
       "reason": "chủ duyệt CAP-3, đường B → rút lên; lane R nhận S005-ML-3; ghi ADR-0014 trước khi code",
       "refs": [
         "open-silk docs/adr/ADR-0014-cli-loi.md (ADR-0014) @ c207a15"
+      ]
+    },
+    {
+      "at": "2026-12-07T10:48:10+07:00",
+      "actor": "nhóm Lõi",
+      "from": "decided",
+      "to": "verified",
+      "reason": "S005-ML-3 đủ bốn đợt (#439, #442, #444, #447); ADR-0014 §4 đủ ô, mỗi ô có test tiến trình thật (bằng chứng local)",
+      "refs": [
+        "open-silk #439",
+        "open-silk #442",
+        "open-silk #444",
+        "open-silk #447"
+      ]
+    },
+    {
+      "at": "2026-12-07T16:59:54+07:00",
+      "actor": "nhóm Lõi",
+      "from": "verified",
+      "to": "published",
+      "reason": "phát hành @bizcity/cli trong lõi 0.8.0-beta.10 theo duyệt của chủ dự án 2026-12-07; CHANGELOG ghi \"From apps: open-ketoan\"",
+      "refs": [
+        "open-silk #458",
+        "open-silk v0.8.0-beta.10"
       ]
     }
   ]
