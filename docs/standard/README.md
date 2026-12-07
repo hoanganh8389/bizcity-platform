@@ -52,6 +52,7 @@ Mỗi trụ cột có một tệp chuẩn, một bản mẫu tham chiếu đang 
 | T5 | Bảng chỉ số áp dụng: danh mục 59 chỉ số + quy tắc đo, không số giả, cổng bắt buộc fail-closed (bản nháp) <!-- [2026-12-05 02:58 PM Johnny Chu - Chu Hoàng Anh] SCOREBOARD-0.1 --> | [ADOPTION-SCOREBOARD](BIZCITY-ADOPTION-SCOREBOARD-v1.md) · chiến lược [Agent-Centric](../strategy/BIZCITY-AGENT-CENTRIC-STRATEGY.md) | opensilk-growth (bảng công khai) · kiểm `tools/scoreboard-check.mjs` | tài liệu + bộ kiểm |
 | T6 | Bộ nhớ đệm, hàng đợi (Redis tuỳ chọn) | [CACHE](BIZCITY-CACHE-v1.md) | open-ketoan R-CACHE (chưa có Redis) | tài liệu |
 | T7 | Kiểm thử, selfcheck, bằng chứng | [TESTING](BIZCITY-TESTING-v1.md) | open-ketoan `tests/conformance/` | đạt |
+| T7 | Lượt kiểm chứng (Evidence Ledger) <!-- [2026-12-07 Johnny Chu - Chu Hoàng Anh] VR-01 --> | [VERIFICATION-RUN](BIZCITY-VERIFICATION-RUN-v1.md) | open-silk (ADR-0016, đang hiện thực) | nháp |
 | T8 | Phiên bản, migration SQL, sao lưu, nâng cấp, phát hành | [RELEASE](BIZCITY-RELEASE-v1.md) | open-ketoan R-REL / R-DB / R-BAK | một phần |
 | T9 | Giao diện React (model · view · controller), ui-kit, mockup · **một giao diện cho mọi app** | [WEB](BIZCITY-WEB-v1.md) · [UX](BIZCITY-UX-v1.md) <!-- [2026-11-28 06:49 PM Johnny Chu - Chu Hoàng Anh] NC-005 --> | open-cake R-WEB-1..15 · open-ketoan `packages/ui-kit` | một phần |
 | T10 | Một bản mã, nhiều CSDL: registry site, định tuyến, cấp site | [MULTISITE](BIZCITY-MULTISITE-v1.md) | open-ketoan `packages/platform/src/db/site-*.ts` | một phần |
