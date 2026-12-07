@@ -221,6 +221,21 @@
       "tool": "tools/standard-check.mjs"
     },
     {
+      "id": "bizcity_verification_run@1",
+      "file": "BIZCITY-VERIFICATION-RUN-v1.md",
+      "version": "0.1.0-draft",
+      "status": "draft",
+      "pillar": "T7",
+      "reference": [
+        "open-silk"
+      ],
+      "checks": [
+        "SC-VR-1",
+        "SC-VR-2"
+      ],
+      "tool": "tools/verification-run-check.mjs"
+    },
+    {
       "id": "bizcity_release@1",
       "file": "BIZCITY-RELEASE-v1.md",
       "version": "1.0.0",
