@@ -73,9 +73,60 @@
       "note": "dong-goi tự kiểm ĐẠT; tải lại khớp SHA256SUMS, kiem-ban-phat-hanh ĐẠT; cài @bizcity/cli từ URL Release kéo đúng @bizcity/server 0.8.0-beta.10, module new chạy"
     }
   ],
-  "adoption_refs": [],
+  "adoption_refs": [
+    {
+      "app": "open-kiot",
+      "version": "0.8.0-beta.10",
+      "ref": "open-kiot #13 @ 99c4454",
+      "scope": "lõi 0.8.0-beta.10; @bizcity/cli (devDependency) — pnpm core:link / core:unlink gọi bizcity dev link-core của lõi cho mọi gói workspace có lõi (apps/api, apps/web, modules/ban-hang, modules/quay); core:tim = bizcity doctor --tim. App độc lập (không phải app nguồn open-ketoan)",
+      "at": "2026-12-07T17:28:45+07:00",
+      "evidence": [
+        {
+          "kind": "pr",
+          "ref": "open-kiot #13",
+          "result": "pass",
+          "env": "local",
+          "sha": "99c44541e765e9b23585be3149a891752e2df296",
+          "note": "typecheck, 64/64 test trên Postgres thật (có apps/api/test/loi-dev.test.ts), selfcheck PASS, kiem-loi sha256 khớp (gồm cli / server)"
+        },
+        {
+          "kind": "test",
+          "ref": "open-kiot core:link vào open-silk main build sẵn",
+          "result": "pass",
+          "env": "local",
+          "sha": "99c44541e765e9b23585be3149a891752e2df296",
+          "note": "apps/api và modules/quay nạp @bizcity/platform của bản nối; core:unlink ⇒ về bản ghim, git sạch"
+        }
+      ]
+    },
+    {
+      "app": "open-cake",
+      "version": "0.8.0-beta.10",
+      "ref": "open-cake #25 @ b0d6296",
+      "scope": "lõi 0.8.0-beta.10; @bizcity/cli (devDependency) — pnpm core:link / core:unlink gọi bizcity dev link-core của lõi cho mọi gói workspace có lõi (apps/api, apps/web); core:tim = bizcity doctor --tim. App độc lập (không phải app nguồn open-ketoan)",
+      "at": "2026-12-07T17:36:09+07:00",
+      "evidence": [
+        {
+          "kind": "pr",
+          "ref": "open-cake #25",
+          "result": "pass",
+          "env": "local",
+          "sha": "b0d6296af131d986e938c4e4bc8069b97abb4792",
+          "note": "typecheck, 212/212 test trên Postgres thật (có apps/api/test/loi-dev.test.ts); selfcheck 8/9 như main (SC-CAKE-WEB-1 có sẵn)"
+        },
+        {
+          "kind": "test",
+          "ref": "open-cake core:link vào open-silk main build sẵn",
+          "result": "pass",
+          "env": "local",
+          "sha": "b0d6296af131d986e938c4e4bc8069b97abb4792",
+          "note": "209/209 test chạy trên lõi nối; core:unlink ⇒ về bản ghim, git sạch"
+        }
+      ]
+    }
+  ],
   "failure_refs": [],
-  "status": "published",
+  "status": "reused",
   "merged_into": null,
   "superseded_by": null,
   "history": [
@@ -121,6 +172,17 @@
       "refs": [
         "open-silk #458",
         "open-silk v0.8.0-beta.10"
+      ]
+    },
+    {
+      "at": "2026-12-07T17:28:45+07:00",
+      "actor": "nhóm Lõi",
+      "from": "published",
+      "to": "reused",
+      "reason": "open-kiot (#13) rồi open-cake (#25) — hai app độc lập — dùng @bizcity/cli của lõi 0.8.0-beta.10 (bizcity dev link-core, doctor --tim) theo chỉ đạo chủ dự án 2026-12-07",
+      "refs": [
+        "open-kiot #13",
+        "open-cake #25"
       ]
     }
   ]
