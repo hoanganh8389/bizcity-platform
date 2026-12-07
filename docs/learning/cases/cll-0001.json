@@ -24,11 +24,15 @@
     "open-cake",
     "open-kiot"
   ],
-  "potential_apps": [],
+  "potential_apps": [
+    "open-ketoan"
+  ],
   "asset_refs": [
     "open-silk packages/platform/src/db/runtime-role.ts (@bizcity/platform/db/runtime-role)",
     "open-silk @bizcity/server migrate({ runtimeRole }) · env APP_RUNTIME_ROLE",
-    "open-silk v0.8.0-beta.8 — https://github.com/hoanganh8389/open-silk/releases/tag/v0.8.0-beta.8 (CHANGELOG: \"Đến từ app: open-cake, open-kiot\")"
+    "open-silk v0.8.0-beta.8 — https://github.com/hoanganh8389/open-silk/releases/tag/v0.8.0-beta.8 (CHANGELOG: \"Đến từ app: open-cake, open-kiot\")",
+    "open-silk ADR-0013 phụ lục A (§5) — cấp quyền vai chạy một lần, không cấp lại quyền app đã thu (#437, #438)",
+    "open-silk v0.8.0-beta.9 — https://github.com/hoanganh8389/open-silk/releases/tag/v0.8.0-beta.9 (CHANGELOG: \"Đến từ app: open-ketoan\")"
   ],
   "evidence_refs": [
     {
@@ -54,6 +58,30 @@
       "env": "local",
       "sha": "214e490efe736fb7dbbc6a57b7ec00b6d16148d1",
       "note": "dong-goi tự kiểm ĐẠT; SHA256SUMS khớp tệp tải về"
+    },
+    {
+      "kind": "test",
+      "ref": "open-silk packages/server/test/cll0001-runtime-role.test.mjs @ 6345f35 (9/9 — §4 + phụ lục A.4: quyền app đã thu giữ nguyên sau migrate() lần hai; bản cài cũ cấp một lần; app tự đặt quyền mặc định ⇒ lõi không cấp, cảnh báo)",
+      "result": "pass",
+      "env": "local",
+      "sha": "6345f35",
+      "note": "Postgres thật (container thử), tiến trình con; trước đó thử trên CSDL nháp: GRANT lại của beta.8 trả DELETE bảng sổ / UPDATE cột tiền / EXECUTE hàm SECURITY DEFINER"
+    },
+    {
+      "kind": "pr",
+      "ref": "open-silk #438",
+      "result": "pass",
+      "env": "local",
+      "sha": "d22964c6f7e5d26055c6f4e76bd23c03aee44453",
+      "note": "test server: 87 qua, 1 đỏ có sẵn trên main (AT-31)"
+    },
+    {
+      "kind": "release",
+      "ref": "open-silk v0.8.0-beta.9 (#440) — trust-scoreboard --gate ĐẠT, core 97.0",
+      "result": "pass",
+      "env": "local",
+      "sha": "5d4bd81fa83ec45515fc1819af4272dac145105c",
+      "note": "dong-goi tự kiểm ĐẠT; SHA256SUMS khớp tệp tải về; gói platform có runtime-role mới"
     }
   ],
   "adoption_refs": [

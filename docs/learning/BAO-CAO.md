@@ -1,17 +1,17 @@
 # Báo cáo sổ học năng lực (`bizcity_capability_learning@1`)
 
 > **Tệp sinh — không sửa tay.** Sinh lại: `node tools/capability-check.mjs --collect --repos <thư mục,…> --report --out <tệp>`.
-> Mã băm phần ổn định: `0ef36ff7b95af65f` · chạy lúc 2026-12-06T17:18:13.833Z (thời điểm không nằm trong mã băm).
+> Mã băm phần ổn định: `e48f7f77709e2d9a` · chạy lúc 2026-12-07T02:35:55.884Z (thời điểm không nằm trong mã băm).
 
 ## Độ phủ
 
 | Repo | Loại | HEAD | Trùng origin/main | Quan sát | Biên nhận | Tình trạng |
 |---|---|---|---|---|---|---|
-| bizcity-platform | platform | `5cf18e4b` | có | 0 | 0 | ok |
+| bizcity-platform | platform | `72cedbbf` | có | 0 | 0 | ok |
 | open-cake | app | `4bf6c858` | có | 1 | 0 | ok |
-| open-ketoan | app | `4b5412f6` | có | 1 | 0 | ok |
+| open-ketoan | app | `1069e985` | có | 1 | 0 | ok |
 | open-kiot | app | `42b29157` | có | 1 | 0 | ok |
-| open-silk | core | `858a278b` | có | 0 | 1 | ok |
+| open-silk | core | `5d4bd81f` | có | 0 | 1 | ok |
 
 ## Theo năng lực
 
