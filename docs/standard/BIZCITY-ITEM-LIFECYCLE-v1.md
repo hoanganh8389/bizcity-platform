@@ -1,7 +1,7 @@
 # `bizcity_item_lifecycle@1` — Universal Item Framework: loại vật phẩm khai báo, năng lực dùng lại, sáu vòng đời vàng
 <!-- [2026-12-05 06:55 PM Johnny Chu - Chu Hoàng Anh] UIF-1 — chủ chỉ đạo 2026-12-05: open-platform giữ trụ cột Universal Item Framework (đề xuất UIF-001) để open-silk xây đạt chuẩn Universal Item Master và open-ketoan có thước đo chuẩn, khuôn cho dev viết nghiệp vụ, làm được sáu vòng đời vàng. -->
 
-> **Phiên bản:** 1.3.0 · 2026-12-06 (thêm §2c canon cho nghiệp vụ viết thêm R-STD-UIF-17…22, <!-- [2026-12-06 12:52 PM Johnny Chu - Chu Hoàng Anh] UIF-CANON-1 -->; golden-profiles giữ 1.2.0) · 1.2.0 · 2026-12-06 (thêm trường tuỳ biến theo loại `fields`, <!-- [2026-12-06 01:41 AM Johnny Chu - Chu Hoàng Anh] UIF-OS-5 -->) · 1.1.0 · 2026-12-06 (thêm tuỳ chọn `state_labels` và `journey`, <!-- [2026-12-06 12:45 AM Johnny Chu - Chu Hoàng Anh] UIF-OS-4c2 -->) · 1.0.0 · 2026-12-05 · **Trạng thái:** **Chấp nhận** — chủ duyệt văn bản, Q-UIF-1…8 và bốn nguyên tắc master 2026-12-05 (§9, [NC-009](../research/NC-009-UNIVERSAL-ITEM-FRAMEWORK.md) §6) <!-- [2026-12-05 07:04 PM Johnny Chu - Chu Hoàng Anh] UIF-2 --> <!-- [2026-12-05 07:09 PM Johnny Chu - Chu Hoàng Anh] UIF-3 — chủ duyệt văn bản 2026-12-05 -->. Chuẩn đã chấp nhận ≠ app đã đạt: chưa app nào đạt mức UIF nào (§7). Đây là **chuẩn đích và thước đo**, không phải mô tả tính năng đã phát hành.
+> **Phiên bản:** 1.4.0 · 2026-12-10 (thêm §2d Item Serial R-STD-UIF-23…27 <!-- [2026-12-10 12:12 AM Johnny Chu - Chu Hoàng Anh] DU-I5 -->; thay Q-UIF-4) · 1.3.0 · 2026-12-06 (thêm §2c canon cho nghiệp vụ viết thêm R-STD-UIF-17…22, <!-- [2026-12-06 12:52 PM Johnny Chu - Chu Hoàng Anh] UIF-CANON-1 -->; golden-profiles giữ 1.2.0) · 1.2.0 · 2026-12-06 (thêm trường tuỳ biến theo loại `fields`, <!-- [2026-12-06 01:41 AM Johnny Chu - Chu Hoàng Anh] UIF-OS-5 -->) · 1.1.0 · 2026-12-06 (thêm tuỳ chọn `state_labels` và `journey`, <!-- [2026-12-06 12:45 AM Johnny Chu - Chu Hoàng Anh] UIF-OS-4c2 -->) · 1.0.0 · 2026-12-05 · **Trạng thái:** **Chấp nhận** — chủ duyệt văn bản, Q-UIF-1…8 và bốn nguyên tắc master 2026-12-05 (§9, [NC-009](../research/NC-009-UNIVERSAL-ITEM-FRAMEWORK.md) §6) <!-- [2026-12-05 07:04 PM Johnny Chu - Chu Hoàng Anh] UIF-2 --> <!-- [2026-12-05 07:09 PM Johnny Chu - Chu Hoàng Anh] UIF-3 — chủ duyệt văn bản 2026-12-05 -->. Chuẩn đã chấp nhận ≠ app đã đạt: chưa app nào đạt mức UIF nào (§7). Đây là **chuẩn đích và thước đo**, không phải mô tả tính năng đã phát hành.
 > **Đứng trên:** [`bizcity_item_master@1`](BIZCITY-ITEM-MASTER-v1.md) (định danh `item_id`, mã có phiên bản, phân loại theo ngày) — chuẩn này **không thay** Item Master, chỉ thêm loại · năng lực · vòng đời lên trên.
 > **Máy đọc:** [`golden-profiles.json`](../../schema/item-lifecycle/golden-profiles.json) (sổ năng lực + sáu hồ sơ vàng) · [`item-lifecycle.schema.json`](../../schema/item-lifecycle/item-lifecycle.schema.json) · **Kiểm:** `node tools/item-lifecycle-check.mjs` ([công cụ](../../tools/item-lifecycle-check.mjs)).
 > **Nghiên cứu, hiện trạng, quyết định của chủ:** [NC-009](../research/NC-009-UNIVERSAL-ITEM-FRAMEWORK.md).
@@ -80,6 +80,20 @@ Mười sáu luật trên nói cho **chuẩn**. Mục này nói cho **mã nghi�
 **Cổng đo gì và không đo gì.** Cổng là kiểm **tĩnh theo mẫu chữ** (bảng theo loại, UPDATE thẳng trạng thái, chép runtime, khoá tiền trong khai báo, có khai báo / test đường vàng / khai sự kiện). Nó bắt lối đi tắt phổ biến; **không chứng minh nghiệp vụ đúng** — bằng chứng là test đường vàng của app trên PostgreSQL thật (UIF-L1). Thiếu bộ kiểm khai báo (open-platform) ⇒ `SKIP`, không `PASS`.
 
 **Với AI agent:** repo nghiệp vụ nào dùng UIF chép `AGENTS.md` của khuôn `item-business-app` vào gốc repo (bảy luật trên, viết cho người và agent); agent không thêm bảng vòng đời, không ghi tắt trạng thái, không đưa tiền vào lõi.
+
+## 2d. Item Serial — một định danh cho mỗi đơn vị vật lý (R-STD-UIF-23…27)
+
+<!-- [2026-12-10 12:12 AM Johnny Chu - Chu Hoàng Anh] DU-I5 — chủ chỉ đạo 2026-12-09 (đặc tả chuyển giao Document × UIF v1.1 §I5): UIF bắt buộc có `item_serials` do OpenSilk sở hữu, bảng con của Item Master; `seri_item_id` xuyên suốt hàng hoá, CCDC, tài sản. Thay Q-UIF-4 (bằng chứng thiếu: open-ketoan tài liệu 48 + migration 0223). -->
+
+`item_id` định danh **mặt hàng** (SKU / model). `seri_item_id` định danh **từng đơn vị vật lý** cần quản lý riêng (một chiếc laptop, một máy POS, một xe). Quan hệ: một `item_id` — 0..N `seri_item_id`. Hiện thực: open-silk ADR-0017 (bảng lõi `item_serials`, `item_serial_lines`; `itemSerials`, `recordSerialSteps` qua `@bizcity/module-sdk`).
+
+| Mã | Luật | Kiểm |
+|---|---|---|
+| **R-STD-UIF-23** | **Một định danh vật lý, do lõi cấp.** `seri_item_id` là ULID, cấp một lần qua SDK của lõi, không đổi khi đổi mục đích, loại, kho, người giữ, mã thẻ, sửa chữa, bán / trả. Mã thẻ / tem (`code`), số hãng (`serial_no`: IMEI, số khung), khoá bản ghi tài sản của app (`asset_id`) là **nhãn hoặc khoá nghiệp vụ** trỏ về `seri_item_id`, không phải định danh thứ hai. App không tự sinh ID đơn vị (`DEFAULT` sinh ID ngoài `item_serials` là vi phạm). | bộ kiểm định danh cạnh tranh (open-silk PHASE-005 · 33 §3) |
+| **R-STD-UIF-24** | **Bảng định danh không mang tiền.** `item_serials` chỉ giữ định danh + thuộc tính chung (mặt hàng, số hãng, vùng duy nhất, mã tem, nguồn phát sinh). Nguyên giá, tài khoản, khấu hao, phân bổ, thuế ở hồ sơ của app (R-STD-UIF-7). | lược đồ lõi |
+| **R-STD-UIF-25** | **Theo dõi theo chính sách, không sinh serial giả.** Chính sách `none / lot / unit / lot_unit` khai ở mặt hàng / loại của app. `unit` ⇒ dòng chứng từ có số lượng nguyên và đủ đúng chừng ấy `seri_item_id` riêng trước khi duyệt; `none` / `lot` (hàng theo số lượng, dịch vụ, chi phí trả trước, CCDC gộp) ⇒ không kèm mã từng chiếc. | `validateUnitTracking` |
+| **R-STD-UIF-26** | **Duy nhất có vùng, chống sinh đôi.** Số hãng duy nhất theo vùng khai (`serial_ns` rỗng = trong một mặt hàng; `imei`, `vin`… = trong cả đơn vị) — không mặc định duy nhất toàn cầu. Nguồn phát sinh (chứng từ, dòng, thứ tự đơn vị) duy nhất: gửi lại, chạy đồng thời không sinh đôi. Đổi mặt hàng của đơn vị chỉ qua action điều chỉnh có duyệt; đơn vị không xoá. | test lõi `item-serials.test.mjs` |
+| **R-STD-UIF-27** | **Bước theo từng đơn vị đi qua cổng, truy hai chiều.** Mọi nghiệp vụ trên một đơn vị (nhập, bán, trả, điều chuyển, cấp phát, bàn giao, ghi tăng, thu hồi, thanh lý) ghi qua `recordSerialSteps` với `(seri_item_id, doc_ref, line_key)`; trạng thái hiện tại phải khớp `fromState` (không bán / cấp hai lần). Từ đơn vị ra mọi dòng chứng từ, từ dòng chứng từ ra các đơn vị. Không lưu mảng serial trong JSON dòng phiếu làm nguồn có thẩm quyền. | AC-3 (ghi tắt) + test đường vàng |
 
 ## 3. Sáu khái niệm, không trộn
 
@@ -243,7 +257,7 @@ Không bảng danh mục theo loại. Dùng lại: `items` / `cc_items`, `item_c
 | Q-UIF-1 | một nguồn chủ cho loại / năng lực: mở rộng `item_classes` / Common Catalog, không danh mục thứ hai |
 | Q-UIF-2 | `extends` tới hồ sơ vàng, loại kế thừa loại tối đa 3 tầng, không vòng; chứng từ lưu phiên bản loại lúc xác nhận (`type_version` trong `keys`) |
 | Q-UIF-3 | ánh xạ DM20 như §4; không đổi tên loại cũ |
-| Q-UIF-4 | dùng lô / serial có sẵn; instance chỉ thêm khi UIF-00 chứng minh thiếu |
+| Q-UIF-4 | ~~dùng lô / serial có sẵn; instance chỉ thêm khi UIF-00 chứng minh thiếu~~ — **thay bằng §2d (1.4.0, chủ chỉ đạo 2026-12-09)**: thiếu đã chứng minh (open-ketoan tài liệu 48, migration 0223) <!-- [2026-12-10 12:12 AM Johnny Chu - Chu Hoàng Anh] DU-I5 --> |
 | Q-UIF-5 | phân bổ bảo toàn số lượng + giá trị, receipt, chứng từ điều chỉnh; giữ khoá 0205 tới khi có khoá thay thế đã diễn tập |
 | Q-UIF-6 | agent lập nháp, người có thẩm quyền duyệt; cấu hình không chứa mã chạy |
 | Q-UIF-7 | hành trình liên app qua Silk Protocol + quyền chủ + khung nhìn + evidence ref; không CSDL chung |
@@ -251,6 +265,8 @@ Không bảng danh mục theo loại. Dùng lại: `items` / `cc_items`, `item_c
 | Nguyên tắc | master **xuyên suốt, liền mạch, bóc tách được, trace được** (§2b, R-STD-UIF-13…16) |
 
 ## 10. Changelog
+
+- **1.4.0 (2026-12-10):** chủ chỉ đạo 2026-12-09 (đặc tả chuyển giao Document × UIF v1.1 §I5) <!-- [2026-12-10 12:12 AM Johnny Chu - Chu Hoàng Anh] DU-I5 -->; thêm §2d Item Serial — R-STD-UIF-23…27: `seri_item_id` do lõi cấp, bảng con của Item Master, không tiền, theo dõi theo chính sách không sinh serial giả, duy nhất có vùng, bước theo từng đơn vị qua cổng. Thay Q-UIF-4 ở §9. Hiện thực: open-silk ADR-0017. Cộng thêm, không đổi luật cũ; `golden-profiles.json` giữ 1.2.0.
 
 - **1.3.0 (2026-12-06):** chủ chỉ đạo UIF-CANON-1 <!-- [2026-12-06 12:52 PM Johnny Chu - Chu Hoàng Anh] UIF-CANON-1 -->; thêm §2c — R-STD-UIF-17…22 cho nghiệp vụ viết thêm (kế toán đầu tiên): khai không dựng, tiền ở sổ app, trường tuỳ biến là `fields`, năng lực mới đề xuất lên chuẩn, cũ được nợ / mới không, phát hành chỉ qua cổng `kiem-uif-ung-dung` của open-silk. Chỉ văn bản: `golden-profiles.json`, schema, vector không đổi (vẫn 1.2.0).
 
