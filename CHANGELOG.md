@@ -3,6 +3,7 @@
 ## [Chưa phát hành]
 
 ### Thêm
+- 2026-12-10 — **`bizcity_item_lifecycle@1` 1.4.0 — §2d Item Serial, R-STD-UIF-23…27** (<!-- [2026-12-10 12:12 AM Johnny Chu - Chu Hoàng Anh] DU-I5 -->; chủ chỉ đạo 2026-12-09, đặc tả chuyển giao Document × UIF v1.1 §I5): `seri_item_id` định danh từng đơn vị vật lý do lõi cấp, bảng con của Item Master, không mang tiền; theo dõi theo chính sách, không sinh serial giả; duy nhất có vùng; bước theo từng đơn vị qua cổng, truy hai chiều. Thay Q-UIF-4. Hiện thực ở open-silk ADR-0017. Cộng thêm, không đổi luật cũ.
 - 2026-12-07 — **Chuẩn mới `bizcity_verification_run@1` — lượt kiểm chứng (Evidence Ledger)** (K1 chuẩn nháp 0.1.0-draft; <!-- [2026-12-07 Johnny Chu - Chu Hoàng Anh] VR-01 -->; trụ T7). Theo đặc tả BIZCITY-EL-001; chủ chốt Q-EL-1…4 ngày 2026-12-07 ở open-silk ADR-0016.
   - Có schema `schema/verification-run/` và vector: 8 hợp lệ / 24 không hợp lệ, mỗi ca gắn luật bị vi phạm.
   - Bộ kiểm `tools/verification-run-check.mjs`: SC-VR-1 `--self-test`, gồm cả 9 đột biến tắt từng luật; SC-VR-2 `--file`.
