@@ -8,6 +8,10 @@
 //   node tools/symbol-inventory.mjs scan   --repo <dir> [--out inv.json]                      # bản NỘI BỘ đầy đủ — không commit
 //   node tools/symbol-inventory.mjs public --repo <dir> --release <phiên bản> [--write]       # lọc theo library/allowlist.json ⇒ library/<repo>/<phiên bản>.json (dữ liệu tĩnh cho bizcity.vn/developers/)
 //   node tools/symbol-inventory.mjs check                                                     # kiểm library/allowlist.json + mọi library/<repo>/*.json (npm test)
+// [2026-12-10 11:39 PM Johnny Chu - Chu Hoàng Anh] LCQ-07 — V2-2 lịch sử + ghi công theo bằng chứng (R-STD-LCQ-13/14): so hai bản kiểm kê ⇒ bizcity_symbol_changes@1.
+//   Đổi tên / dời không chắc ⇒ 'unresolved' kèm ứng viên (không tính đã xoá); bằng chứng = số PR gộp chạm tệp của symbol giữa hai mốc (git first-parent).
+//   Không suy người từ git blame / người merge — người góp lấy sau từ PR (V2-6).
+//   node tools/symbol-inventory.mjs changes --old a.json --new b.json [--repo <dir> để gắn PR] [--write]   # --write ⇒ library/<repo>/changes/<from>..<to>.json (chỉ hai bản công khai)
 // Thoát: 0 ĐẠT · 1 KHÔNG ĐẠT · 2 dùng sai.
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
@@ -129,6 +133,67 @@ export function toPublic(inv, allowlist, release) {
   const symbols = inv.symbols.filter((s) => s.public.value === true && pkgs.includes(s.package))
     .map((s) => ({ ...s, role: s.role.source === 'inferred' ? unknown('vai trò suy đoán không công bố') : s.role }));
   return { ...inv, visibility: 'public', release, packages: (inv.packages ?? []).filter((p) => pkgs.includes(p.name)), counts: countsOf(symbols), symbols };
+}
+
+// ── lịch sử (V2-2) ─────────────────────────────────────────────────────────────────────────────
+const shape = (sig, name) => String(sig ?? '').split(name).join('§');
+/** So hai bản kiểm kê theo mã. Mã mất + mã mới cùng gói, cùng loại, cùng chữ ký (bỏ tên) ⇒ 'unresolved' (ứng viên đổi tên), không phải 'removed'. */
+export function diffInventories(a, b) {
+  const A = new Map(a.symbols.map((x) => [x.id, x])); const B = new Map(b.symbols.map((x) => [x.id, x]));
+  const out = [];
+  const pick = (x) => ({ path: x.path, kind: x.kind, signature: x.signature.value });
+  for (const [id, x] of A) {
+    const y = B.get(id); if (!y) continue;
+    if (x.path !== y.path) out.push({ id, type: 'moved', before: { path: x.path }, after: { path: y.path } });
+    if (x.signature.value !== y.signature.value) out.push({ id, type: 'signature', before: { signature: x.signature.value }, after: { path: y.path, signature: y.signature.value } });
+    if (x.summary.value !== y.summary.value) out.push({ id, type: 'doc', before: { summary: x.summary.value }, after: { path: y.path, summary: y.summary.value } });
+    if (canon(x.public) !== canon(y.public)) out.push({ id, type: 'visibility', before: { public: x.public.value }, after: { path: y.path, public: y.public.value } });
+    if (canon(x.role) !== canon(y.role)) out.push({ id, type: 'role', before: { role: x.role.value }, after: { path: y.path, role: y.role.value } });
+  }
+  const gone = [...A.values()].filter((x) => !B.has(x.id)); const fresh = [...B.values()].filter((y) => !A.has(y.id));
+  const used = new Set();
+  for (const x of gone) {
+    const cands = fresh.filter((y) => !used.has(y.id) && y.package === x.package && y.kind === x.kind && shape(y.signature.value, y.name) === shape(x.signature.value, x.name));
+    if (cands.length === 1) { used.add(cands[0].id); out.push({ id: x.id, type: 'unresolved', candidate: cands[0].id, before: pick(x), after: pick(cands[0]) }); }
+    else out.push({ id: x.id, type: 'removed', before: pick(x) });
+  }
+  for (const y of fresh) if (!used.has(y.id)) out.push({ id: y.id, type: 'added', after: pick(y) });
+  return out.sort((p, q) => cmp(p.id, q.id) || cmp(p.type, q.type));
+}
+/** Số PR gộp (first-parent, "Merge pull request #N") chạm các tệp giữa hai mốc. null = git không đọc được hai mốc. */
+export function prsTouching(repo, from, to, paths) {
+  const r = spawnSync('git', ['-C', repo, 'log', '--first-parent', '--merges', '--format=%s', `${from}..${to}`, '--', ...paths], { encoding: 'utf8' });
+  if (r.status !== 0) return null;
+  return [...new Set([...r.stdout.matchAll(/Merge pull request #(\d+)/g)].map((m) => Number(m[1])))].sort((x, y) => x - y).slice(0, 50);
+}
+export function buildChanges(a, b, { repo, now = new Date() } = {}) {
+  const list = diffInventories(a, b);
+  const canGit = repo && a.head_sha !== 'unknown' && b.head_sha !== 'unknown';
+  for (const c of list) {
+    const paths = [...new Set([c.before?.path, c.after?.path].filter(Boolean))];
+    const prs = canGit && paths.length ? prsTouching(repo, a.head_sha, b.head_sha, paths) : null;
+    c.evidence = prs ? { prs, source: 'extracted' } : { prs: [], source: 'unknown', reason: !canGit ? 'không có repo / mốc để tra PR' : paths.length ? 'git không đọc được hai mốc' : 'thay đổi không gắn tệp' };
+    if (prs && !prs.length) c.evidence = { prs: [], source: 'unknown', reason: 'không có PR gộp nào chạm tệp (commit thẳng?)' };
+  }
+  const counts = {}; for (const c of list) counts[c.type] = (counts[c.type] ?? 0) + 1;
+  return { schema: 'bizcity_symbol_changes@1', repo: b.repo, visibility: a.visibility === 'public' && b.visibility === 'public' ? 'public' : 'internal',
+    from: { release: a.release ?? null, head_sha: a.head_sha }, to: { release: b.release ?? null, head_sha: b.head_sha },
+    generated_at: now.toISOString().replace(/\.\d{3}Z$/, 'Z'), counts, changes: list };
+}
+export function checkChanges(c) {
+  const se = validate(SCHEMA, SCHEMA.$defs.changes, c);
+  if (se.length) return se.map((m) => ({ rule: 'schema', message: m }));
+  const out = [];
+  const keys = c.changes.map((x) => `${x.id}\u0000${x.type}`);
+  if (canon(keys) !== canon([...keys].sort(cmp))) out.push({ rule: 'R-SYM-2', message: 'changes phải xếp theo mã, loại' });
+  const n = {}; for (const x of c.changes) n[x.type] = (n[x.type] ?? 0) + 1;
+  if (canon(n) !== canon(c.counts)) out.push({ rule: 'R-SYM-3', message: 'counts lệch' });
+  for (const x of c.changes) {
+    if (x.type === 'unresolved' && !x.candidate) out.push({ rule: 'R-SYM-10', message: `${x.id}: unresolved phải có ứng viên` });
+    if (x.evidence.source === 'unknown' && !x.evidence.reason) out.push({ rule: 'R-SYM-10', message: `${x.id}: bằng chứng unknown phải có lý do` });
+    const l = leaksIn(JSON.stringify([x.before, x.after])); if (l.length) out.push({ rule: 'R-SYM-7', message: `${x.id}: ${l.join(', ')}` });
+  }
+  return out;
 }
 
 // ── trích (cần typescript của repo app) ───────────────────────────────────────────────────────
@@ -289,6 +354,20 @@ function selfTestPure() {
   const pe = checkInventory(p);
   if (pe.length || p.symbols.some((s) => s.public.value !== true || s.package !== '@demo/sdk')) bad.push(`toPublic: ${pe.map((e) => e.rule + ' ' + e.message).join('; ')}`);
   for (const e of checkAllowlist(JSON.parse(readFileSync(join(LIBRARY, 'allowlist.json'), 'utf8')))) bad.push(`library/allowlist.json: ${e.message}`);
+  // V2-2: dời tệp ⇒ moved (không mất); đổi tên cùng chữ ký ⇒ unresolved (không tính xoá); mất hẳn ⇒ removed; mới ⇒ added
+  const v1 = structuredClone(base); const v2 = structuredClone(base);
+  v2.symbols[0].path = 'packages/sdk/src/ver.ts';
+  v2.symbols[1] = { ...v2.symbols[1], id: '@demo/sdk#tinhGiaBan', name: 'tinhGiaBan', signature: { value: 'tinhGiaBan(giaVon: number, heSo?: number): number', source: 'extracted' } };
+  v2.symbols.splice(2, 1);
+  v2.symbols.push({ ...structuredClone(base.symbols[2]), id: 'packages/sdk/src/moi.ts#moi', name: 'moi', path: 'packages/sdk/src/moi.ts', signature: { value: 'moi(): void', source: 'extracted' } });
+  v2.symbols.sort((p, q) => cmp(p.id, q.id)); v2.counts = countsOf(v2.symbols);
+  const ch = buildChanges(v1, v2, { now: new Date('2026-12-10T12:00:00Z') });
+  eq('diff', ch.changes.map((c) => `${c.type}:${c.id}${c.candidate ? '>' + c.candidate : ''}`),
+    ['moved:@demo/sdk#VERSION', 'unresolved:@demo/sdk#tinhGia>@demo/sdk#tinhGiaBan', 'removed:packages/sdk/src/gia.ts#noiBo', 'added:packages/sdk/src/moi.ts#moi'].sort((p, q) => cmp(p.split(':')[1], q.split(':')[1])));
+  for (const e of checkChanges(ch)) bad.push(`changes: ${e.rule} ${e.message}`);
+  if (!checkChanges({ ...ch, changes: ch.changes.map((c) => { if (c.type !== 'unresolved') return c; const { candidate, ...rest } = c; return rest; }) }).some((e) => e.rule === 'R-SYM-10')) bad.push('checkChanges: unresolved thiếu ứng viên phải bị bắt');
+  if (!checkChanges({ ...ch, counts: {} }).some((e) => e.rule === 'R-SYM-3')) bad.push('checkChanges: counts lệch phải bị bắt');
+  if (!checkChanges({ ...ch, changes: [...ch.changes].reverse() }).some((e) => e.rule === 'R-SYM-2')) bad.push('checkChanges: thứ tự phải bị bắt');
   return bad;
 }
 /** SC-SYM-2: trích fixture bằng typescript thật (cần --ts). Kỳ vọng ghi trong fixture expected.json. */
@@ -332,6 +411,12 @@ export function main(argv = process.argv.slice(2)) {
     const al = join(LIBRARY, 'allowlist.json');
     for (const e of checkAllowlist(readJson(al))) { console.error(`  ✘ library/allowlist.json: ${e.message}`); bad++; }
     for (const repo of existsSync(LIBRARY) ? readdirSync(LIBRARY).filter((d) => statSync(join(LIBRARY, d)).isDirectory()) : []) {
+      const cd = join(LIBRARY, repo, 'changes');
+      for (const f of existsSync(cd) ? readdirSync(cd).filter((x) => x.endsWith('.json')) : []) {
+        n++; const c = readJson(join(cd, f)); const errs = checkChanges(c);
+        if (c.visibility !== 'public' || c.repo !== repo || `${c.from.release}..${c.to.release}.json` !== f) errs.push({ rule: 'R-SYM-9', message: 'library/<repo>/changes/ chỉ chứa biên nhận công khai tên <from>..<to>.json' });
+        for (const e of errs) { console.error(`  ✘ library/${repo}/changes/${f}: ${e.rule} ${e.message}`); bad++; }
+      }
       for (const f of readdirSync(join(LIBRARY, repo)).filter((x) => x.endsWith('.json'))) {
         n++; const inv = readJson(join(LIBRARY, repo, f));
         const errs = checkInventory(inv);
@@ -343,8 +428,24 @@ export function main(argv = process.argv.slice(2)) {
     console.log(`SC-SYM-3 thư viện công khai: allowlist + ${n} tệp — ${bad ? 'KHÔNG ĐẠT' : 'ĐẠT'}`);
     return bad ? 1 : 0;
   }
+  if (cmd === 'changes') {
+    const [o, nw] = [arg(argv, '--old'), arg(argv, '--new')];
+    if (!o || !nw) { console.error('Dùng: changes --old a.json --new b.json [--repo <dir>] [--write]'); return 2; }
+    const a = readJson(o); const b = readJson(nw);
+    if (a.repo !== b.repo) { console.error('✘ hai bản kiểm kê khác repo'); return 1; }
+    const c = buildChanges(a, b, { repo: arg(argv, '--repo') && resolve(arg(argv, '--repo')) });
+    const errs = checkChanges(c); for (const e of errs) console.error(`  ✘ ${e.rule} ${e.message}`);
+    const withPr = c.changes.filter((x) => x.evidence.prs.length).length;
+    console.log(`${c.repo} ${c.from.release ?? c.from.head_sha.slice(0, 8)} → ${c.to.release ?? c.to.head_sha.slice(0, 8)}: ${Object.entries(c.counts).map(([k, v]) => `${k} ${v}`).join(' · ') || 'không đổi'} — ${withPr}/${c.changes.length} có PR`);
+    if (argv.includes('--write')) {
+      if (c.visibility !== 'public' || !c.from.release || !c.to.release) { console.error('✘ chỉ ghi vào library/ biên nhận giữa hai bản công khai có release'); return 1; }
+      const dest = join(LIBRARY, c.repo, 'changes', `${c.from.release}..${c.to.release}.json`);
+      if (!errs.length) { mkdirSync(dirname(dest), { recursive: true }); writeFileSync(dest, `${JSON.stringify(c, null, 2)}\n`); console.log(`đã ghi ${relTo(ROOT, dest)}`); }
+    }
+    return errs.length ? 1 : 0;
+  }
   const repoArg = arg(argv, '--repo');
-  if (!['scan', 'public'].includes(cmd) || !repoArg) { console.error('Dùng: node tools/symbol-inventory.mjs --self-test [--ts <dir>] | check | scan --repo <dir> [--out f] | public --repo <dir> --release <v> [--write]'); return 2; }
+  if (!['scan', 'public'].includes(cmd) || !repoArg) { console.error('Dùng: node tools/symbol-inventory.mjs --self-test [--ts <dir>] | check | changes --old a --new b [--repo d] [--write] | scan --repo <dir> [--out f] | public --repo <dir> --release <v> [--write]'); return 2; }
   const repo = resolve(repoArg);
   const policy = readJson(arg(argv, '--policy') ?? join(repo, 'bizcity.code-quality.json'));
   const tsDir = arg(argv, '--ts') ?? join(repo, policy.tools_dir);

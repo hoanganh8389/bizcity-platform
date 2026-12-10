@@ -7,6 +7,11 @@
 - 2026-12-10 — **Giờ dấu R-SIG sai ở #104, #105** (<!-- [2026-12-10 05:43 PM Johnny Chu - Chu Hoàng Anh] STD-1 -->): dấu ghi 08:30 PM (#104, giờ thật 05:06 PM) và 09:00 PM (#105, giờ thật 05:17 PM) — giờ đoán, không lấy từ máy. Thêm dòng sửa ngay trên từng dấu, không sửa dấu cũ. Từ nay lấy giờ bằng `tools/ky-dau.mjs`.
 
 ### Thêm
+- 2026-12-10 — **`symbol-inventory changes`: lịch sử symbol + bằng chứng PR, khuôn `bizcity_symbol_changes@1`** (K1 — cộng thêm; <!-- [2026-12-10 11:41 PM Johnny Chu - Chu Hoàng Anh] LCQ-07 -->; PHASE-005 · 30 lát V2-2, R-STD-LCQ-13/14).
+  - So hai bản kiểm kê theo mã: added, removed, moved, signature, doc, visibility, role; mã mất + mã mới cùng gói, cùng loại, cùng chữ ký ⇒ `unresolved` kèm ứng viên (không tính đã xoá).
+  - Bằng chứng: số PR gộp (git first-parent) chạm tệp của symbol giữa hai mốc; không có ⇒ `unknown` kèm lý do. Không suy người từ blame / người merge.
+  - `--write` chỉ ghi biên nhận giữa hai bản công khai có release ⇒ `library/<repo>/changes/<from>..<to>.json`; `check` kiểm cả thư mục này.
+  - open-silk: beta.17 → beta.18 API công khai không đổi; nội bộ beta.16 → beta.17 5 thay đổi, beta.17 → main 25 thay đổi, tất cả có PR.
 - 2026-12-10 — **`tools/symbol-inventory.mjs` + khuôn `bizcity_symbol_inventory@1` + `library/`** (K1 — công cụ + khuôn, cộng thêm; <!-- [2026-12-10 11:17 PM Johnny Chu - Chu Hoàng Anh] LCQ-02 -->; ADR-0003, PHASE-005 · 30 lát V2-1).
   - `scan` (bản nội bộ, không commit) / `public --release` (lọc `library/allowlist.json` ⇒ `library/<repo>/<release>.json`, chỉ từ cây sạch) / `check`. `typescript` nạp từ `tools_dir` của repo app; bizcity-platform không thêm phụ thuộc.
   - Export lại gộp về khai báo gốc; mã công khai `<gói>[/<lối vào>]#<tên>`; gói có `exports` dạng mẫu ⇒ `public` UNKNOWN (không đoán); vai trò chỉ từ `@bizcity-role`; che chữ trông như bí mật / đường dẫn máy (LEAKS của R-VR-9).
