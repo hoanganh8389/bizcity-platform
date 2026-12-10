@@ -2,7 +2,7 @@
 
 <!-- Tệp sinh tự động bởi bizcity-platform tools/bang-viec.mjs (R-STD-DLV-6) — không sửa tay; đổi trạng thái ở checklist / README của phase rồi sinh lại. -->
 
-> **Tệp sinh tự động — không sửa tay.** Sinh lại: `node ../bizcity-platform/tools/bang-viec.mjs --repo . --write` · ngày sinh 2026-12-06
+> **Tệp sinh tự động — không sửa tay.** Sinh lại: `node ../bizcity-platform/tools/bang-viec.mjs --repo . --write` · ngày sinh 2026-12-10
 
 | Cột | Số việc |
 |---|---|
@@ -24,6 +24,7 @@
 | [PHASE-002-UNIVERSAL-ITEM-FRAMEWORK](PHASE-002-UNIVERSAL-ITEM-FRAMEWORK/) | Đang làm / có mã | 10 | 2 | 0 | 4 | 16 |
 | [PHASE-003-FAILURE-LEDGER](PHASE-003-FAILURE-LEDGER/) | Đang làm / có mã | 0 | 0 | 0 | 0 | 0 |
 | [PHASE-004-CAPABILITY-LEARNING](PHASE-004-CAPABILITY-LEARNING/) | Đang làm / có mã | 0 | 0 | 0 | 0 | 0 |
+| [PHASE-005-LEAN-CODE](PHASE-005-LEAN-CODE/) | Đang làm / có mã | 0 | 0 | 0 | 0 | 0 |
 
 ## Đang làm / có mã (2)
 

@@ -1,0 +1,97 @@
+# `bizcity_code_quality@1` — Chất lượng mã và bánh cóc nợ kỹ thuật (Lean Code)
+
+<!-- [2026-12-10 08:06 PM Johnny Chu - Chu Hoàng Anh] LCQ-01 — chuẩn mới 0.1.0-draft, trụ cột T7 cạnh TESTING và VERIFICATION-RUN. Chủ giao đặc tả BIZCITY-PROPOSAL-LCQ-001 (2026-12-10) và duyệt Q-LCQ-1…4 theo báo cáo kiểm kê PHASE-005 · 20. Dùng lại công cụ có sẵn qua adapter, mô hình sổ nợ *.no.json, bizcity_verification_run@1, Failure Ledger; không analyzer, sổ hay thang điểm thứ hai. -->
+
+> **Phiên bản:** 0.1.0-draft · 2026-12-10 · **Trạng thái:** Nháp — chưa có phép kiểm chạy được, chưa repo nào áp dụng · **Trụ cột:** T7
+> **Đứng dưới:** [Lean Dual Trust](../canon/LEAN-DUAL-TRUST-CANON.md) (LDT-01, LDT-02, LDT-07) · **Đứng cạnh:** [TESTING](BIZCITY-TESTING-v1.md) · [VERIFICATION-RUN](BIZCITY-VERIFICATION-RUN-v1.md) (Evidence Ledger) · [Failure Ledger](../canon/FAILURE-LEDGER-CANON.md)
+> **Phase:** [PHASE-005](../phases/PHASE-005-LEAN-CODE/README.md) · **Máy đọc:** `schema/code-quality/` (chưa có — LCQ-02) · **Kiểm:** `tools/code-quality-check.mjs` (chưa có — LCQ-02)
+
+## 0. Một câu
+
+**Mã mới đạt chuẩn; mã được sửa không làm nợ tăng; mọi tuyên bố tối ưu có số đo trước / sau.** Mục đích là giảm chi phí và rủi ro thật — LOC thấp, ít class, nhiều test hay điểm lint cao **không** phải bằng chứng tối ưu.
+
+## 1. Phạm vi
+
+| Là | Không là |
+|---|---|
+| luật, khuôn báo cáo, sổ nợ, ngoại lệ, phép so base / head cho mã nguồn | analyzer tự viết; runtime; dịch vụ; sổ bằng chứng hay sổ lỗi thứ hai |
+| áp cho mã production của repo Bizcity Open (TS / JS trước; ngôn ngữ khác qua adapter) | thay thế Trust Engine, conformance, bảo mật, kiểm kế toán |
+| chạy ở dev / CI | phụ thuộc của bản cài sản phẩm |
+
+Nguyên tắc nền: KISS, DRY, YAGNI; SOLID khi hợp ngữ cảnh; Zero Core Duplication (LDT-01); trừu tượng tối thiểu; một trách nhiệm mạch lạc cho mỗi symbol; gắn kết cao, phụ thuộc thấp, không vòng; refactor giữ nguyên hành vi; tối ưu dựa trên bằng chứng.
+
+## 2. Luật
+
+| Mã | Luật |
+|---|---|
+| R-STD-LCQ-1 | Mã **mới** đạt chuẩn đang hiệu lực của repo (chính sách đã ghim). |
+| R-STD-LCQ-2 | Mã **được sửa** không làm nợ tăng: phát hiện mới ⇒ không đạt; phát hiện cũ tăng mức hoặc tăng số lần ⇒ không đạt; giảm chỗ này **không** bù tăng chỗ khác. |
+| R-STD-LCQ-3 | Sửa symbol đang có nợ ⇒ trả nợ liên quan trong cùng phạm vi nếu an toàn; không thì ghi kế hoạch (lý do, người nhận, hạn). Không mở refactor lớn trong PR sửa nóng. |
+| R-STD-LCQ-4 | Agent không được tạo nợ chỉ vì thêm tính năng; không tự duyệt nợ, không tự sửa sổ nợ / ngưỡng / ngoại lệ. |
+| R-STD-LCQ-5 | Ngoại lệ chỉ cho một phát hiện cụ thể, có lý do, người nhận, người duyệt độc lập, hạn (mặc định ≤ 30 ngày). Hết hạn ⇒ không đạt. **Không** ngoại lệ cho bất biến tài chính, bảo mật, cách ly tenant, mất dữ liệu, đi vòng cửa ghi sổ, bằng chứng giả. |
+| R-STD-LCQ-6 | Mỗi lượt quét / tối ưu ghi một `bizcity_verification_run@1` (cả khi không đạt); bài học lặp lại ⇒ Failure Ledger kèm test hồi quy hoặc luật tĩnh. |
+| R-STD-LCQ-7 | **Chống làm đẹp số:** không thu hẹp phạm vi quét, bỏ test, nâng ngưỡng, hạ mức luật, thêm chú thích tắt luật, tách hàm / tệp vô nghĩa, đổi tên hay cập nhật sổ nợ chỉ để qua cổng. Dời mã sang repo khác không phải xoá mã. |
+| R-STD-LCQ-8 | **Fail-closed:** thiếu công cụ, quá giờ, quét thiếu, bằng chứng cũ ⇒ `BLOCKED` / `SKIPPED` / `STALE`, không bao giờ `PASS`. Phép kiểm bắt buộc ở CI là nguồn chính; hook ở máy dev chỉ hỗ trợ. |
+| R-STD-LCQ-9 | Analyzer chỉ ở dev / CI, ghim phiên bản; không thêm phụ thuộc lúc chạy chỉ để phân tích mã. |
+| R-STD-LCQ-10 | Trùng token / AST chỉ là **ứng viên**. Không gộp logic giống cú pháp mà khác chính sách nghiệp vụ, tenant, giao dịch, quyền, làm tròn, thuế, thời điểm hiệu lực (vd FIFO và bình quân). Không tự xoá export của lối vào động (plugin, registry, `defineAction`) nếu thiếu bằng chứng. |
+
+## 3. Dùng lại cái đã có
+
+| Việc | Dùng | Không làm |
+|---|---|---|
+| đo | ESLint + typescript-eslint, eslint-plugin-sonarjs (LGPL-3.0, chỉ dev — Q-LCQ-1), jscpd, dependency-cruiser, Knip — qua adapter | analyzer / AST framework tự viết |
+| sổ nợ | mô hình `tools/*.no.json` của open-silk: khớp `key#dấu vân`, chỉ được giảm | sổ nợ trong CSDL, dịch vụ |
+| bằng chứng | `bizcity_verification_run@1` | sổ bằng chứng riêng; ghi kết quả lint vào sổ cái nghiệp vụ |
+| bài học | Failure Ledger | sổ lỗi riêng |
+| điểm Trust | thêm phép kiểm vào `trust-rubric.json` (open-silk) | đổi trọng số trụ cột; thang điểm cạnh tranh |
+
+## 4. Báo cáo, dấu vân, sổ nợ (sẽ chốt ở LCQ-02)
+
+- **Báo cáo** một lượt: repo, `base_sha`, `head_sha`, phiên bản + băm chính sách, phiên bản công cụ, băm phạm vi, chỉ số (tử / mẫu), phát hiện, ngoại lệ, delta (`new` / `worsened` / `retired`), kết luận cổng, `evidence_refs`. Không chứa mã nguồn, bí mật, dữ liệu khách, đường dẫn máy.
+- **Dấu vân** từ mã luật, module logic, symbol chuẩn hoá, mốc AST chuẩn hoá, khoá lần xuất hiện, phiên bản dấu vân — **không** dùng số dòng. Đổi tên / dời tệp phải ánh xạ được; không chắc ⇒ `unresolved`, không coi là đã trả nợ.
+- **Sổ nợ ban đầu** quét trên SHA được duyệt, tách production / test / sinh / vendored / migration đã áp / tài liệu / công cụ; thứ không phân tích được ghi rõ, không coi là 0. Sổ nợ ban đầu cần PR có người duyệt; CI không tự ghi sổ.
+- Đổi phiên bản công cụ / luật ⇒ chạy song song cũ và mới, có bảng ánh xạ, PR đổi sổ được duyệt.
+
+## 5. Phạm vi so trong một PR
+
+Quét base và head cùng chính sách / công cụ / phạm vi; xác định symbol đổi và ảnh hưởng bắc cầu khi cần (trùng xuyên tệp, phụ thuộc). Phát hiện biến mất chỉ tính trả nợ khi chứng minh không do đổi tên, loại trừ, tắt luật hay lỗi máy quét.
+
+## 6. Trạng thái và điểm
+
+Trạng thái: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `STALE`, `NOT_APPLICABLE` (có lý do, có người duyệt), `NOT_MEASURED`. Chỉ `PASS` có bằng chứng đúng commit mới được chấm. Kết luận cổng **tách khỏi** điểm: cổng cứng không đạt thì repo không `VERIFIED` dù điểm cao. Điểm tham khảo = trọng số chỉ số PASS / trọng số chỉ số áp dụng (kể cả chưa đo, cũ trong mẫu số); chưa duyệt trọng số ⇒ chỉ báo số đếm. Đổi phạm vi / chính sách ⇒ đánh dấu đứt chuỗi, không so xu hướng.
+
+## 7. Chỉ số — ánh xạ vào danh mục đang có
+
+Mã `LCQ-Kxx` của đặc tả là nhãn nháp. Có mã trong [danh mục](metrics/opensilk-agent-adoption.json) thì dùng mã đó; "đề xuất mới" chỉ vào danh mục sau ADR (như LDT §16).
+
+| Nhãn | Chỉ số | Ánh xạ | Chế độ pilot (Q-LCQ-4) |
+|---|---|---|---|
+| LCQ-K01 | phát hiện mới chưa duyệt | đề xuất mới | **chặn** |
+| LCQ-K02 | phát hiện cũ tăng mức / số lần | đề xuất mới | **chặn** |
+| LCQ-K03 | trùng lõi đã xác nhận | **PE08** | theo PE08 |
+| LCQ-K04 | phụ thuộc vòng / vượt ranh giới mới | đề xuất mới | **chặn** (vòng mới) |
+| LCQ-K05 · K06 | cyclomatic ≤ 10 · cognitive ≤ 15 mỗi hàm | đề xuất mới | báo |
+| LCQ-K07 · K08 | hàm ≤ 50 dòng / lồng ≤ 3 / ≤ 4 tham số · class ≤ 300 dòng / ≤ 15 method | đề xuất mới | báo — không cắt vụn |
+| LCQ-K09 | trùng token ≤ 3 % (dòng production có clone / dòng production quét được) | đề xuất mới | báo |
+| LCQ-K10 | mã / export / phụ thuộc không dùng đã xác nhận | đề xuất mới (gần LDT-K02) | báo |
+| LCQ-K11 · K12 | độ phủ nhánh ≥ 90 % · mutation ≥ 85 % trên đường trọng yếu | đề xuất mới | chưa đo |
+| LCQ-K13 | đổi API công khai không duyệt | open-silk Trust `T01.public-api` (gần **TR06**) | theo Trust |
+| LCQ-K14 | lệch số liệu tài chính / dữ liệu sau refactor | **TR01** | theo TR01 |
+| LCQ-K15 | chậm đi ngoài ngân sách ở đường nóng | đề xuất mới | chưa đo |
+| LCQ-K16 | ngoại lệ hết hạn / bằng chứng giả | đề xuất mới | **chặn** khi có ngoại lệ |
+| LCQ-K17 | độ phủ phân tích / bằng chứng bắt buộc | **TR09** | theo TR09 |
+| LCQ-K18 | nợ đã trả, điểm nóng giảm | đề xuất mới | xu hướng |
+| LCQ-K19 | dương tính giả, chi phí analyzer | đề xuất mới | đo trước |
+| — | lỗi đã học thành tài sản kiểm / không tái diễn | **FW01** / **FW03** | theo Failure Ledger |
+
+## 8. Nấc áp dụng
+
+1. **advisory** — chạy, báo, không chặn (trừ các dòng "chặn" ở §7 trong pilot).
+2. **calibrated** — có fixture tốt / xấu, sổ nợ ban đầu đã duyệt, tỷ lệ dương tính giả đã đo.
+3. **enforced** — phép kiểm bắt buộc ở CI, fail-closed; ngưỡng tuyệt đối áp cho mã mới.
+
+Bảng điểm công khai ghi rõ nấc; ở nấc 1 không được ghi "tuân thủ".
+
+## 9. Chưa làm
+
+Schema + vector, bộ so nợ, ADR phụ thuộc analyzer, skill + EVAL, sổ nợ pilot, gắn Trust — xem [PHASE-005 §2](../phases/PHASE-005-LEAN-CODE/README.md). Chuẩn ở `0.1.0-draft` cho tới khi chủ duyệt văn bản.

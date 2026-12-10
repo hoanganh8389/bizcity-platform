@@ -1,6 +1,6 @@
 {
   "schema": "bizcity_task_board@1",
-  "generated": "2026-12-06T14:31:24.329Z",
+  "generated": "2026-12-10T13:08:54.927Z",
   "phases": [
     {
       "name": "PHASE-001-LUONG-DON-CRM-POS-KE-TOAN",
@@ -368,6 +368,12 @@
     {
       "name": "PHASE-004-CAPABILITY-LEARNING",
       "path": "docs/phases/PHASE-004-CAPABILITY-LEARNING",
+      "status": "Đang làm / có mã",
+      "items": []
+    },
+    {
+      "name": "PHASE-005-LEAN-CODE",
+      "path": "docs/phases/PHASE-005-LEAN-CODE",
       "status": "Đang làm / có mã",
       "items": []
     }
