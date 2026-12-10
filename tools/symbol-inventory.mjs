@@ -16,6 +16,9 @@
 // [2026-12-10 11:48 PM Johnny Chu - Chu Hoàng Anh] LCQ-05 — `catchup`: bizcity-platform tự kéo bản phát hành (repo app không cần quyền ghi sang đây, Actions không bắt buộc):
 //   mỗi tag mới hơn bản mới nhất trong library/ ⇒ worktree tạm ở tag ⇒ `release` với chính sách + typescript của HEAD repo app ⇒ gỡ worktree.
 //   node tools/symbol-inventory.mjs catchup --repo <dir> [--tags 'v*'] [--since <phiên bản>] [--dry]
+// [2026-12-10 11:49 PM Johnny Chu - Chu Hoàng Anh] LCQ-03 — `find`: bước "Tra trước khi viết" (R-STD-LCQ-11) trên bản công khai THEO PHIÊN BẢN ĐANG GHIM (mặc định bản mới nhất, nói rõ);
+//   so không dấu, không hoa thường, nhiều từ (mọi từ phải khớp) trên tên, mã, mô tả, chữ ký. Không thấy ≠ không có: in phạm vi đã tra.
+//   node tools/symbol-inventory.mjs find "<từ khoá>" [--repo open-silk] [--release <v>] [--limit 20] [--json]
 //   node tools/symbol-inventory.mjs index [--check]                                            # sinh / kiểm library/index.json (SC-SYM-4, npm test)
 //   node tools/symbol-inventory.mjs changes --old a.json --new b.json [--repo <dir> để gắn PR] [--write]   # --write ⇒ library/<repo>/changes/<from>..<to>.json (chỉ hai bản công khai)
 // Thoát: 0 ĐẠT · 1 KHÔNG ĐẠT · 2 dùng sai.
@@ -230,6 +233,25 @@ export function buildIndex(dir = LIBRARY) {
   return { schema: 'bizcity_library_index@1', repos };
 }
 
+// ── tra thư viện (V2-3) ───────────────────────────────────────────────────────────────────────
+export const fold = (s) => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
+/** Tìm trong một bản kiểm kê: mọi từ của câu tra phải khớp (không dấu); điểm: tên > mã > mô tả > chữ ký. */
+export function findSymbols(inv, query, limit = 20) {
+  const words = fold(query).split(/[^a-z0-9_@#/.-]+/).filter(Boolean);
+  if (!words.length) return [];
+  const hits = [];
+  for (const sym of inv.symbols) {
+    const f = { name: fold(sym.name), id: fold(sym.id), sum: sym.summary.source === 'unknown' ? '' : fold(sym.summary.value), sig: fold(sym.signature.value) };
+    let score = 0; let ok = true;
+    for (const w of words) {
+      const sc = f.name === w ? 8 : f.name.includes(w) ? 5 : f.id.includes(w) ? 3 : f.sum.includes(w) ? 2 : f.sig.includes(w) ? 1 : 0;
+      if (!sc) { ok = false; break; } score += sc;
+    }
+    if (ok) hits.push({ score, sym });
+  }
+  return hits.sort((a, b) => b.score - a.score || cmp(a.sym.id, b.sym.id)).slice(0, limit).map((h) => h.sym);
+}
+
 // ── trích (cần typescript của repo app) ───────────────────────────────────────────────────────
 export function loadTs(dir) {
   const req = createRequire(join(resolve(dir), 'package.json'));
@@ -388,6 +410,8 @@ function selfTestPure() {
   const pe = checkInventory(p);
   if (pe.length || p.symbols.some((s) => s.public.value !== true || s.package !== '@demo/sdk')) bad.push(`toPublic: ${pe.map((e) => e.rule + ' ' + e.message).join('; ')}`);
   for (const e of checkAllowlist(JSON.parse(readFileSync(join(LIBRARY, 'allowlist.json'), 'utf8')))) bad.push(`library/allowlist.json: ${e.message}`);
+  const fi = findSymbols(base, 'tinh gia'); // không dấu khớp "Tính giá"
+  if (fi[0]?.id !== '@demo/sdk#tinhGia' || findSymbols(base, 'không có gì').length || findSymbols(base, '').length) bad.push(`findSymbols sai: ${fi.map((x) => x.id)}`);
   const vs = ['0.8.0', '0.8.0-beta.9', '0.10.0-beta.1', '0.8.0-beta.18', '0.8.0-rc.1', '0.9.0'];
   eq('verCmp', [...vs].sort(verCmp), ['0.8.0-beta.9', '0.8.0-beta.18', '0.8.0-rc.1', '0.8.0', '0.9.0', '0.10.0-beta.1']);
   for (const e of validate(SCHEMA, SCHEMA.$defs.index, buildIndex())) bad.push(`index: ${e}`);
@@ -464,6 +488,27 @@ export function main(argv = process.argv.slice(2)) {
     }
     console.log(`SC-SYM-3 thư viện công khai: allowlist + ${n} tệp — ${bad ? 'KHÔNG ĐẠT' : 'ĐẠT'}`);
     return bad ? 1 : 0;
+  }
+  if (cmd === 'find') {
+    const q = argv[1] && !argv[1].startsWith('--') ? argv[1] : null;
+    if (!q) { console.error('Dùng: find "<từ khoá>" [--repo <repo>] [--release <v>] [--limit n] [--json]'); return 2; }
+    const idx = buildIndex(); const want = arg(argv, '--repo'); const limit = Number(arg(argv, '--limit') ?? 20);
+    const out = [];
+    for (const [repo, r] of Object.entries(idx.repos)) {
+      if (want && repo !== want) continue;
+      const rel = arg(argv, '--release') ?? r.latest;
+      const e = r.releases.find((x) => x.release === rel);
+      if (!e) { console.error(`  ! ${repo}: không có bản ${rel} trong library/ (có: ${r.releases.map((x) => x.release).join(', ')})`); continue; }
+      const hits = findSymbols(readJson(join(LIBRARY, e.file)), q, limit);
+      out.push({ repo, release: rel, packages: e.packages, hits: hits.map((h) => ({ id: h.id, kind: h.kind, summary: h.summary.source === 'unknown' ? null : h.summary.value, role: h.role.value, signature: h.signature.value })) });
+    }
+    if (argv.includes('--json')) { console.log(JSON.stringify({ query: q, results: out }, null, 2)); return 0; }
+    for (const r of out) {
+      console.log(`${r.repo} ${r.release} (${r.packages.join(', ')}): ${r.hits.length} kết quả cho "${q}"`);
+      for (const h of r.hits) console.log(`  ${h.id}  [${h.kind}${h.role !== 'UNKNOWN' ? ` · ${h.role}` : ''}]  ${h.summary ?? '(chưa có mô tả)'}`);
+    }
+    console.log('Phạm vi: chỉ API công khai trong library/ (gói theo allowlist). Không thấy ≠ không có — tra thêm mã nguồn repo / bản nội bộ (scan) trước khi viết mới.');
+    return 0;
   }
   if (cmd === 'index') {
     const idx = `${JSON.stringify(buildIndex(), null, 2)}\n`; const p = join(LIBRARY, 'index.json');
