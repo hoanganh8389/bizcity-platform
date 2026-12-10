@@ -23,7 +23,7 @@
 |---|---|---|
 | V2-0 chốt | LCQ-01 / 02 | ☑ luật + bảng 16 vai trò; Q-LCL-1…8 chủ chốt 2026-12-10 (§3) <!-- [2026-12-10 11:04 PM Johnny Chu - Chu Hoàng Anh] LCQ-03 --> |
 | V2-1 inventory | LCQ-02 / 02b | ◐ [ADR-0003](../../adr/ADR-0003-bo-trich-symbol-thu-vien.md) chấp nhận 2026-12-10: Compiler API nạp từ `tools/lean-code` (không phụ thuộc mới), khuôn `bizcity_symbol_inventory@1`, bản công khai theo `library/allowlist.json` <!-- [2026-12-10 11:06 PM Johnny Chu - Chu Hoàng Anh] LCQ-02 --> · `tools/symbol-inventory.mjs` + SC-SYM-1…3 trong `npm test`; open-silk 0.8.0-beta.18: 3.530 symbol nội bộ, 518 công khai theo allowlist đề xuất (TSDoc 52 %, vai trò 0 %) ở `library/open-silk/0.8.0-beta.18.json` — allowlist chủ duyệt 2026-12-10 <!-- [2026-12-10 11:38 PM Johnny Chu - Chu Hoàng Anh] LCQ-02 --> <!-- [2026-12-10 11:17 PM Johnny Chu - Chu Hoàng Anh] LCQ-02 --> |
-| V2-2 lịch sử, ghi công | LCQ-02 / 07 | ☐ biên nhận thay đổi theo PR; nguồn gốc `unknown` được phép |
+| V2-2 lịch sử, ghi công | LCQ-02 / 07 | ◐ `symbol-inventory changes`: biên nhận `bizcity_symbol_changes@1` giữa hai bản kiểm kê (added · removed · moved · signature · doc · visibility · role · unresolved); đổi tên cùng chữ ký ⇒ `unresolved` kèm ứng viên, không tính xoá; bằng chứng = số PR gộp chạm tệp. open-silk beta.17 → beta.18: API công khai không đổi (`library/open-silk/changes/`); nội bộ beta.17 → main: 25 thay đổi, 25/25 có PR. Còn: người góp theo PR (vai R-STD-LCQ-14) — lấy ở V2-6 <!-- [2026-12-10 11:41 PM Johnny Chu - Chu Hoàng Anh] LCQ-07 --> |
 | V2-3 Library First | LCQ-03 | ◐ khối + mẫu PR + công cụ đồng bộ ở PR này; skill / EVAL còn lại |
 | V2-4 pilot nhỏ | LCQ-04 | ☐ sau sổ nợ pilot open-ketoan (giữ chỗ open-ketoan #1321) |
 | V2-5 tài nguyên theo bản phát hành | LCQ-05 | ☐ |

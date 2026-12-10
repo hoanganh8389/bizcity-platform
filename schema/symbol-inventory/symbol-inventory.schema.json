@@ -104,6 +104,42 @@
           }
         }
       }
+    },
+    "change": {
+      "type": "object", "additionalProperties": false, "required": ["id", "type", "evidence"],
+      "properties": {
+        "id": { "type": "string", "minLength": 3, "maxLength": 300 },
+        "type": { "enum": ["added", "removed", "moved", "signature", "doc", "visibility", "role", "unresolved"] },
+        "before": { "type": "object" },
+        "after": { "type": "object" },
+        "candidate": { "type": "string", "maxLength": 300 },
+        "evidence": {
+          "type": "object", "additionalProperties": false, "required": ["prs", "source"],
+          "properties": {
+            "prs": { "type": "array", "items": { "type": "integer", "minimum": 1 }, "uniqueItems": true, "maxItems": 50 },
+            "source": { "enum": ["extracted", "unknown"] },
+            "reason": { "type": "string", "maxLength": 200 }
+          }
+        }
+      }
+    },
+    "changes": {
+      "$comment": "[2026-12-10 11:39 PM Johnny Chu - Chu Hoàng Anh] LCQ-07 — biên nhận thay đổi symbol giữa hai bản kiểm kê (V2-2, R-STD-LCQ-13/14): đổi tên không chắc ⇒ 'unresolved' kèm ứng viên, không tính đã xoá; bằng chứng = số PR gộp chạm tệp (git first-parent), không suy người từ blame / người merge.",
+      "type": "object", "additionalProperties": false, "required": ["schema", "repo", "from", "to", "generated_at", "counts", "changes"],
+      "properties": {
+        "schema": { "const": "bizcity_symbol_changes@1" },
+        "repo": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,49}$" },
+        "visibility": { "enum": ["internal", "public"] },
+        "from": { "$ref": "#/$defs/endpoint" },
+        "to": { "$ref": "#/$defs/endpoint" },
+        "generated_at": { "$ref": "#/$defs/time" },
+        "counts": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } },
+        "changes": { "type": "array", "items": { "$ref": "#/$defs/change" } }
+      }
+    },
+    "endpoint": {
+      "type": "object", "additionalProperties": false, "required": ["release", "head_sha"],
+      "properties": { "release": { "type": ["string", "null"], "maxLength": 60 }, "head_sha": { "type": "string", "pattern": "^([0-9a-f]{40}|unknown)$" } }
     }
   }
 }
