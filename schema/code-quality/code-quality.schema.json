@@ -1,0 +1,145 @@
+{
+  "$comment": "[2026-12-10 08:47 PM Johnny Chu - Chu Hoàng Anh] LCQ-02 — khuôn máy đọc của bizcity_code_quality@1 (BIZCITY-CODE-QUALITY-v1.md §4): chính sách ghim của repo, báo cáo một lượt quét, sổ nợ ban đầu (mô hình *.no.json, chỉ được giảm), ngoại lệ có hạn. Bộ kiểm: tools/code-quality-check.mjs (SC-LCQ-1, SC-LCQ-2).",
+  "$id": "https://github.com/hoanganh8389/bizcity-platform/schema/code-quality/code-quality.schema.json",
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "fp": { "type": "string", "pattern": "^[0-9a-f]{16}$" },
+    "time": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$" },
+    "rule": { "type": "string", "pattern": "^(eslint|jscpd|depcruise):[A-Za-z0-9@/._-]+$" },
+    "relPath": { "type": "string", "minLength": 1, "pattern": "^(?![A-Za-z]:)(?!/)(?!\\.\\./)[^\\\\]+$" },
+    "policy": {
+      "type": "object",
+      "required": ["schema", "repo", "policy_version", "paths", "exclude", "tools_dir", "debt", "analyzers"],
+      "additionalProperties": false,
+      "properties": {
+        "$comment": { "type": "string" },
+        "schema": { "const": "bizcity_code_quality_policy@1" },
+        "repo": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "policy_version": { "type": "string", "minLength": 1 },
+        "paths": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^(?!/)(?![A-Za-z]:)(?!.*\\*\\*)[^\\\\]+$" } },
+        "exclude": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+        "tools_dir": { "$ref": "#/$defs/relPath" },
+        "debt": { "$ref": "#/$defs/relPath" },
+        "exceptions": { "$ref": "#/$defs/relPath" },
+        "timeout_s": { "type": "integer", "minimum": 30, "maximum": 7200 },
+        "analyzers": {
+          "type": "object",
+          "additionalProperties": false,
+          "anyOf": [{ "required": ["eslint"] }, { "required": ["jscpd"] }, { "required": ["depcruise"] }],
+          "properties": {
+            "eslint": {
+              "type": "object", "required": ["rules"], "additionalProperties": false,
+              "properties": { "rules": { "type": "object" } }
+            },
+            "jscpd": {
+              "type": "object", "required": ["min_tokens", "formats"], "additionalProperties": false,
+              "properties": { "min_tokens": { "type": "integer", "minimum": 20 }, "formats": { "type": "array", "minItems": 1, "items": { "type": "string" } } }
+            },
+            "depcruise": {
+              "type": "object", "additionalProperties": false,
+              "properties": { "ts_config": { "$ref": "#/$defs/relPath" } }
+            }
+          }
+        }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "required": ["fp", "rule", "path", "anchor", "measure"],
+      "additionalProperties": false,
+      "properties": {
+        "fp": { "$ref": "#/$defs/fp" },
+        "rule": { "$ref": "#/$defs/rule" },
+        "path": { "$ref": "#/$defs/relPath" },
+        "anchor": { "type": "string", "maxLength": 400 },
+        "measure": { "type": ["integer", "null"], "minimum": 0 },
+        "symbol": { "type": "string" },
+        "line": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "analyzer": {
+      "type": "object",
+      "required": ["name", "status"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "enum": ["eslint", "jscpd", "depcruise"] },
+        "version": { "type": ["string", "null"] },
+        "status": { "enum": ["ok", "missing", "timeout", "error", "partial"] },
+        "detail": { "type": "string" },
+        "files": { "type": "integer", "minimum": 0 },
+        "plugins": { "type": "object" }
+      }
+    },
+    "report": {
+      "type": "object",
+      "required": ["schema", "repo", "head_sha", "policy_version", "policy_hash", "scope_hash", "generated_at", "analyzers", "findings"],
+      "additionalProperties": false,
+      "properties": {
+        "schema": { "const": "bizcity_code_quality_report@1" },
+        "repo": { "type": "string" },
+        "head_sha": { "type": "string", "pattern": "^([0-9a-f]{40}|unknown)$" },
+        "dirty": { "type": "boolean" },
+        "policy_version": { "type": "string" },
+        "policy_hash": { "$ref": "#/$defs/sha256" },
+        "scope_hash": { "$ref": "#/$defs/sha256" },
+        "generated_at": { "$ref": "#/$defs/time" },
+        "duration_ms": { "type": "integer", "minimum": 0 },
+        "analyzers": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/analyzer" } },
+        "findings": { "type": "array", "items": { "$ref": "#/$defs/finding" } }
+      }
+    },
+    "debtEntry": {
+      "type": "object",
+      "required": ["fp", "rule", "path", "anchor", "measure"],
+      "additionalProperties": false,
+      "properties": {
+        "fp": { "$ref": "#/$defs/fp" },
+        "rule": { "$ref": "#/$defs/rule" },
+        "path": { "$ref": "#/$defs/relPath" },
+        "anchor": { "type": "string", "maxLength": 400 },
+        "measure": { "type": ["integer", "null"], "minimum": 0 }
+      }
+    },
+    "debt": {
+      "type": "object",
+      "required": ["schema", "policy_hash", "scope_hash", "sha", "known"],
+      "additionalProperties": false,
+      "properties": {
+        "_note": { "type": "string" },
+        "schema": { "const": "bizcity_code_quality_debt@1" },
+        "policy_hash": { "$ref": "#/$defs/sha256" },
+        "scope_hash": { "$ref": "#/$defs/sha256" },
+        "sha": { "type": "string", "pattern": "^([0-9a-f]{40}|unknown)$" },
+        "known": { "type": "array", "items": { "$ref": "#/$defs/debtEntry" } }
+      }
+    },
+    "exception": {
+      "type": "object",
+      "required": ["id", "fp", "rule", "reason", "owner", "approver", "created_at", "expires_at", "risk", "remediation"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^LCQ-EX-[0-9]{4}$" },
+        "fp": { "$ref": "#/$defs/fp" },
+        "rule": { "$ref": "#/$defs/rule" },
+        "reason": { "type": "string", "minLength": 10 },
+        "owner": { "type": "string", "minLength": 2 },
+        "approver": { "type": "string", "minLength": 2 },
+        "created_at": { "$ref": "#/$defs/time" },
+        "expires_at": { "$ref": "#/$defs/time" },
+        "risk": { "enum": ["low", "medium", "high"] },
+        "remediation": { "type": "string", "minLength": 3 },
+        "owner_decision": { "type": "string", "minLength": 3 },
+        "evidence_ref": { "type": "string" }
+      }
+    },
+    "exceptions": {
+      "type": "object",
+      "required": ["schema", "exceptions"],
+      "additionalProperties": false,
+      "properties": {
+        "schema": { "const": "bizcity_code_quality_exceptions@1" },
+        "exceptions": { "type": "array", "items": { "$ref": "#/$defs/exception" } }
+      }
+    }
+  }
+}

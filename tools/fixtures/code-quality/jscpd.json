@@ -1,0 +1,2 @@
+{ "duplicates": [ { "format": "typescript", "lines": 9, "fragment": "export function tinhGia(a, b) {\n  return a;\n}",
+  "firstFile": { "name": "src/a.ts", "start": 1, "end": 9 }, "secondFile": { "name": "pkg/x.ts", "start": 3, "end": 11 } } ] }

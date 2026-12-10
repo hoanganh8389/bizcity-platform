@@ -1,0 +1,3 @@
+{ "summary": { "violations": [
+  { "from": "src/a.ts", "to": "pkg/x.ts", "rule": { "name": "no-circular", "severity": "error" } },
+  { "from": "pkg/x.ts", "to": "src/a.ts", "rule": { "name": "no-circular", "severity": "error" } } ] } }
