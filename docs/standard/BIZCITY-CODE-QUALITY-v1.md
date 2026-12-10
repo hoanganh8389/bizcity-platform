@@ -4,7 +4,9 @@
 
 <!-- [2026-12-10 08:47 PM Johnny Chu - Chu Hoàng Anh] LCQ-02 — 0.2.0-draft: schema máy đọc + vector (29 ca, 8 đột biến), bộ so nợ tools/code-quality-check.mjs (SC-LCQ-1, SC-LCQ-2) chạy được; ADR-0002 (analyzer chỉ dev / CI, đề xuất). §4 ghi khuôn đã chốt; §5a cách ghép nợ đã dời. -->
 
-> **Phiên bản:** 0.2.0-draft · 2026-12-10 · **Trạng thái:** Nháp — bộ so nợ chạy được (SC-LCQ-1, SC-LCQ-2), chưa repo nào áp dụng · **Trụ cột:** T7
+<!-- [2026-12-10 09:17 PM Johnny Chu - Chu Hoàng Anh] LCQ-03 — 0.3.0-draft: §10 thư viện năng lực sống (đặc tả Code Asset Ledger v2 của chủ, 2026-12-10) — luật cho người đóng góp R-STD-LCQ-11…16, bảng 16 vai trò (nháp, Q-LCL-6), trạng thái nguồn gốc trường; khối "Thư viện trước" trong templates/loi-truoc + tools/agents-block.mjs. Lưu trữ / xuất bản / tên miền chờ Q-LCL (PHASE-005 · 30). -->
+
+> **Phiên bản:** 0.3.0-draft · 2026-12-10 · **Trạng thái:** Nháp — bộ so nợ chạy được (SC-LCQ-1, SC-LCQ-2); §10 là luật cho người và agent, chưa có máy kiểm; chưa repo nào áp dụng · **Trụ cột:** T7
 > **Đứng dưới:** [Lean Dual Trust](../canon/LEAN-DUAL-TRUST-CANON.md) (LDT-01, LDT-02, LDT-07) · **Đứng cạnh:** [TESTING](BIZCITY-TESTING-v1.md) · [VERIFICATION-RUN](BIZCITY-VERIFICATION-RUN-v1.md) (Evidence Ledger) · [Failure Ledger](../canon/FAILURE-LEDGER-CANON.md)
 > **Phase:** [PHASE-005](../phases/PHASE-005-LEAN-CODE/README.md) · **Máy đọc:** [`schema/code-quality/code-quality.schema.json`](../../schema/code-quality/code-quality.schema.json) + [vector](../../schema/code-quality/vectors/code-quality.vectors.json) · **Kiểm:** `node tools/code-quality-check.mjs` (`--self-test` · `scan` · `check` · `debt --init | --shrink`) · **Phụ thuộc analyzer:** [ADR-0002](../adr/ADR-0002-cong-cu-phan-tich-ma-chi-dev-ci.md) (chấp nhận 2026-12-10)
 
@@ -107,6 +109,49 @@ Bảng điểm công khai ghi rõ nấc; ở nấc 1 không được ghi "tuân 
 - So base / head theo **symbol được chạm** để thi hành R-STD-LCQ-3 (LCQ-AT04) — hiện bộ so dùng sổ nợ ban đầu, chưa đọc diff.
 - Quét theo tệp đổi (quét đủ open-ketoan mất 6–9 phút trên máy dev).
 - Đổi phiên bản analyzer / luật có bảng ánh xạ dấu vân (LCQ-AT18), Knip (LCQ-K10), độ phủ, mutation.
+- §10: bộ trích symbol + mã định danh bền + biên nhận thay đổi / ghi công máy đọc (lát V2-1, V2-2), xuất bản (V2-5, V2-6) — chờ Q-LCL ở PHASE-005 · 30.
 - Skill + EVAL (LCQ-03), sổ nợ pilot (LCQ-04), gắn Trust + `verification_run` (LCQ-05) — xem [PHASE-005 §2](../phases/PHASE-005-LEAN-CODE/README.md).
 
 Chuẩn ở `-draft` cho tới khi chủ duyệt văn bản.
+
+## 10. Thư viện năng lực sống — mỗi PR làm thư viện giàu thêm (nháp)
+
+Nguồn: đặc tả Code Asset Ledger v2 của chủ (2026-12-10), nhận từng phần ở [PHASE-005 · 30](../phases/PHASE-005-LEAN-CODE/30-THU-VIEN-NANG-LUC-SONG.md). Một nền tri thức, ba tầng: **L1** kiểm kê kỹ thuật (mọi symbol trong phạm vi, sinh tự động) · **L2** tài nguyên cho dev (API được hỗ trợ, có phiên bản) · **L3** tài nguyên nghiệp vụ (bài toán, chính sách, quy trình). Nguồn là mã + TSDoc + tệp ngữ nghĩa có chủ + Git / PR; mọi danh mục, trang, chỉ mục là bản chiếu sinh lại được — không CSDL, dịch vụ hay registry chạy mới.
+
+| Mã | Luật |
+|---|---|
+| R-STD-LCQ-11 | **Thư viện trước:** trước khi tạo / sửa symbol dùng lại được, tra năng lực và hợp đồng theo phiên bản lõi đang ghim; ghi câu tra, kết quả, quyết định (dùng lại / mở rộng / mới theo Core First A · B · C) trong PR. Không thấy thì ghi phạm vi đã tra, không kết luận "lõi chưa có". |
+| R-STD-LCQ-12 | **Mã và tri thức cùng một PR:** symbol mới / đổi hợp đồng có mô tả trách nhiệm, vai trò, đầu vào / đầu ra / lỗi / tác động; đổi hành vi có lý do và mức tương thích (additive · compatible · breaking · behavioral-risk · docs-only · unknown). Phần máy trích được thì không viết tay. |
+| R-STD-LCQ-13 | **Giữ lịch sử:** đổi tên / dời / gộp / tách ⇒ ánh xạ cũ → mới; nợ, ghi công, lịch sử đi theo (cùng nguyên tắc §4a). Ánh xạ không chắc ⇒ `unresolved`, không tính đã xoá / đã trả. Quét lỗi không làm "biến mất" tài sản. |
+| R-STD-LCQ-14 | **Ghi công theo bằng chứng:** vai trò người tạo · người cải tiến · người góp nghiệp vụ · tài liệu · test / kiểm chứng · người duyệt · người giữ hiện tại là các vai khác nhau, mỗi vai có nguồn (PR, commit theo symbol, review, đặc tả được chấp nhận). Không suy từ `git blame` hay người merge; nguồn gốc chưa rõ ghi `unknown`. Không công bố email / tên không công khai. Ghi công không thay giấy phép / DCO. |
+| R-STD-LCQ-15 | **Không ghi agent / model** vào commit, PR, dấu R-SIG, hồ sơ người đóng góp (R-NO-AI-ATTRIBUTION); agent không tự duyệt ghi công, nợ, ngoại lệ hay thay đổi phá hợp đồng. |
+| R-STD-LCQ-16 | **Chưa biết thì nói chưa biết:** mỗi trường mang nguồn gốc `extracted` (máy trích) · `declared` (có chủ khai) · `inferred` (heuristic / AI, chưa xác nhận) · `verified` (test / duyệt có nguồn); `UNKNOWN` / `NOT_APPLICABLE` có lý do. Không phiên bản, tác giả, test, "API công khai" hay bất biến bịa. |
+
+### 10.1. Vai trò chính của một symbol (nháp — Q-LCL-6)
+
+Mỗi tài sản có một `kind` (function, method, class, interface, type, enum, constant, schema, action, event, port, hook, component, extension point), một `primary_role` và `secondary_roles` nếu cần. Vai trò nói **mục đích**, không suy từ tên tệp hay nơi import. Các chiều khác (lớp, miền, quyền ghi, mức công khai, độ ổn định, phạm vi dùng lại, tác động, mức trọng yếu) ghi riêng; ánh xạ với lớp / manifest đang có trước khi thành cổng.
+
+| Mã | Vai trò | Ví dụ | Chỗ thường gặp |
+|---|---|---|---|
+| FND | Nền tảng: thời gian, định danh, định dạng, số học chính xác, phân tích trung tính | sinh định danh, chuẩn hoá chuỗi | open-silk nếu thật sự dùng chung |
+| CTR | Hợp đồng / schema / kiểu | schema đầu vào / ra, kiểu sự kiện | repo chủ hợp đồng |
+| GRD | Kiểm / bất biến: xác thực, quyền, tenant | kiểm scope, kiểm bước UIF | lõi nếu chung; app nếu chính sách miền |
+| RNT | Chạy / điều phối: khởi động, dispatch, vòng đời module, ranh giới giao dịch | UAR, bộ điều phối action | open-silk |
+| DAT | Truy xuất / lưu trữ | đọc chứng từ, ghi tồn | repo chủ dữ liệu |
+| DOC | Chứng từ / workflow / vòng đời | đánh số, chuyển trạng thái | cơ chế ở lõi; chính sách ở app |
+| DOM | Thao tác nghiệp vụ | điều chuyển, nhập mua, thanh lý | app / module |
+| POL | Chính sách / quy tắc / phép tính | FIFO, VAT, giá, khuyến mại | chủ miền; không kéo kế toán vào lõi |
+| FIN | Ghi sổ / bất biến kế toán | ghi sổ, đảo, khoá kỳ, đối soát | chỉ Accounting Kernel ghi sổ |
+| INT | Tích hợp / adapter / connector | connector POS, adapter REST / MCP | app hoặc extension |
+| EVT | Sự kiện / đồng bộ | outbox, subscriber idempotent | cơ chế ở lõi; xử lý ở app |
+| UIX | Giao diện | DataGrid, form nghiệp vụ | web-shell / ui-kit hoặc app |
+| TRS | Tin cậy / chẩn đoán / phục hồi | selfcheck, evidence, doctor | lõi chung; bất biến ở app |
+| DEV | Công cụ phát triển | CLI, codegen, LCQ | chỉ dev, không vào sản phẩm |
+| TST | Test / fixture / oracle | golden test, oracle số dư | repo chủ nghiệp vụ / hợp đồng |
+| ADP | Tương thích / keo nối có hạn | alias, wrapper, bridge cũ → lõi | repo tiêu thụ / chủ hợp đồng |
+
+Một hàm có thể vừa FIN vừa GRD; adapter route HTTP là INT dù gọi kernel. Helper nội bộ nhỏ gắn vào năng lực của cha, không cần trang riêng.
+
+### 10.2. Đưa luật tới người đóng góp
+
+Khối chung [`templates/loi-truoc/AGENTS-khoi.md`](../../templates/loi-truoc/AGENTS-khoi.md) mục 5 "Thư viện trước" và bốn dòng của [mẫu PR](../../templates/loi-truoc/pull_request_template.md) mang §10 tới mọi repo đã có dấu `bizcity:loi-truoc@1`. Đồng bộ: `node ../bizcity-platform/tools/agents-block.mjs --repo <repo> --write` (thay đúng phần có dấu, giữ phần riêng của repo); SC-STD-4 cảnh báo bản chép cũ.
