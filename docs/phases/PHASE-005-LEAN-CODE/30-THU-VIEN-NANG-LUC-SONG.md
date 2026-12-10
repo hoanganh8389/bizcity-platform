@@ -21,29 +21,31 @@
 
 | Lát v2 | Gói | Trạng thái |
 |---|---|---|
-| V2-0 chốt | LCQ-01 / 02 | ◐ phần luật + phân loại nháp ở PR này; Q-LCL-1…8 (§3) chờ chủ |
-| V2-1 inventory | LCQ-02 / 02b | ☐ cần ADR bộ trích symbol (TypeScript Compiler API / TypeDoc, chỉ dev) |
+| V2-0 chốt | LCQ-01 / 02 | ☑ luật + bảng 16 vai trò; Q-LCL-1…8 chủ chốt 2026-12-10 (§3) <!-- [2026-12-10 11:04 PM Johnny Chu - Chu Hoàng Anh] LCQ-03 --> |
+| V2-1 inventory | LCQ-02 / 02b | ☐ ADR-0003: TypeScript Compiler API trích, TypeDoc trình bày (Q-LCL-5) |
 | V2-2 lịch sử, ghi công | LCQ-02 / 07 | ☐ biên nhận thay đổi theo PR; nguồn gốc `unknown` được phép |
 | V2-3 Library First | LCQ-03 | ◐ khối + mẫu PR + công cụ đồng bộ ở PR này; skill / EVAL còn lại |
 | V2-4 pilot nhỏ | LCQ-04 | ☐ sau sổ nợ pilot open-ketoan (giữ chỗ open-ketoan #1321) |
 | V2-5 tài nguyên theo bản phát hành | LCQ-05 | ☐ |
-| V2-6 cổng thông tin | LCQ-07 / 05 | ☐ chờ Q-LCL-2, Q-LCL-3 |
+| V2-6 cổng thông tin | LCQ-07 / 05 | ☐ `bizcity.vn/developers/` trên WordPress (Q-LCL-2, 3); bizcity-platform sinh dữ liệu tĩnh |
 | V2-7 rollout | LCQ-06 / 07 | ☐ |
 
 Đường găng open-ketoan PHASE-045 / 046 giữ ưu tiên; thư viện không là điều kiện cắt UAR hay phát hành open-silk.
 
-## 3. Chờ chủ chốt (Q-LCL)
+## 3. Quyết định của chủ (Q-LCL) — chốt 2026-12-10
 
-| Mã | Câu hỏi | Mặc định tạm cho tới khi chốt |
-|---|---|---|
-| Q-LCL-1 | Tên công khai "Bizcity Living Code Library" / tên quản trị "Code Asset Ledger" | dùng "thư viện năng lực" trong văn bản nội bộ |
-| Q-LCL-2 | Tên miền: `developer.bizcity.vn` hay `docs.bizcity.vn` hay `bizcity.vn/resources/` | chưa xuất bản gì; không đụng DNS / website |
-| Q-LCL-3 | Ai giữ quyền xuất bản (Pages / host tĩnh / Wiki), repo xuất bản riêng hay không | chỉ sinh bản xem trước tại máy, ghi `BLOCKED` phần xuất bản |
-| Q-LCL-4 | Trường và repo nào được công khai (danh sách cho phép) | không công khai gì ngoài GitHub sẵn có |
-| Q-LCL-5 | Bộ trích symbol: TypeScript Compiler API, TypeDoc hay cả hai (ADR phụ thuộc, chỉ dev) | đề xuất thử cả hai trên fixture rồi ADR-0003 |
-| Q-LCL-6 | Duyệt bảng 16 vai trò (§10.1 chuẩn) và ánh xạ với lớp / manifest đang có | bảng ở trạng thái nháp, agent dùng để mô tả, không làm cổng |
-| Q-LCL-7 | Có ghi siêu dữ liệu "có công cụ AI hỗ trợ" trong bằng chứng nội bộ không | **không** — giữ R-NO-AI-ATTRIBUTION, R-SIG |
-| Q-LCL-8 | Nấc bật cổng thư viện (advisory → calibrated → enforced) cho API công khai mới | advisory: rà ở PR, không chặn |
+<!-- [2026-12-10 11:04 PM Johnny Chu - Chu Hoàng Anh] LCQ-03 — chủ chốt Q-LCL-1…8 ngày 2026-12-10; Q-LCL-2 sửa cùng ngày: "bizcity.vn/developers/ — đi theo wp, ko tạo subdomain" (thay developer.bizcity.vn), kéo theo Q-LCL-3. -->
+
+| Mã | Câu hỏi | Chủ chốt | Hệ quả |
+|---|---|---|---|
+| Q-LCL-1 | Tên công khai | **Bizcity Open Library** | tên quản trị nội bộ vẫn là "Code Asset Ledger"; văn bản nội bộ dùng "thư viện năng lực" |
+| Q-LCL-2 | Địa chỉ | **`bizcity.vn/developers/`** trên WordPress của bizcity.vn — **không** tạo subdomain (chủ sửa 2026-12-10, thay `developer.bizcity.vn`) | không đụng DNS |
+| Q-LCL-3 | Xuất bản | **trang hiển thị qua WordPress** ở `bizcity.vn/developers/`; chưa mở repo mới khi chưa cần | bizcity-platform chỉ sinh **dữ liệu tĩnh** (JSON / Markdown) theo bản phát hành; WordPress đọc và hiển thị. Cách nạp vào WP (plugin / import) là việc của lát V2-6 |
+| Q-LCL-4 | Phạm vi công khai | **theo danh sách cho phép (allowlist)**: API công khai, tài nguyên nghiệp vụ, người đóng góp | mặc định **không** công khai; mục ngoài allowlist chỉ ở bản nội bộ. Người đóng góp chỉ công bố tên / hồ sơ công khai đã có (R-STD-LCQ-14) |
+| Q-LCL-5 | Bộ trích symbol | **TypeScript Compiler API** để trích; **TypeDoc** hỗ trợ trình bày | ADR-0003 (phụ thuộc chỉ dev, như ADR-0002) trước khi viết bộ trích (lát V2-1) |
+| Q-LCL-6 | Bảng 16 vai trò | **duyệt** | §10.1 của chuẩn hết trạng thái nháp; vẫn là mô tả, chưa làm cổng (Q-LCL-8) |
+| Q-LCL-7 | Ghi "có AI hỗ trợ" | **giữ nguyên quy định attribution hiện hành** | không ghi agent / model ở commit, PR, dấu R-SIG, hồ sơ người đóng góp (R-NO-AI-ATTRIBUTION, R-STD-LCQ-15) |
+| Q-LCL-8 | Nấc cổng thư viện | **advisory trước, enforced sau pilot** | như Lean Code: chỉ báo ở hook / PR; chuyển chặn cần chữ chốt riêng sau pilot (RULE-QUALITY-GATE) |
 
 ## 4. Ràng buộc
 

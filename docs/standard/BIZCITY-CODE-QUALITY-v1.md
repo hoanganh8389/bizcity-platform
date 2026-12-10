@@ -128,12 +128,14 @@ Bảng điểm công khai ghi rõ nấc; ở nấc 1 không được ghi "tuân 
 
 - So base / head theo **symbol được chạm** để thi hành R-STD-LCQ-3 (LCQ-AT04) — hiện bộ so dùng sổ nợ ban đầu, chưa đọc diff.
 - Đổi phiên bản analyzer / luật có bảng ánh xạ dấu vân (LCQ-AT18), Knip (LCQ-K10), độ phủ, mutation.
-- §10: bộ trích symbol + mã định danh bền + biên nhận thay đổi / ghi công máy đọc (lát V2-1, V2-2), xuất bản (V2-5, V2-6) — chờ Q-LCL ở PHASE-005 · 30.
+- §10: bộ trích symbol (ADR-0003, TypeScript Compiler API + TypeDoc) + mã định danh bền + biên nhận thay đổi / ghi công máy đọc (lát V2-1, V2-2); dữ liệu tĩnh cho `bizcity.vn/developers/` theo allowlist (V2-5, V2-6).
 - Skill + EVAL (LCQ-03), sổ nợ pilot (LCQ-04), gắn Trust + `verification_run` (LCQ-05) — xem [PHASE-005 §2](../phases/PHASE-005-LEAN-CODE/README.md).
 
 Chuẩn ở `-draft` cho tới khi chủ duyệt văn bản.
 
-## 10. Thư viện năng lực sống — mỗi PR làm thư viện giàu thêm (nháp)
+## 10. Thư viện năng lực sống (Bizcity Open Library) — mỗi PR làm thư viện giàu thêm
+
+<!-- [2026-12-10 11:04 PM Johnny Chu - Chu Hoàng Anh] LCQ-03 — chủ chốt Q-LCL-1…8 (PHASE-005 · 30 §3): tên Bizcity Open Library; công khai ở bizcity.vn/developers/ (WordPress, không subdomain) theo allowlist; bảng 16 vai trò duyệt; advisory trước, enforced sau pilot. -->
 
 Nguồn: đặc tả Code Asset Ledger v2 của chủ (2026-12-10), nhận từng phần ở [PHASE-005 · 30](../phases/PHASE-005-LEAN-CODE/30-THU-VIEN-NANG-LUC-SONG.md). Một nền tri thức, ba tầng: **L1** kiểm kê kỹ thuật (mọi symbol trong phạm vi, sinh tự động) · **L2** tài nguyên cho dev (API được hỗ trợ, có phiên bản) · **L3** tài nguyên nghiệp vụ (bài toán, chính sách, quy trình). Nguồn là mã + TSDoc + tệp ngữ nghĩa có chủ + Git / PR; mọi danh mục, trang, chỉ mục là bản chiếu sinh lại được — không CSDL, dịch vụ hay registry chạy mới.
 
@@ -146,7 +148,7 @@ Nguồn: đặc tả Code Asset Ledger v2 của chủ (2026-12-10), nhận từn
 | R-STD-LCQ-15 | **Không ghi agent / model** vào commit, PR, dấu R-SIG, hồ sơ người đóng góp (R-NO-AI-ATTRIBUTION); agent không tự duyệt ghi công, nợ, ngoại lệ hay thay đổi phá hợp đồng. |
 | R-STD-LCQ-16 | **Chưa biết thì nói chưa biết:** mỗi trường mang nguồn gốc `extracted` (máy trích) · `declared` (có chủ khai) · `inferred` (heuristic / AI, chưa xác nhận) · `verified` (test / duyệt có nguồn); `UNKNOWN` / `NOT_APPLICABLE` có lý do. Không phiên bản, tác giả, test, "API công khai" hay bất biến bịa. |
 
-### 10.1. Vai trò chính của một symbol (nháp — Q-LCL-6)
+### 10.1. Vai trò chính của một symbol (chủ duyệt 2026-12-10 — Q-LCL-6; mô tả, chưa làm cổng)
 
 Mỗi tài sản có một `kind` (function, method, class, interface, type, enum, constant, schema, action, event, port, hook, component, extension point), một `primary_role` và `secondary_roles` nếu cần. Vai trò nói **mục đích**, không suy từ tên tệp hay nơi import. Các chiều khác (lớp, miền, quyền ghi, mức công khai, độ ổn định, phạm vi dùng lại, tác động, mức trọng yếu) ghi riêng; ánh xạ với lớp / manifest đang có trước khi thành cổng.
 
