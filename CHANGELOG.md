@@ -6,6 +6,11 @@
 - 2026-12-10 — **Giờ dấu R-SIG sai ở #104, #105** (<!-- [2026-12-10 05:43 PM Johnny Chu - Chu Hoàng Anh] STD-1 -->): dấu ghi 08:30 PM (#104, giờ thật 05:06 PM) và 09:00 PM (#105, giờ thật 05:17 PM) — giờ đoán, không lấy từ máy. Thêm dòng sửa ngay trên từng dấu, không sửa dấu cũ. Từ nay lấy giờ bằng `tools/ky-dau.mjs`.
 
 ### Thêm
+- 2026-12-10 — **Thư viện năng lực sống: luật cho người đóng góp + khối "Thư viện trước" + `tools/agents-block.mjs`; `bizcity_code_quality@1` 0.3.0-draft** (K1 — văn bản + công cụ, cộng thêm; <!-- [2026-12-10 09:17 PM Johnny Chu - Chu Hoàng Anh] LCQ-03 -->; PHASE-005 · 30, đặc tả Code Asset Ledger v2 của chủ ngày 2026-12-10).
+  - Chuẩn §10: R-STD-LCQ-11…16 (tra trước khi viết theo phiên bản ghim, mã và tri thức cùng PR, giữ lịch sử khi đổi tên / dời / gộp, ghi công theo bằng chứng, không ghi agent / model, trạng thái nguồn gốc trường); bảng 16 vai trò FND … ADP (nháp).
+  - Khối chung `templates/loi-truoc/AGENTS-khoi.md` thêm mục 5 "Thư viện trước"; mẫu PR thêm bốn dòng (Tra thư viện, Tài sản đổi, Lý do & tương thích, Ghi công).
+  - `tools/agents-block.mjs`: đồng bộ khối + mục "Lõi hay app?" vào repo (`--repo`, `--write`), giữ phần riêng và kiểu xuống dòng; `--self-test` trong `npm test`. SC-STD-4 cảnh báo bản chép thiếu "Thư viện trước".
+  - Chưa: lưu trữ máy đọc, xuất bản, tên miền — chờ Q-LCL-1…8.
 - 2026-12-10 — **`tools/code-quality-check.mjs` — bộ so nợ chất lượng mã; `bizcity_code_quality@1` 0.2.0-draft; ADR-0002 (đề xuất)** (K1 — công cụ + khuôn, cộng thêm; <!-- [2026-12-10 08:47 PM Johnny Chu - Chu Hoàng Anh] LCQ-02 -->; PHASE-005 LCQ-01, LCQ-02).
   - Không phụ thuộc gói ngoài: analyzer (ESLint + typescript-eslint + SonarJS, jscpd, dependency-cruiser) ghim ở `tools_dir` của repo app, chỉ nạp khi `scan` (ADR-0002).
   - `scan` → báo cáo có dấu vân (không dùng số dòng); `check` so với sổ nợ + ngoại lệ ⇒ ĐẠT / KHÔNG ĐẠT / BỊ CHẶN / CHƯA ĐO, fail-closed; `debt --init` (sổ ứng viên, cần PR duyệt) / `--shrink` (chỉ giảm).

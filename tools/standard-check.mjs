@@ -114,6 +114,9 @@ function checkRepo(dir) {
   // [2026-12-06 09:10 PM Johnny Chu - Chu Hoàng Anh] CLL-03 — SC-STD-4 (bizcity_core_first@1 1.2): khối / mẫu PR đã chép bản có sổ học năng lực (bizcity_capability_learning@1). Chỉ cảnh báo; `where` không kết thúc bằng /AGENTS.md nên không hạ mức S1 của repo đã có dấu @1 (chủ chốt giữ @1, 2026-12-06).
   else if (!/CLL \(quan sát \/ ca\)/.test(read(p(prTpl)))) add('SC-STD-4', 'warn', `${prTpl}#cll`, 'mẫu PR chưa có các dòng CLL (Lõi đổi, CLL, Failure Ledger, Admission / ADR, Dùng lại) — chép lại templates/loi-truoc/pull_request_template.md');
   if (agentsText.includes('bizcity:loi-truoc@1') && !agentsText.includes('sổ học năng lực')) add('SC-STD-4', 'warn', 'AGENTS.md#loi-truoc', 'khối "Lõi trước" là bản trước CLL-03 — chép lại nguyên khối templates/loi-truoc/AGENTS-khoi.md');
+  // [2026-12-10 09:17 PM Johnny Chu - Chu Hoàng Anh] LCQ-03 — SC-STD-4 (bizcity_code_quality@1 §10): khối / mẫu PR đã có "Thư viện trước". Chỉ cảnh báo; `where` không kết thúc bằng /AGENTS.md nên không hạ mức S1.
+  if (agentsText.includes('bizcity:loi-truoc@1') && !agentsText.includes('Thư viện trước')) add('SC-STD-4', 'warn', 'AGENTS.md#thu-vien-truoc', 'khối "Lõi trước" chưa có mục "Thư viện trước" (LCQ-03) — node ../bizcity-platform/tools/agents-block.mjs --repo . --write');
+  if (prTpl && /Lõi hay app\?/.test(read(p(prTpl))) && !/Tra thư viện/.test(read(p(prTpl)))) add('SC-STD-4', 'warn', `${prTpl}#thu-vien`, 'mẫu PR chưa có các dòng thư viện (Tra thư viện, Tài sản đổi, Lý do & tương thích, Ghi công) — node ../bizcity-platform/tools/agents-block.mjs --repo . --write');
 
   // SC-STD-REL-1 — changelog và phiên bản
   if (has(p('CHANGELOG.md')) && !/Chưa phát hành|Unreleased/i.test(read(p('CHANGELOG.md')))) add('SC-STD-REL-1', 'warn', 'CHANGELOG.md', 'thiếu mục "Chưa phát hành"');

@@ -1,4 +1,4 @@
-<!-- bizcity:loi-truoc@1 — mẫu PR chung (bizcity_core_first@1 1.3, bizcity_capability_learning@1); chép vào .github/pull_request_template.md -->
+<!-- bizcity:loi-truoc@1 — mẫu PR chung (bizcity_core_first@1 1.3, bizcity_capability_learning@1, bizcity_code_quality@1 §10); đồng bộ mục "Lõi hay app?" bằng `node ../bizcity-platform/tools/agents-block.mjs --repo . --write` -->
 ## Thay đổi
 
 <!-- một hai câu: làm gì, vì sao -->
@@ -18,6 +18,12 @@
 - Failure Ledger: <!-- mã bài học nếu có, hoặc "không" -->
 - Admission / ADR: <!-- link khi đổi lõi, hoặc "không áp dụng" -->
 - Dùng lại / dọn bản trùng: <!-- tài sản lõi đã dùng (gói + phiên bản), tệp riêng đã xoá -->
+
+<!-- Thêm / sửa symbol dùng lại được (hàm, kiểu, action, sự kiện, hook, component) ⇒ điền bốn dòng dưới (bizcity_code_quality@1 §10). PR khác ghi "không áp dụng". -->
+- Tra thư viện: <!-- câu tra (Việt / Anh), phiên bản lõi đang ghim, kết quả; quyết định dùng lại / mở rộng / mới (A · B · C) -->
+- Tài sản đổi: <!-- symbol thêm / sửa / đổi tên / dời / gộp / xoá, vai trò (FND … ADP); ánh xạ cũ → mới -->
+- Lý do & tương thích: <!-- vì sao đổi; additive / compatible / breaking / chỉ tài liệu / unknown; ai đang dùng -->
+- Ghi công: <!-- người góp nghiệp vụ / test / review có bằng chứng (PR, issue); không ghi tên agent / model -->
 
 ## Kiểm
 
