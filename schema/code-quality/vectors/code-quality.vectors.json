@@ -1,0 +1,135 @@
+{
+  "$comment": "[2026-12-10 08:47 PM Johnny Chu - Chu Hoàng Anh] LCQ-02 — vector cổng bizcity_code_quality@1: mỗi ca = base + JSON Merge Patch, kết luận mong đợi + luật phải bắt (+ số đếm delta). '@policy_hash' / '@scope_hash' = băm chính sách của CA; '@base_policy_hash' / '@base_scope_hash' = băm chính sách GỐC (mô phỏng sổ nợ / báo cáo cũ). Ánh xạ ca nghiệm thu đặc tả: LCQ-AT01, 02, 03, 05, 08, 09, 10, 13.",
+  "bases": {
+    "clean": {
+      "now": "2026-12-10T12:00:00Z",
+      "policy": {
+        "schema": "bizcity_code_quality_policy@1",
+        "repo": "demo",
+        "policy_version": "2026-12-10.1",
+        "paths": ["src"],
+        "exclude": ["**/test/**"],
+        "tools_dir": "tools/lean-code",
+        "debt": "tools/lean-code/no.json",
+        "exceptions": "tools/lean-code/exceptions.json",
+        "analyzers": {
+          "eslint": { "rules": { "sonarjs/cognitive-complexity": ["warn", 15] } },
+          "jscpd": { "min_tokens": 70, "formats": ["typescript"] }
+        }
+      },
+      "report": {
+        "schema": "bizcity_code_quality_report@1",
+        "repo": "demo",
+        "head_sha": "unknown",
+        "policy_version": "2026-12-10.1",
+        "policy_hash": "@policy_hash",
+        "scope_hash": "@scope_hash",
+        "generated_at": "2026-12-10T11:00:00Z",
+        "analyzers": [
+          { "name": "eslint", "version": "9.39.5", "status": "ok" },
+          { "name": "jscpd", "version": "4.3.0", "status": "ok" }
+        ],
+        "findings": [
+          { "fp": "00000000000000a1", "rule": "eslint:sonarjs/cognitive-complexity", "path": "src/kho/gia-von.ts", "anchor": "export function tinhGiaVon(lines) {", "measure": 40, "line": 10 },
+          { "fp": "00000000000000a2", "rule": "jscpd:clone", "path": "src/a.ts", "anchor": "src/a.ts ~ src/b.ts #abcdef012345", "measure": 12 }
+        ]
+      },
+      "debt": {
+        "schema": "bizcity_code_quality_debt@1",
+        "policy_hash": "@policy_hash",
+        "scope_hash": "@scope_hash",
+        "sha": "unknown",
+        "known": [
+          { "fp": "00000000000000a1", "rule": "eslint:sonarjs/cognitive-complexity", "path": "src/kho/gia-von.ts", "anchor": "export function tinhGiaVon(lines) {", "measure": 40 },
+          { "fp": "00000000000000a2", "rule": "jscpd:clone", "path": "src/a.ts", "anchor": "src/a.ts ~ src/b.ts #abcdef012345", "measure": 12 }
+        ]
+      },
+      "exceptions": { "schema": "bizcity_code_quality_exceptions@1", "exceptions": [] }
+    }
+  },
+  "cases": [
+    { "name": "sạch: báo cáo đúng bằng sổ nợ", "base": "clean", "verdict": "PASS", "delta": { "new": 0, "worsened": 0, "retired": 0 } },
+    { "name": "LCQ-AT02 nợ cũ không đổi, chỉ dời dòng", "base": "clean", "verdict": "PASS",
+      "patch": { "report": { "findings": [
+        { "fp": "00000000000000a1", "rule": "eslint:sonarjs/cognitive-complexity", "path": "src/kho/gia-von.ts", "anchor": "export function tinhGiaVon(lines) {", "measure": 40, "line": 99 },
+        { "fp": "00000000000000a2", "rule": "jscpd:clone", "path": "src/a.ts", "anchor": "src/a.ts ~ src/b.ts #abcdef012345", "measure": 12 } ] } } },
+    { "name": "LCQ-AT01 hàm mới vượt ngưỡng", "base": "clean", "verdict": "FAIL", "rule": "R-STD-LCQ-1", "delta": { "new": 1 },
+      "patch": { "report": { "findings": [
+        { "fp": "00000000000000a1", "rule": "eslint:sonarjs/cognitive-complexity", "path": "src/kho/gia-von.ts", "anchor": "export function tinhGiaVon(lines) {", "measure": 40 },
+        { "fp": "00000000000000a2", "rule": "jscpd:clone", "path": "src/a.ts", "anchor": "src/a.ts ~ src/b.ts #abcdef012345", "measure": 12 },
+        { "fp": "00000000000000b1", "rule": "eslint:sonarjs/cognitive-complexity", "path": "src/moi.ts", "anchor": "export function moi() {", "measure": 22 } ] } } },
+    { "name": "LCQ-AT03 nợ cũ tăng dù tổng nợ giảm", "base": "clean", "verdict": "FAIL", "rule": "R-STD-LCQ-2", "delta": { "worsened": 1, "retired": 1 },
+      "patch": { "report": { "findings": [
+        { "fp": "00000000000000a1", "rule": "eslint:sonarjs/cognitive-complexity", "path": "src/kho/gia-von.ts", "anchor": "export function tinhGiaVon(lines) {", "measure": 45 } ] } } },
+    { "name": "trả nợ thật (cụm trùng biến mất)", "base": "clean", "verdict": "PASS", "delta": { "retired": 1 },
+      "patch": { "report": { "findings": [
+        { "fp": "00000000000000a1", "rule": "eslint:sonarjs/cognitive-complexity", "path": "src/kho/gia-von.ts", "anchor": "export function tinhGiaVon(lines) {", "measure": 40 } ] } } },
+    { "name": "LCQ-AT05 dời tệp: mang nợ theo, không tính đã trả", "base": "clean", "verdict": "PASS", "delta": { "moved": 1, "retired": 0, "new": 0 },
+      "patch": { "report": { "findings": [
+        { "fp": "00000000000000c1", "rule": "eslint:sonarjs/cognitive-complexity", "path": "src/gia-von/tinh.ts", "anchor": "export function tinhGiaVon(lines) {", "measure": 40 },
+        { "fp": "00000000000000a2", "rule": "jscpd:clone", "path": "src/a.ts", "anchor": "src/a.ts ~ src/b.ts #abcdef012345", "measure": 12 } ] } } },
+    { "name": "LCQ-AT05 đổi tên hàm trong cùng tệp: mang nợ theo", "base": "clean", "verdict": "PASS", "delta": { "moved": 1, "retired": 0 },
+      "patch": { "report": { "findings": [
+        { "fp": "00000000000000c2", "rule": "eslint:sonarjs/cognitive-complexity", "path": "src/kho/gia-von.ts", "anchor": "export function giaVonBinhQuan(lines) {", "measure": 38 },
+        { "fp": "00000000000000a2", "rule": "jscpd:clone", "path": "src/a.ts", "anchor": "src/a.ts ~ src/b.ts #abcdef012345", "measure": 12 } ] } } },
+    { "name": "LCQ-AT05 dời tệp mà nợ tăng", "base": "clean", "verdict": "FAIL", "rule": "R-STD-LCQ-2",
+      "patch": { "report": { "findings": [
+        { "fp": "00000000000000c1", "rule": "eslint:sonarjs/cognitive-complexity", "path": "src/gia-von/tinh.ts", "anchor": "export function tinhGiaVon(lines) {", "measure": 50 },
+        { "fp": "00000000000000a2", "rule": "jscpd:clone", "path": "src/a.ts", "anchor": "src/a.ts ~ src/b.ts #abcdef012345", "measure": 12 } ] } } },
+    { "name": "phụ thuộc vòng mới", "base": "clean", "verdict": "FAIL", "rule": "R-STD-LCQ-1",
+      "patch": { "policy": { "analyzers": { "depcruise": {} } }, "report": {
+        "analyzers": [ { "name": "eslint", "status": "ok" }, { "name": "jscpd", "status": "ok" }, { "name": "depcruise", "status": "ok" } ],
+        "findings": [
+        { "fp": "00000000000000a1", "rule": "eslint:sonarjs/cognitive-complexity", "path": "src/kho/gia-von.ts", "anchor": "export function tinhGiaVon(lines) {", "measure": 40 },
+        { "fp": "00000000000000a2", "rule": "jscpd:clone", "path": "src/a.ts", "anchor": "src/a.ts ~ src/b.ts #abcdef012345", "measure": 12 },
+        { "fp": "00000000000000b2", "rule": "depcruise:no-circular", "path": "src/kho/ton.ts", "anchor": "src/kho/ton.ts -> src/kho/gia-von.ts", "measure": null } ] },
+        "debt": { "policy_hash": "@policy_hash" } } },
+    { "name": "LCQ-AT08 thiếu kết quả một analyzer", "base": "clean", "verdict": "BLOCKED", "rule": "R-STD-LCQ-8",
+      "patch": { "report": { "analyzers": [ { "name": "eslint", "version": "9.39.5", "status": "ok" } ] } } },
+    { "name": "LCQ-AT08 analyzer chưa cài", "base": "clean", "verdict": "BLOCKED", "rule": "R-STD-LCQ-8",
+      "patch": { "report": { "analyzers": [ { "name": "eslint", "version": null, "status": "missing" }, { "name": "jscpd", "version": "4.3.0", "status": "ok" } ] } } },
+    { "name": "LCQ-AT08 quá giờ", "base": "clean", "verdict": "BLOCKED", "rule": "R-STD-LCQ-8",
+      "patch": { "report": { "analyzers": [ { "name": "eslint", "version": "9.39.5", "status": "ok" }, { "name": "jscpd", "version": "4.3.0", "status": "timeout" } ] } } },
+    { "name": "LCQ-AT08 quét thiếu (tệp lỗi cú pháp)", "base": "clean", "verdict": "BLOCKED", "rule": "R-STD-LCQ-8",
+      "patch": { "report": { "analyzers": [ { "name": "eslint", "version": "9.39.5", "status": "partial", "detail": "1 tệp" }, { "name": "jscpd", "version": "4.3.0", "status": "ok" } ] } } },
+    { "name": "LCQ-AT13 chưa có báo cáo", "base": "clean", "verdict": "NOT_MEASURED", "patch": { "report": null } },
+    { "name": "chưa có sổ nợ ban đầu", "base": "clean", "verdict": "BLOCKED", "rule": "R-STD-LCQ-8", "patch": { "debt": null } },
+    { "name": "không có chính sách", "base": "clean", "verdict": "BLOCKED", "rule": "R-STD-LCQ-8", "patch": { "policy": null } },
+    { "name": "LCQ-AT10 nâng ngưỡng để che nợ", "base": "clean", "verdict": "BLOCKED", "rule": "R-STD-LCQ-7",
+      "patch": { "policy": { "analyzers": { "eslint": { "rules": { "sonarjs/cognitive-complexity": ["warn", 50] } } } }, "debt": { "policy_hash": "@base_policy_hash" } } },
+    { "name": "LCQ-AT10 thu hẹp phạm vi để che nợ", "base": "clean", "verdict": "BLOCKED", "rule": "R-STD-LCQ-7",
+      "patch": { "policy": { "exclude": ["**/test/**", "src/kho/**"] }, "debt": { "policy_hash": "@base_policy_hash", "scope_hash": "@base_scope_hash" } } },
+    { "name": "báo cáo cũ theo chính sách trước (STALE)", "base": "clean", "verdict": "BLOCKED", "rule": "R-STD-LCQ-8",
+      "patch": { "policy": { "policy_version": "2026-12-10.2" }, "report": { "policy_hash": "@base_policy_hash" } } },
+    { "name": "LCQ-AT09 ngoại lệ hợp lệ: nợ miễn tạm vẫn hiện", "base": "clean", "verdict": "PASS", "delta": { "excepted": 1, "new": 0 },
+      "patch": { "report": { "findings": [
+        { "fp": "00000000000000a1", "rule": "eslint:sonarjs/cognitive-complexity", "path": "src/kho/gia-von.ts", "anchor": "export function tinhGiaVon(lines) {", "measure": 40 },
+        { "fp": "00000000000000a2", "rule": "jscpd:clone", "path": "src/a.ts", "anchor": "src/a.ts ~ src/b.ts #abcdef012345", "measure": 12 },
+        { "fp": "00000000000000b1", "rule": "eslint:sonarjs/cognitive-complexity", "path": "src/moi.ts", "anchor": "export function moi() {", "measure": 22 } ] },
+        "exceptions": { "exceptions": [ { "id": "LCQ-EX-0001", "fp": "00000000000000b1", "rule": "eslint:sonarjs/cognitive-complexity", "reason": "hàm chuyển dữ liệu một lần, xoá sau đợt chuyển", "owner": "Nguyễn Văn A", "approver": "Johnny Chu", "created_at": "2026-12-01T00:00:00Z", "expires_at": "2026-12-20T00:00:00Z", "risk": "low", "remediation": "issue #1" } ] } } },
+    { "name": "LCQ-AT09 ngoại lệ hết hạn", "base": "clean", "verdict": "FAIL", "rule": "R-STD-LCQ-5",
+      "patch": { "report": { "findings": [
+        { "fp": "00000000000000a1", "rule": "eslint:sonarjs/cognitive-complexity", "path": "src/kho/gia-von.ts", "anchor": "export function tinhGiaVon(lines) {", "measure": 40 },
+        { "fp": "00000000000000a2", "rule": "jscpd:clone", "path": "src/a.ts", "anchor": "src/a.ts ~ src/b.ts #abcdef012345", "measure": 12 },
+        { "fp": "00000000000000b1", "rule": "eslint:sonarjs/cognitive-complexity", "path": "src/moi.ts", "anchor": "export function moi() {", "measure": 22 } ] },
+        "exceptions": { "exceptions": [ { "id": "LCQ-EX-0001", "fp": "00000000000000b1", "rule": "eslint:sonarjs/cognitive-complexity", "reason": "hàm chuyển dữ liệu một lần, xoá sau đợt chuyển", "owner": "Nguyễn Văn A", "approver": "Johnny Chu", "created_at": "2026-11-01T00:00:00Z", "expires_at": "2026-12-05T00:00:00Z", "risk": "low", "remediation": "issue #1" } ] } } },
+    { "name": "LCQ-AT09 tự duyệt ngoại lệ", "base": "clean", "verdict": "FAIL", "rule": "R-STD-LCQ-5",
+      "patch": { "exceptions": { "exceptions": [ { "id": "LCQ-EX-0002", "fp": "00000000000000a1", "rule": "eslint:sonarjs/cognitive-complexity", "reason": "chờ đợt chuyển sang modules", "owner": "Nguyễn Văn A", "approver": "nguyễn văn a", "created_at": "2026-12-01T00:00:00Z", "expires_at": "2026-12-20T00:00:00Z", "risk": "low", "remediation": "issue #2" } ] } } },
+    { "name": "agent duyệt ngoại lệ", "base": "clean", "verdict": "FAIL", "rule": "R-STD-LCQ-5",
+      "patch": { "exceptions": { "exceptions": [ { "id": "LCQ-EX-0003", "fp": "00000000000000a1", "rule": "eslint:sonarjs/cognitive-complexity", "reason": "chờ đợt chuyển sang modules", "owner": "Nguyễn Văn A", "approver": "Claude Code", "created_at": "2026-12-01T00:00:00Z", "expires_at": "2026-12-20T00:00:00Z", "risk": "low", "remediation": "issue #3" } ] } } },
+    { "name": "ngoại lệ quá 30 ngày thiếu quyết định của chủ", "base": "clean", "verdict": "FAIL", "rule": "R-STD-LCQ-5",
+      "patch": { "exceptions": { "exceptions": [ { "id": "LCQ-EX-0004", "fp": "00000000000000a1", "rule": "eslint:sonarjs/cognitive-complexity", "reason": "chờ đợt chuyển sang modules", "owner": "Nguyễn Văn A", "approver": "Johnny Chu", "created_at": "2026-12-01T00:00:00Z", "expires_at": "2027-02-01T00:00:00Z", "risk": "medium", "remediation": "issue #4" } ] } } },
+    { "name": "ngoại lệ dài hạn có quyết định của chủ", "base": "clean", "verdict": "PASS",
+      "patch": { "exceptions": { "exceptions": [ { "id": "LCQ-EX-0004", "fp": "00000000000000a1", "rule": "eslint:sonarjs/cognitive-complexity", "reason": "chờ đợt chuyển sang modules", "owner": "Nguyễn Văn A", "approver": "Johnny Chu", "created_at": "2026-12-01T00:00:00Z", "expires_at": "2027-02-01T00:00:00Z", "risk": "medium", "remediation": "issue #4", "owner_decision": "PHASE-005 Q-LCQ ghi chú" } ] } } },
+    { "name": "ngoại lệ ký tự đại diện", "base": "clean", "verdict": "BLOCKED", "rule": "schema",
+      "patch": { "exceptions": { "exceptions": [ { "id": "LCQ-EX-0005", "fp": "*", "rule": "eslint:sonarjs/cognitive-complexity", "reason": "miễn toàn bộ cho nhanh", "owner": "Nguyễn Văn A", "approver": "Johnny Chu", "created_at": "2026-12-01T00:00:00Z", "expires_at": "2026-12-20T00:00:00Z", "risk": "low", "remediation": "không" } ] } } },
+    { "name": "báo cáo hỏng: dấu vân trùng", "base": "clean", "verdict": "BLOCKED", "rule": "R-STD-LCQ-8",
+      "patch": { "report": { "findings": [
+        { "fp": "00000000000000a1", "rule": "eslint:sonarjs/cognitive-complexity", "path": "src/kho/gia-von.ts", "anchor": "export function tinhGiaVon(lines) {", "measure": 40 },
+        { "fp": "00000000000000a1", "rule": "eslint:sonarjs/cognitive-complexity", "path": "src/kho/gia-von.ts", "anchor": "export function tinhGiaVon(lines) {", "measure": 40 } ] } } },
+    { "name": "khuôn sai: phát hiện thiếu dấu vân", "base": "clean", "verdict": "BLOCKED", "rule": "schema",
+      "patch": { "report": { "findings": [ { "rule": "eslint:complexity", "path": "src/a.ts", "anchor": "x", "measure": 11 } ] } } },
+    { "name": "khuôn sai: đường dẫn máy trong báo cáo", "base": "clean", "verdict": "BLOCKED", "rule": "schema",
+      "patch": { "report": { "findings": [ { "fp": "00000000000000a1", "rule": "eslint:complexity", "path": "C:/Users/x/a.ts", "anchor": "x", "measure": 11 } ] } } }
+  ]
+}

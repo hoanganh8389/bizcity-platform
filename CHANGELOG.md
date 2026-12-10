@@ -6,6 +6,11 @@
 - 2026-12-10 — **Giờ dấu R-SIG sai ở #104, #105** (<!-- [2026-12-10 05:43 PM Johnny Chu - Chu Hoàng Anh] STD-1 -->): dấu ghi 08:30 PM (#104, giờ thật 05:06 PM) và 09:00 PM (#105, giờ thật 05:17 PM) — giờ đoán, không lấy từ máy. Thêm dòng sửa ngay trên từng dấu, không sửa dấu cũ. Từ nay lấy giờ bằng `tools/ky-dau.mjs`.
 
 ### Thêm
+- 2026-12-10 — **`tools/code-quality-check.mjs` — bộ so nợ chất lượng mã; `bizcity_code_quality@1` 0.2.0-draft; ADR-0002 (đề xuất)** (K1 — công cụ + khuôn, cộng thêm; <!-- [2026-12-10 08:47 PM Johnny Chu - Chu Hoàng Anh] LCQ-02 -->; PHASE-005 LCQ-01, LCQ-02).
+  - Không phụ thuộc gói ngoài: analyzer (ESLint + typescript-eslint + SonarJS, jscpd, dependency-cruiser) ghim ở `tools_dir` của repo app, chỉ nạp khi `scan` (ADR-0002).
+  - `scan` → báo cáo có dấu vân (không dùng số dòng); `check` so với sổ nợ + ngoại lệ ⇒ ĐẠT / KHÔNG ĐẠT / BỊ CHẶN / CHƯA ĐO, fail-closed; `debt --init` (sổ ứng viên, cần PR duyệt) / `--shrink` (chỉ giảm).
+  - `schema/code-quality/` (chính sách, báo cáo, sổ nợ, ngoại lệ) + 29 vector cổng (LCQ-AT01, 02, 03, 05, 08, 09, 10, 13) + 8 đột biến; SC-LCQ-2 chuẩn hoá trên `tools/fixtures/code-quality/`. Vào `npm test`.
+  - Chạy thật trên bản xuất open-ketoan: 3.356 phát hiện, cả ba analyzer ok; dời dòng ⇒ 0 mới, dời tệp ⇒ mang nợ theo, hàm mới phức tạp ⇒ KHÔNG ĐẠT.
 - 2026-12-10 — **PHASE-005 Lean Code + chuẩn nháp `bizcity_code_quality@1` 0.1.0-draft** (K1 — văn bản, chuẩn mới, chưa có mã; <!-- [2026-12-10 08:06 PM Johnny Chu - Chu Hoàng Anh] LCQ-00 -->; trụ T7). Theo đặc tả BIZCITY-PROPOSAL-LCQ-001; chủ chốt Q-LCQ-1…4 ngày 2026-12-10.
   - Kiểm kê LCQ-00 (`docs/phases/PHASE-005-LEAN-CODE/20-KIEM-KE-LCQ-00.md`): dùng lại sổ nợ `*.no.json` của open-silk, `bizcity_verification_run@1`, Failure Ledger, thang Trust; đo thử open-ketoan bằng ESLint / SonarJS / jscpd / dependency-cruiser (trùng token 0,81 %, 560 hàm cognitive > 15, 63 cạnh phụ thuộc vòng).
   - Luật R-STD-LCQ-1…10: mã mới đạt chuẩn, mã sửa không làm nợ tăng, ngoại lệ có hạn và người duyệt, fail-closed, chống làm đẹp số, analyzer chỉ ở dev / CI.

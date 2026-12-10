@@ -238,14 +238,18 @@
     {
       "id": "bizcity_code_quality@1",
       "file": "BIZCITY-CODE-QUALITY-v1.md",
-      "version": "0.1.0-draft",
+      "version": "0.2.0-draft",
       "status": "draft",
       "pillar": "T7",
       "reference": [
         "open-ketoan",
         "open-silk"
       ],
-      "checks": []
+      "checks": [
+        "SC-LCQ-1",
+        "SC-LCQ-2"
+      ],
+      "tool": "tools/code-quality-check.mjs"
     },
     {
       "id": "bizcity_release@1",

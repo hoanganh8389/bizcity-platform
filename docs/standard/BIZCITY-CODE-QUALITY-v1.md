@@ -2,9 +2,11 @@
 
 <!-- [2026-12-10 08:06 PM Johnny Chu - Chu Hoàng Anh] LCQ-01 — chuẩn mới 0.1.0-draft, trụ cột T7 cạnh TESTING và VERIFICATION-RUN. Chủ giao đặc tả BIZCITY-PROPOSAL-LCQ-001 (2026-12-10) và duyệt Q-LCQ-1…4 theo báo cáo kiểm kê PHASE-005 · 20. Dùng lại công cụ có sẵn qua adapter, mô hình sổ nợ *.no.json, bizcity_verification_run@1, Failure Ledger; không analyzer, sổ hay thang điểm thứ hai. -->
 
-> **Phiên bản:** 0.1.0-draft · 2026-12-10 · **Trạng thái:** Nháp — chưa có phép kiểm chạy được, chưa repo nào áp dụng · **Trụ cột:** T7
+<!-- [2026-12-10 08:47 PM Johnny Chu - Chu Hoàng Anh] LCQ-02 — 0.2.0-draft: schema máy đọc + vector (29 ca, 8 đột biến), bộ so nợ tools/code-quality-check.mjs (SC-LCQ-1, SC-LCQ-2) chạy được; ADR-0002 (analyzer chỉ dev / CI, đề xuất). §4 ghi khuôn đã chốt; §5a cách ghép nợ đã dời. -->
+
+> **Phiên bản:** 0.2.0-draft · 2026-12-10 · **Trạng thái:** Nháp — bộ so nợ chạy được (SC-LCQ-1, SC-LCQ-2), chưa repo nào áp dụng · **Trụ cột:** T7
 > **Đứng dưới:** [Lean Dual Trust](../canon/LEAN-DUAL-TRUST-CANON.md) (LDT-01, LDT-02, LDT-07) · **Đứng cạnh:** [TESTING](BIZCITY-TESTING-v1.md) · [VERIFICATION-RUN](BIZCITY-VERIFICATION-RUN-v1.md) (Evidence Ledger) · [Failure Ledger](../canon/FAILURE-LEDGER-CANON.md)
-> **Phase:** [PHASE-005](../phases/PHASE-005-LEAN-CODE/README.md) · **Máy đọc:** `schema/code-quality/` (chưa có — LCQ-02) · **Kiểm:** `tools/code-quality-check.mjs` (chưa có — LCQ-02)
+> **Phase:** [PHASE-005](../phases/PHASE-005-LEAN-CODE/README.md) · **Máy đọc:** [`schema/code-quality/code-quality.schema.json`](../../schema/code-quality/code-quality.schema.json) + [vector](../../schema/code-quality/vectors/code-quality.vectors.json) · **Kiểm:** `node tools/code-quality-check.mjs` (`--self-test` · `scan` · `check` · `debt --init | --shrink`) · **Phụ thuộc analyzer:** [ADR-0002](../adr/ADR-0002-cong-cu-phan-tich-ma-chi-dev-ci.md) (đề xuất)
 
 ## 0. Một câu
 
@@ -45,12 +47,20 @@ Nguyên tắc nền: KISS, DRY, YAGNI; SOLID khi hợp ngữ cảnh; Zero Core D
 | bài học | Failure Ledger | sổ lỗi riêng |
 | điểm Trust | thêm phép kiểm vào `trust-rubric.json` (open-silk) | đổi trọng số trụ cột; thang điểm cạnh tranh |
 
-## 4. Báo cáo, dấu vân, sổ nợ (sẽ chốt ở LCQ-02)
+## 4. Báo cáo, dấu vân, sổ nợ
+
+Khuôn máy đọc: `$defs` `policy` (`bizcity.code-quality.json` ở gốc repo app), `report`, `debt`, `exceptions` trong [schema](../../schema/code-quality/code-quality.schema.json). Đường dẫn trong mọi tệp là đường tương đối của repo; đường máy bị khuôn chặn.
 
 - **Báo cáo** một lượt: repo, `base_sha`, `head_sha`, phiên bản + băm chính sách, phiên bản công cụ, băm phạm vi, chỉ số (tử / mẫu), phát hiện, ngoại lệ, delta (`new` / `worsened` / `retired`), kết luận cổng, `evidence_refs`. Không chứa mã nguồn, bí mật, dữ liệu khách, đường dẫn máy.
 - **Dấu vân** từ mã luật, module logic, symbol chuẩn hoá, mốc AST chuẩn hoá, khoá lần xuất hiện, phiên bản dấu vân — **không** dùng số dòng. Đổi tên / dời tệp phải ánh xạ được; không chắc ⇒ `unresolved`, không coi là đã trả nợ.
 - **Sổ nợ ban đầu** quét trên SHA được duyệt, tách production / test / sinh / vendored / migration đã áp / tài liệu / công cụ; thứ không phân tích được ghi rõ, không coi là 0. Sổ nợ ban đầu cần PR có người duyệt; CI không tự ghi sổ.
 - Đổi phiên bản công cụ / luật ⇒ chạy song song cũ và mới, có bảng ánh xạ, PR đổi sổ được duyệt.
+
+### 4a. Ghép nợ đã dời (hiện thực)
+
+Phát hiện có dấu vân lạ được ghép 1–1 với mục nợ cũ đã biến mất, cùng mã luật: trước theo **cùng mốc** (dời tệp), sau theo **cùng tệp** (đổi tên / sửa dòng khai báo). Đã ghép ⇒ mang nợ theo (`moved`), không tính nợ mới cũng không tính đã trả; số đo vẫn so với mục cũ (tăng ⇒ R-STD-LCQ-2). Không ghép được ⇒ nợ mới. `debt --shrink` cập nhật dấu vân mới cho mục đã ghép, bỏ mục đã trả, hạ số đo đã giảm; không bao giờ thêm mục.
+
+Đã chạy thật trên một bản xuất open-ketoan (2026-12-10): chèn 5 dòng đầu một tệp đang nợ ⇒ 0 mới; dời một tệp đang nợ ⇒ 3 mục `moved`, 0 `retired`; thêm một hàm phức tạp ⇒ 2 mới, KHÔNG ĐẠT.
 
 ## 5. Phạm vi so trong một PR
 
@@ -94,4 +104,9 @@ Bảng điểm công khai ghi rõ nấc; ở nấc 1 không được ghi "tuân 
 
 ## 9. Chưa làm
 
-Schema + vector, bộ so nợ, ADR phụ thuộc analyzer, skill + EVAL, sổ nợ pilot, gắn Trust — xem [PHASE-005 §2](../phases/PHASE-005-LEAN-CODE/README.md). Chuẩn ở `0.1.0-draft` cho tới khi chủ duyệt văn bản.
+- So base / head theo **symbol được chạm** để thi hành R-STD-LCQ-3 (LCQ-AT04) — hiện bộ so dùng sổ nợ ban đầu, chưa đọc diff.
+- Quét theo tệp đổi (quét đủ open-ketoan mất 6–9 phút trên máy dev).
+- Đổi phiên bản analyzer / luật có bảng ánh xạ dấu vân (LCQ-AT18), Knip (LCQ-K10), độ phủ, mutation.
+- Skill + EVAL (LCQ-03), sổ nợ pilot (LCQ-04), gắn Trust + `verification_run` (LCQ-05) — xem [PHASE-005 §2](../phases/PHASE-005-LEAN-CODE/README.md).
+
+Chuẩn ở `-draft` cho tới khi chủ duyệt văn bản.
