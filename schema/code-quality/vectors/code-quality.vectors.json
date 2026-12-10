@@ -130,6 +130,18 @@
     { "name": "khuôn sai: phát hiện thiếu dấu vân", "base": "clean", "verdict": "BLOCKED", "rule": "schema",
       "patch": { "report": { "findings": [ { "rule": "eslint:complexity", "path": "src/a.ts", "anchor": "x", "measure": 11 } ] } } },
     { "name": "khuôn sai: đường dẫn máy trong báo cáo", "base": "clean", "verdict": "BLOCKED", "rule": "schema",
-      "patch": { "report": { "findings": [ { "fp": "00000000000000a1", "rule": "eslint:complexity", "path": "C:/Users/x/a.ts", "anchor": "x", "measure": 11 } ] } } }
+      "patch": { "report": { "findings": [ { "fp": "00000000000000a1", "rule": "eslint:complexity", "path": "C:/Users/x/a.ts", "anchor": "x", "measure": 11 } ] } } },
+    { "$comment": "[2026-12-10 10:19 PM Johnny Chu - Chu Hoàng Anh] LCQ-02b — chế độ chỉ tệp đổi", "name": "LCQ-02b tệp đổi sạch: nợ tệp khác không tính đã trả", "base": "clean", "verdict": "PASS", "delta": { "new": 0, "worsened": 0, "retired": 0 },
+      "patch": { "report": { "scope": { "mode": "changed", "base": "abc123", "files": ["src/kho/gia-von.ts"] }, "analyzers": [ { "name": "eslint", "version": "9.39.5", "status": "ok" }, { "name": "jscpd", "version": "4.3.0", "status": "skipped" } ], "findings": [ { "fp": "00000000000000a1", "rule": "eslint:sonarjs/cognitive-complexity", "path": "src/kho/gia-von.ts", "anchor": "export function tinhGiaVon(lines) {", "measure": 40, "line": 10 } ] } } },
+    { "name": "LCQ-02b tệp đổi có nợ mới", "base": "clean", "verdict": "FAIL", "rule": "R-STD-LCQ-1", "delta": { "new": 1 },
+      "patch": { "report": { "scope": { "mode": "changed", "base": "abc123", "files": ["src/kho/gia-von.ts"] }, "analyzers": [ { "name": "eslint", "version": "9.39.5", "status": "ok" }, { "name": "jscpd", "version": "4.3.0", "status": "skipped" } ], "findings": [ { "fp": "00000000000000a1", "rule": "eslint:sonarjs/cognitive-complexity", "path": "src/kho/gia-von.ts", "anchor": "export function tinhGiaVon(lines) {", "measure": 40, "line": 10 }, { "fp": "00000000000000b1", "rule": "eslint:sonarjs/cognitive-complexity", "path": "src/kho/gia-von.ts", "anchor": "function moi() {", "measure": 20, "line": 50 } ] } } },
+    { "name": "LCQ-02b nợ trong tệp đổi được trả", "base": "clean", "verdict": "PASS", "delta": { "retired": 1 },
+      "patch": { "report": { "scope": { "mode": "changed", "base": "abc123", "files": ["src/kho/gia-von.ts"] }, "analyzers": [ { "name": "eslint", "version": "9.39.5", "status": "ok" }, { "name": "jscpd", "version": "4.3.0", "status": "skipped" } ], "findings": [] } } },
+    { "name": "LCQ-02b không tệp TS nào đổi", "base": "clean", "verdict": "PASS", "delta": { "new": 0, "retired": 0 },
+      "patch": { "report": { "scope": { "mode": "changed", "base": "abc123", "files": [] }, "analyzers": [ { "name": "eslint", "version": "9.39.5", "status": "ok" }, { "name": "jscpd", "version": "4.3.0", "status": "skipped" } ], "findings": [] } } },
+    { "name": "LCQ-02b phát hiện ngoài danh sách tệp đổi", "base": "clean", "verdict": "BLOCKED", "rule": "R-STD-LCQ-8",
+      "patch": { "report": { "scope": { "mode": "changed", "base": "abc123", "files": ["src/khac.ts"] }, "analyzers": [ { "name": "eslint", "version": "9.39.5", "status": "ok" }, { "name": "jscpd", "version": "4.3.0", "status": "skipped" } ], "findings": [ { "fp": "00000000000000a1", "rule": "eslint:sonarjs/cognitive-complexity", "path": "src/kho/gia-von.ts", "anchor": "export function tinhGiaVon(lines) {", "measure": 40, "line": 10 } ] } } },
+    { "name": "LCQ-02b \"skipped\" khi không ở chế độ tệp đổi", "base": "clean", "verdict": "BLOCKED", "rule": "R-STD-LCQ-8",
+      "patch": { "report": { "analyzers": [ { "name": "eslint", "version": "9.39.5", "status": "ok" }, { "name": "jscpd", "version": "4.3.0", "status": "skipped" } ] } } }
   ]
 }
