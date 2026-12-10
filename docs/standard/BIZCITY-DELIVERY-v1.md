@@ -65,6 +65,7 @@ Ngày, người, ghi chú để **sau** từ khoá (`Đã chốt — 18/11/2026,
 
 ## 3a. Khuôn `bizcity_task_board@1` và bộ sinh chung (1.1.0)
 
+<!-- [2026-12-10 05:43 PM Johnny Chu - Chu Hoàng Anh] STD-DLV-1.1 — sửa giờ dấu dưới (R-SIG, không sửa dấu cũ): ghi 08:30 PM, giờ thật 05:06 PM (commit b0dd24d) -->
 <!-- [2026-12-10 08:30 PM Johnny Chu - Chu Hoàng Anh] STD-DLV-1.1 — chốt khuôn bảng việc và một bộ sinh cho mọi repo (open-ketoan PHASE-046 S046-9h, Q046-18 = a: công cụ quy trình về bizcity-platform `tools/`) -->
 
 **Vì sao:** bộ sinh có hai bản. `tools/bang-viec.mjs` ở đây được open-cake, open-setup, open-pos và chính repo này dùng. `scripts/bang-viec.mjs` của open-ketoan (bản mẫu §3) có thêm cột giữ chỗ, phân hệ, mặt, và đã lệch khuôn JSON dù cùng ghi `bizcity_task_board@1`. Từ bản này chỉ còn **một** bộ sinh ở `tools/`. Repo chọn chế độ bằng tệp cấu hình, không chép mã.

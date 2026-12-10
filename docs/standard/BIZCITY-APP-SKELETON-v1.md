@@ -87,7 +87,7 @@ Giữ nguyên ba luật đang chạy ở open-ketoan; repo khác dùng cùng khu
 | Nếp | Nội dung | Nguồn · kiểm |
 |---|---|---|
 | Giữ chỗ | dòng ở `docs/phases/CLAIMS.md` qua PR tài liệu trước khi viết mã; đổi thứ dùng chung thì chốt thiết kế trước; nhánh ≤ 1 ngày | R-FLOW-1..10 · `scripts/nhan-viec.mjs`, SC-FLOW-* |
-| Dấu thay đổi | `[YYYY-MM-DD HH:MM AM/PM <người chỉ đạo>] <MÃ> — <đổi gì>` tại chỗ đổi; không tên agent / model; không sửa dấu cũ | R-SIG-1..8 · `scripts/ky-dau.mjs`, SC-SIG-1/2 |
+| Dấu thay đổi | `[YYYY-MM-DD HH:MM AM/PM <người chỉ đạo>] <MÃ> — <đổi gì>` tại chỗ đổi; không tên agent / model; không sửa dấu cũ | R-SIG-1..8 · bizcity-platform `tools/ky-dau.mjs` (repo giữ vỏ gọi `scripts/ky-dau.mjs`, truyền người chỉ đạo mặc định của repo) <!-- [2026-12-10 05:42 PM Johnny Chu - Chu Hoàng Anh] STD-1 — một bản chung công cụ in dấu (open-ketoan S046-9h-2) -->, SC-SIG-1/2 |
 | Rà soát | 11 trục, T1 / T2 / T4 / T5 là cổng; rủi ro R0–R3 | R-REV-1..16 · `scripts/ra-soat-dong-gop.mjs` |
 | Quyết định | ADR chỉ thêm, thay bằng "Thay bởi"; số ADR / migration lấy bằng công cụ | SC-DOC-3 · `scripts/so-tiep-theo.mjs` |
 | Phase | thư mục `PHASE-NNN-TÊN/` có README (mục tiêu, việc `S<nnn>-n`, quyết định `D`, câu hỏi `Q`, "xong khi"), checklist, bằng chứng | open-ketoan `docs/phases/README.md`, open-cake R-PHASE |
