@@ -1,0 +1,162 @@
+{
+  "schema": "bizcity_verification_run@1",
+  "run_id": "20261210T150522606Z-1d0cda6fb85a2c66",
+  "repo": "open-ketoan",
+  "app_id": null,
+  "scope": {
+    "mode": "full",
+    "name": "lean-code",
+    "checks": [
+      "eslint",
+      "jscpd",
+      "depcruise"
+    ],
+    "filter": null
+  },
+  "kind": "checker",
+  "runner": "bizcity-platform/code-quality-check",
+  "runner_version": "1.0.0",
+  "source": {
+    "commit": "0ea3a3916e874b00de65498951d3d9a954e0e82a",
+    "dirty": true,
+    "source_digest": null,
+    "lock_digest": "sha256:f5b22a9fe5741af7d5fb934f25f43df896edaabc0d9177db1857614fc6a29c16",
+    "artifact_digest": null,
+    "core_version": null,
+    "app_version": null
+  },
+  "recipe": {
+    "command": [
+      "node",
+      "bizcity-platform/tools/code-quality-check.mjs",
+      "check",
+      "--repo",
+      "."
+    ],
+    "config_digest": "sha256:3d09840dbd9d4acc1f14c96a862f3ce6b54cc7ff22b3c934e539ddecf99e74e6",
+    "test_digest": null,
+    "fixture_digest": null,
+    "missing": [
+      "source_digest"
+    ]
+  },
+  "environment": {
+    "type": "local",
+    "os": "win32",
+    "arch": "x64",
+    "runtime": "node 24.15.0",
+    "db_engine": null,
+    "db_version": null,
+    "profile": "2026-12-10.pilot-1",
+    "machine_class": null,
+    "workload": null
+  },
+  "started_at": "2026-12-10T15:05:22.606Z",
+  "finished_at": "2026-12-10T15:10:11Z",
+  "duration_ms": 288394,
+  "status": "PASS",
+  "exit_code": 0,
+  "reason": null,
+  "counts": null,
+  "metrics": [
+    {
+      "key": "lcq.findings",
+      "value": 3356,
+      "unit": "count",
+      "direction": "lower"
+    },
+    {
+      "key": "lcq.debt.known",
+      "value": 3356,
+      "unit": "count",
+      "direction": "lower"
+    },
+    {
+      "key": "lcq.new",
+      "value": 0,
+      "unit": "count",
+      "direction": "lower"
+    },
+    {
+      "key": "lcq.worsened",
+      "value": 0,
+      "unit": "count",
+      "direction": "lower"
+    },
+    {
+      "key": "lcq.moved",
+      "value": 0,
+      "unit": "count",
+      "direction": "bounded"
+    },
+    {
+      "key": "lcq.retired",
+      "value": 0,
+      "unit": "count",
+      "direction": "higher"
+    },
+    {
+      "key": "lcq.excepted",
+      "value": 0,
+      "unit": "count",
+      "direction": "lower"
+    },
+    {
+      "key": "lcq.rule.depcruise:no-circular",
+      "value": 64,
+      "unit": "count",
+      "direction": "lower"
+    },
+    {
+      "key": "lcq.rule.eslint:complexity",
+      "value": 1486,
+      "unit": "count",
+      "direction": "lower"
+    },
+    {
+      "key": "lcq.rule.eslint:max-depth",
+      "value": 193,
+      "unit": "count",
+      "direction": "lower"
+    },
+    {
+      "key": "lcq.rule.eslint:max-lines-per-function",
+      "value": 571,
+      "unit": "count",
+      "direction": "lower"
+    },
+    {
+      "key": "lcq.rule.eslint:max-params",
+      "value": 277,
+      "unit": "count",
+      "direction": "lower"
+    },
+    {
+      "key": "lcq.rule.eslint:sonarjs.cognitive-complexity",
+      "value": 560,
+      "unit": "count",
+      "direction": "lower"
+    },
+    {
+      "key": "lcq.rule.jscpd:clone",
+      "value": 205,
+      "unit": "count",
+      "direction": "lower"
+    }
+  ],
+  "artifacts": [],
+  "relations": {
+    "parent_run_id": null,
+    "retry_of": null,
+    "comparison_run_id": null,
+    "supersedes": null,
+    "failure_refs": [],
+    "capability_refs": []
+  },
+  "provenance": {
+    "type": "machine",
+    "tool": "bizcity-platform/code-quality-check",
+    "tool_version": "1.0.0",
+    "ci_run_ref": null
+  }
+}

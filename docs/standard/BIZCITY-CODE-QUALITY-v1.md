@@ -6,8 +6,9 @@
 
 <!-- [2026-12-10 09:17 PM Johnny Chu - Chu Hoàng Anh] LCQ-03 — 0.3.0-draft: §10 thư viện năng lực sống (đặc tả Code Asset Ledger v2 của chủ, 2026-12-10) — luật cho người đóng góp R-STD-LCQ-11…16, bảng 16 vai trò (nháp, Q-LCL-6), trạng thái nguồn gốc trường; khối "Thư viện trước" trong templates/loi-truoc + tools/agents-block.mjs. Lưu trữ / xuất bản / tên miền chờ Q-LCL (PHASE-005 · 30). -->
 <!-- [2026-12-10 10:19 PM Johnny Chu - Chu Hoàng Anh] LCQ-02b — 0.4.0-draft: §5a chế độ chỉ tệp đổi (scope trong báo cáo, "skipped" cho jscpd / depcruise, cổng so phần sổ nợ của tệp đổi); vector 35 ca, 10 đột biến; thử thật open-ketoan: 0,9 s không đổi, 7,6 s một tệp mới (quét đủ 4 phút 49 giây). -->
+<!-- [2026-12-10 10:51 PM Johnny Chu - Chu Hoàng Anh] LCQ-05 — 0.5.0-draft: §5b sổ tập trung (chủ chốt 2026-12-10: lưu tập trung ở bizcity-platform để xây thư viện chung) — mỗi lượt quét đủ = một bizcity_verification_run@1 ở ledger/code-quality/<repo>/, bảng điểm sinh lại được (SC-LCQ-3). -->
 
-> **Phiên bản:** 0.4.0-draft · 2026-12-10 · **Trạng thái:** Nháp — bộ so nợ chạy được (SC-LCQ-1, SC-LCQ-2), có chế độ tệp đổi; §10 là luật cho người và agent, chưa có máy kiểm; chưa repo nào áp dụng · **Trụ cột:** T7
+> **Phiên bản:** 0.5.0-draft · 2026-12-10 · **Trạng thái:** Nháp — bộ so nợ chạy được (SC-LCQ-1, SC-LCQ-2), có chế độ tệp đổi, có sổ tập trung (SC-LCQ-3); §10 là luật cho người và agent, chưa có máy kiểm; chưa repo nào áp dụng · **Trụ cột:** T7
 > **Đứng dưới:** [Lean Dual Trust](../canon/LEAN-DUAL-TRUST-CANON.md) (LDT-01, LDT-02, LDT-07) · **Đứng cạnh:** [TESTING](BIZCITY-TESTING-v1.md) · [VERIFICATION-RUN](BIZCITY-VERIFICATION-RUN-v1.md) (Evidence Ledger) · [Failure Ledger](../canon/FAILURE-LEDGER-CANON.md)
 > **Phase:** [PHASE-005](../phases/PHASE-005-LEAN-CODE/README.md) · **Máy đọc:** [`schema/code-quality/code-quality.schema.json`](../../schema/code-quality/code-quality.schema.json) + [vector](../../schema/code-quality/vectors/code-quality.vectors.json) · **Kiểm:** `node tools/code-quality-check.mjs` (`--self-test` · `scan` · `check` · `debt --init | --shrink`) · **Phụ thuộc analyzer:** [ADR-0002](../adr/ADR-0002-cong-cu-phan-tich-ma-chi-dev-ci.md) (chấp nhận 2026-12-10)
 
@@ -77,6 +78,15 @@ Quét base và head cùng chính sách / công cụ / phạm vi; xác định sy
 - `skipped` ngoài chế độ này, hay phát hiện nằm ngoài `files` = BỊ CHẶN (R-STD-LCQ-8).
 - Báo cáo chỉ tệp đổi **không** được dùng để lập hay thu nhỏ sổ nợ.
 - ĐẠT ở chế độ này **không thay** quét đủ: trùng lặp xuyên tệp, vòng phụ thuộc và nợ bắc cầu chỉ thấy ở quét đủ (CI / theo lịch), là nguồn chính.
+
+### 5b. Sổ tập trung (bizcity-platform `ledger/code-quality/`)
+
+Mỗi **lượt quét đủ** của một repo được ghi một bản [`bizcity_verification_run@1`](BIZCITY-VERIFICATION-RUN-v1.md) (`kind: checker`, `runner: bizcity-platform/code-quality-check`) ở `ledger/code-quality/<repo>/<run_id>.json` bằng `code-quality-check record --repo <dir> --report <r.json>`, rồi mở PR vào bizcity-platform. [Bảng điểm](../../ledger/code-quality/BANG-DIEM.md) sinh từ mọi bản ghi (`board`); `npm test` chạy `board --check` (SC-LCQ-3).
+
+- **Không khuôn thứ hai:** bản ghi theo đúng khuôn `bizcity_verification_run@1` và qua `verification-run-check`. Số đo là `metrics` tổng hợp: `lcq.findings`, `lcq.debt.known`, `lcq.new`, `lcq.worsened`, `lcq.moved`, `lcq.retired`, `lcq.excepted`, `lcq.rule.<luật>`.
+- **Không chép từng phát hiện:** chi tiết ở sổ nợ của repo; sổ tập trung chỉ giữ tổng hợp + commit + băm chính sách / lockfile.
+- **Ghi mọi kết quả** (R-VR-1): `FAIL` / `BLOCKED` cũng ghi, có `reason.code` (`LCQ_NEW_DEBT`, `LCQ_BLOCKED`). Lượt đã chốt bất biến (R-VR-5): ghi trùng `run_id` bị từ chối.
+- **Lượt chỉ tệp đổi (§5a) không vào sổ tập trung.** So hai lượt chỉ hợp lệ khi cùng chính sách (`environment.profile` = `policy_version`).
 
 ## 6. Trạng thái và điểm
 
