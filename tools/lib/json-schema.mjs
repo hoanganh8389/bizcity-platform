@@ -7,7 +7,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
-export const SCHEMA_DIR = join(ROOT, 'packages/contracts/schema/spine');
+export const SCHEMA_DIR = join(ROOT, 'schema/spine');
 
 export function loadSchema(name) {
   return JSON.parse(readFileSync(join(SCHEMA_DIR, name), 'utf8'));
@@ -52,9 +52,15 @@ export function validate(root, schema, value, path = '$', errs = []) {
   }
   if (t === 'object') {
     for (const k of schema.required || []) if (!(k in value)) errs.push(`${path}: thiếu "${k}"`);
+    // [2026-11-28 02:36 PM Johnny Chu - Chu Hoàng Anh] SPINE-1.2 — dependentRequired (QtyLine: có unitQty thì phải có unit + unitRatio)
+    for (const [k, deps] of Object.entries(schema.dependentRequired || {})) if (k in value) for (const dk of deps) if (!(dk in value)) errs.push(`${path}: có "${k}" thì phải có "${dk}"`);
     for (const [k, sub] of Object.entries(schema.properties || {})) if (k in value) validate(root, sub, value[k], `${path}.${k}`, errs);
     if (schema.additionalProperties === false) {
       for (const k of Object.keys(value)) if (!(schema.properties && k in schema.properties)) errs.push(`${path}: thuộc tính lạ "${k}"`);
+    }
+    // [2026-12-05 07:12 PM Johnny Chu - Chu Hoàng Anh] UAR-PR1 — additionalProperties là schema: kiểm các khoá ngoài `properties` (bizcity_app_lock@1 core.packages). Chỉ thêm, không đổi hành vi với `false` hay khi không khai.
+    else if (schema.additionalProperties && typeof schema.additionalProperties === 'object') {
+      for (const [k, v] of Object.entries(value)) if (!(schema.properties && k in schema.properties)) validate(root, schema.additionalProperties, v, `${path}.${k}`, errs);
     }
   }
   if (schema.allOf) for (const s of schema.allOf) validate(root, s, value, path, errs);

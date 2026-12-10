@@ -4,7 +4,7 @@
 
 > **Phiên bản:** 1.0.0-draft · 2026-11-25 · **Trạng thái:** Nháp — thiết kế đã chốt (Q-ORD-1..8, §8); lên 1.0.0 khi open-pos-backend và một bản CRM chạy `order-flow-check` trên bản thử ĐẠT
 > **Đứng trên:** [`bizcity_spine@1`](BIZCITY-SPINE-v1.md) (định danh, `*Ref`, `doc_ref`, gửi sau, đối chiếu) · `bizcity_event@1`, `bizcity_ledger_intake@1`, `bizcity_errors@1` (open-ketoan) · [API-PROFILE](BIZCITY-API-PROFILE-v1.md) · [OBSERVABILITY](BIZCITY-OBSERVABILITY-v1.md)
-> **Máy đọc:** [`order-flow.schema.json`](../../packages/contracts/schema/order/order-flow.schema.json) + vector · **Kiểm:** `node tools/order-flow-check.mjs` (SC-ORD-1, 2) · hộp đen `--profile receiver | stock` (SC-ORD-3, 4) · `--self-test`
+> **Máy đọc:** [`order-flow.schema.json`](../../schema/order/order-flow.schema.json) + vector · **Kiểm:** `node tools/order-flow-check.mjs` (SC-ORD-1, 2) · hộp đen `--profile receiver | stock` (SC-ORD-3, 4) · `--self-test`
 > **Thiết kế, hiện trạng, giao việc:** [PHASE-001](../phases/PHASE-001-LUONG-DON-CRM-POS-KE-TOAN/README.md)
 
 ## 0. Một câu
@@ -18,7 +18,7 @@
 | tồn kho | open-ketoan | — | CRM chỉ đọc (§2), đệm ≤ 60 giây, không lưu làm sự thật |
 | yêu cầu đặt hàng | CRM (open-cake / open-crm) | `cake.order_request:<ULID>` · `ocrm.order_request:<id>` | không phải chứng từ kế toán |
 | đơn chờ, đơn bán, giao hàng | open-pos-backend + open-pos | `pos.order_request:<id>` · `pos.order:<id>` · `pos.shipment:<id>` | CRM nghe sự kiện (§5) |
-| phiếu bán, bút toán | open-ketoan | `bizcity.ledger.event:<docKey>` | POS gửi qua bridge / module `pos` |
+| phiếu bán, bút toán | open-ketoan | `ledger.event:<docKey>` (spine 1.2) | POS gửi qua bridge / module `pos` |
 
 Liên kết: `pos.order` → yêu cầu đặt hàng (role `source`); phiếu bán Kế Toán → `pos.order` (role `source`). Không có mã đơn gốc chung (SPINE §8).
 

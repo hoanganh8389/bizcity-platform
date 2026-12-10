@@ -3,7 +3,7 @@
 <!-- [2026-11-24 11:48 PM Johnny Chu - Chu Hoàng Anh] STD-1 — bản đồ chuẩn nền: bốn trục dữ liệu + mười ba trụ cột kỹ thuật, gom từ cái ĐANG CÓ ở open-ketoan (luật + mã + bộ kiểm) và open-cake (bản áp dụng gọn), để repo mới (MRP, HRM, …) đi cùng một hướng. Chủ chỉ đạo 2026-11-24: "bizcity-platform hình thành, định hình chuẩn hoá… như một hệ sinh thái liền mạch". -->
 
 > **Phiên bản:** 1.0.0 · 2026-11-25 · **Trạng thái:** **Chấp nhận** — chủ dự án duyệt 2026-11-25 <!-- [2026-11-25 10:30 AM Johnny Chu - Chu Hoàng Anh] STD-4 — chủ duyệt 2026-11-25 -->
-> **Đứng dưới:** [BIZCITY OPEN CANON](https://github.com/hoanganh8389/open-hub/blob/main/docs/canon/BIZCITY-OPEN-CANON-v1.md) (open-hub). Canon đặt luật; ở đây giữ **chuẩn kỹ thuật chi tiết, schema máy đọc và bộ kiểm**.
+> **Đứng dưới:** [BIZCITY OPEN CANON](../canon/BIZCITY-OPEN-CANON-v1.md) (bizcity-platform `docs/canon/`, dời từ open-hub 2026-12-05 <!-- [2026-12-05 03:14 PM Johnny Chu - Chu Hoàng Anh] CANON-HOME-2 -->) · tầm nhìn chung: [chiến lược Agent-Centric](../strategy/BIZCITY-AGENT-CENTRIC-STRATEGY.md). Canon đặt luật; ở đây giữ **chuẩn kỹ thuật chi tiết, schema máy đọc và bộ kiểm**.
 > **Máy đọc:** [`standards.json`](standards.json) · **Kiểm:** `node tools/standard-check.mjs --repo <thư mục repo>`
 > **Bức tranh toàn hệ:** [docs/ARCHITECTURE.md](../ARCHITECTURE.md).
 
@@ -17,6 +17,7 @@
 |---|---|---|---|
 | 1. Canon | open-hub `docs/canon/` | vì sao, mô hình kinh doanh, một app một trục, bốn trục dữ liệu, điểm không được lệch | chủ dự án |
 | 2. **Chuẩn nền** (tệp này) | bizcity-platform `docs/standard/` | chuẩn kỹ thuật xuyên app: hình trên dây, khuôn repo, bộ kiểm, bản mẫu tham chiếu | PR vào đây + chủ duyệt |
+| 2b. **Mã lõi** | repo `open-core` (`@bizcity/*`) | hiện thực chuẩn tầng 2 cho mọi app TypeScript; phải qua bộ kiểm ở đây | PR vào open-core; đổi hành vi chuẩn ⇒ đổi tầng 2 trước <!-- [2026-11-27 11:03 PM Johnny Chu - Chu Hoàng Anh] NC-003 — chủ chốt Q-CORE-1…4: ba vai, ba repo; repo này là open-platform --> |
 | 3. Luật của repo | `<repo>/docs/00-CANON.md`, `docs/rules/` | luật riêng của sản phẩm (R-CAKE-*, R-OKT-*…) | chủ repo, **không được nới** tầng 1–2 |
 
 **Không đặt lại mã luật.** Luật kỹ thuật gốc (R-API-*, R-SEC-*, R-LOG-*, R-DB-*, R-SITE-*, R-CACHE-*, R-REL-*…) do [open-ketoan `docs/rules/`](https://github.com/hoanganh8389/open-ketoan/tree/main/docs/rules) định nghĩa và kiểm. Chuẩn nền chỉ nói: luật nào **bắt buộc xuyên app**, bản mẫu ở đâu, kiểm bằng gì, chỗ nào còn trống. Mã mới (R-STD-*, R-USER-*, R-WEBARCH-*) chỉ sinh ở chỗ chưa repo nào có luật. Khi một gói chuyển về đây (kế hoạch P2b–P7), tệp luật của gói đó chuyển theo.
@@ -27,7 +28,7 @@
 
 | # | Trục | Định danh trên dây | Chủ | Chuẩn |
 |---|---|---|---|---|
-| 1 | **Master data** (hàng hoá, ĐVT, chi nhánh / kho, đối tượng công nợ) | `item_id` ULID · `uom` · `branch_code` · `partner.code` | open-ketoan | [SPINE](BIZCITY-SPINE-v1.md) §2 · `bizcity_item_master@1`, `bizcity_master_data@1` (open-ketoan) |
+| 1 | **Master data** (hàng hoá, ĐVT, chi nhánh / kho, đối tượng công nợ) | `item_id` ULID · `uom` · `branch_code` · `partner.code` | open-ketoan | [SPINE](BIZCITY-SPINE-v1.md) §2 · `bizcity_item_master@1`, [`bizcity_item_lifecycle@1`](BIZCITY-ITEM-LIFECYCLE-v1.md) (1.0.0 <!-- [2026-12-05 06:55 PM Johnny Chu - Chu Hoàng Anh] UIF-1 -->), `bizcity_master_data@1` (open-ketoan) |
 | 2 | **Chứng từ** | `doc_ref` = `<module>.<loại>:<id>` + `document_links(from, to, role)` | app phát hành chứng từ | [SPINE](BIZCITY-SPINE-v1.md) §2 · `bizcity_document@1` (open-ketoan) |
 | 3 | **Khách 360** | `contact_id` ULID + danh tính có bằng chứng | open-cake | [SPINE](BIZCITY-SPINE-v1.md) §2 · `bizcity_contact@1`, `bizcity_touch@1` (open-cake) |
 | 4 | **Người dùng** | `sub` = `wp:<id>` (người dùng tạo tại app chưa có `sub` cho tới khi nối với WordPress) | Hub WordPress cấp `sub`; **từng app làm chủ người dùng cục bộ, vai và quyền** | [IDENTITY](BIZCITY-IDENTITY-v1.md) · [USERS-ROLES](BIZCITY-USERS-ROLES-v1.md) |
@@ -42,21 +43,57 @@ Mỗi trụ cột có một tệp chuẩn, một bản mẫu tham chiếu đang 
 
 | # | Trụ cột | Chuẩn | Bản mẫu | Mức |
 |---|---|---|---|---|
-| T1 | Khuôn repo, lớp, manifest, CLI, nếp làm việc | [APP-SKELETON](BIZCITY-APP-SKELETON-v1.md) | open-ketoan · open-cake | đạt (ketoan) |
+| T1 | Khuôn repo, lớp, manifest, CLI, nếp làm việc | [APP-SKELETON](BIZCITY-APP-SKELETON-v1.md) · [CORE-FIRST](BIZCITY-CORE-FIRST-v1.md) (Lõi trước — bánh xe đóng góp) · [CAPABILITY-LEARNING](BIZCITY-CAPABILITY-LEARNING-v1.md) (sổ học năng lực — mỗi bước Lõi trước để lại bản ghi, 1.0.0) <!-- [2026-12-06 08:05 PM Johnny Chu - Chu Hoàng Anh] CLL-01 --> <!-- [2026-12-06 10:05 PM Johnny Chu - Chu Hoàng Anh] CLL-01c — chủ duyệt --> · [TEMPLATE](BIZCITY-TEMPLATE-v1.md) (khuôn mẫu app, nháp) · [APP-LOCK](BIZCITY-APP-LOCK-v1.md) (khoá app sinh ra + khối `runner`, nháp) <!-- [2026-12-05 07:12 PM Johnny Chu - Chu Hoàng Anh] UAR-PR1 --> <!-- [2026-12-04 06:40 PM Johnny Chu - Chu Hoàng Anh] TPL-0.1 --> <!-- [2026-11-29 01:19 AM Johnny Chu - Chu Hoàng Anh] STD-CORE-FIRST --> | open-ketoan · open-cake | đạt (ketoan) |
 | T2 | API nội bộ + kiểm đầu vào / đầu ra · bản đồ lỗi theo màn (chỉ đúng ô, danh sách chọn, nguồn gốc, luồng) | [API-PROFILE](BIZCITY-API-PROFILE-v1.md) · [FAILURE-MAP](BIZCITY-FAILURE-MAP-v1.md) (nháp) | open-ketoan `packages/platform/src/core/{http,errors,actions}.ts`, `bizcity_findings@1` · kiểm `tools/failure-check.mjs` | đạt (API) · nháp (bản đồ lỗi) <!-- [2026-11-25 05:18 PM Johnny Chu - Chu Hoàng Anh] STD-10 --> |
-| T3 | Người dùng, user meta, vai, ma trận quyền, ma trận cài đặt (SSO nối sau) | [USERS-ROLES](BIZCITY-USERS-ROLES-v1.md) · SSO: [IDENTITY](BIZCITY-IDENTITY-v1.md) | `@bizcity/platform` `core/{auth,roles,authz}` · open-cake `auth/` · kiểm `tools/users-check.mjs` | một phần <!-- [2026-11-25 10:34 AM Johnny Chu - Chu Hoàng Anh] USERS-1 --> |
+| T3 | Người dùng, user meta, vai, ma trận quyền, ma trận cài đặt (SSO nối sau); 1.2.0: đăng nhập, phiên, mời, đặt lại, quản trị người dùng / vai là action của lõi `core.auth.*` · `core.users.*` · `core.roles.*` | [USERS-ROLES](BIZCITY-USERS-ROLES-v1.md) · SSO: [IDENTITY](BIZCITY-IDENTITY-v1.md) | `@bizcity/platform` `core/{auth,roles,authz}` · open-cake `auth/` · kiểm `tools/users-check.mjs` | một phần <!-- [2026-11-25 10:34 AM Johnny Chu - Chu Hoàng Anh] USERS-1 --> <!-- [2026-12-04 09:14 PM Johnny Chu - Chu Hoàng Anh] USERS-1.2 --> <!-- [2026-12-05 06:20 PM Johnny Chu - Chu Hoàng Anh] USERS-1.2.1 — 1.2.1: bộ hãm dò mật khẩu, §16.5 cơ chế chuyển, §16.7 core.apikeys.* --> |
 | T4 | Bảo mật | [SECURITY](BIZCITY-SECURITY-v1.md) | open-ketoan R-SEC / R-TEN | đạt |
 | T5 | Quan sát và truy lỗi (OpenTelemetry, Tempo, Loki, Grafana, Prometheus) · vòng phản hồi lỗi tới dev và người dùng | [OBSERVABILITY](BIZCITY-OBSERVABILITY-v1.md) · [FEEDBACK-LOOP](BIZCITY-FEEDBACK-LOOP-v1.md) (nháp) | open-ketoan `infrastructure/monitoring/`, nhật ký từ chối HT19 · `tools/loi.mjs`, skill `skills/tu-duy-nguoc` | đạt (quan sát) · nháp (vòng phản hồi) <!-- [2026-11-25 06:12 PM Johnny Chu - Chu Hoàng Anh] STD-11 --> |
+| T5 | Gói truy vết một lỗi, không dữ liệu khách (bản nháp) | [TRACE-PACK](BIZCITY-TRACE-PACK-v1.md) | open-core ADR-0006 | tài liệu |
+| T5 | Bảng chỉ số áp dụng: danh mục 59 chỉ số + quy tắc đo, không số giả, cổng bắt buộc fail-closed (bản nháp) <!-- [2026-12-05 02:58 PM Johnny Chu - Chu Hoàng Anh] SCOREBOARD-0.1 --> | [ADOPTION-SCOREBOARD](BIZCITY-ADOPTION-SCOREBOARD-v1.md) · chiến lược [Agent-Centric](../strategy/BIZCITY-AGENT-CENTRIC-STRATEGY.md) | opensilk-growth (bảng công khai) · kiểm `tools/scoreboard-check.mjs` | tài liệu + bộ kiểm |
 | T6 | Bộ nhớ đệm, hàng đợi (Redis tuỳ chọn) | [CACHE](BIZCITY-CACHE-v1.md) | open-ketoan R-CACHE (chưa có Redis) | tài liệu |
 | T7 | Kiểm thử, selfcheck, bằng chứng | [TESTING](BIZCITY-TESTING-v1.md) | open-ketoan `tests/conformance/` | đạt |
+| T7 | Lượt kiểm chứng (Evidence Ledger) <!-- [2026-12-07 Johnny Chu - Chu Hoàng Anh] VR-01 --> | [VERIFICATION-RUN](BIZCITY-VERIFICATION-RUN-v1.md) | open-silk (ADR-0016, đang hiện thực) | nháp |
 | T8 | Phiên bản, migration SQL, sao lưu, nâng cấp, phát hành | [RELEASE](BIZCITY-RELEASE-v1.md) | open-ketoan R-REL / R-DB / R-BAK | một phần |
-| T9 | Giao diện React (model · view · controller), ui-kit, mockup | [WEB](BIZCITY-WEB-v1.md) | open-cake R-WEB-1..15 · open-ketoan `packages/ui-kit` | một phần |
+| T9 | Giao diện React (model · view · controller), ui-kit, mockup · **một giao diện cho mọi app** | [WEB](BIZCITY-WEB-v1.md) · [UX](BIZCITY-UX-v1.md) <!-- [2026-11-28 06:49 PM Johnny Chu - Chu Hoàng Anh] NC-005 --> | open-cake R-WEB-1..15 · open-ketoan `packages/ui-kit` | một phần |
 | T10 | Một bản mã, nhiều CSDL: registry site, định tuyến, cấp site | [MULTISITE](BIZCITY-MULTISITE-v1.md) | open-ketoan `packages/platform/src/db/site-*.ts` | một phần |
 | T11 | Hub, 1API, khoá, open-setup, bizcity-web | [HUB](BIZCITY-HUB-v1.md) | bizcity-llm-router · bizcity-open-setup · bizcity-web | một phần |
-| T12 | Tri thức và agent (MCP, Twin Brain) | [KNOWLEDGE](BIZCITY-KNOWLEDGE-v1.md) · `bizcity_mcp@1` (open-ketoan) | open-ketoan `/mcp` | một phần |
+| T12 | Tri thức và agent (MCP, Twin Brain) | [KNOWLEDGE](BIZCITY-KNOWLEDGE-v1.md) · [MCP](BIZCITY-MCP-v1.md) | open-ketoan `/mcp` | một phần |
 | T13 | Nghiệm thu, bảng việc, rà soát, bàn giao — "đã kiểm lại chưa, đạt chưa" | [DELIVERY](BIZCITY-DELIVERY-v1.md) | open-ketoan `docs/nghiem-thu/`, `BANG-VIEC.md`, `docs/reviews/`, `BAN-GIAO.md` · kiểm `tools/delivery-check.mjs` | một phần <!-- [2026-11-25 01:39 PM Johnny Chu - Chu Hoàng Anh] STD-8 --> |
 
 Báo cáo kiểm theo [`bizcity_conformance_report@1`](BIZCITY-CONFORMANCE-REPORT-v1.md).
+
+## 3b. Hợp đồng nền (bản chủ ở đây từ 2026-11-28)
+<!-- [2026-11-28 02:55 PM Johnny Chu - Chu Hoàng Anh] D1 — hợp đồng nền dời từ open-ketoan + hai chuẩn mới (NC-004 §10, Q-PIL-10) -->
+
+Dời nguyên văn từ open-ketoan `docs/contracts/` @ `4e5cbc8` (đợt D1, D2), giữ mã luật gốc; open-ketoan giữ bản chép có dòng "Bản chủ" cho bộ kiểm tới C6 (R-FLOW, open-ketoan #755) — sửa ở đây trước. Mã hiện thực ở open-core `@bizcity/platform`. Đợt D2 (MASTER-DATA, ITEM-MASTER, MODULE, EXTENSION, FINDINGS, REMEDY, POLICY, DATA) đã dời <!-- [2026-11-28 03:35 PM Johnny Chu - Chu Hoàng Anh] D2 -->; xét sau (LIBRARY, CONNECTOR, DOMAIN, MODULES) theo [NC-004](../research/NC-004-TRU-COT-XUYEN-DOANH-NGHIEP.md) §10.
+
+| Chuẩn | Giữ | Trụ |
+|---|---|---|
+| [DOCUMENT](BIZCITY-DOCUMENT-v1.md) | chứng từ dùng chung: bốn bảng, `doc_ref`, phiên bản, liên kết, đánh số, in, ký | P-5 |
+| [LINEAGE](BIZCITY-LINEAGE-v1.md) | nguồn gốc dữ liệu / chuỗi chứng từ | P-5 |
+| [WORKFLOW](BIZCITY-WORKFLOW-v1.md) | **mới** — workflow YAML của chứng từ (`bizcity_document_workflow@1`) | P-6 |
+| [ACTION](BIZCITY-ACTION-v1.md) | một action ⇒ REST + MCP + React + sự kiện (`defineAction`, `ctx`) | T-1 |
+| [API](BIZCITY-API-v1.md) | phong bì API, `Idempotency-Key`, SSO `sub` | T-1 |
+| [ERRORS](BIZCITY-ERRORS-v1.md) | danh mục mã lỗi chung `bizcity_errors@1` | T-1 |
+| [MCP](BIZCITY-MCP-v1.md) | MCP STD-MCP-1..10, `confirm_token`, ghi chỉ tạo nháp | T-2 |
+| [HUB-SETUP](BIZCITY-HUB-SETUP-v1.md) | **mới** — bốn bước kết nối open-hub (`bizcity_hub_setup@1`) | T-3 |
+| [EVENT](BIZCITY-EVENT-v1.md) | khuôn sự kiện, outbox | T-8 |
+| [SYNC](BIZCITY-SYNC-v1.md) | **mới** (0.1 nháp) — giao nhận giữa các bản cài: phong bì, băm, chữ ký, điểm nhận + sổ nhận chống trùng, biên nhận giao nhận ≠ biên nhận nghiệp vụ, phân lớp lỗi (`bizcity_sync@1`; feed / con trỏ / đối soát ở 0.2) <!-- [2026-11-30 07:15 PM Johnny Chu - Chu Hoàng Anh] SYNC-1 --> | T-8 |
+| [EVIDENCE](BIZCITY-EVIDENCE-v1.md) | bằng chứng, `audit_logs` chuỗi băm, xuất bằng chứng | T-7 |
+| [AUTHORIZATION](BIZCITY-AUTHORIZATION-v1.md) | phân quyền: quyền, vai, phạm vi | P-7 |
+| [SETTINGS-MATRIX](BIZCITY-SETTINGS-MATRIX-v1.md) | `bizcity_settings@1`: lớp A / B / C, thang phạm vi (Q-PIL-6) | P-8 |
+| [SECRETS](BIZCITY-SECRETS-v1.md) | bí mật mã hoá theo đơn vị (`platform.secrets`) | T-9 |
+| [SITE-PROVISIONING](BIZCITY-SITE-PROVISIONING-v1.md) | `/_sites/v1` cho open-setup (Q-CORE-5) | T10 |
+| [LIST](BIZCITY-LIST-v1.md) | **mới** — danh sách dữ liệu chung: lọc `f.<cột>.<phép>`, tìm, sắp xếp, con trỏ, xuất CSV / XLSX, bộ lọc đã lưu (`bizcity_list@1`) <!-- [2026-11-28 06:32 PM Johnny Chu - Chu Hoàng Anh] STD-LIST-1 --> | T2, T9 |
+| [MASTER-DATA](BIZCITY-MASTER-DATA-v1.md) | danh mục cho phân hệ / plugin: đối tượng, chi nhánh, kho, changefeed <!-- [2026-11-28 03:35 PM Johnny Chu - Chu Hoàng Anh] D2 --> | P-1, P-4 |
+| [ITEM-MASTER](BIZCITY-ITEM-MASTER-v1.md) | `item_id` bất biến, mã có phiên bản, phân loại theo ngày  | P-1 |
+| [ITEM-LIFECYCLE](BIZCITY-ITEM-LIFECYCLE-v1.md) | **mới** — Universal Item Framework: loại vật phẩm khai báo, sổ năng lực, **sáu vòng đời vàng** (hàng hoá, dịch vụ, vật tư, nguyên vật liệu, CCDC, TSCĐ) — thước đo cho open-silk và open-ketoan (`bizcity_item_lifecycle@1` 1.0.0, chấp nhận <!-- [2026-12-05 07:09 PM Johnny Chu - Chu Hoàng Anh] UIF-3 — chủ duyệt văn bản 2026-12-05 -->; kiểm `tools/item-lifecycle-check.mjs`) <!-- [2026-12-05 06:55 PM Johnny Chu - Chu Hoàng Anh] UIF-1 --> | P-1 |
+| [MODULE](BIZCITY-MODULE-v1.md) | manifest module `bizcity.module.json`, `defineModule`  | T1 |
+| [EXTENSION](BIZCITY-EXTENSION-v1.md) | điểm mở rộng: màn, menu, hook  | T1 |
+| [FINDINGS](BIZCITY-FINDINGS-v1.md) | thư viện phát hiện hai cổng kiểm (bàn điều tra)  | T-6 |
+| [REMEDY](BIZCITY-REMEDY-v1.md) | phương án khắc phục có cấu trúc  | T-6 |
+| [POLICY](BIZCITY-POLICY-v1.md) | chính sách nghiệp vụ cho nguồn ngoài: lấy, tính, gửi tham chiếu  | axes |
+| [DATA](BIZCITY-DATA-v1.md) | hợp đồng dữ liệu  | axes |
 
 ## 4. Repo mới bắt đầu thế nào (MRP, HRM, …)
 

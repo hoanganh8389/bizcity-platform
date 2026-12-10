@@ -8,14 +8,17 @@
 //   node tools/users-check.mjs --manifest <tệp…>        # luật chéo trên bizcity.authz.json (SC-USER-4)
 //   node tools/users-check.mjs --repo <thư mục…>        # repo: có tệp khai báo, không tự tạo bảng người dùng / vai riêng (SC-USER-5) + SC-USER-4
 //   node tools/users-check.mjs --json                   # kết quả theo bizcity_conformance_report@1
+//   node tools/users-check.mjs --self-test              # = không tham số: SC-USER-6 + SC-USER-9 (schema đăng nhập) + SC-USER-10 (vector thuật toán, thử đột biến) + SC-USER-8 (bộ mẫu)
+// [2026-12-04 09:07 PM Johnny Chu - Chu Hoàng Anh] USERS-1.2 — thêm SC-USER-8 (app không tự mở route /api/v1/auth|users|roles), SC-USER-9, SC-USER-10.
 //
 // Kết luận theo cổng: một phát hiện mức fail là KHÔNG ĐẠT (mã thoát 1).
 
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { ROOT, validate } from './lib/json-schema.mjs';
+import * as AUTH from './lib/users-auth.mjs';
 
-const USERS_DIR = join(ROOT, 'packages/contracts/schema/users');
+const USERS_DIR = join(ROOT, 'schema/users');
 const SCHEMA = JSON.parse(readFileSync(join(USERS_DIR, 'authz-manifest.schema.json'), 'utf8'));
 
 /** Động từ cuối tên quyền (R-USER-7). Nhóm cũ (read / write…) còn nhận, có cảnh báo khi tạo quyền mới theo kiểu cũ. */
@@ -107,6 +110,7 @@ function checkRepo(dir) {
       }
     }
   }
+  out.push(...checkRoutes(dir, name));
   // tệp khai báo
   const mf = join(dir, 'bizcity.authz.json');
   if (!existsSync(mf)) add('SC-USER-5', 'warn', 'bizcity.authz.json', node ? 'chưa có tệp khai báo quyền / vai — sinh bằng authzManifest() của @bizcity/platform' : 'chưa có tệp khai báo quyền / vai (plugin WordPress: viết tay theo bizcity_authz_manifest@1)');
@@ -119,11 +123,131 @@ function checkRepo(dir) {
   return out;
 }
 
+
+/* ── SC-USER-8: app không tự đăng ký route của lõi (R-USER-33) ── */
+// [2026-12-04 09:07 PM Johnny Chu - Chu Hoàng Anh] USERS-1.2 — thời kỳ chuyển: cảnh báo; hết thời kỳ (PHASE-003 · 50 B15) chuyển sang chặn bằng --strict-routes.
+const ROUTE_RE = /(?:\.(?:get|post|put|patch|delete|all|route)\s*\(\s*|\b(?:prefix|url)\s*:\s*)(['"`])(\/api\/v1\/(?:auth|users|roles)(?:\/[^'"`]*)?)\1/g;
+const ROUTE_SKIP_DIR = new Set(['node_modules', 'dist', 'build', '.git', 'coverage', 'web', 'client', 'frontend', 'mock', 'mocks', '__mocks__', 'test', 'tests', '__tests__', 'fixtures', 'vendor']);
+const ROUTE_EXEMPT = /^\/api\/v1\/auth\/(wp-sso|dev-login)(\/|$)/; // giữ ở app tới khi lõi làm SSO (PHASE-003 · 50 §6.2)
+function checkRoutes(dir, name, level = 'warn') {
+  const out = [];
+  const walk = (d) => {
+    for (const e of readdirSync(d, { withFileTypes: true })) {
+      if (e.isDirectory()) { if (!ROUTE_SKIP_DIR.has(e.name)) walk(join(d, e.name)); continue; }
+      if (!/\.(ts|js|mjs|cjs)$/.test(e.name) || /\.(test|spec)\.[a-z]+$/.test(e.name) || e.name.endsWith('.d.ts')) continue;
+      const p = join(d, e.name);
+      const src = readFileSync(p, 'utf8');
+      for (const m of src.matchAll(ROUTE_RE)) {
+        if (ROUTE_EXEMPT.test(m[2])) continue;
+        const line = src.slice(0, m.index).split('\n').length;
+        out.push({ id: 'SC-USER-8', level, where: `${name}/${p.slice(dir.length + 1).replace(/\\/g, '/')}:${line}`, msg: `app tự đăng ký route ${m[2]} — đăng nhập / người dùng / vai là action của lõi (core.auth.* · core.users.* · core.roles.*, mountActions); gỡ route riêng khi chuyển (R-USER-33)` });
+      }
+    }
+  };
+  if (existsSync(dir)) walk(dir);
+  return out;
+}
+
+/* ── SC-USER-9: schema đăng nhập / phiên / lịch sử vai ── */
+const AUTH_SCHEMA = JSON.parse(readFileSync(join(USERS_DIR, 'auth.schema.json'), 'utf8'));
+function checkAuthSchema() {
+  const out = [];
+  const bad = (where, msg) => out.push({ id: 'SC-USER-9', level: 'fail', where, msg });
+  const V = JSON.parse(readFileSync(join(USERS_DIR, 'vectors/auth.vectors.json'), 'utf8'));
+  const check = (def, v) => validate(AUTH_SCHEMA, { $ref: `#/$defs/${def}` }, v);
+  for (const c of V.cases) {
+    c.valid.forEach((v, i) => { const e = check(c.def, v); if (e.length) bad(`${c.name} valid[${i}]`, 'bị từ chối: ' + e.join('; ')); });
+    c.invalid.forEach((v, i) => { if (!check(c.def, v).length) bad(`${c.name} invalid[${i}]`, 'lọt: ' + JSON.stringify(v).slice(0, 160)); });
+  }
+  const std = readFileSync(join(ROOT, 'docs/standard/BIZCITY-USERS-ROLES-v1.md'), 'utf8');
+  const errs = readFileSync(join(ROOT, 'docs/standard/BIZCITY-ERRORS-v1.md'), 'utf8');
+  for (const d of Object.keys(AUTH_SCHEMA.$defs).filter((k) => /^[A-Z]/.test(k))) if (!std.includes(d)) bad('BIZCITY-USERS-ROLES-v1.md', `chuẩn chưa nhắc ${d} của schema`);
+  for (const r of AUTH_SCHEMA.$defs.AuthErrorDetails.properties.reason.enum) {
+    if (!std.includes(r)) bad('BIZCITY-USERS-ROLES-v1.md', `chuẩn chưa khai reason ${r}`);
+    if (!errs.includes('`' + r + '`')) bad('BIZCITY-ERRORS-v1.md', `bảng lý do chưa có ${r}`);
+  }
+  return out;
+}
+
+/* ── SC-USER-10: vector thuật toán (mọi hiện thực phải ra cùng đáp án) ── */
+const ALGO = JSON.parse(readFileSync(join(USERS_DIR, 'vectors/auth-algorithms.vectors.json'), 'utf8'));
+function checkAlgorithms(L, id = 'SC-USER-10') {
+  const out = [];
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const bad = (where, got, want) => out.push({ id, level: 'fail', where, msg: `${JSON.stringify(got)} ≠ ${JSON.stringify(want)}` });
+  if (!same(L.POLICY, ALGO.policy)) bad('policy', L.POLICY, ALGO.policy);
+  if (!same(L.THROTTLES, ALGO.throttles)) bad('throttles', L.THROTTLES, ALGO.throttles);
+  for (const c of ALGO.password) {
+    const got = L.checkPassword(c.password, { ...c.context, common: ALGO.commonSample });
+    if (got !== c.rule) bad(`mật khẩu: ${c.name}`, got, c.rule);
+    if (L.passwordLength(c.password) !== c.length) bad(`độ dài: ${c.name}`, L.passwordLength(c.password), c.length);
+  }
+  for (const c of ALGO.lockout) { const got = L.lockoutSeconds(c.failures); if (got !== c.lockSeconds) bad(`tạm khoá sau ${c.failures} lần sai`, got, c.lockSeconds); }
+  for (const c of ALGO.tokenShape) { const got = L.RAW_TOKEN.test(c.raw); if (got !== c.valid) bad(`hình mã ${c.raw}`, got, c.valid); }
+  for (const c of ALGO.tokenHash) { const got = L.tokenHash(c.raw); if (got !== c.hash) bad(`băm mã ${c.raw.slice(0, 8)}…`, got, c.hash); }
+  for (const c of ALGO.emails) { const got = L.normEmail(c.input); if (got !== c.normalized) bad(`email ${JSON.stringify(c.input)}`, got, c.normalized); }
+  for (const c of ALGO.ips) { const got = L.normIp(c.input); if (got !== c.normalized) bad(`IP ${c.input}`, got, c.normalized); }
+  for (const c of ALGO.buckets) { const got = L.bucketHash(c.kind, c.parts); if (got !== c.hash) bad(`khoá bộ hãm ${JSON.stringify(c.text)}`, got, c.hash); }
+  for (const c of ALGO.throttle) {
+    const got = L.throttleDecision(c.kind, c.count, c.nowSec);
+    if (!same(got, c.result)) bad(`bộ hãm ${c.kind} lần ${c.count}`, got, c.result);
+    const ws = L.windowStart(c.nowSec, ALGO.throttles[c.kind].windowSec);
+    if (ws !== c.windowStart) bad(`đầu cửa sổ ${c.kind}`, ws, c.windowStart);
+  }
+  // [2026-12-05 06:20 PM Johnny Chu - Chu Hoàng Anh] USERS-1.2.1 — bộ hãm dò mật khẩu (R-USER-36)
+  if (!same(L.GUESS_BUCKETS, ALGO.guessBuckets)) bad('guessBuckets', L.GUESS_BUCKETS, ALGO.guessBuckets);
+  for (const c of ALGO.guess) { const got = L.guessOutcome(c.input); if (!same(got, c.expect)) bad(`dò mật khẩu: ${c.name}`, got, c.expect); }
+  for (const c of ALGO.login) { const got = L.loginOutcome(c.input); if (!same(got, c.expect)) bad(`đăng nhập: ${c.name}`, got, c.expect); }
+  for (const c of ALGO.refresh) { const got = L.refreshDecision(c.row, c.nowSec); if (!same(got, c.expect)) bad(`làm mới: ${c.name}`, got, c.expect); }
+  for (const c of ALGO.oneTimeToken) { const got = L.oneTimeTokenDecision(c.row, c.expectKind, c.nowSec); if (!same(got, c.expect)) bad(`mã một lần: ${c.name}`, got, c.expect); }
+  for (const c of ALGO.tokenTtl) { const got = L.oneTimeTokenExpiresAt(c.kind, c.nowSec); if (got !== c.expiresAt) bad(`hạn mã ${c.kind}`, got, c.expiresAt); }
+  for (const c of ALGO.status) { const got = L.userStatus(c.user, c.nowSec); if (got !== c.status) bad(`trạng thái: ${c.name}`, got, c.status); }
+  for (const c of ALGO.stepUp) { const got = L.stepUpValid(c.confirmedAtSec, c.nowSec); if (got !== c.valid) bad(`xác thực lại ${c.confirmedAtSec}`, got, c.valid); }
+  // trạng thái suy ra phải là giá trị của UserStatus
+  for (const c of ALGO.status) if (validate(AUTH_SCHEMA, AUTH_SCHEMA.$defs.UserStatus, c.status).length) out.push({ id, level: 'fail', where: `trạng thái: ${c.name}`, msg: `${c.status} không thuộc UserStatus` });
+  return out;
+}
+
+/** Thử đột biến: mỗi bản hỏng có chủ ý của bản tham chiếu PHẢI làm SC-USER-10 đỏ; bản nào lọt ⇒ vector chưa đủ chặt. */
+const MUTANTS = {
+  'tạm khoá không có trần 24 giờ': { lockoutSeconds: (f) => (f >= 5 && f % 5 === 0 ? 900 * 2 ** (f / 5 - 1) : 0) },
+  'băm mã ra hex chữ hoa': { tokenHash: (raw) => AUTH.tokenHash(raw).toUpperCase() },
+  'độ dài mật khẩu đếm theo UTF-16': { passwordLength: (pw) => pw.length, checkPassword: (pw, o) => (pw.length < 10 ? 'length_min' : AUTH.checkPassword(pw, o)) },
+  'lộ "đã khoá" khi sai mật khẩu': { loginOutcome: (a) => (!a.isActive && a.userExists ? { http: 401, code: 'UNAUTHORIZED', reason: 'AUTH_ACCOUNT_DISABLED', failuresAfter: a.failuresBefore } : AUTH.loginOutcome(a)) },
+  'email không có không bị đếm': { loginOutcome: (a) => (!a.userExists ? { http: 401, code: 'UNAUTHORIZED', reason: 'AUTH_INVALID_CREDENTIALS', failuresAfter: a.failuresBefore } : AUTH.loginOutcome(a)) },
+  'dùng lại vé đã xoay chỉ bị từ chối': { refreshDecision: (row, now) => (row?.revokedReason === 'rotated' ? { outcome: 'reject', reason: 'AUTH_SESSION_REVOKED' } : AUTH.refreshDecision(row, now)) },
+  'mã một lần báo hết hạn riêng': { oneTimeTokenDecision: (row, k, now) => (row && row.expiresAt <= now ? { ok: false, reason: 'AUTH_TOKEN_EXPIRED' } : AUTH.oneTimeTokenDecision(row, k, now)) },
+  'dò mật khẩu: sai không đếm': { guessOutcome: (a) => (!a.passwordOk && !(a.lockedUntil != null && a.lockedUntil > a.nowSec) ? { http: 401, code: 'UNAUTHORIZED', reason: 'AUTH_INVALID_CREDENTIALS', failuresAfter: a.failuresBefore } : AUTH.guessOutcome(a)) },
+  'dò mật khẩu: đang khoá vẫn kiểm mật khẩu': { guessOutcome: (a) => (a.passwordOk && a.lockedUntil != null && a.lockedUntil > a.nowSec ? { http: 200, failuresAfter: 0 } : AUTH.guessOutcome(a)) },
+  'IPv6 không gộp /64': { normIp: (ip) => (ip.includes(':') && !ip.includes('.') ? ip.toLowerCase() : AUTH.normIp(ip)) },
+};
+function checkMutants() {
+  const out = [];
+  for (const [name, patch] of Object.entries(MUTANTS)) {
+    const caught = checkAlgorithms({ ...AUTH, ...patch }, 'mutant').length;
+    if (!caught) out.push({ id: 'SC-USER-10', level: 'fail', where: `đột biến: ${name}`, msg: 'bản hỏng vẫn qua hết vector — thêm vector bắt được nó' });
+  }
+  return { out, killed: Object.keys(MUTANTS).length - out.length, total: Object.keys(MUTANTS).length };
+}
+
+/* ── bộ mẫu SC-USER-8 ── */
+function checkRouteFixtures() {
+  const out = [];
+  const fx = join(ROOT, 'tools/fixtures/users-routes');
+  const badF = checkRoutes(join(fx, 'bad'), 'bad');
+  const goodF = checkRoutes(join(fx, 'good'), 'good');
+  const want = JSON.parse(readFileSync(join(fx, 'expect.json'), 'utf8'));
+  const gotWhere = badF.map((f) => f.where).sort();
+  if (JSON.stringify(gotWhere) !== JSON.stringify([...want.bad].sort())) out.push({ id: 'SC-USER-8', level: 'fail', where: 'tools/fixtures/users-routes/bad', msg: `bắt ${JSON.stringify(gotWhere)} ≠ ${JSON.stringify(want.bad)}` });
+  if (goodF.length) out.push({ id: 'SC-USER-8', level: 'fail', where: 'tools/fixtures/users-routes/good', msg: 'báo nhầm: ' + goodF.map((f) => f.where).join(', ') });
+  return out;
+}
+
 /* ── SC-USER-6: vector ── */
 function checkVectors() {
   const out = [];
   const dir = join(USERS_DIR, 'vectors');
-  for (const f of readdirSync(dir).filter((x) => x.endsWith('.vectors.json'))) {
+  for (const f of ['authz-manifest.vectors.json']) {
     for (const c of JSON.parse(readFileSync(join(dir, f), 'utf8')).cases) {
       c.valid.forEach((v, i) => {
         const e = [...validate(SCHEMA, SCHEMA, v), ...(c.cross ? checkManifest(v, 'v').filter((x) => x.level === 'fail').map((x) => x.msg) : [])];
@@ -145,16 +269,25 @@ const after = (flag) => { const i = args.indexOf(flag); return i >= 0 ? args.sli
 const manifests = after('--manifest');
 const repos = after('--repo');
 let findings, checkIds, scope;
-if (repos.length) { findings = repos.flatMap((r) => checkRepo(resolve(r))); checkIds = ['SC-USER-4', 'SC-USER-5']; scope = repos.map((r) => basename(resolve(r))); }
+if (repos.length) {
+  findings = repos.flatMap((r) => checkRepo(resolve(r)));
+  if (args.includes('--strict-routes')) for (const f of findings) if (f.id === 'SC-USER-8') f.level = 'fail';
+  checkIds = ['SC-USER-4', 'SC-USER-5', 'SC-USER-8']; scope = repos.map((r) => basename(resolve(r)));
+}
 else if (manifests.length) {
   findings = manifests.flatMap((f) => { try { return checkManifest(JSON.parse(readFileSync(resolve(f), 'utf8')), basename(f)); } catch (e) { return [{ id: 'SC-USER-4', level: 'fail', where: basename(f), msg: 'không đọc được: ' + e.message }]; } });
   checkIds = ['SC-USER-4']; scope = manifests.map((f) => basename(f));
-} else { findings = checkVectors(); checkIds = ['SC-USER-6']; scope = 'vectors'; }
+} else {
+  const mut = checkMutants();
+  findings = [...checkVectors(), ...checkAuthSchema(), ...checkAlgorithms(AUTH), ...mut.out, ...checkRouteFixtures()];
+  checkIds = ['SC-USER-6', 'SC-USER-8', 'SC-USER-9', 'SC-USER-10']; scope = 'vectors';
+  if (!asJson) console.log(`· SC-USER-10 thử đột biến: ${mut.killed}/${mut.total} bản hỏng bị bắt`);
+}
 const shown = findings.filter((f) => f.level !== 'info' || args.includes('--info'));
 const fails = findings.filter((f) => f.level === 'fail').length;
 const checks = checkIds.map((id) => ({ id, status: findings.some((f) => f.id === id && f.level === 'fail') ? 'fail' : (findings.some((f) => f.id === id && f.level === 'warn') ? 'warn' : 'pass') }));
 const result = {
-  schema: 'bizcity_conformance_report@1', tool: 'users-check', tool_version: '1.0.0', standard: 'bizcity_standard_map@1',
+  schema: 'bizcity_conformance_report@1', tool: 'users-check', tool_version: '1.2.0', standard: 'bizcity_standard_map@1',
   ran_at: new Date().toISOString(), lane: 'HOUSE', scope, checks, findings, verdict: fails ? 'KHÔNG ĐẠT' : 'ĐẠT',
 };
 if (asJson) console.log(JSON.stringify(result, null, 2));

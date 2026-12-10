@@ -2,10 +2,10 @@
   "$comment": "[2026-11-24 11:48 PM Johnny Chu - Chu Hoàng Anh] STD-1 — sổ chuẩn nền máy đọc: mỗi chuẩn một dòng (tệp, phiên bản, trạng thái, trụ cột, bản mẫu, phép kiểm). tools/standard-check.mjs tự kiểm sổ này với thư mục docs/standard/. bizcity.vn và repo app đọc tệp này để biết chuẩn nào đang hiệu lực. [2026-11-25 10:30 AM Johnny Chu - Chu Hoàng Anh] STD-4 — chủ duyệt tám câu hỏi 2026-11-25: mọi chuẩn 1.0.0, chấp nhận.",
   "schema": "bizcity_standard_map@1",
   "version": "1.0.0",
-  "updated": "2026-11-25",
+  "updated": "2026-12-06",
   "map": "docs/standard/README.md",
   "architecture": "docs/ARCHITECTURE.md",
-  "canon": "https://github.com/hoanganh8389/open-hub/blob/main/docs/canon/BIZCITY-OPEN-CANON-v1.md",
+  "canon": "https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/canon/BIZCITY-OPEN-CANON-v1.md",
   "axes": [
     {
       "id": "master_data",
@@ -47,7 +47,7 @@
     {
       "id": "bizcity_spine@1",
       "file": "BIZCITY-SPINE-v1.md",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "status": "accepted",
       "pillar": "axes",
       "reference": [
@@ -142,7 +142,7 @@
     {
       "id": "bizcity_users@1",
       "file": "BIZCITY-USERS-ROLES-v1.md",
-      "version": "1.1.0",
+      "version": "1.2.1",
       "status": "accepted",
       "pillar": "T3",
       "reference": [
@@ -152,10 +152,13 @@
       "checks": [
         "SC-USER-4",
         "SC-USER-5",
-        "SC-USER-6"
+        "SC-USER-6",
+        "SC-USER-8",
+        "SC-USER-9",
+        "SC-USER-10"
       ],
       "tool": "tools/users-check.mjs",
-      "schema": "packages/contracts/schema/users/authz-manifest.schema.json"
+      "schema": "schema/users/authz-manifest.schema.json"
     },
     {
       "id": "bizcity_security@1",
@@ -184,6 +187,16 @@
       "tool": null
     },
     {
+      "id": "bizcity_trace_pack@1",
+      "file": "BIZCITY-TRACE-PACK-v1.md",
+      "version": "0.1.0-draft",
+      "status": "draft",
+      "pillar": "T5",
+      "reference": [],
+      "checks": [],
+      "tool": null
+    },
+    {
       "id": "bizcity_cache@1",
       "file": "BIZCITY-CACHE-v1.md",
       "version": "1.0.0",
@@ -206,6 +219,21 @@
         "SC-STD-3"
       ],
       "tool": "tools/standard-check.mjs"
+    },
+    {
+      "id": "bizcity_verification_run@1",
+      "file": "BIZCITY-VERIFICATION-RUN-v1.md",
+      "version": "0.1.0-draft",
+      "status": "draft",
+      "pillar": "T7",
+      "reference": [
+        "open-silk"
+      ],
+      "checks": [
+        "SC-VR-1",
+        "SC-VR-2"
+      ],
+      "tool": "tools/verification-run-check.mjs"
     },
     {
       "id": "bizcity_release@1",
@@ -264,7 +292,7 @@
     {
       "id": "bizcity_delivery@1",
       "file": "BIZCITY-DELIVERY-v1.md",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "accepted",
       "pillar": "T13",
       "reference": [
@@ -336,6 +364,426 @@
         "SC-LOOP-3"
       ],
       "tool": "tools/loi.mjs"
+    },
+    {
+      "id": "bizcity_document@1",
+      "file": "BIZCITY-DOCUMENT-v1.md",
+      "version": "1.5.0-draft",
+      "status": "draft",
+      "pillar": "axes",
+      "reference": [
+        "open-ketoan",
+        "open-core"
+      ],
+      "checks": [],
+      "moved_from": "open-ketoan docs/contracts/BIZCITY-DOCUMENT-v1.md@4e5cbc8"
+    },
+    {
+      "id": "bizcity_lineage@1",
+      "file": "BIZCITY-LINEAGE-v1.md",
+      "version": "0.4.0-draft",
+      "status": "draft",
+      "pillar": "axes",
+      "reference": [
+        "open-ketoan",
+        "open-core"
+      ],
+      "checks": [],
+      "moved_from": "open-ketoan docs/contracts/BIZCITY-LINEAGE-v1.md@4e5cbc8"
+    },
+    {
+      "id": "bizcity_mcp@1",
+      "file": "BIZCITY-MCP-v1.md",
+      "version": "1.1.0-draft",
+      "status": "draft",
+      "pillar": "T2",
+      "reference": [
+        "open-ketoan",
+        "open-core"
+      ],
+      "checks": [],
+      "moved_from": "open-ketoan docs/contracts/BIZCITY-MCP-v1.md@4e5cbc8"
+    },
+    {
+      "id": "bizcity_secrets@1",
+      "file": "BIZCITY-SECRETS-v1.md",
+      "version": "1.0.0",
+      "status": "accepted",
+      "pillar": "T4",
+      "reference": [
+        "open-ketoan",
+        "open-core"
+      ],
+      "checks": [],
+      "moved_from": "open-ketoan docs/contracts/BIZCITY-SECRETS-v1.md@4e5cbc8"
+    },
+    {
+      "id": "bizcity_site_provisioning@1",
+      "file": "BIZCITY-SITE-PROVISIONING-v1.md",
+      "version": "1.0.0",
+      "status": "accepted",
+      "pillar": "T10",
+      "reference": [
+        "open-ketoan",
+        "open-core"
+      ],
+      "checks": [],
+      "moved_from": "open-ketoan docs/contracts/BIZCITY-SITE-PROVISIONING-v1.md@4e5cbc8"
+    },
+    {
+      "id": "bizcity_action@1",
+      "file": "BIZCITY-ACTION-v1.md",
+      "version": "1.6.0-draft",
+      "status": "draft",
+      "pillar": "T2",
+      "reference": [
+        "open-ketoan",
+        "open-core"
+      ],
+      "checks": [],
+      "moved_from": "open-ketoan docs/contracts/BIZCITY-ACTION-v1.md@4e5cbc8"
+    },
+    {
+      "id": "bizcity_api@1",
+      "file": "BIZCITY-API-v1.md",
+      "version": "1.0.0",
+      "status": "accepted",
+      "pillar": "T2",
+      "reference": [
+        "open-ketoan",
+        "open-core"
+      ],
+      "checks": [],
+      "moved_from": "open-ketoan docs/contracts/BIZCITY-API-v1.md@4e5cbc8"
+    },
+    {
+      "id": "bizcity_errors@1",
+      "file": "BIZCITY-ERRORS-v1.md",
+      "version": "1.3.1",
+      "status": "accepted",
+      "pillar": "T2",
+      "reference": [
+        "open-ketoan",
+        "open-core"
+      ],
+      "checks": [],
+      "moved_from": "open-ketoan docs/contracts/BIZCITY-ERRORS-v1.md@4e5cbc8"
+    },
+    {
+      "id": "bizcity_event@1",
+      "file": "BIZCITY-EVENT-v1.md",
+      "version": "1.3.0-draft",
+      "status": "draft",
+      "pillar": "axes",
+      "reference": [
+        "open-ketoan",
+        "open-core"
+      ],
+      "checks": [],
+      "moved_from": "open-ketoan docs/contracts/BIZCITY-EVENT-v1.md@4e5cbc8"
+    },
+    {
+      "id": "bizcity_sync@1",
+      "file": "BIZCITY-SYNC-v1.md",
+      "version": "0.3.0-draft",
+      "status": "draft",
+      "pillar": "axes",
+      "reference": [
+        "open-core"
+      ],
+      "checks": [
+        "SC-SYNC-1",
+        "SC-SYNC-2",
+        "SC-SYNC-3",
+        "SC-SYNC-4"
+      ],
+      "tool": "tools/sync-check.mjs"
+    },
+    {
+      "id": "bizcity_evidence@1",
+      "file": "BIZCITY-EVIDENCE-v1.md",
+      "version": "1.2.0-draft",
+      "status": "draft",
+      "pillar": "T5",
+      "reference": [
+        "open-ketoan",
+        "open-core"
+      ],
+      "checks": [],
+      "moved_from": "open-ketoan docs/contracts/BIZCITY-EVIDENCE-v1.md@4e5cbc8"
+    },
+    {
+      "id": "bizcity_authorization@1",
+      "file": "BIZCITY-AUTHORIZATION-v1.md",
+      "version": "1.2.0-draft",
+      "status": "draft",
+      "pillar": "T3",
+      "reference": [
+        "open-ketoan",
+        "open-core"
+      ],
+      "checks": [],
+      "moved_from": "open-ketoan docs/contracts/BIZCITY-AUTHORIZATION-v1.md@4e5cbc8"
+    },
+    {
+      "id": "bizcity_settings@1",
+      "file": "BIZCITY-SETTINGS-MATRIX-v1.md",
+      "version": "1.3.0-draft",
+      "status": "draft",
+      "pillar": "axes",
+      "reference": [
+        "open-ketoan",
+        "open-core"
+      ],
+      "checks": [],
+      "moved_from": "open-ketoan docs/contracts/BIZCITY-SETTINGS-MATRIX-v1.md@4e5cbc8"
+    },
+    {
+      "id": "bizcity_document_workflow@1",
+      "file": "BIZCITY-WORKFLOW-v1.md",
+      "version": "0.1.0-draft",
+      "status": "draft",
+      "pillar": "axes",
+      "reference": [
+        "open-ketoan",
+        "open-core"
+      ],
+      "checks": []
+    },
+    {
+      "id": "bizcity_hub_setup@1",
+      "file": "BIZCITY-HUB-SETUP-v1.md",
+      "version": "0.1.0-draft",
+      "status": "draft",
+      "pillar": "T11",
+      "reference": [
+        "bizcity-twin-ai",
+        "open-core"
+      ],
+      "checks": []
+    },
+    {
+      "id": "bizcity_master_data@1",
+      "file": "BIZCITY-MASTER-DATA-v1.md",
+      "version": "1.2.0",
+      "status": "accepted",
+      "pillar": "axes",
+      "reference": [
+        "open-ketoan",
+        "open-core"
+      ],
+      "checks": [],
+      "moved_from": "open-ketoan docs/contracts/BIZCITY-MASTER-DATA-v1.md@4e5cbc8"
+    },
+    {
+      "id": "bizcity_item_master@1",
+      "file": "BIZCITY-ITEM-MASTER-v1.md",
+      "version": "0.3.0-draft",
+      "status": "draft",
+      "pillar": "axes",
+      "reference": [
+        "open-ketoan",
+        "open-core"
+      ],
+      "checks": [],
+      "moved_from": "open-ketoan docs/contracts/BIZCITY-ITEM-MASTER-v1.md@4e5cbc8"
+    },
+    {
+      "id": "bizcity_item_lifecycle@1",
+      "file": "BIZCITY-ITEM-LIFECYCLE-v1.md",
+      "version": "1.4.0",
+      "status": "accepted",
+      "pillar": "axes",
+      "reference": [
+        "open-silk",
+        "open-ketoan"
+      ],
+      "checks": [
+        "SC-UIF-1",
+        "SC-UIF-2",
+        "SC-UIF-3",
+        "SC-UIF-4"
+      ],
+      "tool": "tools/item-lifecycle-check.mjs"
+    },
+    {
+      "id": "bizcity_module@1",
+      "file": "BIZCITY-MODULE-v1.md",
+      "version": "1.7.0-draft",
+      "status": "draft",
+      "pillar": "T1",
+      "reference": [
+        "open-ketoan",
+        "open-core"
+      ],
+      "checks": [],
+      "moved_from": "open-ketoan docs/contracts/BIZCITY-MODULE-v1.md@4e5cbc8"
+    },
+    {
+      "id": "bizcity_extension@1",
+      "file": "BIZCITY-EXTENSION-v1.md",
+      "version": "1.5.0-draft",
+      "status": "draft",
+      "pillar": "T1",
+      "reference": [
+        "open-ketoan",
+        "open-core"
+      ],
+      "checks": [],
+      "moved_from": "open-ketoan docs/contracts/BIZCITY-EXTENSION-v1.md@4e5cbc8"
+    },
+    {
+      "id": "bizcity_findings@1",
+      "file": "BIZCITY-FINDINGS-v1.md",
+      "version": "1.1.0-draft",
+      "status": "draft",
+      "pillar": "T2",
+      "reference": [
+        "open-ketoan",
+        "open-core"
+      ],
+      "checks": [],
+      "moved_from": "open-ketoan docs/contracts/BIZCITY-FINDINGS-v1.md@4e5cbc8"
+    },
+    {
+      "id": "bizcity_remedy@1",
+      "file": "BIZCITY-REMEDY-v1.md",
+      "version": "1.0.0-draft",
+      "status": "draft",
+      "pillar": "T2",
+      "reference": [
+        "open-ketoan",
+        "open-core"
+      ],
+      "checks": [],
+      "moved_from": "open-ketoan docs/contracts/BIZCITY-REMEDY-v1.md@4e5cbc8"
+    },
+    {
+      "id": "bizcity_policy@1",
+      "file": "BIZCITY-POLICY-v1.md",
+      "version": "1.5.0-draft",
+      "status": "draft",
+      "pillar": "axes",
+      "reference": [
+        "open-ketoan",
+        "open-core"
+      ],
+      "checks": [],
+      "moved_from": "open-ketoan docs/contracts/BIZCITY-POLICY-v1.md@4e5cbc8"
+    },
+    {
+      "id": "bizcity_data@1",
+      "file": "BIZCITY-DATA-v1.md",
+      "version": "1.1.0-draft",
+      "status": "draft",
+      "pillar": "axes",
+      "reference": [
+        "open-ketoan",
+        "open-core"
+      ],
+      "checks": [],
+      "moved_from": "open-ketoan docs/contracts/BIZCITY-DATA-v1.md@4e5cbc8"
+    },
+    {
+      "id": "bizcity_list@1",
+      "file": "BIZCITY-LIST-v1.md",
+      "version": "0.2.0-draft",
+      "status": "draft",
+      "pillar": "T2",
+      "reference": [
+        "open-ketoan",
+        "open-cake",
+        "open-core"
+      ],
+      "checks": [
+        "SC-LIST-1",
+        "SC-LIST-2",
+        "SC-LIST-3"
+      ],
+      "tool": "tools/list-check.mjs"
+    },
+    {
+      "id": "bizcity_ux@1",
+      "file": "BIZCITY-UX-v1.md",
+      "version": "0.3.0-draft",
+      "status": "draft",
+      "pillar": "T9",
+      "reference": [
+        "open-cake",
+        "open-hub",
+        "bizcity-twin-ai",
+        "open-ketoan",
+        "open-core"
+      ],
+      "checks": []
+    },
+    {
+      "id": "bizcity_core_first@1",
+      "file": "BIZCITY-CORE-FIRST-v1.md",
+      "version": "1.3.0",
+      "status": "accepted",
+      "pillar": "T1",
+      "reference": [
+        "open-core",
+        "open-cake",
+        "open-ketoan"
+      ],
+      "checks": [
+        "SC-STD-4"
+      ],
+      "tool": "tools/standard-check.mjs"
+    },
+    {
+      "id": "bizcity_capability_learning@1",
+      "file": "BIZCITY-CAPABILITY-LEARNING-v1.md",
+      "version": "1.0.0",
+      "status": "accepted",
+      "pillar": "T1",
+      "reference": [
+        "bizcity-platform"
+      ],
+      "checks": [
+        "SC-CLL-1",
+        "SC-CLL-2",
+        "SC-CLL-3",
+        "SC-CLL-4"
+      ],
+      "tool": "tools/capability-check.mjs"
+    },
+    {
+      "id": "bizcity_adoption_scoreboard@1",
+      "file": "BIZCITY-ADOPTION-SCOREBOARD-v1.md",
+      "version": "0.1.0-draft",
+      "status": "draft",
+      "pillar": "T5",
+      "reference": [
+        "open-core"
+      ],
+      "checks": [],
+      "tool": "tools/scoreboard-check.mjs"
+    },
+    {
+      "id": "bizcity_app_lock@1",
+      "file": "BIZCITY-APP-LOCK-v1.md",
+      "version": "0.1.0-draft",
+      "status": "draft",
+      "pillar": "T1",
+      "reference": [
+        "open-core"
+      ],
+      "checks": [],
+      "tool": "tools/spine-check.mjs"
+    },
+    {
+      "id": "bizcity_template@1",
+      "file": "BIZCITY-TEMPLATE-v1.md",
+      "version": "0.1.0-draft",
+      "status": "draft",
+      "pillar": "T1",
+      "reference": [
+        "open-core"
+      ],
+      "checks": []
     }
   ],
   "decisions": {

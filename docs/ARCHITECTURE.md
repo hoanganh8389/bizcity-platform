@@ -3,7 +3,7 @@
 <!-- [2026-11-24 11:48 PM Johnny Chu - Chu Hoàng Anh] STD-1 — bản rà lại của tài liệu "Chiến lược sản phẩm & kiến trúc hệ thống BIZCITY" (chủ gửi 2026-11-24), sửa cho khớp canon open-hub, bizcity_spine@1 và các quyết định đã duyệt. Danh sách chỗ đã sửa ở §8. -->
 
 > **"Làm chủ mã. Làm chủ dữ liệu. Để agent vận hành, con người duyệt."**
-> **Phiên bản:** 1.0.0 · 2026-11-25 · **Trạng thái:** chấp nhận cùng bản đồ chuẩn <!-- [2026-11-25 10:30 AM Johnny Chu - Chu Hoàng Anh] STD-4 — chủ duyệt 2026-11-25 --> · **Đứng dưới:** [canon chung](https://github.com/hoanganh8389/open-hub/blob/main/docs/canon/BIZCITY-OPEN-CANON-v1.md) · **Chi tiết kỹ thuật:** [bản đồ chuẩn](standard/README.md).
+> **Phiên bản:** 1.0.0 · 2026-11-25 · **Trạng thái:** chấp nhận cùng bản đồ chuẩn <!-- [2026-11-25 10:30 AM Johnny Chu - Chu Hoàng Anh] STD-4 — chủ duyệt 2026-11-25 --> · **Đứng dưới:** [canon chung](canon/BIZCITY-OPEN-CANON-v1.md) · **Chi tiết kỹ thuật:** [bản đồ chuẩn](standard/README.md).
 
 ## 1. Vì sao làm thế này
 
@@ -37,9 +37,12 @@ Dịch vụ đi kèm (thu phí theo liên hệ): chuẩn hoá dữ liệu và á
 ┌───────────────────────────────────────────────────────────────────────────────────────────┐
 │ HUB (bizcity-llm-router): danh tính + SSO · khoá biz-… · 1API · bản quyền                   │
 │ OPEN-SETUP: sổ site (một site → mỗi app một CSDL) · BIZCITY-WEB: cửa tự bật app             │
-│ BIZCITY-PLATFORM: gói nền @bizcity/* · chuẩn nền · bộ kiểm                                  │
+│ OPEN-PLATFORM (bizcity-platform): chuẩn nền · bộ kiểm  →  OPEN-CORE: mã lõi @bizcity/*       │
 └───────────────────────────────────────────────────────────────────────────────────────────┘
 ```
+
+<!-- [2026-11-27 11:03 PM Johnny Chu - Chu Hoàng Anh] NC-003 — chủ chốt Q-CORE-1…4: ba vai, ba repo; repo này là open-platform -->
+**Ba vai nền (canon R-CANON-17):** open-platform (repo này: chuẩn + bộ kiểm) quy định → **open-core** (repo mã lõi `@bizcity/*`, semver chung) hiện thực → mỗi app = open-core + module nghiệp vụ → **open-setup** dựng instance (Workspace × app = một CSDL) và ghi `core_version`. Chi tiết: [NC-003](research/NC-003-TACH-OPEN-CORE.md).
 
 ## 3. Bản đồ ứng dụng
 
@@ -68,7 +71,7 @@ Chi tiết: [`bizcity_spine@1`](standard/BIZCITY-SPINE-v1.md).
 
 **1. Master data — chủ: open-ketoan.** Mặt hàng mang `item_id` (ULID, không đổi suốt đời); **mã hàng có phiên bản và ngày hiệu lực**, đổi mã không đổi sổ. Đơn vị tính, chi nhánh / kho, đối tượng công nợ cũng do kế toán làm chủ. App khác giữ bản sao hoặc danh mục cục bộ ràng buộc muộn, **không tự tạo mặt hàng từ chứng từ**. Thuế suất và tài khoản đi từ **chính sách hạch toán** của kế toán, không gắn cứng vào mã hàng và không do app bán hàng tự đặt.
 
-**2. Chứng từ — mỗi app làm chủ chứng từ mình phát hành.** Định danh `doc_ref` = `<module>.<loại>:<id>` (ví dụ `cake.order_request:01J…` → `pos.order:8812` → `bizcity.ledger.event:<docKey>`), bất biến. Chứng từ nối nhau bằng `document_links(from, to, role)`. Không xoá vật lý; sửa / huỷ là chứng từ đảo. Không có "mã gốc" tự đặt đi xuyên các app.
+**2. Chứng từ — mỗi app làm chủ chứng từ mình phát hành.** Định danh `doc_ref` = `<module>.<loại>:<id>` (ví dụ `cake.order_request:01J…` → `pos.order:8812` → `ledger.event:<docKey>`), bất biến. Chứng từ nối nhau bằng `document_links(from, to, role)`. Không xoá vật lý; sửa / huỷ là chứng từ đảo. Không có "mã gốc" tự đặt đi xuyên các app.
 
 **3. Khách 360 — chủ: open-cake.** Một người một `contact_id`, kèm các **danh tính có bằng chứng** (số điện thoại, email, MST, `zalo_uid`, `fb_psid`). Chỉ gộp khi có bằng chứng, không gộp theo tên. **Khách (contact) ≠ đối tượng công nợ (partner) ≠ người dùng (user):** khách nối sang đối tượng công nợ bằng `partner_ref` một chiều; nhân viên là người dùng.
 

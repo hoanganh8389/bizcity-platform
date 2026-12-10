@@ -1,0 +1,47 @@
+{
+  "schema": "bizcity_capability_learning@1",
+  "record_type": "observation",
+  "id": "open-demo:obs-0001",
+  "observed_at": "2026-12-06T10:00:00+07:00",
+  "source": {
+    "repo": "open-demo",
+    "ref": null,
+    "work_item": null,
+    "author": "vi-du"
+  },
+  "capability_key": "view.form.extension",
+  "trigger": "extension_gap",
+  "problem": "Module cần thêm trường vào form có sẵn mà không sửa màn gốc (ví dụ minh hoạ).",
+  "context": null,
+  "discovery": {
+    "searched": [
+      "defineScreen",
+      "extension slots",
+      "module-sdk"
+    ],
+    "existing_assets": [],
+    "result": "unconfirmed",
+    "why_not_reuse": "Chưa xác minh contract hiện có."
+  },
+  "classification_proposed": "CAP-3",
+  "core_first_route_proposed": "B",
+  "scope": {
+    "confirmed_apps": [],
+    "potential_apps": [
+      "open-ketoan"
+    ]
+  },
+  "alternatives": [
+    "Dùng slot hiện có",
+    "Mở điểm mở rộng tối thiểu"
+  ],
+  "impact": {
+    "core_change": "unknown",
+    "new_tables": null,
+    "new_dependencies": null
+  },
+  "evidence_refs": [],
+  "failure_refs": [],
+  "status": "observed",
+  "case_ref": null
+}

@@ -1,0 +1,195 @@
+{
+  "contract": "bizcity_task_board@1",
+  "note": "Bộ mẫu — không sửa tay.",
+  "columns": [
+    {
+      "key": "doing",
+      "label": "Đang làm",
+      "count": 2
+    },
+    {
+      "key": "merging",
+      "label": "Chờ merge",
+      "count": 1
+    },
+    {
+      "key": "blocked",
+      "label": "Bị chặn",
+      "count": 1
+    },
+    {
+      "key": "todo",
+      "label": "Chưa ai nhận",
+      "count": 2
+    },
+    {
+      "key": "partial",
+      "label": "Chờ đủ tín hiệu",
+      "count": 1
+    },
+    {
+      "key": "paused",
+      "label": "Hoãn",
+      "count": 1
+    },
+    {
+      "key": "done",
+      "label": "Xong",
+      "count": 1
+    }
+  ],
+  "items": [
+    {
+      "id": "T001-1",
+      "phase": "PHASE-001",
+      "title": "Việc xong của phase",
+      "priority": "P1",
+      "status": "done",
+      "column": "done",
+      "claim": null,
+      "modules": [
+        "alpha"
+      ],
+      "facet": "X1",
+      "file": "docs/phases/PHASE-001-MAU/40-MASTER-CHECKLIST.md",
+      "line": 5
+    },
+    {
+      "id": "T001-2",
+      "phase": "PHASE-001",
+      "title": "Việc có dấu | trong nội dung",
+      "priority": "P2",
+      "status": "todo",
+      "column": "todo",
+      "claim": null,
+      "modules": [
+        "beta"
+      ],
+      "facet": "X1",
+      "file": "docs/phases/PHASE-001-MAU/40-MASTER-CHECKLIST.md",
+      "line": 7
+    },
+    {
+      "id": "T001-3",
+      "phase": "PHASE-001",
+      "title": "Việc đang chờ đủ tín hiệu",
+      "priority": "—",
+      "status": "partial",
+      "column": "partial",
+      "claim": null,
+      "modules": [
+        "alpha"
+      ],
+      "facet": "X1",
+      "file": "docs/phases/PHASE-001-MAU/40-MASTER-CHECKLIST.md",
+      "line": 9
+    },
+    {
+      "id": "T001-4",
+      "phase": "PHASE-001",
+      "title": "Việc bị chặn bởi repo khác",
+      "priority": "P3",
+      "status": "blocked",
+      "column": "blocked",
+      "claim": null,
+      "modules": [
+        "alpha"
+      ],
+      "facet": "X1",
+      "file": "docs/phases/PHASE-001-MAU/40-MASTER-CHECKLIST.md",
+      "line": 10
+    },
+    {
+      "id": "T001-5",
+      "phase": "PHASE-001",
+      "title": "Việc hoãn",
+      "priority": "P3",
+      "status": "paused",
+      "column": "paused",
+      "claim": null,
+      "modules": [
+        "alpha"
+      ],
+      "facet": "X1",
+      "file": "docs/phases/PHASE-001-MAU/40-MASTER-CHECKLIST.md",
+      "line": 11
+    },
+    {
+      "id": "T001-6",
+      "phase": "PHASE-001",
+      "title": "Việc ghi ký hiệu sai",
+      "priority": "P2",
+      "status": "unknown",
+      "column": "todo",
+      "claim": null,
+      "modules": [
+        "alpha"
+      ],
+      "facet": "X1",
+      "file": "docs/phases/PHASE-001-MAU/40-MASTER-CHECKLIST.md",
+      "line": 12
+    },
+    {
+      "id": "T001-10",
+      "phase": "PHASE-001",
+      "title": "Viết kiểm cho việc 2",
+      "priority": "P1",
+      "status": "todo",
+      "column": "doing",
+      "claim": {
+        "who": "An",
+        "branch": "feat/mau-1",
+        "state": "đang làm",
+        "since": "2026-12-01",
+        "dot": "Đợt mẫu 1"
+      },
+      "modules": [
+        "alpha"
+      ],
+      "facet": "X2",
+      "file": "docs/phases/PHASE-001-MAU/40-MASTER-CHECKLIST.md",
+      "line": 8
+    },
+    {
+      "id": "T002-1",
+      "phase": "PHASE-002",
+      "title": "Việc đang làm theo giữ chỗ",
+      "priority": null,
+      "status": "todo",
+      "column": "doing",
+      "claim": {
+        "who": "An",
+        "branch": "feat/mau-1",
+        "state": "đang làm",
+        "since": "2026-12-01",
+        "dot": "Đợt mẫu 1"
+      },
+      "modules": [],
+      "facet": "X1",
+      "file": "docs/phases/PHASE-002-HAI/40-MASTER-CHECKLIST.md",
+      "line": 5
+    },
+    {
+      "id": "T002-2",
+      "phase": "PHASE-002",
+      "title": "Việc chờ merge theo giữ chỗ",
+      "priority": null,
+      "status": "todo",
+      "column": "merging",
+      "claim": {
+        "who": "Bình",
+        "branch": "feat/mau-2",
+        "state": "chờ merge",
+        "since": "2026-12-02",
+        "dot": "Đợt mẫu 2"
+      },
+      "modules": [
+        "alpha",
+        "beta"
+      ],
+      "facet": "X1",
+      "file": "docs/phases/PHASE-002-HAI/40-MASTER-CHECKLIST.md",
+      "line": 6
+    }
+  ]
+}

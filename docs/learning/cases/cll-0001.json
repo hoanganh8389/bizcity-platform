@@ -1,0 +1,172 @@
+{
+  "schema": "bizcity_capability_learning@1",
+  "record_type": "case",
+  "id": "cll:0001",
+  "capability_key": "db.runtime-role",
+  "aliases": [],
+  "observation_refs": [
+    "open-cake:obs-0001",
+    "open-kiot:obs-0001"
+  ],
+  "classification": "CAP-3",
+  "decision": {
+    "state": "approved",
+    "target": "open-silk",
+    "layer": "extension_contract",
+    "reason": "Hai app chép cùng hàm ensureAppRole để RLS có hiệu lực; lõi đã chặn chạy sai vai (/ready) nhưng chưa cấp vai chạy cho app một CSDL. Thêm điểm tối thiểu: migrate({ runtimeRole }) của @bizcity/server, chỉ ở bước migrate; app xoá bản chép.",
+    "core_change": "yes",
+    "adr_ref": "open-silk docs/adr/ADR-0013-vai-chay-cua-app.md (ADR-0013) @ c207a15",
+    "reviewer": "Johnny Chu - Chu Hoàng Anh",
+    "decided_at": "2026-12-06T21:15:00+07:00"
+  },
+  "owner": "lane R — open-silk",
+  "confirmed_apps": [
+    "open-cake",
+    "open-kiot"
+  ],
+  "potential_apps": [
+    "open-ketoan"
+  ],
+  "asset_refs": [
+    "open-silk packages/platform/src/db/runtime-role.ts (@bizcity/platform/db/runtime-role)",
+    "open-silk @bizcity/server migrate({ runtimeRole }) · env APP_RUNTIME_ROLE",
+    "open-silk v0.8.0-beta.8 — https://github.com/hoanganh8389/open-silk/releases/tag/v0.8.0-beta.8 (CHANGELOG: \"Đến từ app: open-cake, open-kiot\")",
+    "open-silk ADR-0013 phụ lục A (§5) — cấp quyền vai chạy một lần, không cấp lại quyền app đã thu (#437, #438)",
+    "open-silk v0.8.0-beta.9 — https://github.com/hoanganh8389/open-silk/releases/tag/v0.8.0-beta.9 (CHANGELOG: \"Đến từ app: open-ketoan\")"
+  ],
+  "evidence_refs": [
+    {
+      "kind": "test",
+      "ref": "open-silk packages/server/test/cll0001-runtime-role.test.mjs @ 6896a2c (6/6 — ADR-0013 §4: vai sạch, /ready pass + DDL 42501 + RLS, chạy lại, tên sai trước kết nối, createServer không tạo vai)",
+      "result": "pass",
+      "env": "local",
+      "sha": "6896a2c6209a21cc884c1d72d54c648f081fc06b",
+      "note": "Postgres thật (container thử), tiến trình con; CI của tài khoản đang khoá thanh toán"
+    },
+    {
+      "kind": "pr",
+      "ref": "open-silk #432",
+      "result": "pass",
+      "env": "local",
+      "sha": "6896a2c6209a21cc884c1d72d54c648f081fc06b",
+      "note": "pnpm test: đỏ thêm 0 so với main"
+    },
+    {
+      "kind": "release",
+      "ref": "open-silk v0.8.0-beta.8 (#433) — trust-scoreboard --gate ĐẠT, core 93.0",
+      "result": "pass",
+      "env": "local",
+      "sha": "214e490efe736fb7dbbc6a57b7ec00b6d16148d1",
+      "note": "dong-goi tự kiểm ĐẠT; SHA256SUMS khớp tệp tải về"
+    },
+    {
+      "kind": "test",
+      "ref": "open-silk packages/server/test/cll0001-runtime-role.test.mjs @ 6345f35 (9/9 — §4 + phụ lục A.4: quyền app đã thu giữ nguyên sau migrate() lần hai; bản cài cũ cấp một lần; app tự đặt quyền mặc định ⇒ lõi không cấp, cảnh báo)",
+      "result": "pass",
+      "env": "local",
+      "sha": "6345f35",
+      "note": "Postgres thật (container thử), tiến trình con; trước đó thử trên CSDL nháp: GRANT lại của beta.8 trả DELETE bảng sổ / UPDATE cột tiền / EXECUTE hàm SECURITY DEFINER"
+    },
+    {
+      "kind": "pr",
+      "ref": "open-silk #438",
+      "result": "pass",
+      "env": "local",
+      "sha": "d22964c6f7e5d26055c6f4e76bd23c03aee44453",
+      "note": "test server: 87 qua, 1 đỏ có sẵn trên main (AT-31)"
+    },
+    {
+      "kind": "release",
+      "ref": "open-silk v0.8.0-beta.9 (#440) — trust-scoreboard --gate ĐẠT, core 97.0",
+      "result": "pass",
+      "env": "local",
+      "sha": "5d4bd81fa83ec45515fc1819af4272dac145105c",
+      "note": "dong-goi tự kiểm ĐẠT; SHA256SUMS khớp tệp tải về; gói platform có runtime-role mới"
+    }
+  ],
+  "adoption_refs": [
+    {
+      "app": "open-cake",
+      "version": "0.8.0-beta.8",
+      "ref": "open-cake #24 @ 4bf6c85",
+      "scope": "xoá ensureAppRole; job migrate + freshDb gọi ensureRuntimeRole của lõi (CAKE_APP_ROLE). App nguồn — không tính dùng lại độc lập (SC-CLL-3)",
+      "at": "2026-12-07T00:14:16+07:00",
+      "evidence": [
+        {
+          "kind": "pr",
+          "ref": "open-cake #24",
+          "result": "pass",
+          "env": "local",
+          "sha": "4bf6c8582bd964c4b7d59ac3c13ae0541707896b",
+          "note": "typecheck, 209/209 test trên Postgres thật"
+        }
+      ]
+    },
+    {
+      "app": "open-kiot",
+      "version": "0.8.0-beta.8",
+      "ref": "open-kiot #12 @ 42b2915",
+      "scope": "xoá ensureAppRole; migrateInstance gọi ensureRuntimeRole của lõi (KIOT_APP_ROLE). App nguồn — không tính dùng lại độc lập (SC-CLL-3)",
+      "at": "2026-12-07T00:17:42+07:00",
+      "evidence": [
+        {
+          "kind": "pr",
+          "ref": "open-kiot #12",
+          "result": "pass",
+          "env": "local",
+          "sha": "42b29157f02ef6d51c9bd128f00bad5277c2ec5e",
+          "note": "typecheck, 61/61 test trên Postgres thật, kiem-loi sha256 khớp"
+        }
+      ]
+    }
+  ],
+  "failure_refs": [],
+  "status": "published",
+  "merged_into": null,
+  "superseded_by": null,
+  "history": [
+    {
+      "at": "2026-12-06T20:32:00+07:00",
+      "actor": "nhóm Lõi",
+      "from": null,
+      "to": "triaged",
+      "reason": "ung-vien-loi (open-silk #428) bắt UV-ee5c62267a: cùng hàm ở open-cake và open-kiot; gom hai quan sát, đề xuất CAP-3 đường A",
+      "refs": [
+        "open-silk docs/scoreboard/UNG-VIEN-LOI.md",
+        "open-cake:obs-0001",
+        "open-kiot:obs-0001"
+      ]
+    },
+    {
+      "at": "2026-12-06T21:15:00+07:00",
+      "actor": "Johnny Chu - Chu Hoàng Anh",
+      "from": "triaged",
+      "to": "decided",
+      "reason": "chủ duyệt CAP-3, đường A; ghi ADR-0013 trước khi code",
+      "refs": [
+        "open-silk docs/adr/ADR-0013-vai-chay-cua-app.md (ADR-0013) @ c207a15"
+      ]
+    },
+    {
+      "at": "2026-12-06T23:02:32+07:00",
+      "actor": "nhóm Lõi",
+      "from": "decided",
+      "to": "verified",
+      "reason": "ADR-0013 làm xong; test tiến trình thật theo §4 đạt 6/6 (bằng chứng local)",
+      "refs": [
+        "open-silk #432"
+      ]
+    },
+    {
+      "at": "2026-12-06T23:29:15+07:00",
+      "actor": "nhóm Lõi",
+      "from": "verified",
+      "to": "published",
+      "reason": "phát hành trong lõi 0.8.0-beta.8 theo chỉ đạo chủ dự án; CHANGELOG ghi \"Đến từ app: open-cake, open-kiot\"",
+      "refs": [
+        "open-silk #433",
+        "open-silk v0.8.0-beta.8"
+      ]
+    }
+  ]
+}

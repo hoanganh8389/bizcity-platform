@@ -1,0 +1,670 @@
+{
+  "$comment": "[2026-12-05 06:51 PM Johnny Chu - Chu Hoàng Anh] UIF-1 — vector hình (SC-UIF-1) của bizcity_item_lifecycle@1. valid phải qua, invalid phải bị chặn.",
+  "cases": [
+    {
+      "name": "capability",
+      "def": "capability",
+      "valid": [
+        {
+          "id": "stock",
+          "group": "ton_di_chuyen",
+          "nature": "physical",
+          "label": "Tồn kho",
+          "requires": [
+            "receive"
+          ]
+        },
+        {
+          "id": "depreciate",
+          "group": "tai_chinh",
+          "nature": "any",
+          "label": "Khấu hao",
+          "conflicts": [
+            "allocate_cost"
+          ]
+        }
+      ],
+      "invalid": [
+        {
+          "id": "Stock",
+          "group": "ton_di_chuyen",
+          "nature": "physical",
+          "label": "Tồn kho"
+        },
+        {
+          "id": "stock",
+          "group": "kho",
+          "nature": "physical",
+          "label": "Tồn kho"
+        },
+        {
+          "id": "stock",
+          "group": "ton_di_chuyen",
+          "nature": "vat_ly",
+          "label": "Tồn kho"
+        },
+        {
+          "id": "stock",
+          "group": "ton_di_chuyen",
+          "nature": "physical",
+          "label": "Tồn kho",
+          "sql": "UPDATE stock SET qty = 0"
+        },
+        {
+          "id": "stock",
+          "group": "ton_di_chuyen",
+          "nature": "physical",
+          "label": "Tồn kho",
+          "handler": "eval(code)"
+        }
+      ]
+    },
+    {
+      "name": "transition",
+      "def": "transition",
+      "valid": [
+        {
+          "id": "ban",
+          "from": "in_stock",
+          "to": "sold",
+          "capability": "sell"
+        },
+        {
+          "id": "xuat_huy",
+          "from": "in_stock",
+          "to": "disposed",
+          "capability": "dispose",
+          "optional": true
+        },
+        {
+          "id": "khach_tra",
+          "from": "sold",
+          "to": "returned_inspect",
+          "capability": "return_customer",
+          "link": "reverses"
+        }
+      ],
+      "invalid": [
+        {
+          "id": "ban",
+          "from": "in_stock",
+          "capability": "sell"
+        },
+        {
+          "id": "ban",
+          "from": "in_stock",
+          "to": "sold",
+          "capability": "sell",
+          "set_status": "sold"
+        },
+        {
+          "id": "ban",
+          "from": "in_stock",
+          "to": "sold",
+          "capability": "sell",
+          "posting": {
+            "debit": "632",
+            "credit": "156"
+          }
+        },
+        {
+          "id": "khach_tra",
+          "from": "sold",
+          "to": "returned_inspect",
+          "capability": "return_customer",
+          "link": "parent"
+        }
+      ]
+    },
+    {
+      "name": "appFile",
+      "def": "appFile",
+      "valid": [
+        {
+          "schema": "bizcity_item_lifecycle_app@1",
+          "app": "open-ketoan",
+          "golden_version": "1.0.0",
+          "types": [
+            {
+              "key": "retail.display_equipment",
+              "label": "Thiết bị trưng bày",
+              "extends": "tool",
+              "capabilities": [
+                "purchase",
+                "receive",
+                "issue"
+              ],
+              "transitions": [
+                "mua",
+                "nhan",
+                "cap_phat"
+              ],
+              "tests": [
+                "apps/api/test/uif-tool.test.ts"
+              ],
+              "keys": [
+                "tenant",
+                "item_id",
+                "type_version",
+                "purpose",
+                "doc_ref",
+                "qty",
+                "uom",
+                "location",
+                "serial",
+                "holder"
+              ]
+            }
+          ]
+        },
+        {
+          "schema": "bizcity_item_lifecycle_app@1",
+          "app": "open-ketoan",
+          "golden_version": "1.0.0",
+          "types": [
+            {
+              "key": "retail.display_equipment",
+              "label": "Thiết bị trưng bày",
+              "extends": "tool",
+              "capabilities": [
+                "purchase",
+                "receive",
+                "issue"
+              ],
+              "transitions": [
+                "mua",
+                "nhan",
+                "cap_phat"
+              ],
+              "tests": [
+                "apps/api/test/uif-tool.test.ts"
+              ],
+              "keys": [
+                "tenant",
+                "item_id",
+                "type_version",
+                "purpose",
+                "doc_ref",
+                "qty",
+                "uom",
+                "location",
+                "serial",
+                "holder"
+              ]
+            }
+          ],
+          "journey": {
+            "provides": true,
+            "fields": [
+              "actor",
+              "stateVerified",
+              "partial"
+            ],
+            "tests": [
+              "apps/api/test/journey.test.ts"
+            ]
+          }
+        },
+        {
+          "schema": "bizcity_item_lifecycle_app@1",
+          "app": "open-ketoan",
+          "golden_version": "1.0.0",
+          "types": [
+            {
+              "key": "retail.display_equipment",
+              "label": "Thiết bị trưng bày",
+              "extends": "tool",
+              "capabilities": [
+                "purchase",
+                "receive",
+                "issue"
+              ],
+              "transitions": [
+                "mua",
+                "nhan",
+                "cap_phat"
+              ],
+              "tests": [
+                "apps/api/test/uif-tool.test.ts"
+              ],
+              "keys": [
+                "tenant",
+                "item_id",
+                "type_version",
+                "purpose",
+                "doc_ref",
+                "qty",
+                "uom",
+                "location",
+                "serial",
+                "holder"
+              ],
+              "fields": {
+                "brand": {
+                  "kind": "text",
+                  "label": "Hãng",
+                  "required": true,
+                  "max": 50
+                },
+                "grade": {
+                  "kind": "enum",
+                  "label": "Hạng",
+                  "values": [
+                    "a",
+                    "b"
+                  ]
+                },
+                "bought_on": {
+                  "kind": "date",
+                  "label": "Ngày mua"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "invalid": [
+        {
+          "schema": "bizcity_item_lifecycle_app@1",
+          "app": "open-ketoan",
+          "golden_version": "0.1.0-draft",
+          "types": []
+        },
+        {
+          "schema": "bizcity_item_lifecycle_app@1",
+          "app": "Open Ketoan",
+          "golden_version": "0.1.0-draft",
+          "types": [
+            {
+              "key": "goods",
+              "extends": "goods",
+              "capabilities": [
+                "purchase"
+              ],
+              "transitions": [
+                "mua"
+              ]
+            }
+          ]
+        },
+        {
+          "schema": "bizcity_item_lifecycle_app@1",
+          "app": "open-ketoan",
+          "golden_version": "0.1.0-draft",
+          "types": [
+            {
+              "key": "goods",
+              "capabilities": [
+                "purchase"
+              ],
+              "transitions": [
+                "mua"
+              ]
+            }
+          ]
+        },
+        {
+          "schema": "bizcity_item_lifecycle_app@1",
+          "app": "open-ketoan",
+          "golden_version": "0.1.0-draft",
+          "types": [
+            {
+              "key": "goods",
+              "extends": "goods",
+              "capabilities": [
+                "purchase"
+              ],
+              "transitions": [
+                "mua"
+              ],
+              "table": "gold_items"
+            }
+          ]
+        },
+        {
+          "schema": "bizcity_item_master@1",
+          "app": "open-ketoan",
+          "golden_version": "0.1.0-draft",
+          "types": [
+            {
+              "key": "goods",
+              "extends": "goods",
+              "capabilities": [
+                "purchase"
+              ],
+              "transitions": [
+                "mua"
+              ]
+            }
+          ]
+        },
+        {
+          "schema": "bizcity_item_lifecycle_app@1",
+          "app": "open-ketoan",
+          "golden_version": "1.0.0",
+          "types": [
+            {
+              "key": "goods",
+              "extends": "goods",
+              "capabilities": [
+                "purchase"
+              ],
+              "transitions": [
+                "mua"
+              ],
+              "keys": [
+                "product_sku"
+              ]
+            }
+          ]
+        },
+        {
+          "schema": "bizcity_item_lifecycle_app@1",
+          "app": "open-ketoan",
+          "golden_version": "1.0.0",
+          "types": [
+            {
+              "key": "retail.display_equipment",
+              "label": "Thiết bị trưng bày",
+              "extends": "tool",
+              "capabilities": [
+                "purchase",
+                "receive",
+                "issue"
+              ],
+              "transitions": [
+                "mua",
+                "nhan",
+                "cap_phat"
+              ],
+              "tests": [
+                "apps/api/test/uif-tool.test.ts"
+              ],
+              "keys": [
+                "tenant",
+                "item_id",
+                "type_version",
+                "purpose",
+                "doc_ref",
+                "qty",
+                "uom",
+                "location",
+                "serial",
+                "holder"
+              ]
+            }
+          ],
+          "journey": {
+            "provides": true,
+            "fields": [
+              "price"
+            ]
+          }
+        },
+        {
+          "schema": "bizcity_item_lifecycle_app@1",
+          "app": "open-ketoan",
+          "golden_version": "1.0.0",
+          "types": [
+            {
+              "key": "retail.display_equipment",
+              "label": "Thiết bị trưng bày",
+              "extends": "tool",
+              "capabilities": [
+                "purchase",
+                "receive",
+                "issue"
+              ],
+              "transitions": [
+                "mua",
+                "nhan",
+                "cap_phat"
+              ],
+              "tests": [
+                "apps/api/test/uif-tool.test.ts"
+              ],
+              "keys": [
+                "tenant",
+                "item_id",
+                "type_version",
+                "purpose",
+                "doc_ref",
+                "qty",
+                "uom",
+                "location",
+                "serial",
+                "holder"
+              ]
+            }
+          ],
+          "journey": {
+            "fields": [
+              "actor"
+            ]
+          }
+        },
+        {
+          "schema": "bizcity_item_lifecycle_app@1",
+          "app": "open-ketoan",
+          "golden_version": "1.0.0",
+          "types": [
+            {
+              "key": "retail.display_equipment",
+              "label": "Thiết bị trưng bày",
+              "extends": "tool",
+              "capabilities": [
+                "purchase",
+                "receive",
+                "issue"
+              ],
+              "transitions": [
+                "mua",
+                "nhan",
+                "cap_phat"
+              ],
+              "tests": [
+                "apps/api/test/uif-tool.test.ts"
+              ],
+              "keys": [
+                "tenant",
+                "item_id",
+                "type_version",
+                "purpose",
+                "doc_ref",
+                "qty",
+                "uom",
+                "location",
+                "serial",
+                "holder"
+              ]
+            }
+          ],
+          "journey": {
+            "provides": true,
+            "fields": [
+              "actor",
+              "actor"
+            ]
+          }
+        },
+        {
+          "schema": "bizcity_item_lifecycle_app@1",
+          "app": "open-ketoan",
+          "golden_version": "1.0.0",
+          "types": [
+            {
+              "key": "retail.display_equipment",
+              "label": "Thiết bị trưng bày",
+              "extends": "tool",
+              "capabilities": [
+                "purchase",
+                "receive",
+                "issue"
+              ],
+              "transitions": [
+                "mua",
+                "nhan",
+                "cap_phat"
+              ],
+              "tests": [
+                "apps/api/test/uif-tool.test.ts"
+              ],
+              "keys": [
+                "tenant",
+                "item_id",
+                "type_version",
+                "purpose",
+                "doc_ref",
+                "qty",
+                "uom",
+                "location",
+                "serial",
+                "holder"
+              ],
+              "fields": {
+                "price": {
+                  "kind": "money",
+                  "label": "Giá"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "schema": "bizcity_item_lifecycle_app@1",
+          "app": "open-ketoan",
+          "golden_version": "1.0.0",
+          "types": [
+            {
+              "key": "retail.display_equipment",
+              "label": "Thiết bị trưng bày",
+              "extends": "tool",
+              "capabilities": [
+                "purchase",
+                "receive",
+                "issue"
+              ],
+              "transitions": [
+                "mua",
+                "nhan",
+                "cap_phat"
+              ],
+              "tests": [
+                "apps/api/test/uif-tool.test.ts"
+              ],
+              "keys": [
+                "tenant",
+                "item_id",
+                "type_version",
+                "purpose",
+                "doc_ref",
+                "qty",
+                "uom",
+                "location",
+                "serial",
+                "holder"
+              ],
+              "fields": {
+                "owner": {
+                  "kind": "ref",
+                  "label": "Đối tác"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "schema": "bizcity_item_lifecycle_app@1",
+          "app": "open-ketoan",
+          "golden_version": "1.0.0",
+          "types": [
+            {
+              "key": "retail.display_equipment",
+              "label": "Thiết bị trưng bày",
+              "extends": "tool",
+              "capabilities": [
+                "purchase",
+                "receive",
+                "issue"
+              ],
+              "transitions": [
+                "mua",
+                "nhan",
+                "cap_phat"
+              ],
+              "tests": [
+                "apps/api/test/uif-tool.test.ts"
+              ],
+              "keys": [
+                "tenant",
+                "item_id",
+                "type_version",
+                "purpose",
+                "doc_ref",
+                "qty",
+                "uom",
+                "location",
+                "serial",
+                "holder"
+              ],
+              "fields": {
+                "g": {
+                  "kind": "enum",
+                  "label": "x",
+                  "values": [
+                    "a",
+                    "a"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "schema": "bizcity_item_lifecycle_app@1",
+          "app": "open-ketoan",
+          "golden_version": "1.0.0",
+          "types": [
+            {
+              "key": "retail.display_equipment",
+              "label": "Thiết bị trưng bày",
+              "extends": "tool",
+              "capabilities": [
+                "purchase",
+                "receive",
+                "issue"
+              ],
+              "transitions": [
+                "mua",
+                "nhan",
+                "cap_phat"
+              ],
+              "tests": [
+                "apps/api/test/uif-tool.test.ts"
+              ],
+              "keys": [
+                "tenant",
+                "item_id",
+                "type_version",
+                "purpose",
+                "doc_ref",
+                "qty",
+                "uom",
+                "location",
+                "serial",
+                "holder"
+              ],
+              "fields": {
+                "x1": {
+                  "kind": "text",
+                  "label": "x",
+                  "extra": 1
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
