@@ -19,6 +19,9 @@
 // [2026-12-10 11:49 PM Johnny Chu - Chu Hoàng Anh] LCQ-03 — `find`: bước "Tra trước khi viết" (R-STD-LCQ-11) trên bản công khai THEO PHIÊN BẢN ĐANG GHIM (mặc định bản mới nhất, nói rõ);
 //   so không dấu, không hoa thường, nhiều từ (mọi từ phải khớp) trên tên, mã, mô tả, chữ ký. Không thấy ≠ không có: in phạm vi đã tra.
 //   node tools/symbol-inventory.mjs find "<từ khoá>" [--repo open-silk] [--release <v>] [--limit 20] [--json]
+// [2026-12-10 11:53 PM Johnny Chu - Chu Hoàng Anh] LCQ-04 — V2-4 pilot chỉ báo (Q-LCL-8: advisory trước): `advise` so cây hiện tại với bản công khai mới nhất trong library/;
+//   symbol công khai MỚI hoặc ĐỔI CHỮ KÝ (gói trong allowlist) mà thiếu mô tả TSDoc / thẻ @bizcity-role ⇒ in nhắc. Luôn thoát 0 (trừ dùng sai / lỗi công cụ), không chặn.
+//   node tools/symbol-inventory.mjs advise --repo <dir> [--json]
 //   node tools/symbol-inventory.mjs index [--check]                                            # sinh / kiểm library/index.json (SC-SYM-4, npm test)
 //   node tools/symbol-inventory.mjs changes --old a.json --new b.json [--repo <dir> để gắn PR] [--write]   # --write ⇒ library/<repo>/changes/<from>..<to>.json (chỉ hai bản công khai)
 // Thoát: 0 ĐẠT · 1 KHÔNG ĐẠT · 2 dùng sai.
@@ -252,6 +255,22 @@ export function findSymbols(inv, query, limit = 20) {
   return hits.sort((a, b) => b.score - a.score || cmp(a.sym.id, b.sym.id)).slice(0, limit).map((h) => h.sym);
 }
 
+// ── chỉ báo (V2-4) ────────────────────────────────────────────────────────────────────────────
+/** Symbol công khai mới / đổi chữ ký so với bản công khai gần nhất, thiếu mô tả hoặc vai trò. Chỉ gói trong allowlist (bề mặt thư viện). */
+export function adviseGaps(current, baseline, packages) {
+  const prev = new Map((baseline?.symbols ?? []).map((x) => [x.id, x]));
+  const out = [];
+  for (const sym of current.symbols) {
+    if (sym.public.value !== true || !packages.includes(sym.package)) continue;
+    const old = prev.get(sym.id);
+    const why = !old ? 'mới' : old.signature.value !== sym.signature.value ? 'đổi chữ ký' : null;
+    if (!why) continue;
+    const miss = [sym.summary.source === 'unknown' && 'mô tả TSDoc', sym.role.source === 'unknown' && '@bizcity-role'].filter(Boolean);
+    if (miss.length) out.push({ id: sym.id, path: sym.path, line: sym.line, why, missing: miss });
+  }
+  return out.sort((a, b) => cmp(a.id, b.id));
+}
+
 // ── trích (cần typescript của repo app) ───────────────────────────────────────────────────────
 export function loadTs(dir) {
   const req = createRequire(join(resolve(dir), 'package.json'));
@@ -410,6 +429,10 @@ function selfTestPure() {
   const pe = checkInventory(p);
   if (pe.length || p.symbols.some((s) => s.public.value !== true || s.package !== '@demo/sdk')) bad.push(`toPublic: ${pe.map((e) => e.rule + ' ' + e.message).join('; ')}`);
   for (const e of checkAllowlist(JSON.parse(readFileSync(join(LIBRARY, 'allowlist.json'), 'utf8')))) bad.push(`library/allowlist.json: ${e.message}`);
+  const cur = structuredClone(base); cur.symbols[0].signature = { value: 'const VERSION: "2.0.0"', source: 'extracted' };
+  cur.symbols.push({ ...structuredClone(base.symbols[1]), id: '@demo/sdk#moi', name: 'moi', role: unknown('chưa khai thẻ @bizcity-role') });
+  eq('adviseGaps', adviseGaps(cur, base, ['@demo/sdk']).map((g) => `${g.id}:${g.why}:${g.missing.join('+')}`), ['@demo/sdk#VERSION:đổi chữ ký:mô tả TSDoc+@bizcity-role', '@demo/sdk#moi:mới:@bizcity-role']);
+  if (adviseGaps(cur, base, []).length) bad.push('adviseGaps: gói ngoài allowlist không được nhắc');
   const fi = findSymbols(base, 'tinh gia'); // không dấu khớp "Tính giá"
   if (fi[0]?.id !== '@demo/sdk#tinhGia' || findSymbols(base, 'không có gì').length || findSymbols(base, '').length) bad.push(`findSymbols sai: ${fi.map((x) => x.id)}`);
   const vs = ['0.8.0', '0.8.0-beta.9', '0.10.0-beta.1', '0.8.0-beta.18', '0.8.0-rc.1', '0.9.0'];
@@ -560,7 +583,7 @@ export function main(argv = process.argv.slice(2)) {
     return 0;
   }
   const repoArg = arg(argv, '--repo');
-  if (!['scan', 'public', 'release'].includes(cmd) || !repoArg) { console.error('Dùng: node tools/symbol-inventory.mjs --self-test [--ts <dir>] | check | changes --old a --new b [--repo d] [--write] | scan --repo <dir> [--out f] | public --repo <dir> --release <v> [--write] | release --repo <dir> --release <v> | index [--check]'); return 2; }
+  if (!['scan', 'public', 'release', 'advise'].includes(cmd) || !repoArg) { console.error('Dùng: node tools/symbol-inventory.mjs --self-test [--ts <dir>] | check | changes --old a --new b [--repo d] [--write] | scan --repo <dir> [--out f] | public --repo <dir> --release <v> [--write] | release --repo <dir> --release <v> | index [--check]'); return 2; }
   const repo = resolve(repoArg);
   const policy = readJson(arg(argv, '--policy') ?? join(repo, 'bizcity.code-quality.json'));
   const tsDir = arg(argv, '--ts') ?? join(repo, policy.tools_dir);
@@ -569,6 +592,16 @@ export function main(argv = process.argv.slice(2)) {
   const t0 = Date.now();
   const inv = extract(repo, policy, { ts });
   const ms = Date.now() - t0;
+  if (cmd === 'advise') {
+    const r = buildIndex().repos[inv.repo];
+    const pkgs = readJson(join(LIBRARY, 'allowlist.json')).repos?.[inv.repo]?.packages ?? [];
+    const base = r?.latest ? readJson(join(LIBRARY, r.releases.at(-1).file)) : null;
+    const gaps = adviseGaps(inv, base, pkgs);
+    if (argv.includes('--json')) { console.log(JSON.stringify({ repo: inv.repo, baseline: r?.latest ?? null, gaps }, null, 2)); return 0; }
+    for (const g of gaps) console.log(`  ! ${g.id} (${g.why}) — thiếu ${g.missing.join(', ')}  ${g.path}:${g.line}`);
+    console.log(`thư viện (chỉ báo, không chặn): ${gaps.length ? `${gaps.length} symbol công khai mới / đổi thiếu mô tả hoặc vai trò` : 'không có symbol công khai mới thiếu mô tả'} — so với ${inv.repo} ${r?.latest ?? '(chưa có bản trong library/)'}, gói: ${pkgs.join(', ') || '(không có trong allowlist)'}`);
+    return 0;
+  }
   if (cmd === 'scan') {
     const errs = checkInventory(inv);
     for (const e of errs) console.error(`  ✘ ${e.rule} ${e.message}`);
