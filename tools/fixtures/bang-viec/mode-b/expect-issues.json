@@ -1,0 +1,6 @@
+[
+  "docs/phases/PHASE-001-MAU/40-MASTER-CHECKLIST.md:12  T001-6: ô trạng thái phải bắt đầu bằng ☐ 🟡 ✅ ⛔ ⏸ (đang là \"xong\")",
+  "docs/phases/CLAIMS.md:10  \"Đợt lỗi\": phạm vi \"*\" quá rộng (cả kho) — ghi thư mục hoặc tệp cụ thể",
+  "docs/phases/CLAIMS.md:10  \"Đợt lỗi\": \"Từ ngày\" phải là YYYY-MM-DD hợp lệ (đang là \"2026-02-30\")",
+  "docs/phases/CLAIMS.md:10  \"Đợt lỗi\": mã việc T009-9 không có trong checklist nào"
+]
