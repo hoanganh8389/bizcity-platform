@@ -7,6 +7,10 @@
 - 2026-12-10 — **Giờ dấu R-SIG sai ở #104, #105** (<!-- [2026-12-10 05:43 PM Johnny Chu - Chu Hoàng Anh] STD-1 -->): dấu ghi 08:30 PM (#104, giờ thật 05:06 PM) và 09:00 PM (#105, giờ thật 05:17 PM) — giờ đoán, không lấy từ máy. Thêm dòng sửa ngay trên từng dấu, không sửa dấu cũ. Từ nay lấy giờ bằng `tools/ky-dau.mjs`.
 
 ### Thêm
+- 2026-12-10 — **Library First có công cụ: `symbol-inventory find` + skill `library-first`** (K1 — cộng thêm; <!-- [2026-12-10 11:49 PM Johnny Chu - Chu Hoàng Anh] LCQ-03 -->; V2-3, R-STD-LCQ-11).
+  - `find "<từ khoá>" [--repo] [--release <bản ghim>]`: tra API công khai trong `library/`, không dấu, mọi từ phải khớp, xếp tên > mã > mô tả > chữ ký; in phạm vi đã tra.
+  - `skills/library-first/SKILL.md` + `EVAL.md` (9 tình huống): tra theo bản ghim, quyết định dùng lại / mở rộng / mới, TSDoc + `@bizcity-role`, bốn dòng PR, không ghi agent.
+  - Khối `templates/loi-truoc/AGENTS-khoi.md` mục 5 trỏ lệnh `find`; đồng bộ vào repo bằng `tools/agents-block.mjs`.
 - 2026-12-10 — **`symbol-inventory catchup`: tự kéo bản phát hành mới của repo app vào `library/`** (K1 — cộng thêm; <!-- [2026-12-10 11:49 PM Johnny Chu - Chu Hoàng Anh] LCQ-05 -->; V2-5). Mỗi tag mới hơn bản mới nhất ⇒ worktree tạm ⇒ `release` ⇒ gỡ worktree; repo app không cần quyền ghi sang bizcity-platform, không phụ thuộc GitHub Actions. Thử: xoá beta.18 rồi `catchup` ⇒ sinh lại đúng tệp (chỉ khác giờ sinh). Hiển thị: bizcity-web #4 `[bizcity_open_library]` cho `bizcity.vn/developers/`.
 - 2026-12-10 — **`symbol-inventory release` / `index`: thư viện theo bản phát hành + mục lục `library/index.json`** (K1 — cộng thêm; <!-- [2026-12-10 11:45 PM Johnny Chu - Chu Hoàng Anh] LCQ-05 -->; PHASE-005 · 30 lát V2-5).
   - `release` = bản công khai + biên nhận so với bản công khai liền trước (so phiên bản kiểu semver, bản thử < bản chính thức) + cập nhật mục lục.
