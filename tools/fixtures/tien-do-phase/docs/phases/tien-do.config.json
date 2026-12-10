@@ -1,0 +1,14 @@
+{
+  "$comment": "Bộ mẫu cho tools/tien-do-phase.mjs --self-test. run rỗng: không chạy lệnh chấm, đọc bảng điểm có sẵn.",
+  "readme": "docs/phases/README.md",
+  "phasesDir": "docs/phases",
+  "phaseDir": "^PHASE-\\d{3}-",
+  "marker": "^> \\*\\*Việc lộ trình:\\*\\*(.*)$",
+  "taskId": "\\b\\d+\\.\\d+b?\\b",
+  "row": "^\\| \\[\\d{3} [^\\]]*\\]\\((PHASE-\\d{3}-[^/)]+)\\/README\\.md\\)",
+  "cells": 4,
+  "column": 2,
+  "empty": "—",
+  "run": [],
+  "scoreboard": "out/scoreboard.json"
+}
