@@ -6,17 +6,19 @@ Mỗi dòng là **lượt quét đủ mới nhất** của một repo (chuẩn [
 
 | Repo | Lượt | Commit | Chính sách | Kết quả | Phát hiện | Sổ nợ | Mới | Tăng | Trả | So lượt trước |
 |---|---|---|---|---|---:|---:|---:|---:|---:|---|
+| open-cake | 2026-12-10 (1 lượt) | 2d322c80 | 2026-12-10.pilot-1 | PASS | 98 | 98 | 0 | 0 | 0 | lượt đầu |
 | open-ketoan | 2026-12-10 (1 lượt) | 0ea3a391 | 2026-12-10.pilot-1 | PASS | 3.356 | 3.356 | 0 | 0 | 0 | lượt đầu |
+| open-kiot | 2026-12-10 (1 lượt) | 192e3cd8 | 2026-12-10.pilot-1 | PASS | 2 | 2 | 0 | 0 | 0 | lượt đầu |
 | open-silk | 2026-12-10 (1 lượt) | 881696ec | 2026-12-10.pilot-1 | PASS | 877 | 877 | 0 | 0 | 0 | lượt đầu |
 
 ## Theo luật (lượt mới nhất)
 
-| Luật | open-ketoan | open-silk |
-|---|---:|---:|
-| depcruise:no-circular | 64 | 21 |
-| eslint:complexity | 1.486 | 393 |
-| eslint:max-depth | 193 | 65 |
-| eslint:max-lines-per-function | 571 | 84 |
-| eslint:max-params | 277 | 96 |
-| eslint:sonarjs.cognitive-complexity | 560 | 181 |
-| jscpd:clone | 205 | 37 |
+| Luật | open-cake | open-ketoan | open-kiot | open-silk |
+|---|---:|---:|---:|---:|
+| depcruise:no-circular | 2 | 64 | — | 21 |
+| eslint:complexity | 62 | 1.486 | 1 | 393 |
+| eslint:max-depth | 2 | 193 | — | 65 |
+| eslint:max-lines-per-function | 10 | 571 | — | 84 |
+| eslint:max-params | 12 | 277 | — | 96 |
+| eslint:sonarjs.cognitive-complexity | 9 | 560 | 1 | 181 |
+| jscpd:clone | 1 | 205 | — | 37 |
