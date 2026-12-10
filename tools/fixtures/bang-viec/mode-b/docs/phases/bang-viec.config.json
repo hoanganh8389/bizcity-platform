@@ -1,0 +1,20 @@
+{
+  "$comment": "Bộ mẫu chế độ B (R-STD-DLV-6c) cho tools/bang-viec.mjs --self-test. Khoá và chữ trung tính.",
+  "checklist": "^docs/phases/(PHASE-\\d{3})[^/]*/40-MASTER-CHECKLIST\\.md$",
+  "readme": "^docs/phases/(PHASE-\\d{3})[^/]*/README\\.md$",
+  "taskId": "^T\\d{3}-\\d+[a-z]?$",
+  "modules": { "keys": ["alpha", "beta"] },
+  "facets": { "rules": [{ "facet": "X2", "pattern": "kiểm|test" }], "default": "X1" },
+  "text": {
+    "cmd": "node tools/bang-viec.mjs --repo . --write",
+    "title": "# Bảng việc mẫu",
+    "head": ["<!-- tệp sinh, không sửa tay -->"],
+    "intro": "> Tệp sinh từ checklist và CLAIMS.md.",
+    "colColumn": "Cột", "colCount": "Số việc", "total": "Tổng",
+    "modules": { "heading": "## Theo phân hệ", "tableHead": "| Phân hệ | Xong | Chờ | Đang làm | Còn lại | Tổng |", "tableSep": "|---|---|---|---|---|---|", "none": "*(chưa gắn)*" },
+    "doneOnly": "Chỉ đếm.",
+    "itemHead": "| Mã | Phase | Phân hệ | Việc | Ưu tiên | Người giữ · nhánh |",
+    "itemSep": "|---|---|---|---|---|---|",
+    "note": "Bộ mẫu — không sửa tay."
+  }
+}
