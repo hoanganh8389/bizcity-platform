@@ -64,7 +64,7 @@
       "properties": {
         "name": { "enum": ["eslint", "jscpd", "depcruise"] },
         "version": { "type": ["string", "null"] },
-        "status": { "enum": ["ok", "missing", "timeout", "error", "partial"] },
+        "status": { "enum": ["ok", "missing", "timeout", "error", "partial", "skipped"] },
         "detail": { "type": "string" },
         "files": { "type": "integer", "minimum": 0 },
         "plugins": { "type": "object" }
@@ -85,7 +85,12 @@
         "generated_at": { "$ref": "#/$defs/time" },
         "duration_ms": { "type": "integer", "minimum": 0 },
         "analyzers": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/analyzer" } },
-        "findings": { "type": "array", "items": { "$ref": "#/$defs/finding" } }
+        "findings": { "type": "array", "items": { "$ref": "#/$defs/finding" } },
+        "scope": {
+          "$comment": "[2026-12-10 10:19 PM Johnny Chu - Chu Hoàng Anh] LCQ-02b — chỉ tệp đổi (ADR-0002): vắng = quét đủ. Cổng chỉ so phần sổ nợ của files với công cụ status ok; \"skipped\" chỉ hợp lệ khi có scope.",
+          "type": "object", "required": ["mode", "base", "files"], "additionalProperties": false,
+          "properties": { "mode": { "const": "changed" }, "base": { "type": "string", "minLength": 1 }, "files": { "type": "array", "items": { "type": "string", "minLength": 1 } } }
+        }
       }
     },
     "debtEntry": {

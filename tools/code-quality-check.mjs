@@ -5,6 +5,9 @@
 //   analyzer (ESLint + typescript-eslint + SonarJS, jscpd, dependency-cruiser) nằm ở thư mục công cụ ghim của REPO APP (`tools_dir` trong chính sách), chỉ nạp khi `scan`.
 //   node tools/code-quality-check.mjs --self-test                         # SC-LCQ-1 vector cổng + đột biến; SC-LCQ-2 chuẩn hoá + dấu vân trên fixture
 //   node tools/code-quality-check.mjs scan  --repo <dir> [--out r.json]   # quét theo bizcity.code-quality.json, ghi báo cáo
+//   node tools/code-quality-check.mjs scan  --repo <dir> --changed <base>  # chỉ tệp đổi so với <base> (+ chưa commit): ESLint; jscpd / depcruise "skipped" — cho hook trước khi đẩy
+// [2026-12-10 10:19 PM Johnny Chu - Chu Hoàng Anh] LCQ-02b — chế độ chỉ tệp đổi (ADR-0002 "Theo đề xuất"): báo cáo mang scope { mode: 'changed', base, files }; cổng chỉ so phần sổ nợ của các tệp đó với luật đã chạy;
+//   "skipped" ngoài chế độ này = BỊ CHẶN; báo cáo từng phần không lập / thu sổ nợ. ĐẠT ở chế độ này KHÔNG thay quét đủ ở CI (chuẩn §5).
 //   node tools/code-quality-check.mjs check --repo <dir> [--report r.json] [--now ISO] [--json]   # không --report ⇒ quét rồi so
 //   node tools/code-quality-check.mjs debt  --repo <dir> --report r.json (--init | --shrink)       # sổ nợ ban đầu (cần PR duyệt) / chỉ giảm
 // Thoát: 0 ĐẠT · 1 KHÔNG ĐẠT / BỊ CHẶN / CHƯA ĐO (fail-closed, R-STD-LCQ-8) · 2 dùng sai.
@@ -111,11 +114,16 @@ export function checkGate({ policy, report, debt, exceptions, now }) {
   const ph = policyHash(policy); const sh = scopeHash(policy);
   if (report.policy_hash !== ph) add('R-STD-LCQ-8', 'blocked', 'báo cáo quét theo chính sách khác chính sách đang ghim (STALE) — quét lại');
   if (report.scope_hash !== sh) add('R-STD-LCQ-8', 'blocked', 'báo cáo quét phạm vi khác phạm vi đang ghim (STALE) — quét lại');
+  const changed = report.scope?.mode === 'changed' ? new Set(report.scope.files) : null;
   for (const name of Object.keys(policy.analyzers)) {
     const a = report.analyzers.find((x) => x.name === name);
     if (!a) add('R-STD-LCQ-8', 'blocked', `thiếu kết quả ${name}`);
+    else if (a.status === 'skipped' && changed) continue;
     else if (a.status !== 'ok') add('R-STD-LCQ-8', 'blocked', `${name}: ${a.status}${a.detail ? ` — ${a.detail}` : ''}`);
   }
+  const ran = new Set(report.analyzers.filter((a) => a.status === 'ok').map((a) => a.name));
+  const inScope = (f) => !changed || (changed.has(f.path) && ran.has(f.rule.split(':')[0]));
+  if (changed) for (const f of report.findings) if (!inScope(f)) { add('R-STD-LCQ-8', 'blocked', `báo cáo tệp đổi có phát hiện ngoài phạm vi (${f.rule} ${f.path}) — báo cáo hỏng`); break; }
   const fps = report.findings.map((f) => f.fp);
   if (new Set(fps).size !== fps.length) add('R-STD-LCQ-8', 'blocked', 'báo cáo có dấu vân trùng — báo cáo hỏng');
   if (!debt) add('R-STD-LCQ-8', 'blocked', 'chưa có sổ nợ ban đầu đã duyệt (debt --init rồi mở PR)');
@@ -133,7 +141,9 @@ export function checkGate({ policy, report, debt, exceptions, now }) {
     ex.set(e.fp, e);
   }
 
-  const known = new Map(debt.known.map((d) => [d.fp, d]));
+  // Chế độ tệp đổi: chỉ so phần sổ nợ của tệp đổi với luật đã chạy — nợ ở tệp khác không bị tính "đã trả".
+  const view = debt.known.filter(inScope);
+  const known = new Map(view.map((d) => [d.fp, d]));
   const seen = new Set(); const fresh = [];
   for (const f of report.findings) {
     const d = known.get(f.fp);
@@ -141,7 +151,7 @@ export function checkGate({ policy, report, debt, exceptions, now }) {
     seen.add(f.fp);
     if (worse(f, d)) (ex.has(f.fp) ? delta.excepted : delta.worsened).push({ ...f, was: d.measure });
   }
-  const gone = debt.known.filter((d) => !seen.has(d.fp));
+  const gone = view.filter((d) => !seen.has(d.fp));
   // Dời tệp (cùng mốc) hoặc sửa / đổi tên trong cùng tệp (cùng tệp): ghép 1–1 với nợ cũ đã mất — mang nợ theo, KHÔNG tính đã trả (LCQ-AT05).
   for (const pass of ['anchor', 'path']) {
     for (let i = fresh.length - 1; i >= 0; i--) {
@@ -199,7 +209,19 @@ export function globToRe(g) {
 
 const git = (repo, args) => { const r = spawnSync('git', ['-C', repo, ...args], { encoding: 'utf8' }); return r.status === 0 ? r.stdout.trim() : null; };
 
-export async function scan(repo, policy) {
+/** Tệp đổi so với `base` (cả bản chưa commit, tệp mới chưa theo dõi), đường tương đối; `--no-renames` để đổi tên ra cả đường cũ lẫn mới. null = git lỗi. */
+export function changedFiles(repo, base) {
+  const parts = [git(repo, ['diff', '--name-only', '--no-renames', `${base}...HEAD`]), git(repo, ['diff', '--name-only', '--no-renames', 'HEAD']), git(repo, ['ls-files', '--others', '--exclude-standard'])];
+  if (parts.some((p) => p == null)) return null;
+  return [...new Set(parts.join('\n').split('\n').map((s) => s.trim()).filter(Boolean))].sort();
+}
+/** Lọc tệp đổi theo phạm vi chính sách: dưới một thư mục của `paths`, không khớp `exclude`, là mã ESLint đọc được. */
+export function inPolicy(policy, dirs, files) {
+  const ex = policy.exclude.map((g) => new RegExp(globToRe(g)));
+  return files.filter((f) => dirs.some((d) => f === d || f.startsWith(`${d}/`)) && !ex.some((r) => r.test(f)) && /\.(ts|tsx|mts|cts|js|jsx|mjs|cjs)$/.test(f));
+}
+
+export async function scan(repo, policy, { changed } = {}) {
   const t0 = Date.now();
   const tools = resolve(repo, policy.tools_dir);
   const pkgVersion = (name) => { try { return JSON.parse(readFileSync(join(tools, 'node_modules', name, 'package.json'), 'utf8')).version; } catch { return null; } };
@@ -208,6 +230,13 @@ export async function scan(repo, policy) {
   const binOf = (name) => { const p = JSON.parse(readFileSync(join(tools, 'node_modules', name, 'package.json'), 'utf8')); const b = typeof p.bin === 'string' ? p.bin : Object.values(p.bin)[0]; return join(tools, 'node_modules', name, b); };
   const timeout = (policy.timeout_s ?? 900) * 1000;
   const dirs = expandPaths(repo, policy.paths);
+  let scope; let targets = dirs;
+  if (changed) {
+    const all = changedFiles(repo, changed);
+    if (!all) throw new Error(`không lấy được tệp đổi so với ${changed} (git)`);
+    scope = { mode: 'changed', base: git(repo, ['rev-parse', changed]) ?? changed, files: inPolicy(policy, dirs, all) };
+    targets = scope.files.filter((f) => existsSync(join(repo, f)));
+  }
   const analyzers = []; const raw = [];
   const tmp = mkdtempSync(join(tmpdir(), 'lcq-'));
   try {
@@ -218,6 +247,7 @@ export async function scan(repo, policy) {
       const needSonar = Object.keys(rules).some((k) => k.startsWith('sonarjs/'));
       if (!a.version || !a.plugins['typescript-eslint'] || (needSonar && !a.plugins['eslint-plugin-sonarjs'])) { a.status = 'missing'; a.detail = `chưa cài ở ${policy.tools_dir}`; }
       else if (!dirs.length) { a.status = 'error'; a.detail = 'paths không khớp thư mục nào'; }
+      else if (changed && !targets.length) { a.status = 'ok'; a.files = 0; }
       else try {
         const { ESLint } = await load('eslint');
         const tseslint = await load('typescript-eslint');
@@ -231,10 +261,10 @@ export async function scan(repo, policy) {
               linterOptions: { noInlineConfig: true, reportUnusedDisableDirectives: 'off' }, rules },
           ],
         });
-        const results = await eslint.lintFiles(dirs);
+        const results = await eslint.lintFiles(targets);
         const r = fromEslint(results, repo, (f) => readFileSync(f, 'utf8'));
         raw.push(...r.raw); a.files = results.length;
-        a.status = !results.length ? 'error' : r.fatal ? 'partial' : 'ok';
+        a.status = !results.length && !changed ? 'error' : r.fatal ? 'partial' : 'ok';
         if (!results.length) a.detail = 'không tệp nào trong phạm vi';
         else if (r.fatal) a.detail = `${r.fatal} tệp không phân tích được cú pháp`;
       } catch (e) { a.status = 'error'; a.detail = String(e.message).slice(0, 300); }
@@ -247,13 +277,15 @@ export async function scan(repo, policy) {
       if (!existsSync(outFile)) { a.status = 'error'; a.detail = (r.stderr || r.stdout || `mã thoát ${r.status}`).trim().slice(0, 300); return; }
       try { raw.push(...parse(JSON.parse(readFileSync(outFile, 'utf8')))); a.status = 'ok'; } catch (e) { a.status = 'error'; a.detail = `không đọc được kết quả: ${e.message}`.slice(0, 300); }
     };
-    if (policy.analyzers.jscpd) {
+    const skip = (name, version) => { analyzers.push({ name, version, status: 'skipped', detail: 'chế độ tệp đổi — cần cả kho, chạy ở quét đủ (CI)' }); };
+    if (changed) { if (policy.analyzers.jscpd) skip('jscpd', pkgVersion('jscpd')); if (policy.analyzers.depcruise) skip('depcruise', pkgVersion('dependency-cruiser')); }
+    if (policy.analyzers.jscpd && !changed) {
       const c = policy.analyzers.jscpd; const a = { name: 'jscpd', version: pkgVersion('jscpd') }; analyzers.push(a);
       const out = join(tmp, 'jscpd');
       runBin(a, 'jscpd', [...dirs, '--min-tokens', String(c.min_tokens), '--format', c.formats.join(','), '--ignore', [...policy.exclude, '**/node_modules/**'].join(','), '--reporters', 'json', '--output', out, '--silent'],
         join(out, 'jscpd-report.json'), (j) => fromJscpd(j, repo));
     }
-    if (policy.analyzers.depcruise) {
+    if (policy.analyzers.depcruise && !changed) {
       const c = policy.analyzers.depcruise; const a = { name: 'depcruise', version: pkgVersion('dependency-cruiser') }; analyzers.push(a);
       const cfg = join(tmp, 'depcruise.cjs'); const out = join(tmp, 'depcruise.json');
       writeFileSync(cfg, `module.exports = ${JSON.stringify({
@@ -268,7 +300,7 @@ export async function scan(repo, policy) {
   return {
     schema: 'bizcity_code_quality_report@1', repo: policy.repo, head_sha: head && /^[0-9a-f]{40}$/.test(head) ? head : 'unknown', dirty: status == null ? true : status !== '',
     policy_version: policy.policy_version, policy_hash: policyHash(policy), scope_hash: scopeHash(policy),
-    generated_at: new Date().toISOString().replace(/\.\d+Z$/, 'Z'), duration_ms: Date.now() - t0, analyzers, findings: fingerprint(raw),
+    generated_at: new Date().toISOString().replace(/\.\d+Z$/, 'Z'), duration_ms: Date.now() - t0, analyzers, findings: fingerprint(raw), ...(scope ? { scope } : {}),
   };
 }
 
@@ -282,6 +314,7 @@ const debtDoc = (policy, sha, known) => ({
 
 /** --init: sổ ứng viên từ báo cáo đủ (mọi analyzer ok). --shrink: bỏ nợ đã trả, hạ số đo đã giảm, theo dấu vân mới của nợ đã dời; không bao giờ thêm. */
 export function updateDebt(mode, { policy, report, debt, exceptions, now }) {
+  if (report.scope) throw new Error('báo cáo chỉ tệp đổi — sổ nợ chỉ lập / thu từ quét đủ');
   const bad = report.analyzers.filter((a) => a.status !== 'ok');
   if (bad.length) throw new Error(`báo cáo chưa đủ: ${bad.map((a) => `${a.name} ${a.status}`).join(', ')}`);
   if (mode === 'init') {
@@ -335,6 +368,8 @@ const MUTANTS = {
   'bỏ R-STD-LCQ-8 (fail-closed)': drop('R-STD-LCQ-8'),
   'bỏ kiểm khuôn': drop('schema'),
   'không ghép nợ đã dời': (i) => checkGate({ ...i, report: i.report && { ...i.report, findings: i.report.findings.map((f) => ({ ...f, anchor: `${f.anchor}\u0000${f.fp}`, path: `${f.path}\u0000${f.fp}` })) } }),
+  'tệp đổi so cả sổ nợ': (i) => checkGate({ ...i, report: i.report && { ...i.report, scope: undefined, analyzers: i.report.analyzers.map((a) => (a.status === 'skipped' ? { ...a, status: 'ok' } : a)) } }),
+  'nhận "skipped" ngoài chế độ tệp đổi': (i) => checkGate({ ...i, report: i.report && { ...i.report, analyzers: i.report.analyzers.map((a) => (a.status === 'skipped' ? { ...a, status: 'ok' } : a)) } }),
   'CHƯA ĐO thành ĐẠT': (i) => { const r = checkGate(i); if (r.verdict === 'NOT_MEASURED') r.verdict = 'PASS'; return r; },
 };
 
@@ -362,6 +397,9 @@ function selfTestNormalize() {
   for (const f of [...a, ...c1, ...d]) for (const e of validate(SCHEMA, SCHEMA.$defs.finding, f)) bad.push(`khuôn phát hiện: ${e}`);
   if (!new RegExp(globToRe('**/test/**')).test('apps/api/test/x.ts') || new RegExp(globToRe('**/*.d.ts')).test('src/a.ts') || !new RegExp(globToRe('**/*.d.ts')).test('src/a.d.ts')) bad.push('globToRe sai');
   if (canon(expandPaths(repo, ['src', 'nope', 'p*'])) !== canon(['src', 'pkg'])) bad.push(`expandPaths sai: ${canon(expandPaths(repo, ['src', 'nope', 'p*']))}`);
+  const pol = { exclude: ['**/test/**', '**/*.d.ts'] };
+  const kept = inPolicy(pol, ['src', 'apps/api/src'], ['src/a.ts', 'src/test/b.ts', 'src/x.d.ts', 'srcx/c.ts', 'apps/api/src/d.tsx', 'docs/a.md', 'src/e.json']);
+  if (canon(kept) !== canon(['src/a.ts', 'apps/api/src/d.tsx'])) bad.push(`inPolicy sai: ${canon(kept)}`);
   return bad;
 }
 
@@ -376,6 +414,7 @@ function printGate(g, report, debt, json) {
   if (g.errors.length > shown.length) console.log(`  … và ${g.errors.length - shown.length} dòng nữa (--json để xem đủ số đếm)`);
   if (g.delta.retired.length) console.log(`  ↓ đã trả ${g.delta.retired.length} mục — chạy "debt --shrink" để thu nhỏ sổ nợ`);
   const label = { PASS: 'ĐẠT', FAIL: 'KHÔNG ĐẠT', BLOCKED: 'BỊ CHẶN', NOT_MEASURED: 'CHƯA ĐO' }[g.verdict];
+  if (report?.scope) console.log(`  ℹ chỉ ${report.scope.files.length} tệp đổi so với ${report.scope.base.slice(0, 8)}; ${report.analyzers.filter((a) => a.status === 'skipped').map((a) => a.name).join(', ') || 'không công cụ nào'} bỏ qua — ĐẠT ở đây không thay quét đủ ở CI`);
   console.log(`code-quality-check: ${report?.findings.length ?? 0} phát hiện · sổ nợ ${debt?.known.length ?? 0} · mới ${g.delta.new.length} · tăng ${g.delta.worsened.length} · dời ${g.delta.moved.length} · trả ${g.delta.retired.length} · miễn tạm ${g.delta.excepted.length} — ${label}`);
 }
 
@@ -393,20 +432,20 @@ async function main(argv) {
     return bad.length || survived.length || nb.length ? 1 : 0;
   }
   const [cmd] = argv; const repoArg = arg(argv, '--repo');
-  if (!['scan', 'check', 'debt'].includes(cmd) || !repoArg) { console.error('Dùng: node tools/code-quality-check.mjs --self-test | scan|check|debt --repo <dir> [--report r.json] [--out r.json] [--now ISO] [--json] [--init|--shrink]'); return 2; }
+  if (!['scan', 'check', 'debt'].includes(cmd) || !repoArg) { console.error('Dùng: node tools/code-quality-check.mjs --self-test | scan|check|debt --repo <dir> [--changed <base>] [--report r.json] [--out r.json] [--now ISO] [--json] [--init|--shrink]'); return 2; }
   const repo = resolve(repoArg);
   const policy = readJson(join(repo, POLICY_FILE));
   if (!policy) { console.error(`thiếu ${POLICY_FILE} ở ${repoArg}`); return cmd === 'check' ? 1 : 2; }
   const pErr = validate(SCHEMA, SCHEMA.$defs.policy, policy);
   if (pErr.length) { for (const e of pErr) console.error(`  ✗ chính sách: ${e}`); return cmd === 'check' ? 1 : 2; }
   if (cmd === 'scan') {
-    const report = await scan(repo, policy);
+    const report = await scan(repo, policy, { changed: arg(argv, '--changed') });
     const out = arg(argv, '--out') ?? join(repo, 'lcq-report.json');
     writeFileSync(out, `${JSON.stringify(report, null, 2)}\n`);
-    console.log(`đã ghi ${out}: ${report.findings.length} phát hiện · ${report.analyzers.map((a) => `${a.name} ${a.version ?? '-'} ${a.status}`).join(' · ')} · ${report.duration_ms} ms`);
-    return report.analyzers.every((a) => a.status === 'ok') ? 0 : 1;
+    console.log(`đã ghi ${out}: ${report.findings.length} phát hiện${report.scope ? ` · ${report.scope.files.length} tệp đổi so với ${report.scope.base.slice(0, 8)}` : ''} · ${report.analyzers.map((a) => `${a.name} ${a.version ?? '-'} ${a.status}`).join(' · ')} · ${report.duration_ms} ms`);
+    return report.analyzers.every((a) => a.status === 'ok' || (report.scope && a.status === 'skipped')) ? 0 : 1;
   }
-  const report = arg(argv, '--report') ? readJson(resolve(arg(argv, '--report'))) : cmd === 'check' ? await scan(repo, policy) : undefined;
+  const report = arg(argv, '--report') ? readJson(resolve(arg(argv, '--report'))) : cmd === 'check' ? await scan(repo, policy, { changed: arg(argv, '--changed') }) : undefined;
   const debtPath = join(repo, policy.debt);
   const debt = readJson(debtPath);
   const exceptions = policy.exceptions ? readJson(join(repo, policy.exceptions)) : undefined;

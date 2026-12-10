@@ -5,8 +5,9 @@
 <!-- [2026-12-10 08:47 PM Johnny Chu - Chu Hoàng Anh] LCQ-02 — 0.2.0-draft: schema máy đọc + vector (29 ca, 8 đột biến), bộ so nợ tools/code-quality-check.mjs (SC-LCQ-1, SC-LCQ-2) chạy được; ADR-0002 (analyzer chỉ dev / CI, đề xuất). §4 ghi khuôn đã chốt; §5a cách ghép nợ đã dời. -->
 
 <!-- [2026-12-10 09:17 PM Johnny Chu - Chu Hoàng Anh] LCQ-03 — 0.3.0-draft: §10 thư viện năng lực sống (đặc tả Code Asset Ledger v2 của chủ, 2026-12-10) — luật cho người đóng góp R-STD-LCQ-11…16, bảng 16 vai trò (nháp, Q-LCL-6), trạng thái nguồn gốc trường; khối "Thư viện trước" trong templates/loi-truoc + tools/agents-block.mjs. Lưu trữ / xuất bản / tên miền chờ Q-LCL (PHASE-005 · 30). -->
+<!-- [2026-12-10 10:19 PM Johnny Chu - Chu Hoàng Anh] LCQ-02b — 0.4.0-draft: §5a chế độ chỉ tệp đổi (scope trong báo cáo, "skipped" cho jscpd / depcruise, cổng so phần sổ nợ của tệp đổi); vector 35 ca, 10 đột biến; thử thật open-ketoan: 0,9 s không đổi, 7,6 s một tệp mới (quét đủ 4 phút 49 giây). -->
 
-> **Phiên bản:** 0.3.0-draft · 2026-12-10 · **Trạng thái:** Nháp — bộ so nợ chạy được (SC-LCQ-1, SC-LCQ-2); §10 là luật cho người và agent, chưa có máy kiểm; chưa repo nào áp dụng · **Trụ cột:** T7
+> **Phiên bản:** 0.4.0-draft · 2026-12-10 · **Trạng thái:** Nháp — bộ so nợ chạy được (SC-LCQ-1, SC-LCQ-2), có chế độ tệp đổi; §10 là luật cho người và agent, chưa có máy kiểm; chưa repo nào áp dụng · **Trụ cột:** T7
 > **Đứng dưới:** [Lean Dual Trust](../canon/LEAN-DUAL-TRUST-CANON.md) (LDT-01, LDT-02, LDT-07) · **Đứng cạnh:** [TESTING](BIZCITY-TESTING-v1.md) · [VERIFICATION-RUN](BIZCITY-VERIFICATION-RUN-v1.md) (Evidence Ledger) · [Failure Ledger](../canon/FAILURE-LEDGER-CANON.md)
 > **Phase:** [PHASE-005](../phases/PHASE-005-LEAN-CODE/README.md) · **Máy đọc:** [`schema/code-quality/code-quality.schema.json`](../../schema/code-quality/code-quality.schema.json) + [vector](../../schema/code-quality/vectors/code-quality.vectors.json) · **Kiểm:** `node tools/code-quality-check.mjs` (`--self-test` · `scan` · `check` · `debt --init | --shrink`) · **Phụ thuộc analyzer:** [ADR-0002](../adr/ADR-0002-cong-cu-phan-tich-ma-chi-dev-ci.md) (chấp nhận 2026-12-10)
 
@@ -68,6 +69,15 @@ Phát hiện có dấu vân lạ được ghép 1–1 với mục nợ cũ đã 
 
 Quét base và head cùng chính sách / công cụ / phạm vi; xác định symbol đổi và ảnh hưởng bắc cầu khi cần (trùng xuyên tệp, phụ thuộc). Phát hiện biến mất chỉ tính trả nợ khi chứng minh không do đổi tên, loại trừ, tắt luật hay lỗi máy quét.
 
+### 5a. Chế độ chỉ tệp đổi (cho hook trước khi đẩy)
+
+`scan|check --changed <base>` chỉ quét ESLint trên tệp đổi so với `<base>` (kể cả bản chưa commit và tệp mới), lọc theo `paths` / `exclude` của chính sách. Đổi tên được tính cả đường cũ lẫn mới để ghép nợ đã dời. Báo cáo mang `scope: { mode: "changed", base, files }`; jscpd và dependency-cruiser cần cả kho nên ghi `status: "skipped"`.
+
+- Cổng chỉ so **phần sổ nợ của các tệp trong `files`** với **công cụ `ok`**: nợ ở tệp khác không bị tính "đã trả"; nợ mới / tăng trong tệp đổi vẫn KHÔNG ĐẠT.
+- `skipped` ngoài chế độ này, hay phát hiện nằm ngoài `files` = BỊ CHẶN (R-STD-LCQ-8).
+- Báo cáo chỉ tệp đổi **không** được dùng để lập hay thu nhỏ sổ nợ.
+- ĐẠT ở chế độ này **không thay** quét đủ: trùng lặp xuyên tệp, vòng phụ thuộc và nợ bắc cầu chỉ thấy ở quét đủ (CI / theo lịch), là nguồn chính.
+
 ## 6. Trạng thái và điểm
 
 Trạng thái: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `STALE`, `NOT_APPLICABLE` (có lý do, có người duyệt), `NOT_MEASURED`. Chỉ `PASS` có bằng chứng đúng commit mới được chấm. Kết luận cổng **tách khỏi** điểm: cổng cứng không đạt thì repo không `VERIFIED` dù điểm cao. Điểm tham khảo = trọng số chỉ số PASS / trọng số chỉ số áp dụng (kể cả chưa đo, cũ trong mẫu số); chưa duyệt trọng số ⇒ chỉ báo số đếm. Đổi phạm vi / chính sách ⇒ đánh dấu đứt chuỗi, không so xu hướng.
@@ -107,7 +117,6 @@ Bảng điểm công khai ghi rõ nấc; ở nấc 1 không được ghi "tuân 
 ## 9. Chưa làm
 
 - So base / head theo **symbol được chạm** để thi hành R-STD-LCQ-3 (LCQ-AT04) — hiện bộ so dùng sổ nợ ban đầu, chưa đọc diff.
-- Quét theo tệp đổi (quét đủ open-ketoan mất 6–9 phút trên máy dev).
 - Đổi phiên bản analyzer / luật có bảng ánh xạ dấu vân (LCQ-AT18), Knip (LCQ-K10), độ phủ, mutation.
 - §10: bộ trích symbol + mã định danh bền + biên nhận thay đổi / ghi công máy đọc (lát V2-1, V2-2), xuất bản (V2-5, V2-6) — chờ Q-LCL ở PHASE-005 · 30.
 - Skill + EVAL (LCQ-03), sổ nợ pilot (LCQ-04), gắn Trust + `verification_run` (LCQ-05) — xem [PHASE-005 §2](../phases/PHASE-005-LEAN-CODE/README.md).
