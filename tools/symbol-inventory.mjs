@@ -1,0 +1,375 @@
+#!/usr/bin/env node
+// Copyright (c) 2026 Johnny Chu (Chu Hoàng Anh) / BizCity. GPL-2.0-or-later. See LICENSE.
+// @bizcity-layer platform
+// [2026-12-10 11:11 PM Johnny Chu - Chu Hoàng Anh] LCQ-02 — bộ trích symbol bizcity_symbol_inventory@1 (ADR-0003, PHASE-005 · 30 lát V2-1). Không phụ thuộc gói ngoài (R-PLAT-5), không gọi mạng:
+//   `typescript` nạp từ thư mục công cụ ghim của REPO APP (`tools_dir` trong bizcity.code-quality.json, ADR-0002) — bizcity-platform không thêm phụ thuộc.
+//   Vai trò CHỈ lấy từ thẻ `@bizcity-role` (declared); không có ⇒ UNKNOWN có lý do, không đoán (R-STD-LCQ-16). Mã công khai = `<gói>[/<lối vào>]#<tên export>`.
+//   node tools/symbol-inventory.mjs --self-test [--ts <thư mục có node_modules/typescript>]   # SC-SYM-1 vector khuôn + luật; SC-SYM-2 trích trên fixture (cần --ts, không có ⇒ BỎ QUA, ghi rõ)
+//   node tools/symbol-inventory.mjs scan   --repo <dir> [--out inv.json]                      # bản NỘI BỘ đầy đủ — không commit
+//   node tools/symbol-inventory.mjs public --repo <dir> --release <phiên bản> [--write]       # lọc theo library/allowlist.json ⇒ library/<repo>/<phiên bản>.json (dữ liệu tĩnh cho bizcity.vn/developers/)
+//   node tools/symbol-inventory.mjs check                                                     # kiểm library/allowlist.json + mọi library/<repo>/*.json (npm test)
+// Thoát: 0 ĐẠT · 1 KHÔNG ĐẠT · 2 dùng sai.
+import { spawnSync } from 'node:child_process';
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { dirname, join, relative, resolve } from 'node:path';
+import { ROOT, validate } from './lib/json-schema.mjs';
+import { canon, expandPaths, globToRe, scopeHash } from './code-quality-check.mjs';
+import { LEAKS } from './verification-run-check.mjs';
+
+const DIR = join(ROOT, 'schema/symbol-inventory');
+export const SCHEMA = JSON.parse(readFileSync(join(DIR, 'symbol-inventory.schema.json'), 'utf8'));
+const VECTORS = JSON.parse(readFileSync(join(DIR, 'vectors/symbol-inventory.vectors.json'), 'utf8'));
+const FIX = join(ROOT, 'tools/fixtures/symbol-inventory/repo');
+export const LIBRARY = join(ROOT, 'library');
+export const ROLES = SCHEMA.$defs.role.enum;
+const TOOL = 'bizcity-platform/symbol-inventory';
+const MAX = 400;
+const cmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+const unknown = (reason, value = 'UNKNOWN') => ({ value, source: 'unknown', reason });
+const known = (value, source = 'extracted') => ({ value: value.length > MAX ? `${value.slice(0, MAX - 1)}…` : value, source });
+
+// ── hàm thuần (không cần typescript) ─────────────────────────────────────────────────────────────
+/** Thẻ `@bizcity-role DOM INT` ⇒ trường vai trò. Mã đầu là chính, tối đa 3 mã phụ. Sai mã ⇒ UNKNOWN có lý do (không sửa hộ). */
+export function roleFrom(text) {
+  if (text == null) return unknown('chưa khai thẻ @bizcity-role');
+  const codes = String(text).trim().split(/[\s,]+/).filter(Boolean);
+  const bad = codes.filter((c) => !ROLES.includes(c));
+  if (!codes.length || bad.length) return unknown(`thẻ @bizcity-role sai mã: ${codes.join(' ') || '(trống)'}`.slice(0, 200));
+  const [value, ...rest] = [...new Set(codes)];
+  if (rest.length > 3) return unknown('thẻ @bizcity-role quá 3 mã phụ');
+  return rest.length ? { value, secondary: rest, source: 'declared' } : { value, source: 'declared' };
+}
+/** Câu đầu của TSDoc (tới dấu chấm + khoảng trắng, hoặc dòng trống). Trống ⇒ UNKNOWN. */
+export function summaryFrom(doc) {
+  const s = String(doc ?? '').split(/\n\s*\n/)[0].replace(/\s+/g, ' ').trim();
+  if (!s) return unknown('chưa có TSDoc');
+  const m = /^(.+?[.!?])(\s|$)/u.exec(s);
+  return known(m ? m[1] : s);
+}
+/** Nhãn lớp ở đầu tệp (`// @bizcity-layer <lớp>`). */
+export function layerFrom(text) {
+  const m = /^\s*\/\/\s*@bizcity-layer\s+([A-Za-z0-9_.:-]+)/m.exec(String(text).slice(0, 4096));
+  return m ? known(m[1]) : unknown('tệp không khai @bizcity-layer');
+}
+/** Bỏ `import("…")` (chứa đường dẫn máy) khỏi chuỗi kiểu mà TypeScript in ra. */
+export const cleanType = (s) => String(s).replace(/import\("[^"]*"\)\./g, '').replace(/\s+/g, ' ').trim();
+
+/** Bản đồ lối vào gói: `exports` (hoặc `types` / `main`) ⇒ [{ entry: '.', file: 'src/index.ts' }], kèm ghi chú phần không xác định được.
+ *  `dist/x.js|d.ts` ⇒ `src/x.ts|tsx`; điều kiện `development` / `source` trỏ thẳng `.ts` được ưu tiên. Lối vào có `*` ⇒ không xác định (ghi chú). */
+export function entriesOf(pkg, exists) {
+  const out = []; const notes = [];
+  const pick = (v) => {
+    if (typeof v === 'string') return v;
+    if (!v || typeof v !== 'object') return null;
+    for (const k of ['development', 'source', 'types', 'import', 'default', 'require']) { const r = pick(v[k]); if (r) return r; }
+    return null;
+  };
+  const toSrc = (p) => {
+    const base = p.replace(/^\.\//, '');
+    const cands = /\.(ts|tsx|mts)$/.test(base) && !base.endsWith('.d.ts') ? [base]
+      : [base.replace(/^dist\//, 'src/').replace(/\.d\.ts$|\.m?js$/, '.ts'), base.replace(/^dist\//, 'src/').replace(/\.d\.ts$|\.m?js$/, '.tsx')];
+    return cands.find(exists) ?? null;
+  };
+  let map = pkg.exports;
+  if (map == null) map = pkg.types || pkg.main ? { '.': pkg.types ?? pkg.main } : {};
+  if (typeof map === 'string' || (map && !Object.keys(map).some((k) => k.startsWith('.')))) map = { '.': map };
+  for (const [entry, v] of Object.entries(map).sort(([a], [b]) => cmp(a, b))) {
+    if (entry === './package.json') continue;
+    if (entry.includes('*')) { notes.push(`lối vào "${entry}" là mẫu — không xác định được bề mặt công khai`); continue; }
+    const target = pick(v);
+    const file = target ? toSrc(target) : null;
+    if (!file) { notes.push(`lối vào "${entry}" không trỏ tới tệp TypeScript trong src`); continue; }
+    out.push({ entry, file });
+  }
+  return { entries: out, note: notes.join('; ').slice(0, 200) || undefined };
+}
+/** Mã công khai: `<gói>` + (lối vào khác '.' ⇒ `/<lối vào>`) + `#<tên>`. */
+export const publicId = (pkgName, entry, name) => `${pkgName}${entry === '.' ? '' : entry.slice(1)}#${name}`;
+
+const leaksIn = (s) => LEAKS.filter(([re]) => re.test(s)).map(([, n]) => n);
+/** Che đoạn trông như bí mật / đường dẫn máy trong chữ lấy từ mã (TSDoc có thể ghi `?token=…` làm ví dụ). Bộ kiểm R-SYM-7 vẫn chặn nếu còn sót. */
+export const redact = (s) => LEAKS.reduce((acc, [re, n]) => acc.replace(new RegExp(re.source, `${re.flags.replace('g', '')}g`), `[che: ${n}]`), String(s));
+
+/** Luật ngoài khuôn (SC-SYM-1). Trả [{ rule, message }]. */
+export function semanticErrors(inv) {
+  const out = []; const e = (rule, message) => out.push({ rule, message });
+  const ids = inv.symbols.map((s) => s.id);
+  if (new Set(ids).size !== ids.length) e('R-SYM-1', 'mã symbol trùng');
+  if (canon(ids) !== canon([...ids].sort(cmp))) e('R-SYM-2', 'symbols phải xếp theo mã (tất định)');
+  const c = { symbols: inv.symbols.length, public: inv.symbols.filter((s) => s.public.value === true).length,
+    with_summary: inv.symbols.filter((s) => s.summary.source !== 'unknown').length, with_role: inv.symbols.filter((s) => s.role.source !== 'unknown').length };
+  if (canon(c) !== canon(inv.counts)) e('R-SYM-3', `counts lệch: ${canon(inv.counts)} ≠ ${canon(c)}`);
+  for (const s of inv.symbols) {
+    if (s.public.value === true && !s.id.startsWith(`${s.package}`)) e('R-SYM-4', `${s.id}: symbol công khai phải mang mã <gói>#<tên>`);
+    if (inv.visibility === 'public') {
+      if (s.public.value !== true) e('R-SYM-5', `${s.id}: bản công khai chỉ chứa symbol công khai`);
+      if (s.role.source === 'inferred') e('R-SYM-6', `${s.id}: bản công khai không mang vai trò suy đoán (ADR-0003)`);
+    }
+    for (const [k, v] of [['id', s.id], ['path', s.path], ['signature', s.signature.value], ['summary', s.summary.value]]) {
+      const l = leaksIn(v); if (l.length) e('R-SYM-7', `${s.id}.${k}: ${l.join(', ')}`);
+    }
+  }
+  if (inv.visibility === 'public' && !inv.release) e('R-SYM-8', 'bản công khai phải có release');
+  return out;
+}
+export function checkInventory(inv) {
+  const se = validate(SCHEMA, SCHEMA.$defs.inventory, inv);
+  if (se.length) return se.map((m) => ({ rule: 'schema', message: m }));
+  return semanticErrors(inv);
+}
+export function checkAllowlist(a) { return validate(SCHEMA, SCHEMA.$defs.allowlist, a).map((m) => ({ rule: 'schema', message: m })); }
+
+const countsOf = (symbols) => ({ symbols: symbols.length, public: symbols.filter((s) => s.public.value === true).length,
+  with_summary: symbols.filter((s) => s.summary.source !== 'unknown').length, with_role: symbols.filter((s) => s.role.source !== 'unknown').length });
+
+/** Bản nội bộ ⇒ bản công khai: chỉ gói trong allowlist, chỉ symbol công khai, bỏ vai trò suy đoán và đường dẫn dòng. */
+export function toPublic(inv, allowlist, release) {
+  const pkgs = allowlist.repos?.[inv.repo]?.packages ?? [];
+  const symbols = inv.symbols.filter((s) => s.public.value === true && pkgs.includes(s.package))
+    .map((s) => ({ ...s, role: s.role.source === 'inferred' ? unknown('vai trò suy đoán không công bố') : s.role }));
+  return { ...inv, visibility: 'public', release, packages: (inv.packages ?? []).filter((p) => pkgs.includes(p.name)), counts: countsOf(symbols), symbols };
+}
+
+// ── trích (cần typescript của repo app) ───────────────────────────────────────────────────────
+export function loadTs(dir) {
+  const req = createRequire(join(resolve(dir), 'package.json'));
+  return req('typescript');
+}
+const git = (repo, args) => { const r = spawnSync('git', ['-C', repo, ...args], { encoding: 'utf8' }); return r.status === 0 ? r.stdout.trim() : null; };
+const relTo = (repo, f) => relative(repo, f).replace(/\\/g, '/');
+
+function walk(dir, out = []) {
+  for (const n of readdirSync(dir).sort()) {
+    if (n === 'node_modules' || n.startsWith('.')) continue;
+    const p = join(dir, n);
+    if (statSync(p).isDirectory()) walk(p, out); else if (/\.(ts|tsx|mts)$/.test(n) && !n.endsWith('.d.ts')) out.push(p);
+  }
+  return out;
+}
+function packageOf(repo, dir) {
+  for (let d = resolve(repo, dir); d.startsWith(resolve(repo)); d = dirname(d)) {
+    if (existsSync(join(d, 'package.json'))) return d === resolve(repo) ? null : d;
+    if (d === dirname(d)) break;
+  }
+  return null;
+}
+
+const KIND = (ts, d) => {
+  if (ts.isFunctionDeclaration(d)) return 'function';
+  if (ts.isClassDeclaration(d)) return 'class';
+  if (ts.isInterfaceDeclaration(d)) return 'interface';
+  if (ts.isTypeAliasDeclaration(d)) return 'type';
+  if (ts.isEnumDeclaration(d)) return 'enum';
+  if (ts.isModuleDeclaration(d)) return 'namespace';
+  if (ts.isVariableDeclaration(d)) return d.initializer && (ts.isArrowFunction(d.initializer) || ts.isFunctionExpression(d.initializer)) ? 'function' : 'const';
+  return null;
+};
+
+/** Quét repo theo chính sách ⇒ bản NỘI BỘ bizcity_symbol_inventory@1. */
+export function extract(repo, policy, { ts, now = new Date() } = {}) {
+  repo = resolve(repo);
+  const ex = policy.exclude.map((g) => new RegExp(globToRe(g)));
+  const dirs = expandPaths(repo, policy.paths);
+  const files = [...new Set(dirs.flatMap((d) => walk(join(repo, d))))].filter((f) => !ex.some((r) => r.test(relTo(repo, f)))).sort();
+  const cfgPath = ['tsconfig.base.json', 'tsconfig.json'].map((n) => join(repo, n)).find(existsSync);
+  let options = { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext, moduleResolution: ts.ModuleResolutionKind.Bundler, strict: true };
+  if (cfgPath) options = { ...ts.parseJsonConfigFileContent(ts.readConfigFile(cfgPath, ts.sys.readFile).config, ts.sys, repo).options, ...{ moduleResolution: ts.ModuleResolutionKind.Bundler, module: ts.ModuleKind.ESNext } };
+  const program = ts.createProgram(files, { ...options, noEmit: true, skipLibCheck: true, allowJs: false });
+  const checker = program.getTypeChecker();
+  const inScope = new Set(files.map((f) => resolve(f)));
+  const keyOf = (d) => `${resolve(d.getSourceFile().fileName)}:${d.getStart()}`;
+  const resolveSym = (s) => (s.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(s) : s);
+  const exportsOf = (file) => { const sf = program.getSourceFile(file); const m = sf && checker.getSymbolAtLocation(sf); return m ? checker.getExportsOfModule(m) : []; };
+
+  // gói + bề mặt công khai
+  const pkgDirs = [...new Set(dirs.map((d) => packageOf(repo, d)).filter(Boolean))].sort();
+  const packages = []; const pub = new Map(); const pkgOfDir = [];
+  for (const pd of pkgDirs) {
+    const pj = JSON.parse(readFileSync(join(pd, 'package.json'), 'utf8'));
+    const { entries, note } = entriesOf(pj, (rel) => existsSync(join(pd, rel)));
+    const rel = relTo(repo, pd);
+    packages.push({ name: pj.name, path: rel, entries: entries.map((x) => x.entry), ...(note ? { note } : {}) });
+    pkgOfDir.push({ dir: `${rel}/`, name: pj.name, determinable: !note, hasEntries: entries.length > 0 });
+    for (const { entry, file } of entries) for (const s of exportsOf(join(pd, file))) {
+      const r = resolveSym(s); const d = r.declarations?.[0]; if (!d) continue;
+      const k = keyOf(d); const cur = pub.get(k) ?? [];
+      cur.push({ entry: `${pj.name}${entry === '.' ? '' : entry.slice(1)}`, id: publicId(pj.name, entry, s.getName()) });
+      pub.set(k, cur);
+    }
+  }
+
+  const seen = new Map();
+  for (const file of files) for (const s of exportsOf(file)) {
+    const r = resolveSym(s); const d = r.declarations?.[0];
+    if (!d || !inScope.has(resolve(d.getSourceFile().fileName))) continue;
+    const k = keyOf(d); if (seen.has(k)) continue;
+    const kind = KIND(ts, d); if (!kind) continue;
+    const sf = d.getSourceFile(); const path = relTo(repo, sf.fileName);
+    const pkg = pkgOfDir.find((p) => path.startsWith(p.dir));
+    const pubHits = (pub.get(k) ?? []).sort((a, b) => cmp(a.id, b.id));
+    // tên = tên công khai (export đổi tên `defineThing as defineModule` ⇒ defineModule); không công khai ⇒ tên khai báo
+    const name = pubHits[0]?.id.split('#')[1] ?? (r.getName() === 'default' ? s.getName() : r.getName());
+    let publicField;
+    if (pubHits.length) publicField = { value: true, entries: [...new Set(pubHits.map((h) => h.entry))] };
+    else if (pkg && !pkg.determinable) publicField = unknown('gói có lối vào không xác định được (exports dạng mẫu hoặc không phải TypeScript) — không đoán');
+    else publicField = { value: false, entries: [] };
+    let sig;
+    try {
+      const t = checker.getTypeOfSymbolAtLocation(r, d);
+      const fmt = ts.TypeFormatFlags.NoTruncation | ts.TypeFormatFlags.UseAliasDefinitionOutsideCurrentScope;
+      if (kind === 'function') sig = checker.getSignaturesOfType(t, ts.SignatureKind.Call).map((x) => `${name}${checker.signatureToString(x, undefined, fmt)}`).join(' | ');
+      else if (kind === 'const') sig = `const ${name}: ${checker.typeToString(t, undefined, fmt)}`;
+      else if (kind === 'type') sig = `type ${name} = ${checker.typeToString(checker.getDeclaredTypeOfSymbol(r), undefined, fmt | ts.TypeFormatFlags.InTypeAlias)}`;
+      else sig = `${kind} ${name}`;
+    } catch { sig = ''; }
+    const tags = ts.getJSDocTags(ts.isVariableDeclaration(d) ? d.parent.parent : d);
+    const roleTag = tags.find((t) => t.tagName.text === 'bizcity-role');
+    const roleText = roleTag ? (typeof roleTag.comment === 'string' ? roleTag.comment : ts.getTextOfJSDocComment?.(roleTag.comment) ?? '') : null;
+    seen.set(k, {
+      id: pubHits[0]?.id ?? `${path}#${name}`, kind, name, path,
+      line: sf.getLineAndCharacterOfPosition(d.getStart()).line + 1,
+      package: pkg?.name ?? null, exported: true, public: publicField,
+      signature: sig ? known(redact(cleanType(sig))) : unknown('không in được chữ ký'),
+      summary: summaryFrom(redact(ts.displayPartsToString(r.getDocumentationComment(checker)))),
+      role: roleFrom(roleText), layer: layerFrom(sf.text),
+    });
+  }
+  const symbols = [...seen.values()];
+  const dup = new Map(); for (const s of symbols) { const n = (dup.get(s.id) ?? 0) + 1; dup.set(s.id, n); if (n > 1) s.id = `${s.id}~${n}`; }
+  symbols.sort((a, b) => cmp(a.id, b.id));
+  const head = git(repo, ['rev-parse', 'HEAD']);
+  return {
+    schema: 'bizcity_symbol_inventory@1', visibility: 'internal', repo: policy.repo, release: null,
+    head_sha: head && /^[0-9a-f]{40}$/.test(head) ? head : 'unknown',
+    dirty: (git(repo, ['status', '--porcelain', '--', ...policy.paths]) ?? '') !== '',
+    generated_at: now.toISOString().replace(/\.\d{3}Z$/, 'Z'),
+    extractor: { tool: TOOL, typescript: ts.version }, scope_hash: scopeHash(policy),
+    counts: countsOf(symbols), packages, symbols,
+  };
+}
+
+// ── tự kiểm ───────────────────────────────────────────────────────────────────────────────────
+const mergePatch = (t, p) => { if (p === null || typeof p !== 'object' || Array.isArray(p)) return p; const o = t && typeof t === 'object' && !Array.isArray(t) ? { ...t } : {}; for (const [k, v] of Object.entries(p)) { if (v === null) delete o[k]; else o[k] = mergePatch(o[k], v); } return o; };
+export function runVectors(check) {
+  const bad = [];
+  for (const c of VECTORS.cases) {
+    const v = mergePatch(structuredClone(VECTORS.bases[c.base]), c.patch ?? {});
+    if (c.fixCounts) v.counts = countsOf(v.symbols);
+    const errs = check(v);
+    if (c.valid && errs.length) bad.push(`${c.name}: cần hợp lệ, ra ${errs.map((e) => `${e.rule} ${e.message}`).join('; ')}`);
+    if (!c.valid && !errs.length) bad.push(`${c.name}: cần bị bắt (${c.rule}), lại hợp lệ`);
+    if (!c.valid && c.rule && errs.length && !errs.some((e) => e.rule === c.rule)) bad.push(`${c.name}: sai luật — cần ${c.rule}, có ${[...new Set(errs.map((e) => e.rule))].join(', ')}`);
+  }
+  return bad;
+}
+const dropRule = (rule) => (v) => checkInventory(v).filter((e) => e.rule !== rule);
+const MUTANTS = Object.fromEntries(['R-SYM-1', 'R-SYM-2', 'R-SYM-3', 'R-SYM-5', 'R-SYM-6', 'R-SYM-7', 'R-SYM-8', 'schema'].map((r) => [`bỏ ${r}`, dropRule(r)]));
+
+function selfTestPure() {
+  const bad = [];
+  const eq = (name, a, b) => { if (canon(a) !== canon(b)) bad.push(`${name}: ${canon(a)} ≠ ${canon(b)}`); };
+  eq('roleFrom DOM', roleFrom('DOM'), { value: 'DOM', source: 'declared' });
+  eq('roleFrom DOM INT', roleFrom(' DOM, INT '), { value: 'DOM', secondary: ['INT'], source: 'declared' });
+  if (roleFrom('XYZ').source !== 'unknown' || roleFrom(null).value !== 'UNKNOWN' || roleFrom('').source !== 'unknown') bad.push('roleFrom: mã sai / thiếu phải ra UNKNOWN');
+  eq('summaryFrom', summaryFrom('Tính giá vốn. Chi tiết ở dưới.\n\nĐoạn hai'), { value: 'Tính giá vốn.', source: 'extracted' });
+  if (summaryFrom('  ').source !== 'unknown') bad.push('summaryFrom: trống phải UNKNOWN');
+  eq('layerFrom', layerFrom('// Copyright\n// @bizcity-layer kernel\nx'), { value: 'kernel', source: 'extracted' });
+  if (redact('xem ?token=abc và D:\\work').includes('abc') || leaksIn(redact('API_KEY=x; /home/u/a')).length) bad.push('redact: còn sót bí mật / đường dẫn máy');
+  eq('cleanType', cleanType('(a: import("D:/x/y").Foo) => void'), '(a: Foo) => void');
+  const ex = (rel) => ['src/index.ts', 'src/web.tsx'].includes(rel);
+  eq('entriesOf exports', entriesOf({ exports: { '.': { types: './dist/index.d.ts', import: './dist/index.js' }, './web': './dist/web.js', './package.json': './package.json' } }, ex),
+    { entries: [{ entry: '.', file: 'src/index.ts' }, { entry: './web', file: 'src/web.tsx' }], note: undefined });
+  const wild = entriesOf({ exports: { './*': { development: './src/*.ts', default: './dist/*.js' } } }, ex);
+  if (wild.entries.length || !wild.note?.includes('mẫu')) bad.push('entriesOf: lối vào mẫu phải ghi chú, không đoán');
+  eq('entriesOf main', entriesOf({ main: './dist/index.js' }, ex).entries, [{ entry: '.', file: 'src/index.ts' }]);
+  eq('publicId', [publicId('@b/sdk', '.', 'X'), publicId('@b/sdk', './web', 'Y')], ['@b/sdk#X', '@b/sdk/web#Y']);
+  const base = VECTORS.bases.internal;
+  const p = toPublic(base, { schema: 'bizcity_library_allowlist@1', repos: { [base.repo]: { packages: ['@demo/sdk'] } } }, '1.0.0');
+  const pe = checkInventory(p);
+  if (pe.length || p.symbols.some((s) => s.public.value !== true || s.package !== '@demo/sdk')) bad.push(`toPublic: ${pe.map((e) => e.rule + ' ' + e.message).join('; ')}`);
+  for (const e of checkAllowlist(JSON.parse(readFileSync(join(LIBRARY, 'allowlist.json'), 'utf8')))) bad.push(`library/allowlist.json: ${e.message}`);
+  return bad;
+}
+/** SC-SYM-2: trích fixture bằng typescript thật (cần --ts). Kỳ vọng ghi trong fixture expected.json. */
+function selfTestExtract(tsDir) {
+  const bad = [];
+  const ts = loadTs(tsDir);
+  const policy = JSON.parse(readFileSync(join(FIX, 'bizcity.code-quality.json'), 'utf8'));
+  const inv = extract(FIX, policy, { ts, now: new Date('2026-12-10T12:00:00Z') });
+  for (const e of checkInventory(inv)) bad.push(`fixture: ${e.rule} ${e.message}`);
+  const exp = JSON.parse(readFileSync(join(FIX, '..', 'expected.json'), 'utf8'));
+  const got = Object.fromEntries(inv.symbols.map((s) => [s.id, { kind: s.kind, public: s.public.value, role: s.role.value, summary: s.summary.source !== 'unknown', layer: s.layer.value }]));
+  eq2(bad, 'symbols', got, exp.symbols);
+  eq2(bad, 'packages', inv.packages, exp.packages);
+  const again = extract(FIX, policy, { ts, now: new Date('2026-12-10T12:00:00Z') });
+  if (canon(again.symbols) !== canon(inv.symbols)) bad.push('trích hai lần ra khác nhau (không tất định)');
+  return bad;
+}
+function eq2(bad, name, a, b) { if (canon(a) !== canon(b)) bad.push(`${name}:\n  ra   ${canon(a)}\n  cần ${canon(b)}`); }
+
+// ── dòng lệnh ────────────────────────────────────────────────────────────────────────────────
+const arg = (argv, k) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : undefined; };
+const readJson = (p) => JSON.parse(readFileSync(p, 'utf8'));
+const summary = (inv) => { const c = inv.counts; const pct = (n) => (c.symbols ? `${Math.round((100 * n) / c.symbols)} %` : '—'); return `${c.symbols} symbol · ${c.public} công khai · TSDoc ${pct(c.with_summary)} · vai trò ${pct(c.with_role)}`; };
+
+export function main(argv = process.argv.slice(2)) {
+  if (argv.includes('--self-test')) {
+    const bad = runVectors(checkInventory).concat(selfTestPure());
+    const survived = Object.entries(MUTANTS).filter(([, m]) => !runVectors(m).length).map(([n]) => n);
+    for (const b of bad) console.error(`  ✘ ${b}`);
+    for (const s of survived) console.error(`  ✘ đột biến sống: ${s}`);
+    console.log(`SC-SYM-1 symbol-inventory --self-test: ${VECTORS.cases.length} vector, ${Object.keys(MUTANTS).length} đột biến — ${!bad.length && !survived.length ? 'ĐẠT' : 'KHÔNG ĐẠT'}`);
+    const tsDir = arg(argv, '--ts') ?? process.env.BIZCITY_LEAN_TOOLS;
+    let bad2 = [];
+    if (tsDir) { bad2 = selfTestExtract(tsDir); for (const b of bad2) console.error(`  ✘ ${b}`); console.log(`SC-SYM-2 trích fixture bằng typescript: ${bad2.length ? 'KHÔNG ĐẠT' : 'ĐẠT'}`); }
+    else console.log('SC-SYM-2 trích fixture: BỎ QUA (không phải đạt) — cần --ts <thư mục công cụ có typescript> hoặc BIZCITY_LEAN_TOOLS');
+    return bad.length || survived.length || bad2.length ? 1 : 0;
+  }
+  const cmd = argv[0];
+  if (cmd === 'check') {
+    let bad = 0; let n = 0;
+    const al = join(LIBRARY, 'allowlist.json');
+    for (const e of checkAllowlist(readJson(al))) { console.error(`  ✘ library/allowlist.json: ${e.message}`); bad++; }
+    for (const repo of existsSync(LIBRARY) ? readdirSync(LIBRARY).filter((d) => statSync(join(LIBRARY, d)).isDirectory()) : []) {
+      for (const f of readdirSync(join(LIBRARY, repo)).filter((x) => x.endsWith('.json'))) {
+        n++; const inv = readJson(join(LIBRARY, repo, f));
+        const errs = checkInventory(inv);
+        if (inv.visibility !== 'public') errs.push({ rule: 'R-SYM-9', message: 'library/ chỉ chứa bản công khai' });
+        if (inv.repo !== repo || `${inv.release}.json` !== f) errs.push({ rule: 'R-SYM-9', message: 'tên thư mục / tệp phải là <repo>/<release>.json' });
+        for (const e of errs) { console.error(`  ✘ library/${repo}/${f}: ${e.rule} ${e.message}`); bad++; }
+      }
+    }
+    console.log(`SC-SYM-3 thư viện công khai: allowlist + ${n} tệp — ${bad ? 'KHÔNG ĐẠT' : 'ĐẠT'}`);
+    return bad ? 1 : 0;
+  }
+  const repoArg = arg(argv, '--repo');
+  if (!['scan', 'public'].includes(cmd) || !repoArg) { console.error('Dùng: node tools/symbol-inventory.mjs --self-test [--ts <dir>] | check | scan --repo <dir> [--out f] | public --repo <dir> --release <v> [--write]'); return 2; }
+  const repo = resolve(repoArg);
+  const policy = readJson(arg(argv, '--policy') ?? join(repo, 'bizcity.code-quality.json'));
+  const tsDir = arg(argv, '--ts') ?? join(repo, policy.tools_dir);
+  let ts;
+  try { ts = loadTs(tsDir); } catch { console.error(`✘ không nạp được typescript từ ${tsDir} — chạy: npm ci --prefix ${policy.tools_dir}`); return 1; }
+  const t0 = Date.now();
+  const inv = extract(repo, policy, { ts });
+  const ms = Date.now() - t0;
+  if (cmd === 'scan') {
+    const errs = checkInventory(inv);
+    for (const e of errs) console.error(`  ✘ ${e.rule} ${e.message}`);
+    if (arg(argv, '--out')) writeFileSync(arg(argv, '--out'), `${JSON.stringify(inv, null, 2)}\n`);
+    console.log(`${inv.repo}@${inv.head_sha.slice(0, 8)}${inv.dirty ? ' (có sửa chưa commit)' : ''}: ${summary(inv)} — ${(ms / 1000).toFixed(1)} giây — khuôn ${errs.length ? 'KHÔNG ĐẠT' : 'ĐẠT'}`);
+    return errs.length ? 1 : 0;
+  }
+  const release = arg(argv, '--release');
+  if (!release || !/^[A-Za-z0-9._+-]{1,60}$/.test(release)) { console.error('✘ cần --release <phiên bản> (chữ, số, . _ + -)'); return 2; }
+  if (inv.dirty) { console.error('✘ bản công khai chỉ sinh từ cây sạch (không có sửa chưa commit trong phạm vi)'); return 1; }
+  const out = toPublic(inv, readJson(join(LIBRARY, 'allowlist.json')), release);
+  const errs = checkInventory(out);
+  for (const e of errs) console.error(`  ✘ ${e.rule} ${e.message}`);
+  const dest = join(LIBRARY, inv.repo, `${release}.json`);
+  if (argv.includes('--write') && !errs.length) { mkdirSync(dirname(dest), { recursive: true }); writeFileSync(dest, `${JSON.stringify(out, null, 2)}\n`); }
+  console.log(`công khai ${inv.repo} ${release}: ${summary(out)} (từ ${inv.counts.symbols} symbol nội bộ) — ${errs.length ? 'KHÔNG ĐẠT' : argv.includes('--write') ? `đã ghi ${relTo(ROOT, dest)}` : 'chạy thử, thêm --write để ghi'}`);
+  return errs.length ? 1 : 0;
+}
+
+if (process.argv[1]?.replace(/\\/g, '/').endsWith('tools/symbol-inventory.mjs')) process.exitCode = main(process.argv.slice(2));

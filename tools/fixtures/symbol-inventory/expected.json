@@ -1,0 +1,17 @@
+{
+  "$comment": "[2026-12-10 11:11 PM Johnny Chu - Chu Hoàng Anh] LCQ-02 — kết quả mong đợi SC-SYM-2 khi trích fixture repo/: export lại gộp về khai báo gốc; export đổi tên mang tên công khai; lối vào './web' ⇒ mã <gói>/web#<tên>; test/ bị loại; gói exports dạng mẫu ⇒ public UNKNOWN; thẻ vai trò sai mã ⇒ UNKNOWN.",
+  "packages": [
+    { "name": "@demo/sdk", "path": "packages/sdk", "entries": [".", "./web"] },
+    { "name": "@demo/wild", "path": "packages/wild", "entries": [], "note": "lối vào \"./*\" là mẫu — không xác định được bề mặt công khai" }
+  ],
+  "symbols": {
+    "@demo/sdk#Gia": { "kind": "interface", "public": true, "role": "UNKNOWN", "summary": true, "layer": "domain" },
+    "@demo/sdk#VERSION": { "kind": "const", "public": true, "role": "UNKNOWN", "summary": false, "layer": "sdk" },
+    "@demo/sdk#defineModule": { "kind": "function", "public": true, "role": "UNKNOWN", "summary": true, "layer": "UNKNOWN" },
+    "@demo/sdk#tinhGia": { "kind": "function", "public": true, "role": "DOM", "summary": true, "layer": "domain" },
+    "@demo/sdk/web#Shell": { "kind": "class", "public": true, "role": "UIX", "summary": true, "layer": "ui" },
+    "packages/sdk/src/gia.ts#noiBo": { "kind": "function", "public": false, "role": "UNKNOWN", "summary": false, "layer": "domain" },
+    "packages/sdk/src/inner.ts#Kind": { "kind": "enum", "public": false, "role": "UNKNOWN", "summary": false, "layer": "UNKNOWN" },
+    "packages/wild/src/a.ts#Id": { "kind": "type", "public": "UNKNOWN", "role": "UNKNOWN", "summary": false, "layer": "UNKNOWN" }
+  }
+}

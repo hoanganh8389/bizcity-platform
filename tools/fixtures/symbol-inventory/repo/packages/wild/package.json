@@ -1,0 +1,1 @@
+{ "name": "@demo/wild", "private": true, "exports": { "./*": { "development": "./src/*.ts", "default": "./dist/*.js" } } }
