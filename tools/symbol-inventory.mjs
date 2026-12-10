@@ -13,10 +13,14 @@
 //   Không suy người từ git blame / người merge — người góp lấy sau từ PR (V2-6).
 // [2026-12-10 11:43 PM Johnny Chu - Chu Hoàng Anh] LCQ-05 — V2-5 tài nguyên theo bản phát hành: `release` = bản công khai + biên nhận so với bản trước trong library/ + mục lục library/index.json (WordPress đọc).
 //   node tools/symbol-inventory.mjs release --repo <dir> --release <v> [--policy f] [--ts d]   # một lệnh cho quy trình phát hành của repo app
+// [2026-12-10 11:48 PM Johnny Chu - Chu Hoàng Anh] LCQ-05 — `catchup`: bizcity-platform tự kéo bản phát hành (repo app không cần quyền ghi sang đây, Actions không bắt buộc):
+//   mỗi tag mới hơn bản mới nhất trong library/ ⇒ worktree tạm ở tag ⇒ `release` với chính sách + typescript của HEAD repo app ⇒ gỡ worktree.
+//   node tools/symbol-inventory.mjs catchup --repo <dir> [--tags 'v*'] [--since <phiên bản>] [--dry]
 //   node tools/symbol-inventory.mjs index [--check]                                            # sinh / kiểm library/index.json (SC-SYM-4, npm test)
 //   node tools/symbol-inventory.mjs changes --old a.json --new b.json [--repo <dir> để gắn PR] [--write]   # --write ⇒ library/<repo>/changes/<from>..<to>.json (chỉ hai bản công khai)
 // Thoát: 0 ĐẠT · 1 KHÔNG ĐẠT · 2 dùng sai.
 import { spawnSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join, relative, resolve } from 'node:path';
@@ -482,6 +486,33 @@ export function main(argv = process.argv.slice(2)) {
       if (!errs.length) { mkdirSync(dirname(dest), { recursive: true }); writeFileSync(dest, `${JSON.stringify(c, null, 2)}\n`); console.log(`đã ghi ${relTo(ROOT, dest)}`); }
     }
     return errs.length ? 1 : 0;
+  }
+  if (cmd === 'catchup') {
+    const repo = arg(argv, '--repo') && resolve(arg(argv, '--repo'));
+    if (!repo) { console.error('Dùng: catchup --repo <dir> [--tags v*] [--since <v>] [--dry]'); return 2; }
+    const policyFile = arg(argv, '--policy') ?? join(repo, 'bizcity.code-quality.json');
+    const policy = readJson(policyFile);
+    const tsDir = arg(argv, '--ts') ?? join(repo, policy.tools_dir);
+    try { loadTs(tsDir); } catch { console.error(`✘ không nạp được typescript từ ${tsDir}`); return 1; }
+    const latest = buildIndex().repos[policy.repo]?.latest ?? null;
+    const since = arg(argv, '--since') ?? latest;
+    if (!since) { console.error(`✘ library/ chưa có ${policy.repo} — cần --since <phiên bản> để không nạp cả lịch sử`); return 2; }
+    const tags = (git(repo, ['tag', '-l', arg(argv, '--tags') ?? 'v*']) ?? '').split('\n').filter(Boolean)
+      .map((t) => ({ tag: t, release: t.replace(/^v/, '') })).filter((x) => /^[A-Za-z0-9._+-]{1,60}$/.test(x.release))
+      .filter((x) => (latest ? verCmp(x.release, latest) > 0 : verCmp(x.release, since) >= 0) && verCmp(x.release, since) >= 0)
+      .sort((a, b) => verCmp(a.release, b.release));
+    console.log(`${policy.repo}: bản mới nhất trong library/ = ${latest ?? '(chưa có)'}; cần nạp ${tags.length}: ${tags.map((x) => x.release).join(', ') || '—'}`);
+    if (argv.includes('--dry') || !tags.length) return 0;
+    const pol = join(tmpdir(), `bizcity-sym-policy-${process.pid}.json`); writeFileSync(pol, JSON.stringify(policy));
+    for (const { tag, release } of tags) {
+      const wt = join(tmpdir(), `bizcity-sym-${policy.repo}-${release}-${process.pid}`);
+      if (git(repo, ['worktree', 'add', '--detach', wt, tag]) == null) { console.error(`✘ không tạo được worktree ở ${tag}`); return 1; }
+      try {
+        const rc = main(['release', '--repo', wt, '--policy', pol, '--ts', tsDir, '--release', release]);
+        if (rc) return rc;
+      } finally { git(repo, ['worktree', 'remove', '--force', wt]); }
+    }
+    return 0;
   }
   const repoArg = arg(argv, '--repo');
   if (!['scan', 'public', 'release'].includes(cmd) || !repoArg) { console.error('Dùng: node tools/symbol-inventory.mjs --self-test [--ts <dir>] | check | changes --old a --new b [--repo d] [--write] | scan --repo <dir> [--out f] | public --repo <dir> --release <v> [--write] | release --repo <dir> --release <v> | index [--check]'); return 2; }
