@@ -1,5 +1,6 @@
 // Copyright (c) 2026 Johnny Chu (Chu Hoàng Anh) / BizCity. GPL-2.0-or-later. See LICENSE.
 // @bizcity-layer platform
+// [2026-12-10 05:43 PM Johnny Chu - Chu Hoàng Anh] STD-DLV-1.1 — sửa giờ dấu dưới (không sửa dấu cũ): ghi 09:00 PM, giờ thật 05:17 PM (commit 4e903a4)
 // [2026-12-10 09:00 PM Johnny Chu - Chu Hoàng Anh] STD-DLV-1.1 — bảng việc chế độ B (R-STD-DLV-6c…6e): đọc checklist + CLAIMS.md, xếp cột, sinh tất định.
 //   Chuyển từ open-ketoan tests/conformance/checks/flow/board.lib.mjs + parseClaims của flow.lib.mjs (open-ketoan PHASE-046 S046-9h-1, Q046-18 = a).
 //   Mọi chữ nghiệp vụ (khoá phân hệ, mặt, từ khoá) và mọi chữ hiện ra đến từ cấu hình của repo (docs/phases/bang-viec.config.json) — R-PLAT-1.

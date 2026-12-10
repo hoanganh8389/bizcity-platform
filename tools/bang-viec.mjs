@@ -7,6 +7,7 @@
 //
 //   node tools/bang-viec.mjs --repo <thư mục>            # in bảng
 //   node tools/bang-viec.mjs --repo <thư mục> --write    # ghi docs/phases/BANG-VIEC.md + bang-viec.json
+// [2026-12-10 05:43 PM Johnny Chu - Chu Hoàng Anh] STD-DLV-1.1 — sửa giờ dấu dưới (không sửa dấu cũ): ghi 09:00 PM, giờ thật 05:17 PM (commit 4e903a4)
 // [2026-12-10 09:00 PM Johnny Chu - Chu Hoàng Anh] STD-DLV-1.1 — chế độ B (R-STD-DLV-6c…6e): repo có docs/phases/bang-viec.config.json ⇒ bảng theo giữ chỗ
 //   (checklist + CLAIMS.md, bảy cột, tất định — không ngày sinh), lõi ở tools/lib/task-board.mjs. Không có tệp cấu hình ⇒ chế độ A như cũ.
 //   node tools/bang-viec.mjs --repo <thư mục> --check    # chế độ B: thoát 1 nếu tệp sinh lệch nguồn hoặc nguồn sai khuôn
