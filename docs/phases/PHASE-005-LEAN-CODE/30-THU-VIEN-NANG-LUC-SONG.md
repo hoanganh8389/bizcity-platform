@@ -32,6 +32,8 @@
 
 Đường găng open-ketoan PHASE-045 / 046 giữ ưu tiên; thư viện không là điều kiện cắt UAR hay phát hành open-silk.
 
+> **V4 (2026-12-11):** tracking cộng đồng, bảo mật, vòng tự cải tiến của agent — [· 32](32-COMMUNITY-TRACKING-SECURITY.md), lát LCL-C01…C07; câu chờ Q-LCL-9…12. <!-- [2026-12-11 12:08 AM Johnny Chu - Chu Hoàng Anh] LCQ-07 -->
+
 ## 3. Quyết định của chủ (Q-LCL) — chốt 2026-12-10
 
 <!-- [2026-12-10 11:04 PM Johnny Chu - Chu Hoàng Anh] LCQ-03 — chủ chốt Q-LCL-1…8 ngày 2026-12-10; Q-LCL-2 sửa cùng ngày: "bizcity.vn/developers/ — đi theo wp, ko tạo subdomain" (thay developer.bizcity.vn), kéo theo Q-LCL-3. -->

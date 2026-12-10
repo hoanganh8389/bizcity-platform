@@ -1,6 +1,10 @@
 {
   "schema": "bizcity_task_board@1",
+<<<<<<< HEAD
   "generated": "2026-12-10T17:13:12.340Z",
+=======
+  "generated": "2026-12-10T17:11:09.212Z",
+>>>>>>> origin/main
   "phases": [
     {
       "name": "PHASE-001-LUONG-DON-CRM-POS-KE-TOAN",

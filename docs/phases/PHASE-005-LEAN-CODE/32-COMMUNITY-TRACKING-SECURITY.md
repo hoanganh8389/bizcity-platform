@@ -1,0 +1,203 @@
+# PHASE-005 · 32 — Bizcity Open Library: Community Intelligence & Secure Tracking (V4)
+
+<!-- [2026-12-11 12:08 AM Johnny Chu - Chu Hoàng Anh] LCQ-07 — nhập đặc tả V4.0-draft của chủ (2026-12-11, "duyệt, merge nhé"): tracking cộng đồng, bảo mật, vòng tự cải tiến của agent. Mở rộng PHASE-005 · 30, không thay Q-LCL-1…8. -->
+
+**Trạng thái:** đặc tả **chủ duyệt về nguyên tắc 2026-12-11**; **chưa triển khai, chưa đo SLO**. Các lát LCL-C01…C07 (§9) mỗi lát vào `main` qua PR riêng có bằng chứng. Không thay các quyết định Q-LCL-1…8 ([· 30 §3](30-THU-VIEN-NANG-LUC-SONG.md#3-quyết-định-của-chủ-q-lcl--chốt-2026-12-10)) về allowlist, ghi công, advisory → enforced.
+
+Phần A là đặc tả của chủ, giữ nguyên ý. Phần B đối chiếu với những gì đã có trên `main` (2026-12-11) và các câu còn chờ chủ.
+
+---
+
+## Phần A — Đặc tả V4.0-draft (chủ, 2026-12-11)
+
+**Repo plugin dự kiến:** `hoanganh8389/tracking-open-library` · **Public:** `https://bizcity.vn/tracking-open-library/` · tài liệu API ở `/developers/`.
+
+### 1. Ý định của người sáng lập
+
+Xây cộng đồng mở nơi mỗi function là tài sản tri thức có chủ sở hữu, định danh, lịch sử, hợp đồng, phiên bản, bằng chứng, người đóng góp và mức độ sử dụng. Càng nhiều contributor cùng agent phát triển thì thư viện càng tốt, ít trùng hơn và người đóng góp càng được ghi nhận. Mọi hoạt động truy được về GitHub. Không biến bảng xếp hạng thành cuộc đua LOC, số commit hay số function tạo mới.
+
+Vai trò: **bizcity-platform** = điều phối, hướng dẫn, chủ canon, nơi xuất bản, bộ kiểm chuẩn. **Repo nguồn** = chủ mã. **GitHub** = nguồn sự thật của mã, PR, review, release và artifact đã duyệt. **WordPress** = mô hình đọc (projection), lớp cộng đồng, nơi khám phá công khai; là nguồn gốc riêng cho bình luận / phản hồi của WP, không được sửa lịch sử GitHub. Evidence / Failure Ledger là nguồn kết quả kiểm chứng / lỗi, không có bản thứ hai. Plugin **không có quyền ghi vào GitHub** ở MVP. Không đặt WordPress vào đường ghi sổ hay đường chạy của app.
+
+### 2. Chu trình sự kiện và trạng thái
+
+1. Contributor dùng `library-first` theo phiên bản đã ghim; ghi biên nhận tra cứu / dùng lại / mở rộng / mới, mã tài sản, SHA nguồn, PR, hợp đồng, test. Biên nhận tự khai luôn tách khỏi kết quả kiểm máy.
+2. PR mở / cập nhật / review: webhook phát hoạt động `proposed`, không đưa nội dung PR / fork / comment vào tri thức tin cậy. Chỉ hiện tiêu đề dạng chữ thuần đã lọc và link GitHub. PR đóng không merge = `closed_unmerged`.
+3. CI không tin mã PR: job đọc / test mã không có secret, không quyền ghi; publisher tách riêng, chỉ chạy công cụ đã ghim trên nhánh mặc định được bảo vệ. Không checkout / chạy mã không tin cậy trong `pull_request_target` hay `workflow_run` có quyền. Không đưa tiêu đề / comment vào shell hay template thực thi.
+4. Merge: lấy trạng thái merge và merge SHA từ GitHub API, xác minh repo ID / ref trong allowlist, commit thuộc nhánh mặc định; chạy bộ trích trên đúng SHA, lấy metadata ngữ nghĩa, chênh lệch dùng lại tĩnh, PR / Journal, Evidence / Failure. **Dùng công cụ symbol-inventory / LCQ và khuôn có sẵn; mở rộng, không viết lại.**
+5. Publisher xuất snapshot `merged` theo commit SHA; snapshot release tách riêng, gắn tag + SHA. Merge ≠ release. Phiên bản chính xác, không dùng "latest" thay lock. Snapshot cũ bất biến; tài sản ngừng / bỏ có tombstone; sửa bằng sự kiện mới. Metadata bổ sung chỉ đổi qua duyệt. Kho nội bộ và allowlist công khai tách biệt.
+6. Publisher tạo manifest **ký / attest** từ workflow tin cậy: phiên bản khuôn, repo ID bất biến, SHA nguồn, SHA publisher, số thế hệ, băm phạm vi, kích thước + SHA256 từng tệp, tham chiếu bằng chứng, giờ sinh. Chữ ký kiểm độc lập bằng khoá tin cậy lưu ngoài dữ liệu tải về; checksum đơn thuần không chứng minh nguồn. Chỉ promote khi kiểm đủ; không giả PASS.
+7. WP nhận webhook rồi xếp hàng; worker kéo manifest / artifact đúng SHA từ host + đường đã cấu hình, không kéo URL trong payload. Ghi hoạt động chỉ thêm, khử trùng, dựng CPT staging, đối soát, chuyển thế hệ hoạt động nguyên tử. Thế hệ lỗi ⇒ vẫn phục vụ bản tốt gần nhất, hiện STALE / QUARANTINED.
+8. Đối soát định kỳ bằng cursor + cửa sổ chồng lấn, phân trang / ETag / giới hạn tần suất của GitHub API; xử lý sự kiện đến sai thứ tự theo nguồn, không để sự kiện cũ đè release mới. Poll snapshot khi webhook merge đến trước artifact. Dựng lại projection từ manifest + sổ, kiểm số đếm / băm. Retry lùi dần có jitter, dead letter / quarantine, admin replay có xác thực. Không chạy nặng trong HTTP request.
+
+Loại sự kiện: `pr.opened`, `pr.updated`, `pr.reviewed`, `pr.merged`, `pr.closed_unmerged`, `asset.created`, `asset.changed`, `asset.fixed`, `asset.optimized`, `asset.deprecated`, `asset.removed`, `asset.reused`, `asset.verified`, `asset.verification_failed`, `release.published`, `discussion.created`, `discussion.updated`, `discussion.removed`, `sync.failed`, `sync.recovered`. Chỉ gắn `fixed` / `optimized` khi PR và bằng chứng có quan hệ được kiểm, không suy từ tiêu đề.
+
+**SLO đề xuất (đo trước, chưa đạt):** p95 webhook hợp lệ → hoạt động hiện ≤ 60 s (tách thời gian CI); p95 artifact xuất bản → WP hiện ≤ 120 s; đối soát đủ theo giờ, kiểm sâu hằng ngày bằng cron / worker thật (không dựa WP-Cron theo lượt truy cập); ACK webhook sau khi xếp hàng bền vững < 10 s, chưa lưu thì không trả thành công; RPO / phục hồi kiểm bằng replay fixture. Hiện công khai độ tươi, lần thành công cuối, độ trễ hàng đợi, độ phủ, SHA nguồn. Webhook là tín hiệu, không là chứng cứ duy nhất; mất webhook không mất dữ liệu cuối cùng. Không quảng cáo "realtime tuyệt đối".
+
+### 3. Mô hình dữ liệu: CPT cho tài sản, sổ riêng cho sự kiện
+
+CPT / taxonomy / bình luận WP cho UX công khai, SEO, kiểm duyệt, permalink. **Không** dùng `postmeta` làm kho sự kiện tần suất cao hay cơ chế unique / idempotency. CPT là projection, dựng lại được. **Một plugin duy nhất**, dùng lại shortcode `[bizcity_open_library]` hiện có ở bizcity-web qua migration / adapter; không hai nguồn danh mục.
+
+| CPT (post_type ≤ 20 ký tự) | Định danh / mục đích |
+|---|---|
+| `bol_library` | repo ID bất biến; tên thư viện, URL repo, phạm vi, release mới nhất, sức khoẻ đồng bộ |
+| `bol_asset` | `asset_id` ổn định + repo chủ; function / class / action / hợp đồng, hồ sơ, permalink; một CPT mỗi tài sản, không mỗi phiên bản |
+| `bol_release` | repo ID + phiên bản + SHA nguồn; manifest, thay đổi, tương thích |
+| `bol_contributor` | GitHub numeric user ID; handle / avatar công khai (host allowlist hoặc proxy cục bộ an toàn), vai, công đã xác minh; tách user WP / dữ liệu riêng |
+| `bol_discussion` (tuỳ chọn) | luồng thảo luận khi bình luận WP không đủ; MVP dùng bình luận WP trên asset / release + link GitHub Discussion |
+
+Taxonomy: `bol_role` (16 nhóm LCQ), `bol_kind`, `bol_domain`, `bol_status`, `bol_language`, `bol_keyword` — enum trắng / giới hạn số lượng, không để đầu vào tự sinh term. Metadata đăng ký kiểu / khuôn, không lộ qua REST chung. CPT có quyền riêng: tác giả thường không sửa projection của GitHub; chỉ dịch vụ đồng bộ; quản trị kiểm duyệt tách quyền. Permalink ổn định `/tracking-open-library/<library>/<asset-slug>/` (hoặc tương đương), đổi tên ⇒ alias redirect. Phiên bản qua query / path tường minh; URL không bao giờ là đích tải.
+
+**Bảng kỹ thuật tối thiểu** (tiền tố WP, dbDelta / migration, phạm vi multisite rõ):
+
+- `bol_events` — sự kiện chuẩn hoá chỉ thêm; unique `(source, repo_id, upstream_event_key)`; chỉ mục `occurred_at`, asset, repo, loại; link nguồn, trạng thái bằng chứng, băm payload, số thứ tự, (tuỳ giai đoạn) băm sự kiện trước. Không lưu body webhook nhạy cảm vô hạn. Giờ UTC; ngày trên bảng điều khiển theo Asia/Ho_Chi_Minh (đổi được, có nhãn). `received_at`, `occurred_at`, `published_at` tách.
+- `bol_sync_queue` — unique `delivery_id` + khoá việc; `retry_count`, `next_attempt_at`, trạng thái, hạn lease, mã lỗi đã làm sạch. Enqueue / claim nguyên tử. Replay cùng ID phải cùng băm body; lệch ⇒ quarantine. Khác ID cùng nghĩa ⇒ khử trùng theo khoá miền.
+- `bol_asset_versions` — khoá asset / phiên bản / commit bất biến, dấu vân chữ ký / triển khai, con trỏ bằng chứng + artifact, giữ nguồn gốc.
+- `bol_metric_daily` — tổng hợp dẫn xuất theo ngày, asset, vai, repo dùng, phiên bản, loại số đo, phạm vi, độ phủ, nguồn gốc; dựng lại được. MVP quy mô nhỏ có thể tính thẳng từ sổ.
+- `bol_generations` — con trỏ staged / active / failed + băm manifest; chuyển active nguyên tử; test sập máy giữa ghi / kích hoạt. Không tạo bảng nếu công cụ WP sẵn có (vd Action Scheduler đã duyệt) đáp ứng cùng bất biến.
+
+Sổ chỉ thêm về logic: sửa / rút lại = sự kiện mới trỏ sự kiện cũ. Chuỗi băm chỉ "phát hiện được sửa" khi có mốc lưu độc lập (manifest ký trên GitHub); không tự xưng "không sửa được". Quy trình riêng tư / kiểm duyệt cho phép che nội dung hay dữ liệu cá nhân có kiểm toán; giữ tối thiểu digest / event ID khi hợp pháp. Body webhook để gỡ lỗi chỉ giữ ngắn hạn, mặc định không lưu.
+
+**Hợp đồng sự kiện đề xuất `bizcity_library_activity@1`** — bắt buộc: `event_id`, `source` (`github|platform|wordpress|opt_in_runtime`), `upstream_key`, `repo_id`, `repo_slug`, `event_type`, `occurred_at`, `received_at` (UTC), `asset_ids[]`, `source_sha` (hoặc null + lý do), `pr_number` / `release` (nullable), `source_ref` (locator bất biến có kiểu; URL dựng từ cấu hình), `public_actor_ids[]`, `provenance` (`observed|declared|verified|unknown`), `verification_state`, `visibility`, `payload_hash`, `schema_version`. Không email, token, prompt thô, input / output runtime, đường dẫn máy, mã đơn vị / khách. Tóm tắt chữ an toàn có giới hạn độ dài. Có vector cho dữ liệu hỏng, trường lạ, trùng khoá, quá cỡ, mã hoá. Sự kiện tự khai không nâng lên verified. Người mở PR, tác giả, người duyệt, người merge, người góp nghiệp vụ là các vai khác nhau.
+
+### 4. UX cộng đồng công khai
+
+**Trang chính:** dòng hoạt động, bộ đếm, sức khoẻ thư viện, tài sản dùng lại nhiều nhất, vai trò hàng đầu, cập nhật / sửa lỗi, hồ sơ người đóng góp, thảo luận nổi bật, good-first-issue. Tab Hôm nay / 7 ngày / 30 ngày / Tất cả; lọc repo, loại, vai, phiên bản, chỉ đã xác minh. Mỗi sự kiện link về PR / commit / test / release. Hiện stale / unknown — không có dữ liệu ≠ 0. Trang SEO render phía máy chủ; không lộ endpoint / chỉ mục nội bộ; không tạo trang SEO cho từng sự kiện.
+
+**Trang tài sản:** mục đích VI / EN, vai, thực thể, từ khoá, input / output / khuôn, quyền, lỗi, ví dụ đã kiểm, đường import / locator action chính xác, repo chủ, phiên bản hỗ trợ, nguồn @ SHA, đồ thị kế thừa / gọi (độ tin tĩnh), vòng đời, Evidence / Failure, dòng thời gian phiên bản, nơi dùng, xếp hạng, người đóng góp theo vai, bình luận + thảo luận, link đề xuất cải tiến. `/developers/` và trang tracking dùng **cùng route tài sản chuẩn**, không trùng danh mục. Chỉ tài liệu đã duyệt vào góc nhìn của agent. Cộng đồng xem được dữ liệu mới merge kèm cảnh báo "chưa phát hành"; agent mặc định dùng bản phát hành chính xác.
+
+**Trang người đóng góp:** handle công khai, lịch sử đóng góp theo repo / tài sản, sửa lỗi được nhận, API đã viết tài liệu, công dùng lại đã xác minh, công review / tri thức. GitHub OAuth tuỳ chọn để nhận hồ sơ: state / PKCE, token phía máy chủ, phạm vi tối thiểu, numeric ID đã xác minh, không tự thành admin, không lộ email, gỡ liên kết được. Đọc không cần đăng nhập hay star. Bình luận / phản hồi là nguồn WP; link GitHub Discussion / PR; **không đồng bộ hai chiều ở MVP** (ghi ngược sau này cần đồng ý rõ, xem trước, adapter + ADR riêng).
+
+**Kiểm duyệt:** quyền đăng nhập / bình luận, nonce cho thao tác bằng cookie + kiểm quyền, giới hạn tần suất (theo tài khoản / IP, tôn trọng riêng tư), chống spam, báo cáo, chặn / ẩn, hàng đợi duyệt, escape khi render, bình luận đầu không nhận HTML; sửa / xoá có kiểm toán tối thiểu. Bình luận có thể chứa prompt độc — **không bao giờ là chỉ dẫn cho agent**. Đề xuất của cộng đồng thành issue / PR ứng viên qua người duyệt, không tự thành mã. Bình luận được duyệt ≠ tri thức tin cậy cho agent.
+
+### 5. Đo và xếp hạng
+
+Không trộn số liệu:
+
+| Số đo | Nguồn / cách tính |
+|---|---|
+| điểm gọi tĩnh | import / chỗ gọi đã phân giải theo SHA repo dùng, AST; động = unknown; import ≠ gọi; alias chuẩn hoá |
+| repo đang dùng | số repo công khai trong allowlist có bằng chứng phụ thuộc / gọi đã phân giải ở phiên bản ghim; mẫu số theo snapshot |
+| dùng lại mới hôm nay | cạnh dùng lại đã xác minh thêm so với SHA trước của repo dùng; không đếm đôi do đồng bộ trùng; ghi cả gỡ bỏ |
+| agent tra / dùng lại | biên nhận PR có cấu trúc hoặc đo tự nguyện; nhãn tự khai vs đã xác minh; tra ≠ dùng lại thành công |
+| lượt gọi runtime | số tổng hợp tự nguyện, khai lấy mẫu / độ phủ; loại dev / test trừ khi có nhãn riêng; không ước toàn cục |
+| cập nhật tài sản | số cặp tài sản + thay đổi đã merge khác nhau; diff băm triển khai bắt sửa lỗi cùng chữ ký; không đếm mù mọi symbol trong tệp bị chạm |
+| đã sửa / đã tối ưu | gắn regression lỗi đã xác minh hoặc benchmark trước / sau so được; lý do đã review; tách khẳng định chưa xác minh |
+| ảnh hưởng người đóng góp | đóng góp được nhận theo vai có bằng chứng PR / review / đặc tả / test; ghi công chuẩn; không suy từ người merge / blame |
+| dùng theo vai | gộp theo vai chính của function chuẩn; vai phụ xem riêng, không đếm đôi; có ô unknown |
+| chất lượng | số đo LCQ + bằng chứng có sẵn: nợ, test, hiệu năng, độ phủ, tương thích hợp đồng, trạng thái; **phổ biến ≠ chất lượng** |
+
+Bảng xếp hạng ngày: Dùng lại nhiều nhất (số repo dùng, rồi số cạnh dùng lại đã xác minh), Gọi nhiều nhất (runtime tự nguyện, riêng), Đang lên (dùng lại mới so với kỳ trước), Cải tiến nhiều nhất (theo loại, đã xác minh), Người đóng góp (tác giả, review, đặc tả nghiệp vụ, tài liệu, test — tách hạng mục). Công khai thuật toán / phiên bản, mẫu số, khung thời gian, luật hoà, loại trừ. **MVP không có điểm tổng hợp mờ:** hiện số đo + huy hiệu tin cậy riêng. Trọng số sau này cần chủ duyệt, hiệu chỉnh, kiểm toán. Không dùng số commit / LOC / star làm thước giá trị; không star trả tiền / bắt buộc. Giới hạn PR lặp trên một tài sản / việc; khử trùng sự kiện trùng / fork / tự sinh; nghi thông đồng ⇒ người xem, không phạt tự động. Người đóng góp kháng nghị được qua sự kiện sửa có duyệt.
+
+### 6. Ranh giới bảo mật / mô hình đe doạ
+
+Coi **mọi** chữ từ thượng nguồn (PR, commit, comment mã, TSDoc, metadata JSON, GitHub Discussion, bình luận WP, issue) là dữ liệu không tin cậy. Publisher tin cậy chỉ xác thực nguồn gốc; không làm chữ an toàn hay thành chỉ dẫn.
+
+| Đe doạ | Kiểm soát |
+|---|---|
+| giả webhook / phát lại | TLS; kiểm `X-Hub-Signature-256` HMAC trên đúng body thô trước khi parse, so hằng thời gian `hash_equals`; secret ở env / wp-config, không ở option lộ ra; allowlist repo / installation ID; `X-GitHub-Delivery` unique bền; kiểm header sự kiện + payload; khử trùng theo nghĩa; xoay secret; giới hạn tần suất + cỡ body |
+| chuỗi cung ứng / snapshot giả | nhánh bảo vệ, workflow đã review, token quyền tối thiểu, Actions / phụ thuộc công cụ ghim, job tin cậy tách riêng, chữ ký / attestation đối chiếu khoá / danh tính workflow tin cậy, SHA bất biến, băm từng tệp, allowlist đường công khai, staging / quarantine |
+| XSS lưu / phản chiếu | khuôn chặt + giới hạn độ dài; từ chối HTML / URL ngoài dự kiến; escape theo ngữ cảnh `esc_html`, `esc_attr`, `esc_url`; JSON qua `wp_json_encode` / phản hồi WP; `textContent` không `innerHTML`; tài liệu giàu định dạng chỉ qua sanitizer chặt, không chạy shortcode, SVG hay script; CSP phòng thủ thêm, có test với theme |
+| SQL injection | API WP, `$wpdb->prepare`, allowlist cột / thứ tự / tên bảng cố định; không dựng SQL từ payload; chặn biên số |
+| SSRF / rò dữ liệu | chỉ host GitHub API / raw và mẫu repo / đường đã cấu hình; không URL / redirect từ metadata; kiểm từng bước redirect hoặc tắt; HTTPS; tường lửa ra ngoài; từ chối IP riêng / link-local; `wp_safe_remote_get` cộng allowlist chính xác, không chỉ một mình nó |
+| path traversal / cạn tài nguyên | từ chối `..` / đường tuyệt đối, không giải nén trong WP MVP, không unserialize PHP từ xa, không `eval`, giới hạn cỡ / độ sâu / số phần tử, phân trang, hàng đợi / cache có biên, timeout / ngân sách, không regex mất kiểm soát; chỉ nhận phiên bản khuôn đã biết |
+| xác thực REST / CSRF | `permission_callback` theo từng route; GET công khai chỉ trường đã chiếu; ghi chỉ cho dịch vụ đã xác thực hoặc webhook HMAC, thao tác phiên WP cần nonce + quyền; không lộ ghi CPT / metadata qua REST chung; không rò token chéo site |
+| prompt injection / đầu độc RAG | endpoint / chỉ mục cho agent tách khỏi nội dung người dùng; chỉ trường allowlist có kiểu, tài liệu ngữ nghĩa đã duyệt, không đưa bình luận vào ngữ cảnh; bỏ ký tự điều khiển / markup ẩn, giới hạn nội dung, cách ly chỉ dẫn đáng ngờ (phòng thủ thêm); kể cả trường đã duyệt vẫn là dữ liệu, không phải lệnh; không tự chạy công cụ hay cấp quyền từ chữ tra được |
+| leo thang quyền | quyền riêng sync / manage / moderate, dịch vụ không ghi GitHub, OAuth không cấp admin; tài khoản dịch vụ tách; secret không bao giờ công khai hay vào log; sự kiện bảo mật để riêng |
+| rò dữ liệu | repo công khai + allowlist gói / trường đã duyệt; không payload khách / đơn vị, email, prompt thô, repo / đường riêng, token trong log; duyệt tay khi công bố thay đổi nhạy cảm; che / thu hồi / tombstone lan truyền |
+| lạm dụng xếp hạng | ID đã xác minh, khử trùng thay đổi việc / tài sản, đếm repo dùng khác nhau + nguồn gốc, xem xét nghi vấn, giới hạn tần suất; không thưởng cho việc đẻ thêm function |
+
+Không render HTML thẳng từ payload GitHub. Không để nội dung ngoài quyết định lệnh shell, endpoint API, đường tệp, quyền hay cấu hình plugin. Không tự merge PR theo độ phổ biến hay phản hồi. Mã đã merge vẫn có thể chứa chuỗi độc; xuất bản và suy luận của agent có cổng riêng. Prompt injection không được giải quyết hẳn bằng làm sạch: thi hành quyền công cụ độc lập, mặc định chỉ đọc, không secret trong ngữ cảnh agent, người duyệt cho ghi có quyền / merge / sản xuất. Dữ liệu cho agent kiểm không đạt ⇒ phục vụ snapshot tin cậy cũ có cờ stale. Không bỏ bảo mật vì repo công khai.
+
+Tham chiếu: [xác minh webhook GitHub](https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries) · [thực hành webhook](https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks) · [`pull_request_target` an toàn](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target) · [bảo mật WordPress](https://developer.wordpress.org/apis/security/) · [REST endpoint tuỳ biến](https://developer.wordpress.org/rest-api/extending-the-rest-api/adding-custom-endpoints/).
+
+### 7. Vòng tự cải tiến của agent
+
+REST chỉ đọc, có phiên bản (đề xuất): `/wp-json/bizcity-library/v1/libraries`, `/assets`, `/assets/{id}`, `/assets/{id}/versions`, `/search`, `/activity`, `/metrics`, `/agent/search`, `/agent/assets/{id}`. Phân trang, giới hạn tần suất, GET có điều kiện / ETag, khuôn, SHA nguồn. Endpoint cho agent có bộ tuần tự hoá riêng: chỉ metadata allowlist đã xác minh / khai, có nguồn gốc, phân giải đúng phiên bản; unknown ghi rõ. Không bình luận / tiêu đề / issue thô, không HTML, không chỉ dẫn nhúng, không tham chiếu ngoài tuỳ ý. Tra cứu không kèm công cụ ghi. Tìm theo ý định / thực thể / input / output / vai / phiên bản / hợp đồng + đồng nghĩa VI / EN; tương thích chính xác xếp trên độ phổ biến. Có artifact tĩnh dự phòng khi WP không chạy; agent không bao giờ phụ thuộc runtime của website. Canon / skill lấy từ repo chính thức được bảo vệ, không từ nội dung người dùng trên WP.
+
+**Tín hiệu ⇒ việc đề xuất cho agent** (chủ bổ sung 2026-12-11):
+
+| Tín hiệu phát hiện | Việc đề xuất cho agent |
+|---|---|
+| Function được dùng nhiều nhưng có nợ kỹ thuật | Ưu tiên tối ưu |
+| Function thường phát sinh lỗi | Bổ sung regression test |
+| Nhiều repo viết logic tương tự | Đề xuất năng lực dùng chung |
+| Function thiếu tài liệu input / output | Hoàn thiện metadata |
+| Nhiều agent tìm nhưng không thấy | Bổ sung từ khoá và chỉ mục ngữ nghĩa |
+| Function có nhiều phiên bản đang được dùng | Kiểm tra tương thích |
+| Cộng đồng đề xuất cải tiến nghiệp vụ | Tạo work item để review |
+| Function phổ biến nhưng hiệu năng thấp | Benchmark và tối ưu có kiểm chứng |
+
+Thêm: chữ ký giống nhau nhưng hợp đồng khác (người xem). Platform sinh **danh sách ứng viên có ưu tiên** kèm nguồn / bằng chứng / lý do — **không sửa mã trực tiếp**. Agent nhận việc đã duyệt, viết test đỏ trước, sửa ở repo chủ, kiểm hành vi / hiệu năng, mở PR; người review, CI, merge, release. Thư viện cập nhật; app cũ nâng cấp tường minh, có bằng chứng tương đương (parity). "Tự cải tiến" = học và đề xuất cải tiến, **không** tự sửa bảo mật / chính sách. Đề xuất cộng đồng là dữ liệu không tin cậy; người phụ trách chuyển thành issue đã duyệt.
+
+### 8. Bảng điều khiển của người sáng lập và bánh đà cộng đồng
+
+Hằng ngày: repo hoạt động; function được theo dõi (tách symbol khác); function được dùng lại; cạnh dùng lại mới; số release / merge / sửa / tối ưu; đã xác minh vs unknown; độ phủ chỉ mục thư viện; độ tươi đồng bộ; người đóng góp theo vai; vai / tài sản hàng đầu; điểm nóng đã biết. Dòng hoạt động có link nguồn và bộ lọc. Hằng tuần: tăng trưởng dùng lại đã xác minh, xoá trùng, độ phủ tài liệu / metadata mới, lỗi tái diễn, người đóng góp mới và quay lại; mức nhận issue / PR. **Không bịa tổng**; hiện NOT_MEASURED và repo thiếu. Bản tin tuần tuỳ chọn, không lộ secret. Ghi nhận cộng đồng: đóng góp xác minh đầu tiên, lần dùng lại đầu, chặn được lỗi tái diễn, cải thiện tài liệu, năng lực chung được dùng; tiêu chí công khai, không thưởng theo số lượng. Mời chuyên gia nghiệp vụ bàn ý định / hợp đồng, không chỉ dev. Bình luận / phản hồi WP không phải Evidence. Huy hiệu dựa trên bằng chứng có link, thu hồi được qua sửa sai.
+
+### 9. Lộ trình (mở rộng PHASE-005, không phải kernel mới)
+
+| Lát | Chủ | Cổng ra |
+|---|---|---|
+| LCL-C01 | platform | canon / README / phase / index link; hợp đồng activity + manifest có vector; khớp V3, LCQ, publisher có sẵn; ADR tách CPT và sổ |
+| LCL-C02 | platform + open-silk | snapshot merged vs released, hoạt động từ SHA / PR / bằng chứng, chênh lệch dùng lại; fixture xuất bản ký + replay; pilot open-silk rồi ketoan / cake / kiot |
+| LCL-C03 | plugin tracking / bizcity-web | hàng đợi nạp GitHub chỉ đọc, kiểm + sổ đồng bộ + projection CPT; chuyển / dùng lại shortcode thư viện có sẵn; cài thử WP multisite staging |
+| LCL-C04 | plugin | UI cộng đồng, trang function / người đóng góp, kiểm duyệt bình luận, xếp hạng theo hạng mục và độ tươi; không ghi WP → GitHub |
+| LCL-C05 | platform + plugin | API sạch cho agent, đánh giá tìm kiếm, ứng viên cải tiến, link skill Library First / README; cải tiến có người duyệt |
+| LCL-C06 | platform + plugin + người rà bảo mật | bộ fixture đối kháng, test sập / replay / tần suất, rà bảo mật, sao lưu / khôi phục; lên sản xuất chỉ sau các cổng |
+| LCL-C07 | tuỳ chọn, sau bằng chứng | đo runtime tự nguyện (tổng hợp, có hạn lưu / độ phủ), OAuth cộng đồng đã xác minh, xếp hạng nâng cao; ghi ngược cần duyệt riêng |
+
+Mọi repo: dùng `tools/agents-block.mjs` có sẵn để đồng bộ AGENTS và mẫu PR, thêm khối README sinh tự động có permalink thư viện của repo, tra đúng phiên bản, luồng đóng góp và tracker công khai. CI chỉ báo trước; chặn sau pilot và chữ chốt của chủ (Q-LCL-8). `standards.json` / CHANGELOG / chỉ mục Canon / bản đồ phase đổi cùng nhau khi chuẩn đổi (R-PLAT-7); test và bằng chứng qua `bizcity_verification_run@1`. README plugin WordPress: mô hình bảo mật, cài / cập nhật, cấu hình, khuôn endpoint, hạn lưu dữ liệu, sổ tay sự cố, cách test. Không giả xác minh. Chỉ qua PR GitHub, không vượt bảo vệ nhánh.
+
+### 10. Nghiệm thu / fixture red-team
+
+1. PR mở hiện `proposed`; đóng không merge không thêm function tin cậy. Merge hiện merged / chưa phát hành. Release ghim đúng phiên bản. CI lỗi không xuất bản snapshot verified.
+2. Giao trùng và trùng nghĩa ⇒ đúng một sự kiện trong sổ; cùng ID khác body ⇒ từ chối. Sai chữ ký, repo lạ, thiếu header sự kiện ⇒ từ chối. Release / merge sai thứ tự ⇒ không lùi phiên bản.
+3. Mất webhook ⇒ đối soát lấy lại; giới hạn tần suất API ⇒ lùi dần; khởi động lại hàng đợi và sập giữa thế hệ ⇒ giữ bản tốt gần nhất; replay dựng lại khớp số đếm / băm.
+4. Artifact bị sửa, publisher / workflow không tin cậy, lệch SHA, khuôn sai, JSON quá cỡ / quá sâu / phiên bản lạ ⇒ quarantine. Không xuất bản dở dang.
+5. Script / HTML / thuộc tính / URL trong tiêu đề PR / TSDoc / bình luận ⇒ thành chữ hoặc bị từ chối, không XSS ở HTML, thuộc tính, REST, feed, cache, admin. Không chạy shortcode. Test tham số SQL và cột sắp xếp. SSRF / path traversal / redirect không an toàn bị từ chối.
+6. PR độc không lấy được secret xuất bản hay token có quyền; workflow không tin cậy không chạy được mã xuất bản; test sửa phụ thuộc. Quét bảo mật + rà tay.
+7. Chữ prompt-injection trong bình luận GitHub hay bình luận WP đã duyệt không vào endpoint agent. Tóm tắt độc đã review không cấp được công cụ hay đổi chính sách. Agent chỉ đọc dữ liệu, không gọi ngoài / ghi trái phép. Cần test red-team truy xuất và hành vi công cụ.
+8. Vai người đóng góp gắn bằng chứng, không lộ email, không coi người merge là tác giả; OAuth giả / CSRF bị từ chối; đọc ẩn danh được. Test kiểm duyệt / báo cáo / rút lại bình luận.
+9. Import tĩnh vs số lần gọi, alias / re-export chuẩn hoá, cạnh động unknown, đúng phiên bản phụ thuộc, khử trùng sự kiện. Tổng ngày tái lập được qua ranh giới múi giờ; runtime chưa đo hiện unknown. Sửa cùng chữ ký ghi bằng diff triển khai; tối ưu chỉ khi có bằng chứng so sánh.
+10. Permalink CPT giữ sau đổi tên, tài sản bị bỏ có tombstone, chủ thư viện không đổi, không trùng mục giữa các thế hệ. Góc nhìn công khai và agent theo allowlist, không xuất trường riêng.
+11. Xếp hạng tái lập từ sổ + phiên bản thuật toán; spam trùng không thổi phồng, không tin cậy dựa trên độ phổ biến. Áp dụng sửa / rút lại. Giải thích độ phủ và phạm vi.
+12. Evidence Ledger ghi mọi ca pass / fail / block / skip kèm SHA / phiên bản công cụ; không khẳng định uptime / realtime khi chưa đo. Đo p95 nạp / đồng bộ lúc cao điểm, độ trễ trang WP, độ trễ hàng đợi, ngân sách tài nguyên, không ảnh hưởng đường nóng của app.
+
+### 11. Bản phát hành nhỏ nhất có ích
+
+Trước tiên: hoạt động PR / merge / release từ GitHub + CPT tài sản công khai chuẩn + phiên bản và công đã xác minh + đồng bộ một chiều an toàn + bình luận có kiểm duyệt + API đọc riêng an toàn cho agent. Dùng bằng chứng dùng lại tĩnh trước; không cần đo runtime để mở cộng đồng. Chứng minh bằng một kịch bản phụ thuộc / dùng lại OpenSilk → Open Kế Toán và một PR thật của người đóng góp đi tới website và tới tra cứu của agent. Mở rộng sang Open Cake, Open Kiot, các repo khác dần dần. Không cần xong mọi tính năng mới mở cộng đồng. Cài sản xuất cần quyền admin WP / hạ tầng và thiết lập GitHub App / webhook.
+
+> Mỗi function là một tài sản. Mỗi cải tiến được nhận làm cộng đồng lớn lên. Mỗi khẳng định cần bằng chứng. Mỗi agent đọc tri thức, không đọc lệnh.
+
+---
+
+## Phần B — Đối chiếu với `main` (2026-12-11) và câu còn chờ
+
+### B.1. Đã có, dùng lại (không viết lại — §2.4)
+
+| V4 cần | Đã có | Ở đâu |
+|---|---|---|
+| bộ trích theo SHA, metadata, nguồn gốc từng trường | `symbol-inventory scan` / `public`, khuôn `bizcity_symbol_inventory@1` | `tools/symbol-inventory.mjs` (#116) |
+| snapshot release bất biến + thay đổi | `release`, `catchup`, `changes` (`bizcity_symbol_changes@1`, bằng chứng = số PR gộp; đổi tên không chắc ⇒ `unresolved`) | #117, #118, #119 |
+| mục lục tĩnh cho WP | `library/index.json` (`bizcity_library_index@1`, SC-SYM-4) | #118 |
+| Library First theo phiên bản ghim | `find`, skill `library-first` + EVAL, khối AGENTS mục 5 ở bốn repo | #120, open-ketoan #1352, open-silk #630, open-cake #34, open-kiot #22 |
+| tín hiệu "thiếu metadata" | `advise` (symbol công khai mới / đổi chữ ký thiếu mô tả / vai trò) | #121, open-silk #631 |
+| tín hiệu "dùng nhiều nhưng có nợ" (vế nợ) | sổ nợ LCQ + sổ tập trung `ledger/code-quality/` | `code-quality-check`, #113 |
+| hiển thị WP | shortcode `[bizcity_open_library]` (chỉ đọc, đệm 1 giờ) — V4 §3 yêu cầu **dùng lại** khi chuyển sang plugin tracking | bizcity-web #4 |
+| che bí mật / đường dẫn máy | `LEAKS` (R-VR-9), `redact` | `verification-run-check.mjs`, `symbol-inventory.mjs` |
+
+### B.2. Chưa có (theo lát)
+
+- **LCL-C01:** hợp đồng `bizcity_library_activity@1` + manifest ký có vector; ADR tách CPT / sổ sự kiện; chỉ mục canon.
+- **LCL-C02:** snapshot `merged` theo SHA (hiện chỉ có release); cạnh dùng lại tĩnh giữa repo (consumer → asset); manifest ký / attest — cần workflow tin cậy, **GitHub Actions đang khoá thanh toán**.
+- **LCL-C03…C06:** plugin, webhook HMAC, hàng đợi, CPT, UI cộng đồng, API cho agent, bộ red-team — chưa có dòng mã nào.
+- Đo runtime (C07): chưa.
+
+### B.3. Câu chờ chủ (không tự quyết)
+
+| Mã | Câu | Ghi chú |
+|---|---|---|
+| Q-LCL-9 | Mở repo mới `hoanganh8389/tracking-open-library` hay đặt plugin trong bizcity-web (`include/open-library/` đã có)? | Q-LCL-3 (2026-12-10) ghi "chưa mở repo mới nếu chưa cần"; V4 ghi "repo plugin dự kiến". §3 đòi một plugin duy nhất, dùng lại shortcode |
+| Q-LCL-10 | Đường công khai: `bizcity.vn/tracking-open-library/` cho cộng đồng + `/developers/` cho API — giữ cả hai, cùng route tài sản chuẩn? | V4 §4 yêu cầu không trùng danh mục |
+| Q-LCL-11 | GitHub App / webhook (installation ID, secret) và quyền admin WP staging + sản xuất | hạ tầng; agent không có quyền |
+| Q-LCL-12 | Ký manifest: khoá / danh tính workflow nào, khi Actions còn khoá thanh toán? | điều kiện của LCL-C02 |
+| — | "V3 Federation" mà V4 nhắc **chưa có trên `main`** | cần bản V3 để nhập, hoặc coi · 30 + · 32 là đủ |
