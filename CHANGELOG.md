@@ -7,6 +7,10 @@
 - 2026-12-10 — **Giờ dấu R-SIG sai ở #104, #105** (<!-- [2026-12-10 05:43 PM Johnny Chu - Chu Hoàng Anh] STD-1 -->): dấu ghi 08:30 PM (#104, giờ thật 05:06 PM) và 09:00 PM (#105, giờ thật 05:17 PM) — giờ đoán, không lấy từ máy. Thêm dòng sửa ngay trên từng dấu, không sửa dấu cũ. Từ nay lấy giờ bằng `tools/ky-dau.mjs`.
 
 ### Thêm
+- 2026-12-10 — **Sổ chất lượng mã tập trung: `code-quality-check record` / `board`, `ledger/code-quality/`; `bizcity_code_quality@1` 0.5.0-draft §5b** (K1 — cộng thêm; <!-- [2026-12-10 10:51 PM Johnny Chu - Chu Hoàng Anh] LCQ-05 -->; chủ chốt 2026-12-10: lưu tập trung ở bizcity-platform để xây thư viện chung).
+  - Mỗi lượt quét đủ = một `bizcity_verification_run@1` (`kind: checker`, metrics tổng hợp theo luật), qua `verification-run-check`; không chép từng phát hiện; lượt tệp đổi không vào sổ.
+  - `ledger/code-quality/BANG-DIEM.md` sinh từ mọi bản ghi; `npm test` chạy `board --check` (SC-LCQ-3).
+  - Lượt đầu: open-ketoan `dev` 0ea3a391 — 3.356 phát hiện, sổ nợ 3.356, PASS.
 - 2026-12-10 — **`code-quality-check --changed <base>`: chế độ chỉ tệp đổi cho hook trước khi đẩy; `bizcity_code_quality@1` 0.4.0-draft** (K1 — cộng thêm; <!-- [2026-12-10 10:19 PM Johnny Chu - Chu Hoàng Anh] LCQ-02b -->; theo ADR-0002).
   - Báo cáo thêm `scope` (tuỳ chọn), analyzer thêm trạng thái `skipped` (jscpd, dependency-cruiser cần cả kho). Cổng chỉ so phần sổ nợ của tệp đổi với công cụ đã chạy; `skipped` ngoài chế độ này / phát hiện ngoài `files` = BỊ CHẶN; báo cáo từng phần không lập / thu sổ nợ.
   - Vector 29 → 35 ca, đột biến 8 → 10. Thử thật trên open-ketoan `dev`: 0,9 s không có tệp đổi, 7,6 s một tệp mới (4 nợ mới, KHÔNG ĐẠT); quét đủ 4 phút 49 giây.

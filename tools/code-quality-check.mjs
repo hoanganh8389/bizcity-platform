@@ -10,6 +10,11 @@
 //   "skipped" ngoài chế độ này = BỊ CHẶN; báo cáo từng phần không lập / thu sổ nợ. ĐẠT ở chế độ này KHÔNG thay quét đủ ở CI (chuẩn §5).
 //   node tools/code-quality-check.mjs check --repo <dir> [--report r.json] [--now ISO] [--json]   # không --report ⇒ quét rồi so
 //   node tools/code-quality-check.mjs debt  --repo <dir> --report r.json (--init | --shrink)       # sổ nợ ban đầu (cần PR duyệt) / chỉ giảm
+//   node tools/code-quality-check.mjs record --repo <dir> --report r.json [--env local|ci] [--ledger <dir>]   # một lượt quét ĐỦ → bizcity_verification_run@1 ở sổ tập trung
+//   node tools/code-quality-check.mjs board [--check] [--ledger <dir>]                           # sinh / kiểm ledger/code-quality/BANG-DIEM.md từ mọi bản ghi
+// [2026-12-10 10:51 PM Johnny Chu - Chu Hoàng Anh] LCQ-05 — sổ tập trung (chủ chốt 2026-12-10: "lưu về bizcity-core hoặc bizcity-platform để xây thư viện tập trung"): mỗi lượt quét đủ của một repo
+//   = một bản ghi bizcity_verification_run@1 (kind checker, metrics tổng hợp) ở ledger/code-quality/<repo>/<run_id>.json; KHÔNG có khuôn thứ hai, KHÔNG chép từng phát hiện
+//   (chi tiết ở sổ nợ của repo). Lượt chỉ tệp đổi (partial) không vào sổ tập trung. Bảng điểm sinh lại được, có --check trong npm test.
 // Thoát: 0 ĐẠT · 1 KHÔNG ĐẠT / BỊ CHẶN / CHƯA ĐO (fail-closed, R-STD-LCQ-8) · 2 dùng sai.
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
@@ -18,7 +23,9 @@ import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join, relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { mkdirSync } from 'node:fs';
 import { ROOT, validate } from './lib/json-schema.mjs';
+import { checkRun } from './verification-run-check.mjs';
 
 const DIR = join(ROOT, 'schema/code-quality');
 export const SCHEMA = JSON.parse(readFileSync(join(DIR, 'code-quality.schema.json'), 'utf8'));
@@ -334,6 +341,96 @@ export function updateDebt(mode, { policy, report, debt, exceptions, now }) {
   return debtDoc(policy, report.head_sha, known);
 }
 
+// ── sổ tập trung (LCQ-05) ───────────────────────────────────────────────────────────────────
+export const LEDGER = join(ROOT, 'ledger/code-quality');
+export const RUNNER = 'bizcity-platform/code-quality-check';
+const TOOL_VERSION = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')).version;
+const metricKey = (rule) => `lcq.rule.${rule.replace(/[^a-zA-Z0-9_.:-]/g, '.')}`;
+const stampOf = (iso) => `${iso.slice(0, 4)}${iso.slice(5, 7)}${iso.slice(8, 10)}T${iso.slice(11, 13)}${iso.slice(14, 16)}${iso.slice(17, 19)}${(/\.(\d{1,3})Z$/.exec(iso)?.[1] ?? '').padEnd(3, '0')}Z`;
+
+/** Một lượt quét ĐỦ + kết quả cổng → bản ghi bizcity_verification_run@1. Không đoán: trường chưa biết để null (R-VR-2). */
+export function toRun({ policy, report, gate, debt, lockDigest = null, env = 'local', ciRef = null }) {
+  if (report.scope) throw new Error('báo cáo chỉ tệp đổi (partial) không vào sổ tập trung — cần quét đủ');
+  const finished = report.generated_at;
+  const started = report.duration_ms != null ? new Date(Date.parse(finished) - report.duration_ms).toISOString() : finished;
+  const status = { PASS: 'PASS', FAIL: 'FAIL', BLOCKED: 'BLOCKED', NOT_MEASURED: 'UNKNOWN' }[gate.verdict];
+  const byRule = {};
+  for (const f of report.findings) byRule[f.rule] = (byRule[f.rule] ?? 0) + 1;
+  const m = (key, value, unit = 'count', direction = 'lower') => ({ key, value, unit, direction });
+  const first = gate.errors[0];
+  return {
+    schema: 'bizcity_verification_run@1',
+    run_id: `${stampOf(started)}-${sha(`${report.repo}|${report.head_sha}|${finished}|${report.policy_hash}`).slice(0, 16)}`,
+    repo: policy.repo, app_id: null,
+    scope: { mode: 'full', name: 'lean-code', checks: report.analyzers.map((a) => a.name), filter: null },
+    kind: 'checker', runner: RUNNER, runner_version: TOOL_VERSION,
+    source: { commit: /^[0-9a-f]{40}$/.test(report.head_sha) ? report.head_sha : null, dirty: report.dirty ?? null, source_digest: null, lock_digest: lockDigest, artifact_digest: null, core_version: null, app_version: null },
+    recipe: { command: ['node', 'bizcity-platform/tools/code-quality-check.mjs', 'check', '--repo', '.'], config_digest: `sha256:${report.policy_hash}`, test_digest: null, fixture_digest: null, missing: ['source_digest'] },
+    environment: { type: env, os: process.platform, arch: process.arch, runtime: `node ${process.versions.node}`, db_engine: null, db_version: null, profile: policy.policy_version, machine_class: null, workload: null },
+    started_at: started, finished_at: finished, duration_ms: report.duration_ms ?? null,
+    status, exit_code: gate.verdict === 'PASS' ? 0 : 1,
+    reason: status === 'PASS' ? null : { code: { FAIL: 'LCQ_NEW_DEBT', BLOCKED: 'LCQ_BLOCKED', UNKNOWN: 'LCQ_NOT_MEASURED' }[status], ...(first ? { message: `${first.rule}: ${first.message}`.slice(0, 400) } : {}) },
+    counts: null,
+    metrics: [
+      m('lcq.findings', report.findings.length), m('lcq.debt.known', debt?.known.length ?? null),
+      m('lcq.new', gate.delta.new.length), m('lcq.worsened', gate.delta.worsened.length), m('lcq.moved', gate.delta.moved.length, 'count', 'bounded'),
+      m('lcq.retired', gate.delta.retired.length, 'count', 'higher'), m('lcq.excepted', gate.delta.excepted.length),
+      ...Object.keys(byRule).sort().map((r) => m(metricKey(r), byRule[r])),
+    ],
+    artifacts: [],
+    relations: { parent_run_id: null, retry_of: null, comparison_run_id: null, supersedes: null, failure_refs: [], capability_refs: [] },
+    provenance: { type: 'machine', tool: RUNNER, tool_version: TOOL_VERSION, ci_run_ref: ciRef },
+  };
+}
+
+/** Đọc mọi bản ghi của sổ tập trung; mỗi bản ghi phải hợp lệ theo verification-run-check, đúng runner / kind / full, nằm đúng thư mục repo, tên tệp = run_id. */
+export function readLedger(dir = LEDGER) {
+  const runs = []; const errors = [];
+  if (!existsSync(dir)) return { runs, errors };
+  for (const repo of readdirSync(dir).filter((n) => statSync(join(dir, n)).isDirectory()).sort()) {
+    for (const f of readdirSync(join(dir, repo)).filter((n) => n.endsWith('.json')).sort()) {
+      const where = `${repo}/${f}`;
+      let run; try { run = JSON.parse(readFileSync(join(dir, repo, f), 'utf8')); } catch (e) { errors.push(`${where}: không đọc được JSON (${e.message})`); continue; }
+      for (const e of checkRun(run)) errors.push(`${where}: ${e.rule} ${e.message}`);
+      if (run.runner !== RUNNER || run.kind !== 'checker' || run.scope?.mode !== 'full') errors.push(`${where}: không phải lượt quét đủ của ${RUNNER}`);
+      if (run.repo !== repo) errors.push(`${where}: repo "${run.repo}" khác thư mục`);
+      if (`${run.run_id}.json` !== f) errors.push(`${where}: tên tệp phải là <run_id>.json`);
+      runs.push(run);
+    }
+  }
+  return { runs, errors };
+}
+
+const metricOf = (run, key) => run.metrics.find((x) => x.key === key)?.value ?? null;
+const fmt = (v) => (v == null ? '—' : Number(v).toLocaleString('vi-VN'));
+/** Bảng điểm (tất định): lượt mới nhất của từng repo + so với lượt trước cùng repo; số đếm theo luật của lượt mới nhất. */
+export function renderBoard(runs) {
+  const by = {};
+  for (const r of [...runs].sort((a, b) => cmp(a.run_id, b.run_id) || cmp(canon(a), canon(b)))) (by[r.repo] ??= []).push(r);
+  const repos = Object.keys(by).sort();
+  const out = [
+    '# Bảng điểm chất lượng mã — sổ tập trung',
+    '',
+    `<!-- Tệp SINH bởi \`node tools/code-quality-check.mjs board\` từ ledger/code-quality/<repo>/*.json (bizcity_verification_run@1). Không sửa tay; npm test chạy board --check. -->`,
+    '',
+    'Mỗi dòng là **lượt quét đủ mới nhất** của một repo (chuẩn [`bizcity_code_quality@1`](../../docs/standard/BIZCITY-CODE-QUALITY-v1.md) §5b). "So lượt trước" chỉ hợp lệ khi cùng chính sách (`profile`); khác thì ghi "khác chính sách". Chi tiết từng phát hiện ở sổ nợ của repo, không chép về đây.',
+    '',
+  ];
+  if (!repos.length) return [...out, '_Chưa có lượt nào._', ''].join('\n');
+  out.push('| Repo | Lượt | Commit | Chính sách | Kết quả | Phát hiện | Sổ nợ | Mới | Tăng | Trả | So lượt trước |', '|---|---|---|---|---|---:|---:|---:|---:|---:|---|');
+  for (const repo of repos) {
+    const list = by[repo]; const r = list[list.length - 1]; const prev = list[list.length - 2];
+    const d = metricOf(r, 'lcq.findings');
+    let cmpTxt = 'lượt đầu';
+    if (prev) cmpTxt = prev.environment.profile !== r.environment.profile ? 'khác chính sách' : (() => { const x = d - metricOf(prev, 'lcq.findings'); return x === 0 ? 'không đổi' : `${x > 0 ? '+' : '−'}${fmt(Math.abs(x))} phát hiện`; })();
+    out.push(`| ${repo} | ${r.finished_at.slice(0, 10)} (${list.length} lượt) | ${r.source.commit ? r.source.commit.slice(0, 8) : '—'} | ${r.environment.profile ?? '—'} | ${r.status} | ${fmt(d)} | ${fmt(metricOf(r, 'lcq.debt.known'))} | ${fmt(metricOf(r, 'lcq.new'))} | ${fmt(metricOf(r, 'lcq.worsened'))} | ${fmt(metricOf(r, 'lcq.retired'))} | ${cmpTxt} |`);
+  }
+  const rules = [...new Set(repos.flatMap((repo) => by[repo][by[repo].length - 1].metrics.filter((x) => x.key.startsWith('lcq.rule.')).map((x) => x.key)))].sort();
+  out.push('', '## Theo luật (lượt mới nhất)', '', `| Luật | ${repos.join(' | ')} |`, `|---|${repos.map(() => '---:').join('|')}|`);
+  for (const k of rules) out.push(`| ${k.slice('lcq.rule.'.length)} | ${repos.map((repo) => fmt(metricOf(by[repo][by[repo].length - 1], k))).join(' | ')} |`);
+  return [...out, ''].join('\n');
+}
+
 // ── tự kiểm ──────────────────────────────────────────────────────────────────────────────────
 /** JSON Merge Patch (RFC 7386); chuỗi "@policy_hash" / "@scope_hash" thay bằng băm tính từ chính sách của ca. */
 function mergePatch(target, patch) {
@@ -400,6 +497,18 @@ function selfTestNormalize() {
   const pol = { exclude: ['**/test/**', '**/*.d.ts'] };
   const kept = inPolicy(pol, ['src', 'apps/api/src'], ['src/a.ts', 'src/test/b.ts', 'src/x.d.ts', 'srcx/c.ts', 'apps/api/src/d.tsx', 'docs/a.md', 'src/e.json']);
   if (canon(kept) !== canon(['src/a.ts', 'apps/api/src/d.tsx'])) bad.push(`inPolicy sai: ${canon(kept)}`);
+  // LCQ-05: bản ghi sổ tập trung hợp lệ theo bizcity_verification_run@1; FAIL có reason; partial bị từ chối; bảng điểm tất định
+  const base = materialize({ base: 'clean' });
+  const rep = { ...base.report, head_sha: 'a'.repeat(40), dirty: false, duration_ms: 1234 };
+  const pass = toRun({ policy: base.policy, report: rep, gate: checkGate({ ...base, report: rep }), debt: base.debt });
+  for (const e of checkRun(pass)) bad.push(`record PASS không hợp lệ: ${e.rule} ${e.message}`);
+  if (pass.status !== 'PASS' || pass.metrics.find((x) => x.key === 'lcq.rule.eslint:sonarjs.cognitive-complexity')?.value !== 1) bad.push('record: trạng thái / số đếm theo luật sai');
+  const failRep = { ...rep, generated_at: '2026-12-10T11:30:00Z', findings: [...rep.findings, { fp: '00000000000000c1', rule: 'eslint:complexity', path: 'src/x.ts', anchor: 'function x() {', measure: 12 }] };
+  const fail = toRun({ policy: base.policy, report: failRep, gate: checkGate({ ...base, report: failRep }), debt: base.debt });
+  if (fail.status !== 'FAIL' || fail.reason?.code !== 'LCQ_NEW_DEBT' || checkRun(fail).length) bad.push(`record FAIL sai: ${fail.status} ${JSON.stringify(fail.reason)} ${checkRun(fail).map((e) => e.rule)}`);
+  try { toRun({ policy: base.policy, report: { ...rep, scope: { mode: 'changed', base: 'x', files: [] } }, gate: checkGate({ ...base, report: rep }), debt: base.debt }); bad.push('record: phải từ chối báo cáo tệp đổi'); } catch { /* đúng */ }
+  const b1 = renderBoard([fail, pass]); const b2 = renderBoard([pass, fail]);
+  if (b1 !== b2 || !b1.includes('| demo |') || !b1.includes('(2 lượt)')) bad.push('board: không tất định hoặc thiếu dòng repo');
   return bad;
 }
 
@@ -432,7 +541,23 @@ async function main(argv) {
     return bad.length || survived.length || nb.length ? 1 : 0;
   }
   const [cmd] = argv; const repoArg = arg(argv, '--repo');
-  if (!['scan', 'check', 'debt'].includes(cmd) || !repoArg) { console.error('Dùng: node tools/code-quality-check.mjs --self-test | scan|check|debt --repo <dir> [--changed <base>] [--report r.json] [--out r.json] [--now ISO] [--json] [--init|--shrink]'); return 2; }
+  if (cmd === 'board') {
+    const dir = arg(argv, '--ledger') ? resolve(arg(argv, '--ledger')) : LEDGER;
+    const { runs, errors } = readLedger(dir);
+    for (const e of errors) console.log(`  ✗ ${e}`);
+    const file = join(dir, 'BANG-DIEM.md'); const text = renderBoard(runs);
+    const cur = existsSync(file) ? readFileSync(file, 'utf8').replace(/\r\n/g, '\n') : null;
+    if (argv.includes('--check')) {
+      const stale = cur !== text;
+      if (stale) console.log('  ✗ BANG-DIEM.md lệch bản sinh — chạy: node tools/code-quality-check.mjs board');
+      console.log(`SC-LCQ-3 sổ tập trung: ${runs.length} lượt, ${new Set(runs.map((r) => r.repo)).size} repo — ${errors.length || stale ? 'KHÔNG ĐẠT' : 'ĐẠT'}`);
+      return errors.length || stale ? 1 : 0;
+    }
+    if (errors.length) return 1;
+    mkdirSync(dir, { recursive: true }); writeFileSync(file, text);
+    console.log(`đã ghi ${relative(process.cwd(), file)}: ${runs.length} lượt`); return 0;
+  }
+  if (!['scan', 'check', 'debt', 'record'].includes(cmd) || !repoArg) { console.error('Dùng: node tools/code-quality-check.mjs --self-test | board [--check] | scan|check|debt|record --repo <dir> [--changed <base>] [--report r.json] [--out r.json] [--now ISO] [--json] [--init|--shrink] [--env local|ci]'); return 2; }
   const repo = resolve(repoArg);
   const policy = readJson(join(repo, POLICY_FILE));
   if (!policy) { console.error(`thiếu ${POLICY_FILE} ở ${repoArg}`); return cmd === 'check' ? 1 : 2; }
@@ -451,6 +576,22 @@ async function main(argv) {
   const exceptions = policy.exceptions ? readJson(join(repo, policy.exceptions)) : undefined;
   const now = arg(argv, '--now') ?? new Date().toISOString();
   if (cmd === 'check') { const g = checkGate({ policy, report, debt, exceptions, now }); printGate(g, report, debt, argv.includes('--json')); return g.verdict === 'PASS' ? 0 : 1; }
+  if (cmd === 'record') {
+    if (!report) { console.error('record cần --report <r.json> của một lượt quét đủ'); return 2; }
+    const g = checkGate({ policy, report, debt, exceptions, now });
+    const lock = join(repo, policy.tools_dir, 'package-lock.json');
+    let run;
+    try { run = toRun({ policy, report, gate: g, debt, lockDigest: existsSync(lock) ? `sha256:${sha(readFileSync(lock))}` : null, env: arg(argv, '--env') ?? 'local', ciRef: arg(argv, '--ci-ref') ?? null }); } catch (e) { console.error(`không ghi: ${e.message}`); return 1; }
+    const errs = checkRun(run);
+    if (errs.length) { for (const e of errs) console.error(`  ✗ ${e.rule}: ${e.message}`); return 1; }
+    const dir = join(arg(argv, '--ledger') ? resolve(arg(argv, '--ledger')) : LEDGER, run.repo);
+    mkdirSync(dir, { recursive: true });
+    const file = join(dir, `${run.run_id}.json`);
+    if (existsSync(file)) { console.error(`đã có ${run.run_id} — một lượt đã chốt là bất biến (R-VR-5)`); return 1; }
+    writeFileSync(file, `${JSON.stringify(run, null, 2)}\n`);
+    console.log(`đã ghi ${relative(process.cwd(), file)}: ${run.status} · ${report.findings.length} phát hiện — chạy "board" rồi mở PR vào bizcity-platform`);
+    return 0;
+  }
   const mode = argv.includes('--init') ? 'init' : argv.includes('--shrink') ? 'shrink' : null;
   if (!mode || !report) { console.error('debt cần --report <r.json> và --init hoặc --shrink'); return 2; }
   try {
