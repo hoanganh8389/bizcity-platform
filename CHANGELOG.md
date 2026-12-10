@@ -7,11 +7,8 @@
 - 2026-12-10 — **Giờ dấu R-SIG sai ở #104, #105** (<!-- [2026-12-10 05:43 PM Johnny Chu - Chu Hoàng Anh] STD-1 -->): dấu ghi 08:30 PM (#104, giờ thật 05:06 PM) và 09:00 PM (#105, giờ thật 05:17 PM) — giờ đoán, không lấy từ máy. Thêm dòng sửa ngay trên từng dấu, không sửa dấu cũ. Từ nay lấy giờ bằng `tools/ky-dau.mjs`.
 
 ### Thêm
-<<<<<<< HEAD
 - 2026-12-11 — **Sổ chất lượng mã tập trung: thêm open-cake, open-kiot** (<!-- [2026-12-11 12:13 AM Johnny Chu - Chu Hoàng Anh] LCQ-06 -->; chủ duyệt sổ nợ 2026-12-11): lượt quét đủ đầu trên cây sạch — open-cake `2d322c80` 98 phát hiện, open-kiot `192e3cd8` 2 phát hiện, cả hai PASS; bảng điểm 4 repo.
-=======
 - 2026-12-11 — **PHASE-005 · 32: đặc tả V4 Community Intelligence & Secure Tracking** (K1 — văn bản; <!-- [2026-12-11 12:08 AM Johnny Chu - Chu Hoàng Anh] LCQ-07 -->; chủ duyệt về nguyên tắc 2026-12-11). Chu trình sự kiện GitHub → sổ → WordPress một chiều, mô hình CPT + sổ sự kiện riêng, hợp đồng đề xuất `bizcity_library_activity@1`, đo / xếp hạng không trộn số liệu, mô hình đe doạ, vòng tự cải tiến (bảng tín hiệu ⇒ việc), lộ trình LCL-C01…C07, 12 nhóm fixture red-team. Phần B đối chiếu với công cụ đã có và câu chờ Q-LCL-9…12. Chưa có mã.
->>>>>>> origin/main
 - 2026-12-10 — **`symbol-inventory advise`: chỉ báo thư viện cho PR** (K1 — cộng thêm; <!-- [2026-12-10 11:53 PM Johnny Chu - Chu Hoàng Anh] LCQ-04 -->; V2-4, Q-LCL-8 advisory trước). Symbol công khai mới / đổi chữ ký trong gói allowlist mà thiếu mô tả TSDoc hoặc `@bizcity-role` (so với bản mới nhất trong `library/`) ⇒ in nhắc kèm `tệp:dòng`; luôn thoát 0, không chặn. Chuyển sang chặn cần chữ chốt riêng sau pilot.
 - 2026-12-10 — **Library First có công cụ: `symbol-inventory find` + skill `library-first`** (K1 — cộng thêm; <!-- [2026-12-10 11:49 PM Johnny Chu - Chu Hoàng Anh] LCQ-03 -->; V2-3, R-STD-LCQ-11).
   - `find "<từ khoá>" [--repo] [--release <bản ghim>]`: tra API công khai trong `library/`, không dấu, mọi từ phải khớp, xếp tên > mã > mô tả > chữ ký; in phạm vi đã tra.
