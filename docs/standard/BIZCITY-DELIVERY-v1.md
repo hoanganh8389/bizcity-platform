@@ -2,7 +2,7 @@
 
 <!-- [2026-11-25 01:39 PM Johnny Chu - Chu Hoàng Anh] STD-8 — trụ cột T13. Chủ chỉ đạo 2026-11-25: "bizcity-platform cũng cần yêu cầu các repo có docs/nghiem-thu, bảng việc, bàn giao, review, check lại chưa, pass chưa… xem open-ketoan đã làm tốt chưa và các repo khác cần tương tự". Rút từ open-ketoan docs/nghiem-thu (71 phiếu), docs/phases/BANG-VIEC.md (sinh tự động), docs/reviews + scripts/cham-pr.mjs, PHASE-031/BAN-GIAO.md. -->
 
-> **Phiên bản:** 1.0.0 · 2026-11-25 · **Trạng thái:** **Chấp nhận** — theo chỉ đạo của chủ dự án 2026-11-25
+> **Phiên bản:** 1.1.0 · 2026-12-10 (§3a khuôn bảng việc + một bộ sinh) · 1.0.0 · 2026-11-25 · **Trạng thái:** **Chấp nhận** — theo chỉ đạo của chủ dự án 2026-11-25; 1.1.0: open-ketoan Q046-18 = a, chủ dự án "đồng ý đề xuất" 2026-12-10
 > **Bản mẫu:** open-ketoan `docs/nghiem-thu/` (README, `_MAU.md`), `docs/phases/BANG-VIEC.md` + `scripts/bang-viec.mjs`, `docs/reviews/`, `scripts/cham-pr.mjs`, `docs/phases/PHASE-031-…/BAN-GIAO.md`.
 > **Kiểm:** `node tools/delivery-check.mjs --repo <thư mục>` (SC-DLV-1..8) · báo cáo trạng thái: `--report`.
 
@@ -62,6 +62,56 @@ Ngày, người, ghi chú để **sau** từ khoá (`Đã chốt — 18/11/2026,
 |---|---|
 | R-STD-DLV-6 | Repo có `docs/phases/` thì có **bảng việc sinh tự động** (`docs/phases/BANG-VIEC.md` + `bang-viec.json`) từ checklist các phase và `CLAIMS.md`, dòng đầu ghi "tệp sinh, không sửa tay". Cột tối thiểu: Đang làm · Bị chặn · Chưa ai nhận · Xong; theo phân hệ |
 | — | Bản mẫu: open-ketoan `scripts/bang-viec.mjs` (693 việc, theo phân hệ). Bản chung: `tools/bang-viec.mjs --repo . --write` — đọc ô *Trạng thái* ở README phase và dòng bảng `| <mã> | … | <ký hiệu> |` trong `*CHECKLIST*.md` (☐ 🟡 ✅ ⛔ ⏸ ❌ ➡, ☐ ◐ ☑); việc ghi trạng thái ở repo điều phối (`→ open-setup`) chỉ trỏ sang, không đếm lại; không đè bảng do công cụ riêng của repo sinh <!-- [2026-11-25 01:48 PM Johnny Chu - Chu Hoàng Anh] STD-9 --> |
+
+## 3a. Khuôn `bizcity_task_board@1` và bộ sinh chung (1.1.0)
+
+<!-- [2026-12-10 08:30 PM Johnny Chu - Chu Hoàng Anh] STD-DLV-1.1 — chốt khuôn bảng việc và một bộ sinh cho mọi repo (open-ketoan PHASE-046 S046-9h, Q046-18 = a: công cụ quy trình về bizcity-platform `tools/`) -->
+
+**Vì sao:** bộ sinh có hai bản. `tools/bang-viec.mjs` ở đây được open-cake, open-setup, open-pos và chính repo này dùng. `scripts/bang-viec.mjs` của open-ketoan (bản mẫu §3) có thêm cột giữ chỗ, phân hệ, mặt, và đã lệch khuôn JSON dù cùng ghi `bizcity_task_board@1`. Từ bản này chỉ còn **một** bộ sinh ở `tools/`. Repo chọn chế độ bằng tệp cấu hình, không chép mã.
+
+| Luật | Nội dung |
+|---|---|
+| R-STD-DLV-6a | Một bộ sinh: `node <bizcity-platform>/tools/bang-viec.mjs --repo <thư mục> [--write \| --check]`. Repo không giữ bản chép; được giữ **vỏ gọi** ở đường cũ (ít nhất một bản phát hành) để lệnh trong tài liệu không vỡ |
+| R-STD-DLV-6b | **Chế độ A — theo phase** (không có cấu hình, như hiện nay): đọc ô *Trạng thái* ở README phase và dòng `| <mã> | … | <ký hiệu> |` trong `*CHECKLIST*.md`; JSON `{ schema, generated, phases[] }`. Repo đang dùng không phải đổi gì |
+| R-STD-DLV-6c | **Chế độ B — theo giữ chỗ** (repo có `docs/phases/bang-viec.config.json`): đọc checklist theo mẫu tên trong cấu hình, nối bảng `CLAIMS.md` (mục `## Đang có`, bảy cột Đợt · Việc · Phạm vi · Người nhận · Nhánh · Trạng thái · Từ ngày), xếp mỗi việc vào một cột. JSON `{ contract, note, columns[], items[] }` (§3a.1). **Tất định:** không ghi giờ sinh, không mã commit; cùng nguồn ⇒ cùng byte |
+| R-STD-DLV-6d | Chuỗi nghiệp vụ (khoá phân hệ, nhãn mặt, từ khoá xếp mặt) chỉ nằm trong cấu hình của repo; bộ sinh không chứa chữ nghiệp vụ (R-PLAT-1) |
+| R-STD-DLV-6e | `--check` trả mã thoát 1 khi tệp sinh lệch nguồn hoặc có lỗi khuôn (dòng việc sai số ô, thiếu ký hiệu trạng thái, trùng mã, mã giữ chỗ không có trong checklist, hai dòng giữ cùng mã) — repo gắn vào bộ kiểm của mình |
+
+### 3a.1 JSON chế độ B
+
+```jsonc
+{
+  "contract": "bizcity_task_board@1",
+  "note": "<câu do cấu hình cấp>",
+  "columns": [{ "key": "doing", "label": "Đang làm", "count": 3 } /* … */],
+  "items": [{
+    "id": "S046-9", "phase": "PHASE-046", "title": "…", "priority": "P2",
+    "status": "todo|partial|done|blocked|paused|unknown",
+    "column": "doing|merging|blocked|todo|partial|paused|done",
+    "claim": { "who": "…", "branch": "…", "state": "đang làm", "since": "2026-12-10", "dot": "…" } /* hoặc null */,
+    "modules": ["…"], "facet": "F1", "file": "docs/phases/…/40-MASTER-CHECKLIST.md", "line": 20
+  }]
+}
+```
+
+Cột lấy từ trạng thái việc, trừ khi có dòng giữ chỗ: giữ chỗ "chờ merge" ⇒ `merging`, giữ chỗ khác ⇒ `doing`. Ô trạng thái không có ký hiệu ⇒ `todo`.
+
+### 3a.2 Cấu hình `docs/phases/bang-viec.config.json`
+
+| Khoá | Nghĩa | open-ketoan |
+|---|---|---|
+| `checklist` | mẫu đường checklist (regex), nhóm 1 = mã phase | `^docs/phases/(PHASE-\d{3})[^/]*/40-MASTER-CHECKLIST\.md$` |
+| `taskId` | mẫu mã việc | `^S\d{3}-\d+[a-z]?$` |
+| `status` | ký hiệu → trạng thái | ☐ todo · 🟡 partial · ✅ done · ⛔ blocked · ⏸ paused |
+| `columns` | bảy cột, nhãn | Đang làm · Chờ merge · Bị chặn · Chưa ai nhận · Chờ đủ tín hiệu · Hoãn · Xong |
+| `claims` | tệp giữ chỗ | `docs/phases/CLAIMS.md` |
+| `modules` | khoá phân hệ hợp lệ; dòng `> **Phân hệ:** …` ở README phase, ghi đè `{key}` cuối ô Việc | 12 khoá của app |
+| `facets` | nhãn mặt + luật `[{ facet, pattern }]` xét theo thứ tự, mặt mặc định | F1…F8 và từ khoá của app |
+| `text` | tiêu đề, dòng chú thích đầu tệp, câu giới thiệu, `note` | chữ hiện có của app (giữ nguyên byte) |
+
+**Nghiệm thu bản chung:** chạy chế độ B trên open-ketoan `main` cho ra `BANG-VIEC.md` và `bang-viec.json` **giống từng byte** với `scripts/bang-viec.mjs` hiện tại. Chạy chế độ A trên repo này, open-cake, open-setup cho ra cùng nội dung như trước (trừ dòng ngày sinh). Có test cho cả hai.
+
+**Chưa làm ở bản này:** gộp JSON hai chế độ thành một khuôn (`@2`); dời `nhan-viec` / `so-tiep-theo` / `ky-dau` (open-ketoan S046-9h-2, 9h-3).
 
 ## 4. Rà soát
 
