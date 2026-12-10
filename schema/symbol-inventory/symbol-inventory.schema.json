@@ -140,6 +140,37 @@
     "endpoint": {
       "type": "object", "additionalProperties": false, "required": ["release", "head_sha"],
       "properties": { "release": { "type": ["string", "null"], "maxLength": 60 }, "head_sha": { "type": "string", "pattern": "^([0-9a-f]{40}|unknown)$" } }
+    },
+    "index": {
+      "$comment": "[2026-12-10 11:43 PM Johnny Chu - Chu Hoàng Anh] LCQ-05 — mục lục library/index.json (V2-5): sinh lại được từ các tệp library/<repo>/*.json + changes/, tất định (không có giờ sinh), cho WordPress ở bizcity.vn/developers/ đọc trước.",
+      "type": "object", "additionalProperties": false, "required": ["schema", "repos"],
+      "properties": {
+        "schema": { "const": "bizcity_library_index@1" },
+        "repos": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object", "additionalProperties": false, "required": ["releases"],
+            "properties": {
+              "latest": { "type": ["string", "null"] },
+              "releases": {
+                "type": "array",
+                "items": {
+                  "type": "object", "additionalProperties": false, "required": ["release", "head_sha", "file", "counts"],
+                  "properties": {
+                    "release": { "type": "string", "maxLength": 60 },
+                    "head_sha": { "type": "string" },
+                    "generated_at": { "$ref": "#/$defs/time" },
+                    "file": { "$ref": "#/$defs/relPath" },
+                    "counts": { "type": "object" },
+                    "packages": { "type": "array", "items": { "type": "string" } },
+                    "changes": { "type": ["object", "null"] }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
   }
 }

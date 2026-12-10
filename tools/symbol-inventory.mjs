@@ -11,6 +11,9 @@
 // [2026-12-10 11:39 PM Johnny Chu - Chu Hoàng Anh] LCQ-07 — V2-2 lịch sử + ghi công theo bằng chứng (R-STD-LCQ-13/14): so hai bản kiểm kê ⇒ bizcity_symbol_changes@1.
 //   Đổi tên / dời không chắc ⇒ 'unresolved' kèm ứng viên (không tính đã xoá); bằng chứng = số PR gộp chạm tệp của symbol giữa hai mốc (git first-parent).
 //   Không suy người từ git blame / người merge — người góp lấy sau từ PR (V2-6).
+// [2026-12-10 11:43 PM Johnny Chu - Chu Hoàng Anh] LCQ-05 — V2-5 tài nguyên theo bản phát hành: `release` = bản công khai + biên nhận so với bản trước trong library/ + mục lục library/index.json (WordPress đọc).
+//   node tools/symbol-inventory.mjs release --repo <dir> --release <v> [--policy f] [--ts d]   # một lệnh cho quy trình phát hành của repo app
+//   node tools/symbol-inventory.mjs index [--check]                                            # sinh / kiểm library/index.json (SC-SYM-4, npm test)
 //   node tools/symbol-inventory.mjs changes --old a.json --new b.json [--repo <dir> để gắn PR] [--write]   # --write ⇒ library/<repo>/changes/<from>..<to>.json (chỉ hai bản công khai)
 // Thoát: 0 ĐẠT · 1 KHÔNG ĐẠT · 2 dùng sai.
 import { spawnSync } from 'node:child_process';
@@ -196,6 +199,33 @@ export function checkChanges(c) {
   return out;
 }
 
+// ── mục lục theo bản phát hành (V2-5) ─────────────────────────────────────────────────────────
+/** So phiên bản kiểu semver: phần số so theo số; bản chính thức > bản thử (0.8.0 > 0.8.0-beta.18); phần sau '-' so theo từng mảnh. */
+export function verCmp(a, b) {
+  const split = (v) => { const i = v.indexOf('-'); return i < 0 ? [v, null] : [v.slice(0, i), v.slice(i + 1)]; };
+  const parts = (x) => x.split(/[.+]/).map((p) => (/^\d+$/.test(p) ? Number(p) : p));
+  const cmpParts = (p, q) => { for (let i = 0; i < Math.max(p.length, q.length); i++) { const x = p[i]; const y = q[i]; if (x === undefined) return -1; if (y === undefined) return 1; if (x === y) continue; if (typeof x === 'number' && typeof y === 'number') return x - y; return cmp(String(x), String(y)); } return 0; };
+  const [ca, pa] = split(a); const [cb, pb] = split(b);
+  const c = cmpParts(parts(ca), parts(cb)); if (c) return Math.sign(c);
+  if (pa === pb) return 0; if (pa === null) return 1; if (pb === null) return -1;
+  return Math.sign(cmpParts(parts(pa), parts(pb)));
+}
+export function buildIndex(dir = LIBRARY) {
+  const repos = {};
+  for (const repo of existsSync(dir) ? readdirSync(dir).filter((d) => statSync(join(dir, d)).isDirectory()).sort() : []) {
+    const cd = join(dir, repo, 'changes');
+    const ch = existsSync(cd) ? readdirSync(cd).filter((x) => x.endsWith('.json')).map((x) => ({ x, c: JSON.parse(readFileSync(join(cd, x), 'utf8')) })) : [];
+    const releases = readdirSync(join(dir, repo)).filter((x) => x.endsWith('.json')).map((x) => {
+      const inv = JSON.parse(readFileSync(join(dir, repo, x), 'utf8'));
+      const c = ch.find((y) => y.c.to.release === inv.release);
+      return { release: inv.release, head_sha: inv.head_sha, generated_at: inv.generated_at, file: `${repo}/${x}`, counts: inv.counts,
+        packages: (inv.packages ?? []).map((p) => p.name), changes: c ? { from: c.c.from.release, file: `${repo}/changes/${c.x}`, counts: c.c.counts } : null };
+    }).sort((p, q) => verCmp(p.release, q.release));
+    repos[repo] = { latest: releases.at(-1)?.release ?? null, releases };
+  }
+  return { schema: 'bizcity_library_index@1', repos };
+}
+
 // ── trích (cần typescript của repo app) ───────────────────────────────────────────────────────
 export function loadTs(dir) {
   const req = createRequire(join(resolve(dir), 'package.json'));
@@ -354,6 +384,9 @@ function selfTestPure() {
   const pe = checkInventory(p);
   if (pe.length || p.symbols.some((s) => s.public.value !== true || s.package !== '@demo/sdk')) bad.push(`toPublic: ${pe.map((e) => e.rule + ' ' + e.message).join('; ')}`);
   for (const e of checkAllowlist(JSON.parse(readFileSync(join(LIBRARY, 'allowlist.json'), 'utf8')))) bad.push(`library/allowlist.json: ${e.message}`);
+  const vs = ['0.8.0', '0.8.0-beta.9', '0.10.0-beta.1', '0.8.0-beta.18', '0.8.0-rc.1', '0.9.0'];
+  eq('verCmp', [...vs].sort(verCmp), ['0.8.0-beta.9', '0.8.0-beta.18', '0.8.0-rc.1', '0.8.0', '0.9.0', '0.10.0-beta.1']);
+  for (const e of validate(SCHEMA, SCHEMA.$defs.index, buildIndex())) bad.push(`index: ${e}`);
   // V2-2: dời tệp ⇒ moved (không mất); đổi tên cùng chữ ký ⇒ unresolved (không tính xoá); mất hẳn ⇒ removed; mới ⇒ added
   const v1 = structuredClone(base); const v2 = structuredClone(base);
   v2.symbols[0].path = 'packages/sdk/src/ver.ts';
@@ -428,6 +461,12 @@ export function main(argv = process.argv.slice(2)) {
     console.log(`SC-SYM-3 thư viện công khai: allowlist + ${n} tệp — ${bad ? 'KHÔNG ĐẠT' : 'ĐẠT'}`);
     return bad ? 1 : 0;
   }
+  if (cmd === 'index') {
+    const idx = `${JSON.stringify(buildIndex(), null, 2)}\n`; const p = join(LIBRARY, 'index.json');
+    const cur = existsSync(p) ? readFileSync(p, 'utf8').replace(/\r\n/g, '\n') : '';
+    if (argv.includes('--check')) { const ok = cur === idx; console.log(`SC-SYM-4 library/index.json ${ok ? 'khớp — ĐẠT' : 'lệch tệp trong library/ — KHÔNG ĐẠT (chạy: node tools/symbol-inventory.mjs index)'}`); return ok ? 0 : 1; }
+    writeFileSync(p, idx); console.log(`đã ghi library/index.json (${Object.keys(buildIndex().repos).length} repo)`); return 0;
+  }
   if (cmd === 'changes') {
     const [o, nw] = [arg(argv, '--old'), arg(argv, '--new')];
     if (!o || !nw) { console.error('Dùng: changes --old a.json --new b.json [--repo <dir>] [--write]'); return 2; }
@@ -445,7 +484,7 @@ export function main(argv = process.argv.slice(2)) {
     return errs.length ? 1 : 0;
   }
   const repoArg = arg(argv, '--repo');
-  if (!['scan', 'public'].includes(cmd) || !repoArg) { console.error('Dùng: node tools/symbol-inventory.mjs --self-test [--ts <dir>] | check | changes --old a --new b [--repo d] [--write] | scan --repo <dir> [--out f] | public --repo <dir> --release <v> [--write]'); return 2; }
+  if (!['scan', 'public', 'release'].includes(cmd) || !repoArg) { console.error('Dùng: node tools/symbol-inventory.mjs --self-test [--ts <dir>] | check | changes --old a --new b [--repo d] [--write] | scan --repo <dir> [--out f] | public --repo <dir> --release <v> [--write] | release --repo <dir> --release <v> | index [--check]'); return 2; }
   const repo = resolve(repoArg);
   const policy = readJson(arg(argv, '--policy') ?? join(repo, 'bizcity.code-quality.json'));
   const tsDir = arg(argv, '--ts') ?? join(repo, policy.tools_dir);
@@ -468,9 +507,25 @@ export function main(argv = process.argv.slice(2)) {
   const errs = checkInventory(out);
   for (const e of errs) console.error(`  ✘ ${e.rule} ${e.message}`);
   const dest = join(LIBRARY, inv.repo, `${release}.json`);
-  if (argv.includes('--write') && !errs.length) { mkdirSync(dirname(dest), { recursive: true }); writeFileSync(dest, `${JSON.stringify(out, null, 2)}\n`); }
-  console.log(`công khai ${inv.repo} ${release}: ${summary(out)} (từ ${inv.counts.symbols} symbol nội bộ) — ${errs.length ? 'KHÔNG ĐẠT' : argv.includes('--write') ? `đã ghi ${relTo(ROOT, dest)}` : 'chạy thử, thêm --write để ghi'}`);
-  return errs.length ? 1 : 0;
+  const write = (argv.includes('--write') || cmd === 'release') && !errs.length;
+  if (write) { mkdirSync(dirname(dest), { recursive: true }); writeFileSync(dest, `${JSON.stringify(out, null, 2)}\n`); }
+  console.log(`công khai ${inv.repo} ${release}: ${summary(out)} (từ ${inv.counts.symbols} symbol nội bộ) — ${errs.length ? 'KHÔNG ĐẠT' : write ? `đã ghi ${relTo(ROOT, dest)}` : 'chạy thử, thêm --write để ghi'}`);
+  if (!write) return errs.length ? 1 : 0;
+  if (cmd === 'release') {
+    // biên nhận so với bản công khai liền trước (theo verCmp) đã có trong library/<repo>/
+    const prev = readdirSync(dirname(dest)).filter((x) => x.endsWith('.json')).map((x) => x.slice(0, -5)).filter((v) => verCmp(v, release) < 0).sort(verCmp).at(-1);
+    if (prev) {
+      const c = buildChanges(readJson(join(dirname(dest), `${prev}.json`)), out, { repo });
+      const ce = checkChanges(c); for (const e of ce) console.error(`  ✘ ${e.rule} ${e.message}`);
+      if (ce.length) return 1;
+      const cdest = join(dirname(dest), 'changes', `${prev}..${release}.json`);
+      mkdirSync(dirname(cdest), { recursive: true }); writeFileSync(cdest, `${JSON.stringify(c, null, 2)}\n`);
+      console.log(`biên nhận ${prev} → ${release}: ${Object.entries(c.counts).map(([k, v]) => `${k} ${v}`).join(' · ') || 'không đổi'} — đã ghi ${relTo(ROOT, cdest)}`);
+    } else console.log('chưa có bản công khai trước trong library/ — không lập biên nhận');
+  }
+  writeFileSync(join(LIBRARY, 'index.json'), `${JSON.stringify(buildIndex(), null, 2)}\n`);
+  console.log('đã cập nhật library/index.json');
+  return 0;
 }
 
 if (process.argv[1]?.replace(/\\/g, '/').endsWith('tools/symbol-inventory.mjs')) process.exitCode = main(process.argv.slice(2));

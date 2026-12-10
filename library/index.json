@@ -1,0 +1,72 @@
+{
+  "schema": "bizcity_library_index@1",
+  "repos": {
+    "open-silk": {
+      "latest": "0.8.0-beta.18",
+      "releases": [
+        {
+          "release": "0.8.0-beta.16",
+          "head_sha": "95933252491fc969c21e2dd4c4c7cc3c86275128",
+          "generated_at": "2026-12-10T16:44:19Z",
+          "file": "open-silk/0.8.0-beta.16.json",
+          "counts": {
+            "symbols": 518,
+            "public": 518,
+            "with_summary": 267,
+            "with_role": 0
+          },
+          "packages": [
+            "@bizcity/contracts",
+            "@bizcity/module-sdk",
+            "@bizcity/testing"
+          ],
+          "changes": null
+        },
+        {
+          "release": "0.8.0-beta.17",
+          "head_sha": "6cf8bca3fc8b9d0d65478303852a3499b29a690c",
+          "generated_at": "2026-12-10T16:44:34Z",
+          "file": "open-silk/0.8.0-beta.17.json",
+          "counts": {
+            "symbols": 518,
+            "public": 518,
+            "with_summary": 267,
+            "with_role": 0
+          },
+          "packages": [
+            "@bizcity/contracts",
+            "@bizcity/module-sdk",
+            "@bizcity/testing"
+          ],
+          "changes": {
+            "from": "0.8.0-beta.16",
+            "file": "open-silk/changes/0.8.0-beta.16..0.8.0-beta.17.json",
+            "counts": {}
+          }
+        },
+        {
+          "release": "0.8.0-beta.18",
+          "head_sha": "8d2c1968be0017a39e077e3c6ae786f8ebd52eab",
+          "generated_at": "2026-12-10T16:44:46Z",
+          "file": "open-silk/0.8.0-beta.18.json",
+          "counts": {
+            "symbols": 518,
+            "public": 518,
+            "with_summary": 267,
+            "with_role": 0
+          },
+          "packages": [
+            "@bizcity/contracts",
+            "@bizcity/module-sdk",
+            "@bizcity/testing"
+          ],
+          "changes": {
+            "from": "0.8.0-beta.17",
+            "file": "open-silk/changes/0.8.0-beta.17..0.8.0-beta.18.json",
+            "counts": {}
+          }
+        }
+      ]
+    }
+  }
+}
