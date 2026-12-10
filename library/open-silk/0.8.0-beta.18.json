@@ -5,7 +5,7 @@
   "release": "0.8.0-beta.18",
   "head_sha": "8d2c1968be0017a39e077e3c6ae786f8ebd52eab",
   "dirty": false,
-  "generated_at": "2026-12-10T16:16:56Z",
+  "generated_at": "2026-12-10T16:44:46Z",
   "extractor": {
     "tool": "bizcity-platform/symbol-inventory",
     "typescript": "5.6.3"
