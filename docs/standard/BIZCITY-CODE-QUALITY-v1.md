@@ -6,7 +6,7 @@
 
 > **Phiên bản:** 0.2.0-draft · 2026-12-10 · **Trạng thái:** Nháp — bộ so nợ chạy được (SC-LCQ-1, SC-LCQ-2), chưa repo nào áp dụng · **Trụ cột:** T7
 > **Đứng dưới:** [Lean Dual Trust](../canon/LEAN-DUAL-TRUST-CANON.md) (LDT-01, LDT-02, LDT-07) · **Đứng cạnh:** [TESTING](BIZCITY-TESTING-v1.md) · [VERIFICATION-RUN](BIZCITY-VERIFICATION-RUN-v1.md) (Evidence Ledger) · [Failure Ledger](../canon/FAILURE-LEDGER-CANON.md)
-> **Phase:** [PHASE-005](../phases/PHASE-005-LEAN-CODE/README.md) · **Máy đọc:** [`schema/code-quality/code-quality.schema.json`](../../schema/code-quality/code-quality.schema.json) + [vector](../../schema/code-quality/vectors/code-quality.vectors.json) · **Kiểm:** `node tools/code-quality-check.mjs` (`--self-test` · `scan` · `check` · `debt --init | --shrink`) · **Phụ thuộc analyzer:** [ADR-0002](../adr/ADR-0002-cong-cu-phan-tich-ma-chi-dev-ci.md) (đề xuất)
+> **Phase:** [PHASE-005](../phases/PHASE-005-LEAN-CODE/README.md) · **Máy đọc:** [`schema/code-quality/code-quality.schema.json`](../../schema/code-quality/code-quality.schema.json) + [vector](../../schema/code-quality/vectors/code-quality.vectors.json) · **Kiểm:** `node tools/code-quality-check.mjs` (`--self-test` · `scan` · `check` · `debt --init | --shrink`) · **Phụ thuộc analyzer:** [ADR-0002](../adr/ADR-0002-cong-cu-phan-tich-ma-chi-dev-ci.md) (chấp nhận 2026-12-10)
 
 ## 0. Một câu
 
