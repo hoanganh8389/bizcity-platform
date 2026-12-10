@@ -1,0 +1,10 @@
+{
+  "schema": "bizcity_code_quality_policy@1",
+  "repo": "demo",
+  "policy_version": "2026-12-10.1",
+  "paths": ["packages/*/src"],
+  "exclude": ["**/test/**", "**/*.d.ts"],
+  "tools_dir": "tools/lean-code",
+  "debt": "tools/lean-code/no.json",
+  "analyzers": {}
+}

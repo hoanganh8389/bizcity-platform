@@ -1,0 +1,10 @@
+{
+  "$comment": "[2026-12-10 11:11 PM Johnny Chu - Chu Hoàng Anh] LCQ-02 — danh sách cho phép của Bizcity Open Library (Q-LCL-4, ADR-0003): chỉ gói liệt kê ở đây vào bản công khai library/<repo>/<release>.json. ĐỀ XUẤT ban đầu, chờ chủ duyệt trong PR: open-silk — bốn gói có lối vào exports xác định được, là bề mặt cho dev app dùng. Chưa liệt kê: @bizcity/platform (exports dạng mẫu './*'), @bizcity/server, @bizcity/catalog, @bizcity/web-shell (chờ quyết), @bizcity/cli (không phải TypeScript).",
+  "schema": "bizcity_library_allowlist@1",
+  "repos": {
+    "open-silk": {
+      "packages": ["@bizcity/module-sdk", "@bizcity/contracts", "@bizcity/testing"],
+      "note": "Đề xuất 2026-12-10, chờ chủ duyệt."
+    }
+  }
+}

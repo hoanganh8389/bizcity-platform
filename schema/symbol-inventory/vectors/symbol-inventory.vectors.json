@@ -1,0 +1,68 @@
+{
+  "$comment": "[2026-12-10 11:11 PM Johnny Chu - Chu Hoàng Anh] LCQ-02 — vector bizcity_symbol_inventory@1 (ADR-0003): mỗi ca = base + JSON Merge Patch; fixCounts = tính lại counts sau vá (để ca chỉ thử đúng một luật). Mảng trong patch thay nguyên mảng.",
+  "bases": {
+    "internal": {
+      "schema": "bizcity_symbol_inventory@1",
+      "visibility": "internal",
+      "repo": "demo",
+      "release": null,
+      "head_sha": "0123456789abcdef0123456789abcdef01234567",
+      "dirty": false,
+      "generated_at": "2026-12-10T12:00:00Z",
+      "extractor": { "tool": "bizcity-platform/symbol-inventory", "typescript": "5.6.3" },
+      "scope_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "counts": { "symbols": 3, "public": 2, "with_summary": 2, "with_role": 1 },
+      "packages": [{ "name": "@demo/sdk", "path": "packages/sdk", "entries": ["."] }],
+      "symbols": [
+        { "id": "@demo/sdk#VERSION", "kind": "const", "name": "VERSION", "path": "packages/sdk/src/index.ts", "line": 4, "package": "@demo/sdk", "exported": true,
+          "public": { "value": true, "entries": ["@demo/sdk"] },
+          "signature": { "value": "const VERSION: \"1.0.0\"", "source": "extracted" },
+          "summary": { "value": "UNKNOWN", "source": "unknown", "reason": "chưa có TSDoc" },
+          "role": { "value": "UNKNOWN", "source": "unknown", "reason": "chưa khai thẻ @bizcity-role" },
+          "layer": { "value": "sdk", "source": "extracted" } },
+        { "id": "@demo/sdk#tinhGia", "kind": "function", "name": "tinhGia", "path": "packages/sdk/src/gia.ts", "line": 6, "package": "@demo/sdk", "exported": true,
+          "public": { "value": true, "entries": ["@demo/sdk"] },
+          "signature": { "value": "tinhGia(giaVon: number, heSo?: number): number", "source": "extracted" },
+          "summary": { "value": "Tính giá bán từ giá vốn.", "source": "extracted" },
+          "role": { "value": "DOM", "secondary": ["FIN"], "source": "declared" },
+          "layer": { "value": "domain", "source": "extracted" } },
+        { "id": "packages/sdk/src/gia.ts#noiBo", "kind": "function", "name": "noiBo", "path": "packages/sdk/src/gia.ts", "line": 10, "package": "@demo/sdk", "exported": true,
+          "public": { "value": false, "entries": [] },
+          "signature": { "value": "noiBo(x: number): number", "source": "extracted" },
+          "summary": { "value": "Cộng một.", "source": "extracted" },
+          "role": { "value": "UNKNOWN", "source": "unknown", "reason": "thẻ @bizcity-role sai mã: XYZ" },
+          "layer": { "value": "domain", "source": "extracted" } }
+      ]
+    }
+  },
+  "cases": [
+    { "name": "bản nội bộ hợp lệ", "base": "internal", "valid": true },
+    { "name": "bản công khai hợp lệ (chỉ symbol công khai, có release)", "base": "internal", "valid": true, "fixCounts": true,
+      "patch": { "visibility": "public", "release": "1.0.0", "symbols": [
+        { "id": "@demo/sdk#VERSION", "kind": "const", "name": "VERSION", "path": "packages/sdk/src/index.ts", "line": 4, "package": "@demo/sdk", "exported": true, "public": { "value": true, "entries": ["@demo/sdk"] }, "signature": { "value": "const VERSION: \"1.0.0\"", "source": "extracted" }, "summary": { "value": "UNKNOWN", "source": "unknown", "reason": "chưa có TSDoc" }, "role": { "value": "UNKNOWN", "source": "unknown", "reason": "chưa khai thẻ @bizcity-role" }, "layer": { "value": "sdk", "source": "extracted" } } ] } },
+    { "name": "khuôn: vai trò ngoài 16 mã", "base": "internal", "valid": false, "rule": "schema",
+      "patch": { "symbols": [ { "id": "@demo/sdk#tinhGia", "kind": "function", "name": "tinhGia", "path": "packages/sdk/src/gia.ts", "package": "@demo/sdk", "exported": true, "public": { "value": true, "entries": ["@demo/sdk"] }, "signature": { "value": "x", "source": "extracted" }, "summary": { "value": "x", "source": "extracted" }, "role": { "value": "XYZ", "source": "declared" }, "layer": { "value": "domain", "source": "extracted" } } ] } },
+    { "name": "khuôn: UNKNOWN không lý do", "base": "internal", "valid": false, "rule": "schema",
+      "patch": { "symbols": [ { "id": "@demo/sdk#VERSION", "kind": "const", "name": "VERSION", "path": "packages/sdk/src/index.ts", "package": "@demo/sdk", "exported": true, "public": { "value": true, "entries": ["@demo/sdk"] }, "signature": { "value": "x", "source": "extracted" }, "summary": { "value": "UNKNOWN", "source": "unknown" }, "role": { "value": "UNKNOWN", "source": "unknown", "reason": "r" }, "layer": { "value": "sdk", "source": "extracted" } } ] } },
+    { "name": "khuôn: đường dẫn tuyệt đối", "base": "internal", "valid": false, "rule": "schema",
+      "patch": { "symbols": [ { "id": "x#y", "kind": "const", "name": "y", "path": "D:/repo/src/a.ts", "package": null, "exported": true, "public": { "value": false, "entries": [] }, "signature": { "value": "x", "source": "extracted" }, "summary": { "value": "x", "source": "extracted" }, "role": { "value": "UNKNOWN", "source": "unknown", "reason": "r" }, "layer": { "value": "sdk", "source": "extracted" } } ] } },
+    { "name": "R-SYM-1 mã trùng", "base": "internal", "valid": false, "rule": "R-SYM-1", "fixCounts": true,
+      "patch": { "symbols": [
+        { "id": "a#x", "kind": "const", "name": "x", "path": "src/a.ts", "package": null, "exported": true, "public": { "value": false, "entries": [] }, "signature": { "value": "x", "source": "extracted" }, "summary": { "value": "x", "source": "extracted" }, "role": { "value": "UNKNOWN", "source": "unknown", "reason": "r" }, "layer": { "value": "sdk", "source": "extracted" } },
+        { "id": "a#x", "kind": "const", "name": "x", "path": "src/b.ts", "package": null, "exported": true, "public": { "value": false, "entries": [] }, "signature": { "value": "x", "source": "extracted" }, "summary": { "value": "x", "source": "extracted" }, "role": { "value": "UNKNOWN", "source": "unknown", "reason": "r" }, "layer": { "value": "sdk", "source": "extracted" } } ] } },
+    { "name": "R-SYM-2 không xếp theo mã", "base": "internal", "valid": false, "rule": "R-SYM-2", "fixCounts": true,
+      "patch": { "symbols": [
+        { "id": "b#x", "kind": "const", "name": "x", "path": "src/a.ts", "package": null, "exported": true, "public": { "value": false, "entries": [] }, "signature": { "value": "x", "source": "extracted" }, "summary": { "value": "x", "source": "extracted" }, "role": { "value": "UNKNOWN", "source": "unknown", "reason": "r" }, "layer": { "value": "sdk", "source": "extracted" } },
+        { "id": "a#x", "kind": "const", "name": "x", "path": "src/b.ts", "package": null, "exported": true, "public": { "value": false, "entries": [] }, "signature": { "value": "x", "source": "extracted" }, "summary": { "value": "x", "source": "extracted" }, "role": { "value": "UNKNOWN", "source": "unknown", "reason": "r" }, "layer": { "value": "sdk", "source": "extracted" } } ] } },
+    { "name": "R-SYM-3 counts lệch", "base": "internal", "valid": false, "rule": "R-SYM-3", "patch": { "counts": { "with_role": 3 } } },
+    { "name": "R-SYM-5 bản công khai chứa symbol nội bộ", "base": "internal", "valid": false, "rule": "R-SYM-5", "patch": { "visibility": "public", "release": "1.0.0" } },
+    { "name": "R-SYM-6 bản công khai mang vai trò suy đoán", "base": "internal", "valid": false, "rule": "R-SYM-6", "fixCounts": true,
+      "patch": { "visibility": "public", "release": "1.0.0", "symbols": [
+        { "id": "@demo/sdk#VERSION", "kind": "const", "name": "VERSION", "path": "packages/sdk/src/index.ts", "package": "@demo/sdk", "exported": true, "public": { "value": true, "entries": ["@demo/sdk"] }, "signature": { "value": "x", "source": "extracted" }, "summary": { "value": "x", "source": "extracted" }, "role": { "value": "DOM", "source": "inferred" }, "layer": { "value": "sdk", "source": "extracted" } } ] } },
+    { "name": "R-SYM-7 rò đường dẫn máy trong chữ ký", "base": "internal", "valid": false, "rule": "R-SYM-7", "fixCounts": true,
+      "patch": { "symbols": [
+        { "id": "a#x", "kind": "const", "name": "x", "path": "src/a.ts", "package": null, "exported": true, "public": { "value": false, "entries": [] }, "signature": { "value": "const x: import(\"D:/work/a\").T", "source": "extracted" }, "summary": { "value": "x", "source": "extracted" }, "role": { "value": "UNKNOWN", "source": "unknown", "reason": "r" }, "layer": { "value": "sdk", "source": "extracted" } } ] } },
+    { "name": "R-SYM-8 bản công khai thiếu release", "base": "internal", "valid": false, "rule": "R-SYM-8", "fixCounts": true,
+      "patch": { "visibility": "public", "symbols": [] } }
+  ]
+}
