@@ -7,15 +7,16 @@ Mỗi dòng là **lượt quét đủ mới nhất** của một repo (chuẩn [
 | Repo | Lượt | Commit | Chính sách | Kết quả | Phát hiện | Sổ nợ | Mới | Tăng | Trả | So lượt trước |
 |---|---|---|---|---|---:|---:|---:|---:|---:|---|
 | open-ketoan | 2026-12-10 (1 lượt) | 0ea3a391 | 2026-12-10.pilot-1 | PASS | 3.356 | 3.356 | 0 | 0 | 0 | lượt đầu |
+| open-silk | 2026-12-10 (1 lượt) | 881696ec | 2026-12-10.pilot-1 | PASS | 877 | 877 | 0 | 0 | 0 | lượt đầu |
 
 ## Theo luật (lượt mới nhất)
 
-| Luật | open-ketoan |
-|---|---:|
-| depcruise:no-circular | 64 |
-| eslint:complexity | 1.486 |
-| eslint:max-depth | 193 |
-| eslint:max-lines-per-function | 571 |
-| eslint:max-params | 277 |
-| eslint:sonarjs.cognitive-complexity | 560 |
-| jscpd:clone | 205 |
+| Luật | open-ketoan | open-silk |
+|---|---:|---:|
+| depcruise:no-circular | 64 | 21 |
+| eslint:complexity | 1.486 | 393 |
+| eslint:max-depth | 193 | 65 |
+| eslint:max-lines-per-function | 571 | 84 |
+| eslint:max-params | 277 | 96 |
+| eslint:sonarjs.cognitive-complexity | 560 | 181 |
+| jscpd:clone | 205 | 37 |
