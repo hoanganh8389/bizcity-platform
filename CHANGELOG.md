@@ -3,6 +3,7 @@
 ## [Chưa phát hành]
 
 ### Sửa
+- 2026-12-10 — **`tools/agents-block.mjs` gộp mục "Lõi hay app?" theo dòng** (<!--  LCQ-03 -->): dòng cùng nhãn giữ bản của repo, dòng riêng (dấu R-SIG, dòng thêm) giữ chỗ, chỉ thêm dòng mẫu còn thiếu. Lần đồng bộ đầu (open-ketoan #1325) thay cả mục và xoá dấu CLL-06, chữ "kế toán", ví dụ cll:0002 — đã khôi phục tay trong PR đó; self-test có ca mới.
 - 2026-12-10 — **Giờ dấu R-SIG sai ở #104, #105** (<!-- [2026-12-10 05:43 PM Johnny Chu - Chu Hoàng Anh] STD-1 -->): dấu ghi 08:30 PM (#104, giờ thật 05:06 PM) và 09:00 PM (#105, giờ thật 05:17 PM) — giờ đoán, không lấy từ máy. Thêm dòng sửa ngay trên từng dấu, không sửa dấu cũ. Từ nay lấy giờ bằng `tools/ky-dau.mjs`.
 
 ### Thêm

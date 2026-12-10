@@ -40,13 +40,38 @@ export function syncAgents(text, block) {
   const out = t.slice(0, a) + block + t.slice(b + CLOSE.length);
   return out === t ? { status: 'ok', text } : { status: 'changed', text: out.split('\n').join(nl) };
 }
-/** Thay mục "Lõi hay app?" trong mẫu PR của repo bằng mục của mẫu chung. */
+// [2026-12-10 10:06 PM Johnny Chu - Chu Hoàng Anh] LCQ-03 — gộp mục "Lõi hay app?" theo DÒNG, không thay cả mục: lần đồng bộ đầu ở open-ketoan (PR #1325) đã xoá dấu CLL-06, chữ "kế toán", ví dụ cll:0002 của repo.
+/** Nhãn của một dòng trong mục: ô chọn "- [ ] **A", nhãn "- Lõi đổi", chú thích (25 ký tự đầu). Dấu R-SIG và dòng trống không có nhãn. */
+export function lineKey(line) {
+  const t = line.trim();
+  if (!t || t.startsWith('<!-- [')) return null;
+  if (t.startsWith('<!--')) return `c:${t.slice(0, 25)}`;
+  const cb = /^- \[[ xX]\] \*\*([^\s*]+)/.exec(t); if (cb) return `cb:${cb[1]}`;
+  const lb = /^([^:<]{1,60}):/.exec(t); if (lb) return `l:${lb[1].trim()}`;
+  return `w:${t}`;
+}
+/** Gộp mục "Lõi hay app?" của repo với mục của mẫu chung: thứ tự + dòng trống theo mẫu; dòng cùng nhãn giữ bản của repo
+ *  (tuỳ biến riêng, vd "nghiệp vụ riêng của kế toán"); dòng riêng của repo (dấu R-SIG, dòng thêm) đi kèm dòng có nhãn ngay sau nó;
+ *  chỉ thêm dòng mẫu còn thiếu. Hệ quả: sửa câu chữ một dòng đã có ở mẫu không tự lan xuống repo — đổi nhãn hoặc sửa tay. */
+export function mergeSection(repoBody, tplBody) {
+  const tpl = lf(tplBody).replace(/\n$/, '').split('\n'); const keys = new Set(tpl.map(lineKey).filter(Boolean));
+  const have = new Map(); const before = new Map(); let pending = [];
+  for (const line of lf(repoBody).replace(/\n$/, '').split('\n')) {
+    const k = lineKey(line);
+    if (k && keys.has(k) && !have.has(k)) { have.set(k, line); before.set(k, pending); pending = []; }
+    else if (line.trim()) pending.push(line);
+  }
+  const out = [];
+  for (const line of tpl) { const k = lineKey(line); if (!k) { out.push(line); continue; } out.push(...(before.get(k) ?? []), have.get(k) ?? line); }
+  if (pending.length) { while (out.length && !out[out.length - 1].trim()) out.pop(); out.push('', ...pending); }
+  return `${out.join('\n')}\n`;
+}
+/** Đồng bộ mục "Lõi hay app?" trong mẫu PR của repo (gộp theo dòng, xem mergeSection). */
 export function syncPr(text, section) {
   const nl = text.includes('\r\n') ? '\r\n' : '\n'; const t = lf(text);
   const cur = prSection(t);
   if (!cur) return { status: 'missing', text };
-  const want = section.endsWith('\n') ? section : `${section}\n`;
-  const out = t.slice(0, cur.start) + want + t.slice(cur.end);
+  const out = t.slice(0, cur.start) + mergeSection(cur.body, section) + t.slice(cur.end);
   return out === t ? { status: 'ok', text } : { status: 'changed', text: out.split('\n').join(nl) };
 }
 
@@ -72,7 +97,8 @@ function selfTest() {
     mk('tpl/AGENTS-khoi.md', `${OPEN} — mẫu -->\n## Lõi trước\nMỚI dòng 1\n${CLOSE}\n`);
     mk('tpl/pull_request_template.md', `${OPEN} — mẫu PR -->\n## Thay đổi\n\n${PR_HEAD}\n\n- MỚI ô A\n- Tra thư viện:\n\n## Kiểm\n`);
     mk('repo/AGENTS.md', `# Repo X\r\nphần riêng trên\r\n\r\n${OPEN} — cũ -->\r\n## Lõi trước\r\nCŨ\r\n${CLOSE}\r\nphần riêng dưới\r\n`);
-    mk('repo/.github/pull_request_template.md', `## Tóm tắt riêng\n\n${PR_HEAD}\n\n- CŨ ô A\n\n## Kiểm của repo\n- lệnh riêng\n`);
+    mk('repo/.github/pull_request_template.md', `## Tóm tắt riêng\n\n${PR_HEAD}\n\n- CŨ ô A\n<!-- [2026-01-01 01:00 AM X] dấu riêng -->\n- [ ] **C — riêng của kế toán** — lý do:\n\n## Kiểm của repo\n- lệnh riêng\n`);
+    mk('tpl/pull_request_template.md', `${OPEN} — mẫu PR -->\n## Thay đổi\n\n${PR_HEAD}\n\n- MỚI ô A\n- [ ] **C — riêng của app** — lý do:\n- Tra thư viện:\n\n## Kiểm\n`);
     const r1 = syncRepo(repo, { tplDir: tpl });
     if (r1.map((r) => r.status).join(',') !== 'changed,changed') bad.push(`lần đầu phải báo lệch cả hai, ra ${JSON.stringify(r1)}`);
     syncRepo(repo, { tplDir: tpl, write: true });
@@ -80,7 +106,11 @@ function selfTest() {
     if (!a.includes('MỚI dòng 1') || a.includes('CŨ')) bad.push('AGENTS.md: khối chưa được thay');
     if (!a.startsWith('# Repo X\r\nphần riêng trên') || !a.endsWith('phần riêng dưới\r\n')) bad.push('AGENTS.md: mất phần riêng hoặc đổi kiểu xuống dòng CRLF');
     if (/[^\r]\n/.test(a)) bad.push('AGENTS.md: lẫn LF vào tệp CRLF');
-    if (!p.includes('- MỚI ô A') || !p.includes('Tra thư viện') || p.includes('CŨ ô A')) bad.push('mẫu PR: mục "Lõi hay app?" chưa được thay');
+    if (!p.includes('- MỚI ô A') || !p.includes('Tra thư viện')) bad.push('mẫu PR: chưa thêm dòng mẫu còn thiếu');
+    if (!p.includes('riêng của kế toán') || p.includes('riêng của app')) bad.push('mẫu PR: dòng cùng nhãn (ô C) phải giữ bản của repo');
+    if (!/dấu riêng -->\n- \[ \] \*\*C/.test(p)) bad.push('mẫu PR: dấu R-SIG riêng phải đứng ngay trước dòng nó đi kèm');
+    if (!p.includes('- CŨ ô A')) bad.push('mẫu PR: dòng riêng của repo không được xoá');
+    if (!p.includes('Tra thư viện:\n\n- CŨ') && !p.includes('- CŨ ô A\n<!--')) bad.push(`mẫu PR: vị trí dòng riêng sai: ${JSON.stringify(p)}`);
     if (!p.startsWith('## Tóm tắt riêng') || !p.includes('## Kiểm của repo\n- lệnh riêng')) bad.push('mẫu PR: mất phần riêng của repo');
     const r2 = syncRepo(repo, { tplDir: tpl, write: true });
     if (r2.some((r) => r.status !== 'ok')) bad.push(`lần hai phải không đổi gì (tất định), ra ${JSON.stringify(r2)}`);
