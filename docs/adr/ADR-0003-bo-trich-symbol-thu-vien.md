@@ -2,7 +2,7 @@
 
 <!-- [2026-12-10 11:06 PM Johnny Chu - Chu Hoàng Anh] LCQ-02 — ADR bộ trích symbol (lát V2-1, PHASE-005 · 30). Chủ chốt Q-LCL-5 ngày 2026-12-10: "TypeScript Compiler API để trích symbol; TypeDoc hỗ trợ trình bày"; chủ đồng ý bắt đầu ADR-0003 cùng ngày. ADR này ghi cách làm, chờ chủ duyệt. -->
 
-**Trạng thái:** Đề xuất — chờ chủ dự án duyệt · **Ngày:** 2026-12-10 · **Mức:** K1 (thêm công cụ và khuôn, không đổi hành vi app nào) · **Phase:** [PHASE-005](../phases/PHASE-005-LEAN-CODE/README.md) · [30 — thư viện năng lực sống](../phases/PHASE-005-LEAN-CODE/30-THU-VIEN-NANG-LUC-SONG.md) lát V2-1
+**Trạng thái:** **Chấp nhận** — chủ dự án duyệt 2026-12-10 <!-- [2026-12-10 11:08 PM Johnny Chu - Chu Hoàng Anh] LCQ-02 — chủ duyệt ADR-0003 ("duyệt và merge") --> · **Ngày:** 2026-12-10 · **Mức:** K1 (thêm công cụ và khuôn, không đổi hành vi app nào) · **Phase:** [PHASE-005](../phases/PHASE-005-LEAN-CODE/README.md) · [30 — thư viện năng lực sống](../phases/PHASE-005-LEAN-CODE/30-THU-VIEN-NANG-LUC-SONG.md) lát V2-1
 
 ## Bối cảnh
 

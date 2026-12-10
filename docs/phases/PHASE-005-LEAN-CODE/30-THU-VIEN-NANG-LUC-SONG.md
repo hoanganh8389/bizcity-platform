@@ -22,7 +22,7 @@
 | Lát v2 | Gói | Trạng thái |
 |---|---|---|
 | V2-0 chốt | LCQ-01 / 02 | ☑ luật + bảng 16 vai trò; Q-LCL-1…8 chủ chốt 2026-12-10 (§3) <!-- [2026-12-10 11:04 PM Johnny Chu - Chu Hoàng Anh] LCQ-03 --> |
-| V2-1 inventory | LCQ-02 / 02b | ◐ [ADR-0003](../../adr/ADR-0003-bo-trich-symbol-thu-vien.md) đề xuất: Compiler API nạp từ `tools/lean-code` (không phụ thuộc mới), khuôn `bizcity_symbol_inventory@1`, bản công khai theo `library/allowlist.json` <!-- [2026-12-10 11:06 PM Johnny Chu - Chu Hoàng Anh] LCQ-02 --> |
+| V2-1 inventory | LCQ-02 / 02b | ◐ [ADR-0003](../../adr/ADR-0003-bo-trich-symbol-thu-vien.md) chấp nhận 2026-12-10: Compiler API nạp từ `tools/lean-code` (không phụ thuộc mới), khuôn `bizcity_symbol_inventory@1`, bản công khai theo `library/allowlist.json` <!-- [2026-12-10 11:06 PM Johnny Chu - Chu Hoàng Anh] LCQ-02 --> |
 | V2-2 lịch sử, ghi công | LCQ-02 / 07 | ☐ biên nhận thay đổi theo PR; nguồn gốc `unknown` được phép |
 | V2-3 Library First | LCQ-03 | ◐ khối + mẫu PR + công cụ đồng bộ ở PR này; skill / EVAL còn lại |
 | V2-4 pilot nhỏ | LCQ-04 | ☐ sau sổ nợ pilot open-ketoan (giữ chỗ open-ketoan #1321) |
