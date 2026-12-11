@@ -8,6 +8,10 @@
 - 2026-12-10 — **Giờ dấu R-SIG sai ở #104, #105** (<!-- [2026-12-10 05:43 PM Johnny Chu - Chu Hoàng Anh] STD-1 -->): dấu ghi 08:30 PM (#104, giờ thật 05:06 PM) và 09:00 PM (#105, giờ thật 05:17 PM) — giờ đoán, không lấy từ máy. Thêm dòng sửa ngay trên từng dấu, không sửa dấu cũ. Từ nay lấy giờ bằng `tools/ky-dau.mjs`.
 
 ### Thêm
+- 2026-12-11 — **LCL-C05: góc nhìn agent, tra cứu có đánh giá, ứng viên cải tiến** (K1 — cộng thêm; <!-- [2026-12-11 06:37 PM Johnny Chu - Chu Hoàng Anh] LCL-C05 -->; PHASE-005 · 32 §7).
+  - `tools/library-agent.mjs` (`build`, `check`, `search`): `library/_agent/<repo>/<bản>.json` (`bizcity_library_agent@1`, 11 trường allowlist, chữ làm sạch, chỉ dẫn nhúng ⇒ withheld), `synonyms.json` VI / EN, `eval/cases.json` ⇒ `report.json`, `candidates.json` (`status: proposed`, không sửa mã). SC-LAG-0…2 trong `npm test`.
+  - Đánh giá 41 ca: `bol_search@1` hit@5 94,3 % (`find` cũ 40 %), ca âm sạch 100 %. Chuẩn LIBRARY-ACTIVITY 0.3.0-draft (R-LA-14…18). Skill `library-first` §1b.
+  - Plugin tracking-open-library 0.3.0: REST chỉ đọc + endpoint agent, lõi PHP cùng kết quả với Node.
 - 2026-12-11 — **LCL-C04: UI cộng đồng ở plugin tracking-open-library 0.2.0** (<!-- [2026-12-11 06:09 PM Johnny Chu - Chu Hoàng Anh] LCL-C04 -->; PHASE-005 · 32): trang cộng đồng có độ tươi, xếp hạng theo hạng mục `bol_rank@1` (không điểm tổng hợp, người merge ≠ tác giả), trang tài sản / người đóng góp, kiểm duyệt bình luận. Chỉ tài liệu ở platform; mã ở repo plugin.
 - 2026-12-11 — **LCL-C03: manifest của `library/` cho plugin tracking-open-library** (K1 — cộng thêm; <!-- [2026-12-11 05:29 PM Johnny Chu - Chu Hoàng Anh] LCL-C03 -->; PHASE-005 · 32; Q-LCL-9 / Q-LCL-10 chủ chốt 2026-12-11).
   - `library-activity publish-library [--write]` ⇒ `library/manifest.json` (merged, phủ đúng tập tệp, ghim commit nền, thế hệ tăng); SC-LA-5 trong `npm test`. UNSIGNED tới Q-LCL-12.

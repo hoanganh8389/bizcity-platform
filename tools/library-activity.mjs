@@ -522,7 +522,8 @@ const readJson = (p) => JSON.parse(readFileSync(p, 'utf8'));
 // [2026-12-11 05:26 PM Johnny Chu - Chu Hoàng Anh] LCL-C03 — manifest của library/ (bên đọc ghim tệp theo source_sha: bất biến, không lệch CDN). Commit nền phải đã chứa mọi tệp (cây library/ sạch khi dựng).
 export const LIB_MANIFEST = 'library/manifest.json';
 const LIB_PUBLISHER = { repoSlug: 'hoanganh8389/bizcity-platform', repoId: 1469851272 };
-const LIB_TEMPLATES = ['bizcity_library_activity@1', 'bizcity_library_index@1', 'bizcity_library_repos@1', 'bizcity_library_uses@1', 'bizcity_symbol_changes@1', 'bizcity_symbol_inventory@1'];
+// [2026-12-11 06:37 PM Johnny Chu - Chu Hoàng Anh] LCL-C05 — thêm khuôn của library/_agent/ (góc nhìn agent, đồng nghĩa, đánh giá tra cứu, ứng viên)
+const LIB_TEMPLATES = ['bizcity_library_activity@1', 'bizcity_library_agent@1', 'bizcity_library_candidates@1', 'bizcity_library_index@1', 'bizcity_library_repos@1', 'bizcity_library_search_eval@1', 'bizcity_library_synonyms@1', 'bizcity_library_uses@1', 'bizcity_symbol_changes@1', 'bizcity_symbol_inventory@1'];
 export function libFiles(root = ROOT) {
   const out = [];
   const walk = (rel) => { for (const d of readdirSync(join(root, rel), { withFileTypes: true })) { const r = `${rel}/${d.name}`; if (d.isDirectory()) walk(r); else if (r !== LIB_MANIFEST) out.push(r); } };

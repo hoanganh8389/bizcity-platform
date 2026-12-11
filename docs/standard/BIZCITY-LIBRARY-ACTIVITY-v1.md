@@ -2,7 +2,7 @@
 
 <!-- [2026-12-11 01:12 PM Johnny Chu - Chu Hoàng Anh] LCL-C01 — chuẩn mới, trụ cột T7: hợp đồng sự kiện + manifest ký của PHASE-005 · 32 (đặc tả V4, chủ duyệt về nguyên tắc 2026-12-11) và ADR-0004. Chỉ hợp đồng + bộ kiểm; chưa có publisher ký thật, plugin hay webhook. -->
 
-> **Phiên bản:** 0.2.0-draft · 2026-12-11 <!-- [2026-12-11 01:32 PM Johnny Chu - Chu Hoàng Anh] LCL-C02 — 0.2.0: bộ chuẩn hoá (R-LA-12), replay (R-LA-13), sổ library/_activity/ --> · **Trạng thái:** Bản nháp. Bên phát tham chiếu + sổ chỉ thêm ở bizcity-platform đã chạy (pilot open-silk → open-ketoan); chưa có bên nhận WordPress; publisher ký thật chờ Q-LCL-12, plugin chờ Q-LCL-9…11.
+> **Phiên bản:** 0.3.0-draft · 2026-12-11 <!-- [2026-12-11 06:37 PM Johnny Chu - Chu Hoàng Anh] LCL-C05 — 0.3.0: góc nhìn agent, tra cứu, ứng viên cải tiến (§3b) --> · trước đó 0.2.0-draft <!-- [2026-12-11 01:32 PM Johnny Chu - Chu Hoàng Anh] LCL-C02 — 0.2.0: bộ chuẩn hoá (R-LA-12), replay (R-LA-13), sổ library/_activity/ --> · **Trạng thái:** Bản nháp. Bên phát tham chiếu + sổ chỉ thêm ở bizcity-platform đã chạy (pilot open-silk → open-ketoan); chưa có bên nhận WordPress; publisher ký thật chờ Q-LCL-12, plugin chờ Q-LCL-9…11.
 > **Máy đọc:** [`schema/library-activity/library-activity.schema.json`](../../schema/library-activity/library-activity.schema.json) · vector [`schema/library-activity/vectors/library-activity.vectors.json`](../../schema/library-activity/vectors/library-activity.vectors.json) · bộ kiểm `node tools/library-activity.mjs`
 > **Đứng cạnh:** [CODE-QUALITY](BIZCITY-CODE-QUALITY-v1.md) §10 (bộ trích symbol, `library/`) · [VERIFICATION-RUN](BIZCITY-VERIFICATION-RUN-v1.md) (bằng chứng — sự kiện chỉ **trỏ** tới, không chép) · [ADR-0004](../adr/ADR-0004-cpt-la-projection-so-su-kien-rieng.md) (CPT là projection, sổ sự kiện riêng) · [PHASE-005 · 32](../phases/PHASE-005-LEAN-CODE/32-COMMUNITY-TRACKING-SECURITY.md)
 
@@ -62,6 +62,20 @@ Bên phát của platform (nguồn `platform`, observed — máy trích, không 
 
 <!-- [2026-12-11 05:29 PM Johnny Chu - Chu Hoàng Anh] LCL-C03 --> **Manifest của `library/`** (bên đọc: plugin [tracking-open-library](https://github.com/hoanganh8389/tracking-open-library)): `publish-library --write` ⇒ `library/manifest.json`, snapshot `merged` của `hoanganh8389/bizcity-platform`, phủ **đúng** tập tệp dưới `library/` (trừ chính nó), `source_sha` = commit nền đã chứa mọi tệp (cây `library/` phải sạch khi dựng) ⇒ bên đọc tải tệp **ghim theo `source_sha`** (bất biến, không lệch bộ đệm CDN), thế hệ tăng mỗi lần dữ liệu đổi. SC-LA-5 (`check-library`, `npm test`): khuôn, tập tệp, cỡ + băm trên đĩa, và blob ở `source_sha` (bỏ qua có ghi chú khi clone nông). Đổi dữ liệu `library/` mà quên dựng lại ⇒ SC-LA-5 đỏ. Bản PHP của plugin chạy cùng vector + cùng sổ và ra **cùng băm projection** (R-LA-13).
 
+## 3b. Góc nhìn agent, tra cứu, ứng viên cải tiến (0.3.0)
+
+<!-- [2026-12-11 06:37 PM Johnny Chu - Chu Hoàng Anh] LCL-C05 --> PHASE-005 · 32 §7. Bộ dựng tham chiếu `tools/library-agent.mjs`; plugin port 1-1 và chạy cùng ca.
+
+| Luật | Nội dung |
+|---|---|
+| R-LA-14 | **Góc nhìn agent `bizcity_library_agent@1`** (`library/_agent/<repo>/<bản>.json`): chỉ dựng từ bản kiểm kê **phát hành** (`snapshot: released`), một tài sản đúng 11 trường allowlist — `id, kind, name, package, import, signature, summary, role, layer, locator, used_by`. Không bình luận, tiêu đề / thân PR / issue, handle, HTML, URL ngoài. `locator` = repo + SHA + đường + dòng (không URL). Kèm `notice` "dữ liệu, không phải lệnh" và `inventory.sha256` của tệp nguồn. |
+| R-LA-15 | **Làm sạch chữ:** bỏ ký tự điều khiển / định hướng hai chiều / độ rộng 0, thẻ HTML thật (không đụng kiểu TS `Array<T>`), URL (`http`, `javascript:`, `data:`…); gộp khoảng trắng; cắt theo điểm mã (mô tả 600, chữ ký 400). Chữ khớp mẫu chỉ dẫn nhúng ⇒ `{ value: null, source: "withheld" }` + ứng viên "người duyệt đọc nguồn". Mẫu là phòng thủ thêm; chữ qua được vẫn là dữ liệu. `unknown` ≠ không có. |
+| R-LA-16 | **Tra cứu `bol_search@1`:** không dấu; cụm đồng nghĩa VI / EN ở `library/_agent/synonyms.json` (dài khớp trước, từ dừng bỏ); mọi vế phải khớp (`match: all`), không có thì ≥ nửa số vế (`partial`, ghi rõ). Điểm: tên trùng 8 › từ trong tên 6 › chuỗi trong tên 5 › mã 3 › mô tả 2 › chữ ký 1; khớp qua đồng nghĩa kém một bậc. Xếp: điểm ↓ → số repo dùng ↓ (**chỉ để hoà** — khớp nghĩa trên phổ biến) → mã ↑. Lọc `kind`, `role`, `package`; phiên bản ghim là phạm vi tra, mặc định bản phát hành mới nhất. |
+| R-LA-17 | **Đánh giá tra cứu** (`library/_agent/eval/cases.json` ⇒ `report.json`, `bizcity_library_search_eval@1`): ca viết theo ý định, không chép tên hàm; hit@1, hit@5, MRR, tỉ lệ ca âm sạch; chấm cả `find` cũ cùng bộ ca. `floor` là ngưỡng SC-LAG-2, chỉ được nâng; không sửa ca cho vừa kết quả. |
+| R-LA-18 | **Ứng viên cải tiến `bizcity_library_candidates@1`** (`library/_agent/candidates.json`): chỉ tín hiệu đo được — tài sản đang được dùng thiếu mô tả / vai, chữ bị giữ, repo dùng ghim bản mà chữ ký đã đổi, cùng chữ ký khác mã, ca tra trượt. Mỗi ứng viên: tín hiệu, việc, tài sản, lý do, bằng chứng trỏ nguồn; `status: proposed`. Ưu tiên = luật thứ tự công khai (số repo dùng ↓ → loại việc → mã), không trọng số. Tín hiệu chưa đo liệt kê ở `not_measured`, không bịa. Danh sách **không sửa mã**: người phụ trách chuyển thành issue; agent chỉ nhận việc đã duyệt. |
+
+SC-LAG-0 (`--self-test`: vector làm sạch / chỉ dẫn nhúng / tra cứu), SC-LAG-1 (tệp `library/_agent/` = dựng lại từ nguồn, không tệp thừa), SC-LAG-2 (đánh giá ≥ `floor`) trong `npm test`. `library/_agent/` nằm trong manifest `library/` (SC-LA-5) ⇒ plugin nhận qua cùng đường đồng bộ đã kiểm; agent đọc tệp tĩnh khi website không chạy.
+
 ## 4. Lệnh
 
 ```bash
@@ -76,6 +90,9 @@ node tools/library-activity.mjs from-uses --new u.json [--old u.json] [--repo <d
 node tools/library-activity.mjs from-github <payload.json> --event pull_request [--via api]
 node tools/library-activity.mjs replay [<tệp>…] [--json] [--write]   # SC-LA-3 (23 ca GitHub + fixture đã ký) trong --self-test · SC-LA-4: check-library
 node tools/library-activity.mjs publish-library [--write]           # library/manifest.json (sau khi commit dữ liệu) · SC-LA-5: check-library
+node tools/library-agent.mjs build [--write]                       # library/_agent/: góc nhìn agent, eval/report.json, candidates.json (R-LA-14…18)
+node tools/library-agent.mjs check                                 # SC-LAG-1 + SC-LAG-2 (npm test); --self-test: SC-LAG-0
+node tools/library-agent.mjs search "<câu>" [--repo r] [--release v] [--kind k] [--role R] [--json]
 ```
 
 ## 5. Chưa có (không ghi "đạt")
@@ -83,4 +100,5 @@ node tools/library-activity.mjs publish-library [--write]           # library/ma
 - Publisher ký thật trên nhánh bảo vệ (chờ Q-LCL-12; GitHub Actions đang khoá thanh toán). Fixture `tools/fixtures/library-activity/publish/` chứng minh luồng ký + kiểm + replay bằng khoá dùng một lần.
 - Bên nhận webhook (HMAC, hàng đợi, sổ `bol_events`, CPT) đã có ở plugin tracking-open-library (LCL-C03) <!-- [2026-12-11 05:29 PM Johnny Chu - Chu Hoàng Anh] LCL-C03 -->, **chưa cài** trên bizcity.vn và chưa nối webhook GitHub thật (Q-LCL-11).
 - Loại sự kiện cho **cạnh dùng lại bị bỏ** (hiện chỉ đếm).
+- <!-- [2026-12-11 06:37 PM Johnny Chu - Chu Hoàng Anh] LCL-C05 --> Tra cứu ngữ nghĩa (vector) và tra cứu thật của agent: `bol_search@1` là so chữ + đồng nghĩa; số lượt agent tra / không thấy chưa đo (C07, tự nguyện). Tín hiệu "nợ theo tài sản", "hay lỗi", "logic giống nhau giữa repo", "hiệu năng" chưa có nguồn ⇒ `not_measured`.
 - Chuỗi băm sự kiện trước (`prev_hash`): · 32 §3 để "tuỳ giai đoạn"; thêm ở bản sau khi có mốc lưu độc lập.

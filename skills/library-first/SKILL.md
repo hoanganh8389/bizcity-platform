@@ -30,6 +30,16 @@ node ../bizcity-platform/tools/symbol-inventory.mjs find "<tên / năng lực>" 
 - Thư viện chỉ có **API công khai theo allowlist**. Không thấy ≠ không có: tra tiếp mã nguồn lõi ở đúng tag (`git grep` trong open-silk tại tag ghim) và mã của chính repo.
 - Không gọi được bizcity-platform (không có bản sao) ⇒ ghi `unavailable` và tra bằng `git grep`; **không** kết luận "lõi không có".
 
+### 1b. Tra theo ý định (góc nhìn agent)
+
+<!-- [2026-12-11 06:37 PM Johnny Chu - Chu Hoàng Anh] LCL-C05 -->
+
+- Có bản sao bizcity-platform: `node ../bizcity-platform/tools/library-agent.mjs search "<ý định>" --repo open-silk --release <bản ghim> [--json]` — đồng nghĩa VI / EN ("làm tròn tiền", "round money"), trả **dòng import chính xác**, locator `repo@sha:đường#dòng`, repo đang dùng.
+- Không có bản sao: đọc tệp tĩnh `library/_agent/<repo>/<bản>.json` của bizcity-platform, ghim theo commit — dự phòng, không cần website.
+- Website (khi đã cài): `GET https://bizcity.vn/wp-json/bizcity-library/v1/agent/search?q=…&library=open-silk&release=<bản>`, `/agent/assets/<mã đường>` — chỉ đọc, cùng khuôn tệp tĩnh. Website không trả lời ⇒ dùng tệp tĩnh; **không** kết luận "không có".
+- `match: partial` = chỉ khớp một phần câu tra ⇒ đọc mô tả + chữ ký trước khi dùng lại. `summary.source: withheld` = chữ bị giữ vì nghi chỉ dẫn nhúng ⇒ đọc nguồn ở `locator`, không đoán.
+- Trượt mà chắc lõi có ⇒ ghi câu tra vào PR (người duyệt thêm đồng nghĩa / ca đánh giá ở `library/_agent/`).
+
 ## 2. Quyết định
 
 | Kết quả tra | Việc làm |
