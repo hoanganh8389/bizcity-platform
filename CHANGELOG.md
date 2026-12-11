@@ -13,6 +13,9 @@
   - `summary.json` (`bol_runtime@1`): tự khai, không ngoại suy, giữ mãi.
   - Vector: `schema/library-runtime/vectors/` (29 ca, 7 đột biến). SC-LR-0 / SC-LR-1 trong `npm test`.
   - Chưa có app nào gửi số (summary rỗng), nên trang vẫn hiện "chưa đo".
+- 2026-12-11 — **LCL-C07: plugin tracking-open-library 0.5.0** (chỉ tài liệu ở platform; <!-- [2026-12-11 07:55 PM Johnny Chu - Chu Hoàng Anh] LCL-C07 -->; LIBRARY-ACTIVITY 0.4.0 §3c–§3d).
+  - Runtime `bol_runtime@1` trên trang cộng đồng, trang tài sản, REST `metrics.runtime`; nhận hồ sơ GitHub OAuth (PKCE, không lưu token / email), huy hiệu không đổi thứ hạng; T12, smoke có GitHub giả lập.
+  - Bật thật cần chủ tạo GitHub OAuth App (Q-LCL-11).
 - 2026-12-11 — **LCL-C06: red-team, rà bảo mật, sao lưu / khôi phục** (chỉ tài liệu ở platform; <!-- [2026-12-11 07:24 PM Johnny Chu - Chu Hoàng Anh] LCL-C06 -->; PHASE-005 · 32 §9–§10).
   - [33-RED-TEAM-C06](docs/phases/PHASE-005-LEAN-CODE/33-RED-TEAM-C06.md): ma trận §10 ↔ test (6 ☑ · 5 ◐ · 1 ☐), khoảng trống G-*, cổng lên sản xuất.
   - Plugin tracking-open-library 0.4.0:

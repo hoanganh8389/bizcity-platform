@@ -234,11 +234,14 @@ Trước tiên: hoạt động PR / merge / release từ GitHub + CPT tài sản
     - smoke red-team 10 bước trên Docker multisite: thế hệ độc ⇒ 0 XSS; replay và khôi phục sang site mới cùng băm; đối soát thật 268 sự kiện, chạy lại thêm 0;
     - p95 trang ở 7.819 sự kiện ≤ 0,8 giây.
   - **còn:** G-PERF-1 (mỗi lượt xem nạp cả tập live), G-TOMB-1, G-CI-1; cổng sản xuất chờ G-SEC-1, Q-LCL-11, Q-LCL-12.
-- **LCL-C07:** ◐ đang làm <!-- [2026-12-11 07:32 PM Johnny Chu - Chu Hoàng Anh] LCL-C07 --> — thiết kế chốt ở [chuẩn LIBRARY-ACTIVITY 0.4.0 §3c–§3d](../../standard/BIZCITY-LIBRARY-ACTIVITY-v1.md) (R-LA-19…24):
+- **LCL-C07:** ☑ mã xong <!-- [2026-12-11 07:55 PM Johnny Chu - Chu Hoàng Anh] LCL-C07 --> (trước đó: ◐ đang làm <!-- [2026-12-11 07:32 PM Johnny Chu - Chu Hoàng Anh] LCL-C07 -->) — thiết kế chốt ở [chuẩn LIBRARY-ACTIVITY 0.4.0 §3c–§3d](../../standard/BIZCITY-LIBRARY-ACTIVITY-v1.md) (R-LA-19…24):
   - số đếm runtime tự nguyện, gửi bằng tệp tổng hợp qua PR (`library/_runtime/`), tự khai, chỉ môi trường production vào bảng, không ngoại suy, giữ mãi;
   - nhận hồ sơ qua GitHub OAuth (state + PKCE, không lưu token, không email, không cấp quyền), hiện handle và ảnh;
   - huy hiệu tin cậy không đổi thứ hạng.
   - Ghi ngược WordPress → GitHub: không làm trong C07.
+  - ☑ **mã xong** <!-- [2026-12-11 07:55 PM Johnny Chu - Chu Hoàng Anh] LCL-C07 -->: platform `tools/library-runtime.mjs` (#133); plugin tracking-open-library 0.5.0 ([PR #4](https://github.com/hoanganh8389/tracking-open-library/pull/4)): `TOL_Runtime`, `TOL_OAuth`, `wp tol claims`, T12 đạt trên PHP 7.4 / 8.2.
+  - Smoke WordPress + GitHub giả lập: nhận / gỡ, phát lại state, thiếu / sai cookie, state dị dạng, huỷ trên GitHub, tài khoản chưa có trang, chặn tần suất, tắt OAuth, ghi đè địa chỉ bị bỏ qua ở production; token luôn bị thu hồi, không lưu email; bảng runtime / trang tài sản / REST khớp dữ liệu thử; tệp có mã độc bị loại cả tệp. Smoke tìm ra một lỗi (WordPress xoá `$_GET['error']` ⇒ huỷ hiện "lỗi"), đã sửa trong PR #4.
+  - **Còn chờ để bật thật:** chủ tạo GitHub OAuth App (callback `https://bizcity.vn/tracking-open-library/claim/callback/`) và đặt `BOL_GITHUB_CLIENT_ID` / `BOL_GITHUB_CLIENT_SECRET` trong `wp-config.php` — gắn với Q-LCL-11 (lên sản xuất). Chưa app nào gửi số runtime, nên trang vẫn "chưa đo" tới khi có PR tệp đầu tiên.
 
 ### B.3. Câu chờ chủ (không tự quyết)
 
