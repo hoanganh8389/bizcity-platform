@@ -29,6 +29,44 @@ const CLOSED = new Set(['closed_no_action', 'merged', 'superseded']);
 const PIN_RE = /github\.com\/hoanganh8389\/(open-silk|open-core)\/releases\/download\//;
 const isFile = (p) => existsSync(p) && statSync(p).isFile();
 const isDir = (p) => existsSync(p) && statSync(p).isDirectory();
+
+// [2026-12-11 09:46 PM Johnny Chu - Chu Hoàng Anh] BAS-04 — SC-CLL-MAP độ đủ docs/CAPABILITY-MAP.md (advisory)
+/**
+ * SC-CLL-MAP (bizcity-platform PHASE-006 BAS-04, Q-BAS-5: advisory — chỉ `warn`, không chặn): độ đủ của docs/CAPABILITY-MAP.md trong repo nghiệp vụ
+ * (mẫu templates/business-app-starter). Chỉ kiểm hình thức (ô trống, giá trị hợp lệ) — KHÔNG chứng minh dùng lại đúng nghĩa; đó là việc người duyệt.
+ * `hasStarter`: repo có docs/BUSINESS-SPEC.md (đã cài Starter) mà thiếu map ⇒ cảnh báo.
+ */
+export function mapFindings(md, { where = 'docs/CAPABILITY-MAP.md', hasStarter = false } = {}) {
+  const warn = (msg) => ({ id: 'SC-CLL-MAP', level: 'warn', where, msg });
+  if (md === null) return hasStarter ? [warn('đã cài Business App Starter (có docs/BUSINESS-SPEC.md) mà thiếu docs/CAPABILITY-MAP.md')] : [];
+  const lines = md.split(/\r?\n/);
+  const h = lines.findIndex((l) => /^\|\s*Năng lực\s*\|/.test(l));
+  if (h < 0) return [warn('không thấy bảng (cột đầu "Năng lực")')];
+  const head = lines[h].split('|').slice(1, -1).map((c) => c.trim());
+  const col = (name) => head.findIndex((c) => c.startsWith(name));
+  const need = { cap: col('Năng lực'), query: col('Câu tra'), pin: col('Bản ghim'), idx: col('Chỉ mục'), dec: col('Quyết định'), why: col('Lý do') };
+  const lack = Object.entries(need).filter(([, i]) => i < 0).map(([k]) => k);
+  if (lack.length) return [warn(`bảng thiếu cột: ${lack.join(', ')}`)];
+  const out = [];
+  for (let i = h + 2; i < lines.length && lines[i].startsWith('|'); i++) {
+    const c = lines[i].split('|').slice(1, -1).map((x) => x.trim());
+    const w = (msg) => out.push({ ...warn(msg), where: `${where}:${i + 1}` });
+    if (c[need.cap].startsWith('<vd:')) { w('còn hàng ví dụ của mẫu (<vd: …>)'); continue; }
+    if (!c[need.cap]) w('thiếu tên năng lực');
+    const dec = c[need.dec] ?? '';
+    const domain = /^C\b/.test(dec);
+    if (!dec) w('thiếu quyết định (REUSE / ADAPT / A / B / C)');
+    else if (/^chưa quyết/i.test(dec)) w(`chưa quyết: ${dec}`);
+    else if (!/^(REUSE|ADAPT|A|B|C)\b/.test(dec)) w(`quyết định không hợp lệ "${dec}" — dùng REUSE / ADAPT / A / B / C`);
+    if (!domain && !c[need.query]) w('thiếu câu tra (VI / EN) — chỉ hàng C được bỏ trống');
+    if (!domain && !c[need.pin]) w('thiếu bản ghim');
+    const idx = c[need.idx] ?? '';
+    if (!domain && !/^(OK|INDEX_STALE|NOT_FOUND)\b/.test(idx)) w(`chỉ mục "${idx}" — dùng OK / INDEX_STALE / NOT_FOUND`);
+    if (/NOT_APPLICABLE/.test(lines[i]) && !c[need.why]) w('NOT_APPLICABLE phải có lý do');
+    if (/\b(BLOCKED|UNKNOWN)\b/.test(lines[i])) w('BLOCKED / UNKNOWN — không tính là xong');
+  }
+  return out;
+}
 const readJson = (p) => JSON.parse(readFileSync(p, 'utf8'));
 const prefixOf = (obsId) => obsId.split(':')[0];
 const byStr = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
@@ -372,7 +410,32 @@ function selfTest() {
   const r3 = buildReport(goodReused.repos, goodReused.cases);
   if (r3.metrics.cross_app_reuse.value !== 100 || r3.metrics.time_to_reuse_days.value !== 14) bad('SC-CLL-SELF', 'báo cáo', `chỉ số sai: ${JSON.stringify(r3.metrics)}`);
 
-  const counts = `${V.cases.reduce((n, c) => n + c.valid.length, 0)} vector đúng · ${V.cases.reduce((n, c) => n + c.invalid.length, 0)} vector sai · ${MUT.length} đột biến · ${G.length} ca cổng`;
+  // BAS-04 — SC-CLL-MAP: một bảng đúng ⇒ 0 cảnh báo; mỗi đột biến ⇒ đúng cảnh báo của nó; luôn mức warn (advisory, Q-BAS-5)
+  const H = '| Năng lực | Yêu cầu | Câu tra VI / EN | Bản ghim | Chỉ mục | Tìm thấy | Quyết định | Lý do | PR | Bằng chứng |\n|---|---|---|---|---|---|---|---|---|---|\n';
+  const goodMap = H + '| chứng từ điều chuyển | §3 | chuyển kho / stock transfer | 0.8.0-beta.20 | OK | import … | REUSE | đúng trách nhiệm | | |\n| duyệt theo cửa hàng | §6 |  |  | — | — | C | chính sách riêng | | |\n';
+  const gm = mapFindings(goodMap);
+  if (gm.length) bad('SC-CLL-MAP', 'vector đúng', `bị báo: ${gm.map((f) => f.msg).join('; ')}`);
+  const MAP_MUT = [
+    ['hàng ví dụ còn sót', H + '| <vd: x> | | | | | | | | | |\n', /hàng ví dụ/],
+    ['chưa quyết', H + '| a | | q | 1 | OK | | chưa quyết — ứng viên REUSE | | | |\n', /chưa quyết/],
+    ['quyết định sai', H + '| a | | q | 1 | OK | | dùng lại | | | |\n', /không hợp lệ/],
+    ['thiếu câu tra', H + '| a | | | 1 | OK | | REUSE | | | |\n', /thiếu câu tra/],
+    ['chỉ mục sai', H + '| a | | q | 1 | ok rồi | | REUSE | | | |\n', /chỉ mục/],
+    ['BLOCKED', H + '| a | | q | 1 | OK | | A | BLOCKED chờ duyệt | | |\n', /BLOCKED/],
+    ['NOT_APPLICABLE không lý do', H + '| a | | q | 1 | OK | NOT_APPLICABLE | REUSE | | | |\n', /NOT_APPLICABLE/],
+    ['thiếu cột', '| Năng lực | x |\n|---|---|\n', /thiếu cột/],
+  ];
+  for (const [name, md, re] of MAP_MUT) {
+    const f = mapFindings(md);
+    if (!f.some((x) => re.test(x.msg))) bad('SC-CLL-MAP', `đột biến ${name}`, 'lọt');
+    if (f.some((x) => x.level !== 'warn')) bad('SC-CLL-MAP', `đột biến ${name}`, 'phải là warn (advisory, Q-BAS-5)');
+  }
+  if (!mapFindings(null, { hasStarter: true }).length) bad('SC-CLL-MAP', 'thiếu map khi đã cài Starter', 'lọt');
+  if (mapFindings(null).length) bad('SC-CLL-MAP', 'repo không dùng Starter', 'không được báo');
+  const tplMap = join(ROOT, 'templates/business-app-starter/docs/CAPABILITY-MAP.md');
+  if (isFile(tplMap) && !mapFindings(readFileSync(tplMap, 'utf8')).some((x) => /hàng ví dụ/.test(x.msg))) bad('SC-CLL-MAP', 'mẫu Starter', 'mẫu chưa điền phải bị nhắc hàng ví dụ');
+
+  const counts = `${V.cases.reduce((n, c) => n + c.valid.length, 0)} vector đúng · ${V.cases.reduce((n, c) => n + c.invalid.length, 0)} vector sai · ${MUT.length} đột biến · ${G.length} ca cổng · ${MAP_MUT.length} đột biến SC-CLL-MAP`;
   return { out, counts };
 }
 
@@ -414,15 +477,22 @@ const platformCasesFrom = (dir) => loadRepo(dir).cases;
         findings.push(...gate(repo.kind, changed, frags, cmap));
       }
     }
-    const ids = flag('strict') ? ['SC-CLL-1', 'SC-CLL-2', 'SC-CLL-3', 'SC-CLL-4'] : ['SC-CLL-1', 'SC-CLL-2', 'SC-CLL-3'];
-    const st = (id) => (repo.kind === 'out' ? 'skip' : findings.some((f) => f.id === id && f.level === 'fail') ? 'fail' : findings.some((f) => f.id === id) ? 'warn' : 'pass');
+    // BAS-04 — SC-CLL-MAP (advisory): độ đủ docs/CAPABILITY-MAP.md của repo nghiệp vụ dùng Business App Starter. Chạy cả khi CLL coi repo
+    //   "ngoài phạm vi" (Starter cài TRƯỚC khi thêm gói lõi); không áp cho repo chuẩn / lõi.
+    const mapFile = join(repo.dir, 'docs', 'CAPABILITY-MAP.md');
+    const usesStarter = isFile(mapFile) || isFile(join(repo.dir, 'docs', 'BUSINESS-SPEC.md'));
+    const mapApplies = usesStarter && repo.kind !== 'platform' && repo.kind !== 'core';
+    if (mapApplies) findings.push(...mapFindings(isFile(mapFile) ? readFileSync(mapFile, 'utf8') : null, { hasStarter: true }));
+    const ids = [...(flag('strict') ? ['SC-CLL-1', 'SC-CLL-2', 'SC-CLL-3', 'SC-CLL-4'] : ['SC-CLL-1', 'SC-CLL-2', 'SC-CLL-3']), 'SC-CLL-MAP'];
+    const st = (id) => (id === 'SC-CLL-MAP' ? (!mapApplies ? 'skip' : findings.some((f) => f.id === id) ? 'warn' : 'pass')
+      : repo.kind === 'out' ? 'skip' : findings.some((f) => f.id === id && f.level === 'fail') ? 'fail' : findings.some((f) => f.id === id) ? 'warn' : 'pass');
     Object.assign(result, { lane: flag('strict') ? 'strict' : 'repo', app_id: repo.name, scope: `${repo.kind} — ${repo.why}`,
       checks: ids.map((id) => ({ id, status: st(id), note: repo.kind === 'out' ? 'ngoài phạm vi' : `${repo.observations.length} quan sát · ${repo.receipts.length} biên nhận${repo.kind === 'platform' ? ` · ${repo.cases.length} ca` : ''}${repo.observations.length + repo.receipts.length + repo.cases.length ? '' : ' — chưa có bản ghi, ĐẠT không có nghĩa là đã áp dụng'}` })),
       findings, verdict: repo.kind === 'out' ? 'KHÔNG ÁP DỤNG' : findings.some((f) => f.level === 'fail') ? 'KHÔNG ĐẠT' : 'ĐẠT' });
     process.exitCode = print(result, asJson);
   } else {
     const { out, counts } = selfTest();
-    const ids = ['SC-CLL-1', 'SC-CLL-SELF'];
+    const ids = ['SC-CLL-1', 'SC-CLL-SELF', 'SC-CLL-MAP'];
     Object.assign(result, { lane: 'vector', scope: 'schema/capability-learning + tools/fixtures/capability',
       checks: ids.map((id) => ({ id, status: out.some((x) => x.id === id) ? 'fail' : 'pass', ...(id === 'SC-CLL-SELF' ? { note: counts } : {}) })),
       findings: out, verdict: out.length ? 'KHÔNG ĐẠT' : 'ĐẠT' });
