@@ -16,15 +16,15 @@
   "repo_slug": "hoanganh8389/bizcity-platform",
   "snapshot": "merged",
   "release": null,
-  "source_sha": "a55d0c55b95bb106d1cac7f58a88d8f655979c81",
+  "source_sha": "fc81f271135028251b659b4e6c9ece0419f63671",
   "publisher": {
     "repo_slug": "hoanganh8389/bizcity-platform",
-    "sha": "a55d0c55b95bb106d1cac7f58a88d8f655979c81",
+    "sha": "fc81f271135028251b659b4e6c9ece0419f63671",
     "tool": "bizcity-platform/library-activity",
     "tool_version": "1.0.0"
   },
-  "generation": 2,
-  "scope_hash": "sha256:addc4435066974de1b64e79d4181cd58f31473021b77c81f08f9a407dcee85b0",
+  "generation": 3,
+  "scope_hash": "sha256:73c78b2e640a62074972c6fc38651c10fd2162f910a83d9d13a61a57106320de",
   "files": [
     {
       "path": "library/_activity/open-ketoan.jsonl",
@@ -53,8 +53,8 @@
     },
     {
       "path": "library/_agent/eval/report.json",
-      "size": 6926,
-      "sha256": "c66ac1420eb56dbda3399849048e6c23bb43aae05524ac71315c00418ccc01d6"
+      "size": 6860,
+      "sha256": "5eed6d57cdf5ed3bf2789e96d0ed4246fa85e7decf95859e6d009a496af18b98"
     },
     {
       "path": "library/_agent/open-silk/0.8.0-beta.16.json",
@@ -138,5 +138,5 @@
     }
   ],
   "evidence_refs": [],
-  "generated_at": "2026-12-11T11:39:32Z"
+  "generated_at": "2026-12-11T11:43:32Z"
 }
