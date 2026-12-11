@@ -11,6 +11,7 @@
 - 2026-12-10 — **Giờ dấu R-SIG sai ở #104, #105** (<!-- [2026-12-10 05:43 PM Johnny Chu - Chu Hoàng Anh] STD-1 -->): dấu ghi 08:30 PM (#104, giờ thật 05:06 PM) và 09:00 PM (#105, giờ thật 05:17 PM) — giờ đoán, không lấy từ máy. Thêm dòng sửa ngay trên từng dấu, không sửa dấu cũ. Từ nay lấy giờ bằng `tools/ky-dau.mjs`.
 
 ### Thêm
+- 2026-12-11 — **Ký `library/manifest.json` thật** (<!-- [2026-12-11 09:28 PM Johnny Chu - Chu Hoàng Anh] Q-LCL-12 -->; Q-LCL-12 chốt): thế hệ 4 ký bằng khoá `bizcity-library-2026` (ed25519, khoá riêng ngoài repo). Bên đọc đặt khoá công khai `rsDPfLDGWAUVc4Y6gbo3rP3yoMIfdZ3MVtkKEykhaIg=` trong `BOL_TRUSTED_KEYS`. Thế hệ sau phải ký lại trước khi merge.
 - 2026-12-11 — **LCL-C07: số đếm runtime tự nguyện** (K1 — cộng thêm; <!-- [2026-12-11 07:32 PM Johnny Chu - Chu Hoàng Anh] LCL-C07 -->; LIBRARY-ACTIVITY 0.4.0 §3c, R-LA-19…22; Q-LCL-15 / Q-LCL-16).
   - `tools/library-runtime.mjs` (`check`, `build`, `--self-test`): tệp `library/_runtime/<repo dùng>/<YYYY-MM>.json` (`bizcity_library_runtime@1`) vào qua PR; sai một điều ⇒ từ chối cả tệp.
   - `summary.json` (`bol_runtime@1`): tự khai, không ngoại suy, giữ mãi.
