@@ -2,7 +2,7 @@
 
 <!-- Tệp sinh tự động bởi bizcity-platform tools/bang-viec.mjs (R-STD-DLV-6) — không sửa tay; đổi trạng thái ở checklist / README của phase rồi sinh lại. -->
 
-> **Tệp sinh tự động — không sửa tay.** Sinh lại: `node ../bizcity-platform/tools/bang-viec.mjs --repo . --write` · ngày sinh 2026-12-10
+> **Tệp sinh tự động — không sửa tay.** Sinh lại: `node ../bizcity-platform/tools/bang-viec.mjs --repo . --write` · ngày sinh 2026-12-11
 
 | Cột | Số việc |
 |---|---|

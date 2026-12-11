@@ -252,6 +252,21 @@
       "tool": "tools/code-quality-check.mjs"
     },
     {
+      "id": "bizcity_library_activity@1",
+      "file": "BIZCITY-LIBRARY-ACTIVITY-v1.md",
+      "version": "0.1.0-draft",
+      "status": "draft",
+      "pillar": "T7",
+      "reference": [
+        "bizcity-platform"
+      ],
+      "checks": [
+        "SC-LA-1",
+        "SC-LA-2"
+      ],
+      "tool": "tools/library-activity.mjs"
+    },
+    {
       "id": "bizcity_release@1",
       "file": "BIZCITY-RELEASE-v1.md",
       "version": "1.0.0",

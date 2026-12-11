@@ -187,7 +187,7 @@ Trước tiên: hoạt động PR / merge / release từ GitHub + CPT tài sản
 
 ### B.2. Chưa có (theo lát)
 
-- **LCL-C01:** hợp đồng `bizcity_library_activity@1` + manifest ký có vector; ADR tách CPT / sổ sự kiện; chỉ mục canon.
+- **LCL-C01:** ☑ <!-- [2026-12-11 01:12 PM Johnny Chu - Chu Hoàng Anh] LCL-C01 --> hợp đồng [`bizcity_library_activity@1` + `bizcity_library_manifest@1`](../../standard/BIZCITY-LIBRARY-ACTIVITY-v1.md) (0.1.0-draft, bản đồ chuẩn T7), khuôn `schema/library-activity/` + 64 vector (dữ liệu hỏng, trường lạ, trùng khoá, xung đột, quá cỡ, mã hoá hỏng, chữ độc, chữ ký sai / khoá lạ / khoá thu hồi / sai publisher), bộ kiểm `tools/library-activity.mjs` (SC-LA-1 15 đột biến, SC-LA-2 dựng / ký / kiểm / tệp trên đĩa) trong `npm test`; [ADR-0004](../../adr/ADR-0004-cpt-la-projection-so-su-kien-rieng.md) tách CPT / sổ sự kiện. **Chưa ký bản thật**: khoá / danh tính publisher chờ Q-LCL-12; chưa bên phát / nhận sự kiện.
 - **LCL-C02:** snapshot `merged` theo SHA (hiện chỉ có release); cạnh dùng lại tĩnh giữa repo (consumer → asset); manifest ký / attest — cần workflow tin cậy, **GitHub Actions đang khoá thanh toán**.
 - **LCL-C03…C06:** plugin, webhook HMAC, hàng đợi, CPT, UI cộng đồng, API cho agent, bộ red-team — chưa có dòng mã nào.
 - Đo runtime (C07): chưa.
