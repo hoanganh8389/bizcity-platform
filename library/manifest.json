@@ -143,5 +143,10 @@
     }
   ],
   "evidence_refs": [],
-  "generated_at": "2026-12-11T12:36:56Z"
+  "generated_at": "2026-12-11T12:36:56Z",
+  "signature": {
+    "alg": "ed25519",
+    "key_id": "bizcity-library-2026",
+    "value": "Bt63NCr+ehJT2ZiorI9+0Z6nCxCUrqIcu4SIEn2ZCn2h+VhrpMN5K3ny8+NBrom/kQuDOZ6RwevqBN/PcecODQ=="
+  }
 }
