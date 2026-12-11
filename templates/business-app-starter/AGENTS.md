@@ -1,0 +1,45 @@
+# AGENTS.md — <tên app>
+
+<!-- [2026-12-11 09:35 PM Johnny Chu - Chu Hoàng Anh] BAS-02 — mẫu tài liệu Business App Starter cho repo nghiệp vụ -->
+
+Đọc theo thứ tự: `docs/BUSINESS-SPEC.md` → `docs/00-CANON.md` → `docs/CAPABILITY-MAP.md` → `docs/ACCEPTANCE.md`.
+
+## Việc của app này
+
+- Viết **phần nghiệp vụ khác biệt** và lớp nối tối thiểu. Phần phổ thông (khởi động, quyền, chứng từ, danh mục, sự kiện, giao diện danh sách / form…) dùng lõi OpenSilk theo đúng bản đang ghim trong `package.json`.
+- Trước khi viết một năng lực: tra thư viện theo ý định (VI / EN) **đúng bản ghim** (`library-agent search … --release <bản ghim>`), ghi kết quả vào `docs/CAPABILITY-MAP.md`. Gặp `INDEX_STALE`: kiểm source tại tag, không dùng kết quả của bản cũ.
+- Tiền, giá vốn, sổ kế toán: Open-Kế toán là chủ; app gửi chứng từ / sự kiện theo hợp đồng, **không ghi bảng sổ trực tiếp**.
+- Thiếu quyết định nghiệp vụ, tài chính, quyền hay dữ liệu: ghi `BLOCKED` đúng phạm vi trong `docs/ACCEPTANCE.md`, làm tiếp phần độc lập; không hỏi người làm nghiệp vụ về package hay kiến trúc.
+- Không tuyên bố xong khi chưa chạy được ví dụ trong `docs/ACCEPTANCE.md` và có bằng chứng.
+
+<!-- bizcity:loi-truoc@1 — khối chung do bizcity-platform phát (bizcity_core_first@1 1.3, bizcity_capability_learning@1, bizcity_code_quality@1 §10). Sửa ở bizcity-platform/templates/loi-truoc/AGENTS-khoi.md; đồng bộ vào repo bằng `node ../bizcity-platform/tools/agents-block.mjs --repo . --write` (không sửa tay trong khối); SC-STD-4 kiểm dấu này. -->
+## Lõi trước — bánh xe đóng góp
+
+Làm app thì lõi lớn lên: tối ưu open-ketoan, open-cake, open-kiot… là đồng thời hoàn thiện lõi **open-silk** (tên cũ open-core); app làm sau hưởng toàn bộ thành quả.
+
+```text
+① App phát triển (nghiệp vụ mới) ─► ② Phát hiện năng lực chung ─► ③ Rút lên lõi (test · release) ─► ④ App dùng lại, xoá bản trùng ─┐
+        ▲                                                                                                                      │
+        └──────────────────────────────── app sau viết ít hơn ◄────────────────────────────────────────────────────────────────┘
+```
+
+1. **Trước khi viết thứ phổ thông** (danh sách, form, nhập / xuất, cài đặt, meta, quyền, chứng từ, sự kiện, đồng bộ, thông báo, báo cáo, CLI…): tra lõi, ca học năng lực và sổ lỗi — `node open-silk/tools/tim-loi.mjs <từ khoá>` (action, export + đường import, CHANGELOG; gõ tiếng Việt được), ca ở `bizcity-platform/docs/learning/cases/`, bài học ở `open-silk/docs/LOI-DA-GAP.md`; ứng viên đã dò ở `open-silk/docs/scoreboard/UNG-VIEN-LOI.md`. (`bizcity doctor --tim` sẽ gói `tim-loi` khi có gói CLI lõi.) Lõi có ⇒ **dùng**, không viết lại.
+2. **Lõi chưa có ⇒ chọn đúng một đường**, ghi vào ô **"Lõi hay app?"** của mẫu PR:
+   - **A — đề xuất vào lõi:** *năng lực* mới khi ≥ 2 app cần, hoặc hạ tầng chung; *bất biến / enforcement* trong vùng tin cậy khi có ADR trả lời đủ bảy câu Core Admission (LDT §3.1), dù mới một app phát hiện. A là **đề xuất**: chỉ sửa lõi khi ca đã được duyệt; mở PR ở open-silk (nhãn `rut-len-loi`), app dùng chế độ `core-dev` (`bizcity dev link-core`) trong lúc chờ bản phát hành.
+   - **B — ứng viên lõi:** mới một app cần nhưng rõ là phổ thông ⇒ viết trong `src/core-candidate/`, đầu tệp `@bizcity-core-candidate <mô tả>`, không chuỗi nghiệp vụ cứng — để rút lên được nguyên tệp.
+   - **C — nghiệp vụ:** chỉ app này có nghĩa ⇒ viết ở app như thường.
+3. **Ghi lại để app sau không phải làm lại** (sổ học năng lực; lõi dò ứng viên bằng `open-silk/tools/ung-vien-loi.mjs`):
+   - PR chọn A / B / C hoặc chạm thư mục lõi ⇒ điền đủ các dòng CLL trong ô "Lõi hay app?" của mẫu PR (đã tra gì, lõi có đổi không — `yes` / `no` / `unknown`, không đoán `no`); repo đã có biên nhận work item thì ghi thêm mảnh `capability_learning`.
+   - Gặp **tín hiệu học** — làm trùng thứ đã có, không tìm ra năng lực, thiếu nền tảng / điểm mở rộng, nghiệp vụ dùng chung, cách làm đáng dùng lại (kể cả khi việc thành công), thiếu kiểm chứng, cần sửa lõi ⇒ ghi một quan sát `docs/learning/obs-<NNNN>.json` theo schema `bizcity-platform/schema/capability-learning/`.
+   - **Không** ghi cho thao tác nhỏ; sửa lỗi thuần đi sổ lỗi (Failure Ledger), có cả hai thì liên kết. Agent **không** tự phân loại chính thức, không tự duyệt, không tự cấp mã ca, không giả bằng chứng (SKIP / UNKNOWN không phải PASS).
+4. **Rút lên lõi** có test chạy thật, CHANGELOG lõi ghi app nguồn ⇒ **app xoá bản riêng** khi lên bản lõi kế tiếp (codemod `open-silk/tools/doi-nguon/` nếu đổi đường import), ghi tệp đã xoá vào dòng "Dùng lại / dọn bản trùng" của PR.
+5. **Thư viện trước — mỗi PR làm thư viện giàu thêm** (`bizcity_code_quality@1` §10; bizcity-platform PHASE-005 · 30):
+   - **Tra trước khi viết** symbol dùng lại được (hàm, kiểu, action, sự kiện, hook, component): tra theo **phiên bản lõi đang ghim** (không phải bản mới nhất), bằng tên, từ đồng nghĩa Việt / Anh và năng lực — vd "mã serial", "định danh từng chiếc", "IMEI". Lệnh: `node ../bizcity-platform/tools/symbol-inventory.mjs find "<từ khoá>" --repo open-silk --release <bản ghim>` (thư viện công khai, so không dấu; trang đọc: bizcity.vn/developers/; skill `library-first`). Ghi câu tra, kết quả, quyết định (dùng lại / mở rộng / mới A · B · C) vào dòng **"Tra thư viện"** của mẫu PR. Không thấy ≠ không có: ghi phạm vi đã tra (thư viện chỉ có API công khai — tra thêm `git grep` lõi ở đúng tag).
+   - **Mã và tri thức cùng một PR:** symbol mới hoặc đổi hợp đồng ⇒ TSDoc / JSDoc nói trách nhiệm, vai trò (16 nhóm FND … ADP), đầu vào / đầu ra / lỗi / tác động (đọc, ghi, sự kiện, I/O); đổi hành vi ⇒ ghi lý do và mức tương thích. Không chép tài liệu máy sinh về mã nguồn; không tách hàm vụn để đẹp số.
+   - **Giữ lịch sử, ghi công thật:** đổi tên / dời / gộp / tách ⇒ ghi ánh xạ cũ → mới trong PR; không xoá export gọi động chỉ vì không thấy nơi gọi. Công lao theo bằng chứng (PR, review, đặc tả nghiệp vụ, test, oracle) — người góp nghiệp vụ không viết mã vẫn được ghi; không suy tác giả từ `git blame`; **không** ghi tên agent / model ở bất cứ đâu (R-NO-AI-ATTRIBUTION, R-SIG).
+   - **Chưa biết thì ghi `UNKNOWN`** — không bịa phiên bản, tác giả, test, "API công khai" hay bất biến nghiệp vụ. Không lộ dữ liệu khách, email, bí mật.
+   - Repo có `bizcity.code-quality.json` ⇒ trước PR chạy `node ../bizcity-platform/tools/code-quality-check.mjs check --repo .`; nợ mới / nợ tăng không qua (R-STD-LCQ-1, 2).
+
+Sổ học năng lực chỉ áp cho repo dùng lõi open-silk. App PHP / WordPress (plugin `bizcity-*`): "lõi" = hợp đồng + vector chung ở bizcity-platform và PHP SDK chung; cùng bốn bước, không ghi CLL.
+Giữ chỗ việc ở lõi: `open-silk/docs/phases/CLAIMS.md` · chia lane: `open-silk/docs/phases/LANES.md` · chuẩn: [`bizcity_core_first@1`](https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/standard/BIZCITY-CORE-FIRST-v1.md) · [`bizcity_capability_learning@1`](https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/standard/BIZCITY-CAPABILITY-LEARNING-v1.md).
+<!-- /bizcity:loi-truoc -->
