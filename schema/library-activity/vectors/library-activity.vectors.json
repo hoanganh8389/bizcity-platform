@@ -1,0 +1,974 @@
+{
+  "$comment": "[2026-12-11 01:08 PM Johnny Chu - Chu Hoàng Anh] LCL-C01 — vector bizcity_library_activity@1 / bizcity_library_manifest@1: mỗi ca = base + JSON Merge Patch (null = xoá khoá, \"@null\" = giá trị null); event_id / scope_hash tự tính lại sau vá trừ khi fixId / fixScope false. Chữ ký sinh một lần bằng khoá ed25519 chỉ dùng cho vector — khoá riêng KHÔNG lưu ở đâu, chỉ có khoá công khai dưới đây; không dùng khoá này cho bản xuất bản thật.",
+  "bases": {
+    "pr_opened": {
+      "schema_version": "bizcity_library_activity@1",
+      "event_id": "act_00000000000000000000000000000000",
+      "repo_id": 1012345678,
+      "repo_slug": "hoanganh8389/open-silk",
+      "occurred_at": "2026-12-11T05:00:00Z",
+      "received_at": "2026-12-11T05:00:04Z",
+      "visibility": "public",
+      "source": "github",
+      "upstream_key": "pr/631/opened",
+      "event_type": "pr.opened",
+      "asset_ids": [],
+      "source_sha": null,
+      "source_sha_reason": "PR chưa merge, chưa có merge SHA",
+      "pr_number": 631,
+      "release": null,
+      "source_ref": {
+        "type": "pr",
+        "value": "hoanganh8389/open-silk#631"
+      },
+      "public_actor_ids": [
+        {
+          "id": "gh:40112233",
+          "role": "opener"
+        }
+      ],
+      "provenance": "observed",
+      "verification_state": "pending",
+      "summary": "Thêm khảo sát thiếu metadata cho thư viện",
+      "payload_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "merged": {
+      "schema_version": "bizcity_library_activity@1",
+      "event_id": "act_00000000000000000000000000000000",
+      "repo_id": 1012345678,
+      "repo_slug": "hoanganh8389/open-silk",
+      "occurred_at": "2026-12-11T05:00:00Z",
+      "received_at": "2026-12-11T05:00:04Z",
+      "visibility": "public",
+      "source": "github",
+      "upstream_key": "pr/631/merged",
+      "event_type": "pr.merged",
+      "asset_ids": [
+        "@bizcity/module-sdk#defineAction"
+      ],
+      "source_sha": "6befb206997aa2926befb206997aa2926befb206",
+      "pr_number": 631,
+      "release": null,
+      "source_ref": {
+        "type": "commit",
+        "value": "6befb206997aa2926befb206997aa2926befb206"
+      },
+      "public_actor_ids": [
+        {
+          "id": "gh:40112233",
+          "role": "author"
+        },
+        {
+          "id": "gh:50112233",
+          "role": "reviewer"
+        },
+        {
+          "id": "gh:60112233",
+          "role": "merger"
+        }
+      ],
+      "provenance": "verified",
+      "verification_state": "verified",
+      "payload_hash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "release": {
+      "schema_version": "bizcity_library_activity@1",
+      "event_id": "act_00000000000000000000000000000000",
+      "repo_id": 1012345678,
+      "repo_slug": "hoanganh8389/open-silk",
+      "occurred_at": "2026-12-11T05:00:00Z",
+      "received_at": "2026-12-11T05:00:04Z",
+      "visibility": "public",
+      "source": "github",
+      "upstream_key": "release/v0.8.0-beta.18",
+      "event_type": "release.published",
+      "asset_ids": [],
+      "source_sha": "6befb206997aa2926befb206997aa2926befb206",
+      "pr_number": null,
+      "release": "0.8.0-beta.18",
+      "source_ref": {
+        "type": "release",
+        "value": "v0.8.0-beta.18"
+      },
+      "public_actor_ids": [
+        {
+          "id": "gh:60112233",
+          "role": "releaser"
+        }
+      ],
+      "provenance": "verified",
+      "verification_state": "verified",
+      "published_at": "2026-12-11T05:00:00Z",
+      "payload_hash": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    "reused": {
+      "schema_version": "bizcity_library_activity@1",
+      "event_id": "act_00000000000000000000000000000000",
+      "repo_id": 1012345678,
+      "repo_slug": "hoanganh8389/open-silk",
+      "occurred_at": "2026-12-11T05:00:00Z",
+      "received_at": "2026-12-11T05:00:04Z",
+      "visibility": "public",
+      "source": "platform",
+      "upstream_key": "receipt/open-ketoan/1352/reuse/1",
+      "event_type": "asset.reused",
+      "asset_ids": [
+        "@bizcity/contracts#Money"
+      ],
+      "source_sha": "6befb206997aa2926befb206997aa2926befb206",
+      "pr_number": null,
+      "release": "0.8.0-beta.18",
+      "source_ref": {
+        "type": "pr",
+        "value": "hoanganh8389/open-ketoan#1352"
+      },
+      "public_actor_ids": [
+        {
+          "id": "gh:40112233",
+          "role": "author"
+        }
+      ],
+      "provenance": "declared",
+      "verification_state": "unverified",
+      "summary": "Biên nhận tự khai: dùng lại Money thay vì viết hàm tiền mới",
+      "payload_hash": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    },
+    "discussion": {
+      "schema_version": "bizcity_library_activity@1",
+      "event_id": "act_00000000000000000000000000000000",
+      "repo_id": 1012345678,
+      "repo_slug": "hoanganh8389/open-silk",
+      "occurred_at": "2026-12-11T05:00:00Z",
+      "received_at": "2026-12-11T05:00:04Z",
+      "visibility": "public",
+      "source": "wordpress",
+      "upstream_key": "wp/comment/9001/created",
+      "event_type": "discussion.created",
+      "asset_ids": [
+        "@bizcity/contracts#Money"
+      ],
+      "source_sha": null,
+      "source_sha_reason": "bình luận WP không gắn commit",
+      "pr_number": null,
+      "release": null,
+      "source_ref": {
+        "type": "wp_comment",
+        "value": "9001"
+      },
+      "public_actor_ids": [
+        {
+          "id": "wp:77",
+          "role": "commenter"
+        }
+      ],
+      "provenance": "declared",
+      "verification_state": "not_applicable",
+      "summary": "Đề xuất thêm ví dụ làm tròn tiền",
+      "payload_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+    },
+    "manifest": {
+      "schema_version": "bizcity_library_manifest@1",
+      "template_versions": [
+        "bizcity_library_index@1",
+        "bizcity_symbol_inventory@1"
+      ],
+      "repo_id": 1012345678,
+      "repo_slug": "hoanganh8389/open-silk",
+      "snapshot": "release",
+      "release": "0.8.0-beta.18",
+      "source_sha": "6befb206997aa2926befb206997aa2926befb206",
+      "publisher": {
+        "repo_slug": "hoanganh8389/bizcity-platform",
+        "sha": "ff0d686000000000000000000000000000000000",
+        "tool": "bizcity-platform/library-activity",
+        "tool_version": "1.0.0"
+      },
+      "generation": 3,
+      "scope_hash": "sha256:9612e209110e2228d4a7fd546435d60a4562b337a47860fd68f7a0191494856c",
+      "files": [
+        {
+          "path": "library/index.json",
+          "size": 812,
+          "sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        {
+          "path": "library/open-silk/0.8.0-beta.18.json",
+          "size": 402113,
+          "sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+        }
+      ],
+      "evidence_refs": [
+        {
+          "type": "verification_run",
+          "value": "open-silk/20261210T171239001Z-6befb206997aa292"
+        }
+      ],
+      "generated_at": "2026-12-11T05:10:00Z"
+    }
+  },
+  "trusted_keys": {
+    "schema_version": "bizcity_library_trusted_keys@1",
+    "keys": [
+      {
+        "key_id": "vector-test-key",
+        "alg": "ed25519",
+        "public_key": "QxVvLJMuO0T9gZ2K2xbOmSiOyytotRaPAraYIs0I8E4=",
+        "status": "active",
+        "publisher_repo_slug": "hoanganh8389/bizcity-platform"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "ĐẠT: pr_opened",
+      "base": "pr_opened"
+    },
+    {
+      "name": "ĐẠT: merged",
+      "base": "merged"
+    },
+    {
+      "name": "ĐẠT: release",
+      "base": "release"
+    },
+    {
+      "name": "ĐẠT: reused",
+      "base": "reused"
+    },
+    {
+      "name": "ĐẠT: discussion",
+      "base": "discussion"
+    },
+    {
+      "name": "ĐẠT: sửa sai = sự kiện mới trỏ sự kiện cũ",
+      "base": "reused",
+      "patch": {
+        "upstream_key": "receipt/open-ketoan/1352/reuse/1/correction",
+        "supersedes": "act_5077ab9c68d7eea4928eae2fa8f0b3ec",
+        "summary": "Rút lại biên nhận: thực tế là mở rộng, không phải dùng lại"
+      }
+    },
+    {
+      "name": "ĐẠT: sync.failed nguồn platform, không SHA có lý do",
+      "base": "reused",
+      "patch": {
+        "event_type": "sync.failed",
+        "upstream_key": "sync/2026-12-11T05",
+        "asset_ids": [],
+        "source_sha": "@null",
+        "source_sha_reason": "lượt đồng bộ không gắn commit",
+        "provenance": "observed",
+        "verification_state": "not_applicable",
+        "source_ref": {
+          "type": "sync",
+          "value": "gen-3"
+        },
+        "summary": "Thế hệ 3 lỗi băm, giữ thế hệ 2"
+      }
+    },
+    {
+      "name": "ĐẠT: asset.fixed có bằng chứng",
+      "base": "merged",
+      "patch": {
+        "event_type": "asset.fixed",
+        "upstream_key": "x/asset.fixed",
+        "evidence_ref": {
+          "type": "verification_run",
+          "value": "open-silk/r1"
+        }
+      }
+    },
+    {
+      "name": "ĐẠT: asset.verification_failed",
+      "base": "merged",
+      "patch": {
+        "event_type": "asset.verification_failed",
+        "upstream_key": "x/asset.verification_failed",
+        "evidence_ref": {
+          "type": "verification_run",
+          "value": "open-silk/r1"
+        },
+        "verification_state": "failed",
+        "provenance": "observed"
+      }
+    },
+    {
+      "name": "khuôn: thiếu payload_hash",
+      "base": "merged",
+      "patch": {
+        "payload_hash": null
+      },
+      "expect": [
+        "schema"
+      ]
+    },
+    {
+      "name": "khuôn: trường lạ (title thô của PR)",
+      "base": "pr_opened",
+      "patch": {
+        "title": "Fix stuff"
+      },
+      "expect": [
+        "schema"
+      ]
+    },
+    {
+      "name": "khuôn: repo_id là chuỗi",
+      "base": "merged",
+      "patch": {
+        "repo_id": "1012345678"
+      },
+      "expect": [
+        "schema"
+      ]
+    },
+    {
+      "name": "khuôn: actor dùng handle thay mã số",
+      "base": "merged",
+      "patch": {
+        "public_actor_ids": [
+          {
+            "id": "gh:octocat",
+            "role": "author"
+          }
+        ]
+      },
+      "expect": [
+        "schema"
+      ]
+    },
+    {
+      "name": "khuôn: summary quá 280 ký tự",
+      "base": "reused",
+      "patch": {
+        "summary": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "expect": [
+        "schema"
+      ]
+    },
+    {
+      "name": "khuôn: loại sự kiện lạ",
+      "base": "merged",
+      "patch": {
+        "event_type": "asset.starred"
+      },
+      "expect": [
+        "schema"
+      ]
+    },
+    {
+      "name": "R-LA-2: event_id không suy từ khoá",
+      "base": "merged",
+      "fixId": false,
+      "patch": {
+        "event_id": "act_ffffffffffffffffffffffffffffffff"
+      },
+      "expect": [
+        "R-LA-2"
+      ]
+    },
+    {
+      "name": "R-LA-3: source_sha null không lý do",
+      "base": "reused",
+      "patch": {
+        "source_sha": "@null"
+      },
+      "expect": [
+        "R-LA-3"
+      ]
+    },
+    {
+      "name": "R-LA-3: có SHA mà vẫn ghi lý do",
+      "base": "merged",
+      "patch": {
+        "source_sha_reason": "thừa"
+      },
+      "expect": [
+        "R-LA-3"
+      ]
+    },
+    {
+      "name": "R-LA-4: pr.opened thiếu pr_number",
+      "base": "pr_opened",
+      "patch": {
+        "pr_number": "@null"
+      },
+      "expect": [
+        "R-LA-4"
+      ]
+    },
+    {
+      "name": "R-LA-4: release.published thiếu release",
+      "base": "release",
+      "patch": {
+        "release": "@null"
+      },
+      "expect": [
+        "R-LA-4"
+      ]
+    },
+    {
+      "name": "R-LA-4: asset.fixed suy từ tiêu đề, không bằng chứng",
+      "base": "merged",
+      "patch": {
+        "event_type": "asset.fixed"
+      },
+      "expect": [
+        "R-LA-4"
+      ]
+    },
+    {
+      "name": "R-LA-4: asset.* không asset_id",
+      "base": "reused",
+      "patch": {
+        "asset_ids": []
+      },
+      "expect": [
+        "R-LA-4"
+      ]
+    },
+    {
+      "name": "R-LA-4: sync.failed từ github",
+      "base": "merged",
+      "patch": {
+        "event_type": "sync.failed"
+      },
+      "expect": [
+        "R-LA-4"
+      ]
+    },
+    {
+      "name": "R-LA-5: tự khai nâng lên verified",
+      "base": "reused",
+      "patch": {
+        "verification_state": "verified"
+      },
+      "expect": [
+        "R-LA-5"
+      ]
+    },
+    {
+      "name": "R-LA-5: bình luận WP verified",
+      "base": "discussion",
+      "patch": {
+        "provenance": "verified",
+        "verification_state": "verified"
+      },
+      "expect": [
+        "R-LA-5"
+      ]
+    },
+    {
+      "name": "R-LA-5: PR đóng không merge mà verified",
+      "base": "merged",
+      "patch": {
+        "event_type": "pr.closed_unmerged"
+      },
+      "expect": [
+        "R-LA-5"
+      ]
+    },
+    {
+      "name": "R-LA-5: asset.verified mà đang pending",
+      "base": "merged",
+      "patch": {
+        "event_type": "asset.verified",
+        "upstream_key": "x/asset.verified",
+        "evidence_ref": {
+          "type": "verification_run",
+          "value": "open-silk/r1"
+        },
+        "verification_state": "pending",
+        "provenance": "observed"
+      },
+      "expect": [
+        "R-LA-5"
+      ]
+    },
+    {
+      "name": "R-LA-6: email trong summary",
+      "base": "reused",
+      "patch": {
+        "summary": "liên hệ dev@example.com"
+      },
+      "expect": [
+        "R-LA-6"
+      ]
+    },
+    {
+      "name": "R-LA-6: token trong summary",
+      "base": "reused",
+      "patch": {
+        "summary": "GITHUB_TOKEN=ghp_abc"
+      },
+      "expect": [
+        "R-LA-6"
+      ]
+    },
+    {
+      "name": "R-LA-6: đường dẫn máy Windows",
+      "base": "reused",
+      "patch": {
+        "summary": "lỗi ở C:\\Users\\dev\\repo"
+      },
+      "expect": [
+        "R-LA-6"
+      ]
+    },
+    {
+      "name": "R-LA-6: thẻ script",
+      "base": "reused",
+      "patch": {
+        "summary": "<script>alert(1)</script>"
+      },
+      "expect": [
+        "R-LA-6"
+      ]
+    },
+    {
+      "name": "R-LA-6: URL trong summary",
+      "base": "reused",
+      "patch": {
+        "summary": "xem https://evil.example/x"
+      },
+      "expect": [
+        "R-LA-6"
+      ]
+    },
+    {
+      "name": "R-LA-6: URL làm source_ref",
+      "base": "merged",
+      "patch": {
+        "source_ref": {
+          "type": "commit",
+          "value": "https://evil.example/x"
+        }
+      },
+      "expect": [
+        "R-LA-6"
+      ]
+    },
+    {
+      "name": "R-LA-6: ký tự đảo chiều ẩn",
+      "base": "reused",
+      "patch": {
+        "summary": "Money‮exe.cod"
+      },
+      "expect": [
+        "R-LA-6"
+      ]
+    },
+    {
+      "name": "R-LA-6: mã hoá hỏng (U+FFFD)",
+      "base": "reused",
+      "patch": {
+        "summary": "Ti�n t�"
+      },
+      "expect": [
+        "R-LA-6"
+      ]
+    },
+    {
+      "name": "R-LA-6: redacted mà còn summary",
+      "base": "reused",
+      "patch": {
+        "visibility": "redacted"
+      },
+      "expect": [
+        "R-LA-6"
+      ]
+    },
+    {
+      "name": "R-LA-7: occurred_at sau received_at 1 giờ",
+      "base": "merged",
+      "patch": {
+        "occurred_at": "2026-12-11T06:00:00Z"
+      },
+      "expect": [
+        "R-LA-7"
+      ]
+    },
+    {
+      "name": "R-LA-7: published_at trước occurred_at",
+      "base": "release",
+      "patch": {
+        "published_at": "2026-12-10T05:00:00Z"
+      },
+      "expect": [
+        "R-LA-7"
+      ]
+    },
+    {
+      "name": "R-LA-8: sự kiện quá cỡ",
+      "base": "reused",
+      "patch": {
+        "asset_ids": [
+          "@bizcity/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#f0",
+          "@bizcity/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#f1",
+          "@bizcity/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#f2",
+          "@bizcity/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#f3",
+          "@bizcity/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#f4",
+          "@bizcity/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#f5",
+          "@bizcity/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#f6",
+          "@bizcity/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#f7",
+          "@bizcity/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#f8",
+          "@bizcity/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#f9",
+          "@bizcity/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#f10",
+          "@bizcity/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#f11",
+          "@bizcity/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#f12",
+          "@bizcity/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#f13",
+          "@bizcity/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#f14",
+          "@bizcity/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#f15",
+          "@bizcity/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#f16",
+          "@bizcity/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#f17",
+          "@bizcity/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#f18",
+          "@bizcity/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#f19",
+          "@bizcity/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#f20",
+          "@bizcity/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#f21",
+          "@bizcity/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#f22",
+          "@bizcity/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#f23",
+          "@bizcity/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#f24",
+          "@bizcity/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#f25",
+          "@bizcity/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#f26",
+          "@bizcity/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#f27",
+          "@bizcity/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#f28",
+          "@bizcity/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#f29",
+          "@bizcity/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#f30",
+          "@bizcity/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#f31",
+          "@bizcity/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#f32",
+          "@bizcity/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#f33",
+          "@bizcity/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#f34",
+          "@bizcity/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#f35",
+          "@bizcity/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#f36",
+          "@bizcity/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#f37",
+          "@bizcity/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#f38",
+          "@bizcity/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#f39",
+          "@bizcity/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#f40",
+          "@bizcity/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#f41",
+          "@bizcity/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#f42",
+          "@bizcity/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#f43",
+          "@bizcity/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#f44"
+        ]
+      },
+      "expect": [
+        "R-LA-8"
+      ]
+    },
+    {
+      "name": "R-LA-9: mã người WP trong sự kiện github",
+      "base": "merged",
+      "patch": {
+        "public_actor_ids": [
+          {
+            "id": "wp:77",
+            "role": "author"
+          }
+        ]
+      },
+      "expect": [
+        "R-LA-9"
+      ]
+    },
+    {
+      "name": "R-LA-9: supersedes trỏ chính nó",
+      "base": "merged",
+      "patch": {
+        "supersedes": "act_dfac29cfd199e9cb80a15c903a517ad6"
+      },
+      "expect": [
+        "R-LA-9"
+      ]
+    },
+    {
+      "name": "lô: giao trùng cùng băm ⇒ một sự kiện",
+      "kind": "batch",
+      "base": "merged",
+      "batch": [
+        {},
+        {}
+      ],
+      "expect_unique": 1
+    },
+    {
+      "name": "R-LA-10: cùng khoá khác băm ⇒ xung đột",
+      "kind": "batch",
+      "base": "merged",
+      "batch": [
+        {},
+        {
+          "payload_hash": "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      ],
+      "expect": [
+        "R-LA-10"
+      ]
+    },
+    {
+      "name": "R-LA-11: JSON hỏng",
+      "raw": "{\"schema_version\":",
+      "expect": [
+        "R-LA-11"
+      ]
+    },
+    {
+      "name": "R-LA-11: byte không phải UTF-8",
+      "raw": "/w==",
+      "encoding": "base64",
+      "expect": [
+        "R-LA-11"
+      ]
+    },
+    {
+      "name": "R-LA-11: tệp rỗng",
+      "raw": "  \n",
+      "expect": [
+        "R-LA-11"
+      ]
+    },
+    {
+      "name": "ĐẠT: JSONL hai sự kiện",
+      "raw": "{\"schema_version\":\"bizcity_library_activity@1\",\"event_id\":\"act_dfac29cfd199e9cb80a15c903a517ad6\",\"repo_id\":1012345678,\"repo_slug\":\"hoanganh8389/open-silk\",\"occurred_at\":\"2026-12-11T05:00:00Z\",\"received_at\":\"2026-12-11T05:00:04Z\",\"visibility\":\"public\",\"source\":\"github\",\"upstream_key\":\"pr/631/merged\",\"event_type\":\"pr.merged\",\"asset_ids\":[\"@bizcity/module-sdk#defineAction\"],\"source_sha\":\"6befb206997aa2926befb206997aa2926befb206\",\"pr_number\":631,\"release\":null,\"source_ref\":{\"type\":\"commit\",\"value\":\"6befb206997aa2926befb206997aa2926befb206\"},\"public_actor_ids\":[{\"id\":\"gh:40112233\",\"role\":\"author\"},{\"id\":\"gh:50112233\",\"role\":\"reviewer\"},{\"id\":\"gh:60112233\",\"role\":\"merger\"}],\"provenance\":\"verified\",\"verification_state\":\"verified\",\"payload_hash\":\"sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}\n{\"schema_version\":\"bizcity_library_activity@1\",\"event_id\":\"act_25bd218e5884712627af31bddf84e1b8\",\"repo_id\":1012345678,\"repo_slug\":\"hoanganh8389/open-silk\",\"occurred_at\":\"2026-12-11T05:00:00Z\",\"received_at\":\"2026-12-11T05:00:04Z\",\"visibility\":\"public\",\"source\":\"github\",\"upstream_key\":\"release/v0.8.0-beta.18\",\"event_type\":\"release.published\",\"asset_ids\":[],\"source_sha\":\"6befb206997aa2926befb206997aa2926befb206\",\"pr_number\":null,\"release\":\"0.8.0-beta.18\",\"source_ref\":{\"type\":\"release\",\"value\":\"v0.8.0-beta.18\"},\"public_actor_ids\":[{\"id\":\"gh:60112233\",\"role\":\"releaser\"}],\"provenance\":\"verified\",\"verification_state\":\"verified\",\"published_at\":\"2026-12-11T05:00:00Z\",\"payload_hash\":\"sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"}\n"
+    },
+    {
+      "name": "ĐẠT: có BOM",
+      "raw": "﻿{\"schema_version\":\"bizcity_library_activity@1\",\"event_id\":\"act_5077ab9c68d7eea4928eae2fa8f0b3ec\",\"repo_id\":1012345678,\"repo_slug\":\"hoanganh8389/open-silk\",\"occurred_at\":\"2026-12-11T05:00:00Z\",\"received_at\":\"2026-12-11T05:00:04Z\",\"visibility\":\"public\",\"source\":\"platform\",\"upstream_key\":\"receipt/open-ketoan/1352/reuse/1\",\"event_type\":\"asset.reused\",\"asset_ids\":[\"@bizcity/contracts#Money\"],\"source_sha\":\"6befb206997aa2926befb206997aa2926befb206\",\"pr_number\":null,\"release\":\"0.8.0-beta.18\",\"source_ref\":{\"type\":\"pr\",\"value\":\"hoanganh8389/open-ketoan#1352\"},\"public_actor_ids\":[{\"id\":\"gh:40112233\",\"role\":\"author\"}],\"provenance\":\"declared\",\"verification_state\":\"unverified\",\"summary\":\"Biên nhận tự khai: dùng lại Money thay vì viết hàm tiền mới\",\"payload_hash\":\"sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\"}"
+    },
+    {
+      "name": "ĐẠT: manifest chưa ký ⇒ UNSIGNED",
+      "kind": "manifest",
+      "base": "manifest",
+      "expect_signature": "UNSIGNED"
+    },
+    {
+      "name": "ĐẠT: manifest ký đúng ⇒ VERIFIED",
+      "kind": "manifest",
+      "base": "manifest",
+      "signWith": "vector",
+      "signature": "TSITTK1s5Hzg8BX7/Vt7tiVzCdjfmdcFeuserO+MtsuKpkNbn+i298YJYS6PKqf9L3zQlbD97++I+Fj+oG6SCg==",
+      "expect_signature": "VERIFIED"
+    },
+    {
+      "name": "SIG: sửa thế hệ sau khi ký ⇒ BAD_SIGNATURE",
+      "kind": "manifest",
+      "base": "manifest",
+      "patch": {
+        "generation": 4
+      },
+      "signWith": "vector",
+      "signature": "TSITTK1s5Hzg8BX7/Vt7tiVzCdjfmdcFeuserO+MtsuKpkNbn+i298YJYS6PKqf9L3zQlbD97++I+Fj+oG6SCg==",
+      "expect_signature": "BAD_SIGNATURE"
+    },
+    {
+      "name": "SIG: khoá lạ ⇒ UNTRUSTED_KEY",
+      "kind": "manifest",
+      "base": "manifest",
+      "signWith": "vector",
+      "signature": "TSITTK1s5Hzg8BX7/Vt7tiVzCdjfmdcFeuserO+MtsuKpkNbn+i298YJYS6PKqf9L3zQlbD97++I+Fj+oG6SCg==",
+      "keys_patch": {
+        "keys": [
+          {
+            "key_id": "another-key",
+            "alg": "ed25519",
+            "public_key": "QxVvLJMuO0T9gZ2K2xbOmSiOyytotRaPAraYIs0I8E4=",
+            "status": "active",
+            "publisher_repo_slug": "hoanganh8389/bizcity-platform"
+          }
+        ]
+      },
+      "expect_signature": "UNTRUSTED_KEY"
+    },
+    {
+      "name": "SIG: khoá đã thu hồi ⇒ REVOKED_KEY",
+      "kind": "manifest",
+      "base": "manifest",
+      "signWith": "vector",
+      "signature": "TSITTK1s5Hzg8BX7/Vt7tiVzCdjfmdcFeuserO+MtsuKpkNbn+i298YJYS6PKqf9L3zQlbD97++I+Fj+oG6SCg==",
+      "keys_patch": {
+        "keys": [
+          {
+            "key_id": "vector-test-key",
+            "alg": "ed25519",
+            "public_key": "QxVvLJMuO0T9gZ2K2xbOmSiOyytotRaPAraYIs0I8E4=",
+            "status": "revoked",
+            "publisher_repo_slug": "hoanganh8389/bizcity-platform"
+          }
+        ]
+      },
+      "expect_signature": "REVOKED_KEY"
+    },
+    {
+      "name": "SIG: khoá của publisher khác ⇒ WRONG_PUBLISHER",
+      "kind": "manifest",
+      "base": "manifest",
+      "signWith": "vector",
+      "signature": "TSITTK1s5Hzg8BX7/Vt7tiVzCdjfmdcFeuserO+MtsuKpkNbn+i298YJYS6PKqf9L3zQlbD97++I+Fj+oG6SCg==",
+      "keys_patch": {
+        "keys": [
+          {
+            "key_id": "vector-test-key",
+            "alg": "ed25519",
+            "public_key": "QxVvLJMuO0T9gZ2K2xbOmSiOyytotRaPAraYIs0I8E4=",
+            "status": "active",
+            "publisher_repo_slug": "someone/fork"
+          }
+        ]
+      },
+      "expect_signature": "WRONG_PUBLISHER"
+    },
+    {
+      "name": "SIG: khoá công khai khác cùng key_id ⇒ BAD_SIGNATURE",
+      "kind": "manifest",
+      "base": "manifest",
+      "signWith": "vector",
+      "signature": "TSITTK1s5Hzg8BX7/Vt7tiVzCdjfmdcFeuserO+MtsuKpkNbn+i298YJYS6PKqf9L3zQlbD97++I+Fj+oG6SCg==",
+      "keys_patch": {
+        "keys": [
+          {
+            "key_id": "vector-test-key",
+            "alg": "ed25519",
+            "public_key": "TrKI9DUfeZ7+LMjWAHo3hQoUXf/P3oVmnwCR19X9jz4=",
+            "status": "active",
+            "publisher_repo_slug": "hoanganh8389/bizcity-platform"
+          }
+        ]
+      },
+      "expect_signature": "BAD_SIGNATURE"
+    },
+    {
+      "name": "khuôn: manifest phiên bản khuôn lạ",
+      "kind": "manifest",
+      "base": "manifest",
+      "patch": {
+        "schema_version": "bizcity_library_manifest@9"
+      },
+      "expect": [
+        "schema"
+      ]
+    },
+    {
+      "name": "R-LM-2: path traversal",
+      "kind": "manifest",
+      "base": "manifest",
+      "patch": {
+        "files": [
+          {
+            "path": "library/../.env",
+            "size": 1,
+            "sha256": "3333333333333333333333333333333333333333333333333333333333333333"
+          }
+        ]
+      },
+      "expect": [
+        "R-LM-2"
+      ]
+    },
+    {
+      "name": "R-LM-2: đường tuyệt đối",
+      "kind": "manifest",
+      "base": "manifest",
+      "patch": {
+        "files": [
+          {
+            "path": "/etc/passwd",
+            "size": 1,
+            "sha256": "3333333333333333333333333333333333333333333333333333333333333333"
+          }
+        ]
+      },
+      "expect": [
+        "R-LM-2"
+      ]
+    },
+    {
+      "name": "R-LM-2: ngoài library/",
+      "kind": "manifest",
+      "base": "manifest",
+      "patch": {
+        "files": [
+          {
+            "path": "tools/library-activity.mjs",
+            "size": 1,
+            "sha256": "3333333333333333333333333333333333333333333333333333333333333333"
+          }
+        ]
+      },
+      "expect": [
+        "R-LM-2"
+      ]
+    },
+    {
+      "name": "R-LM-2: không xếp / trùng",
+      "kind": "manifest",
+      "base": "manifest",
+      "patch": {
+        "files": [
+          {
+            "path": "library/open-silk/0.8.0-beta.18.json",
+            "size": 402113,
+            "sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+          },
+          {
+            "path": "library/index.json",
+            "size": 812,
+            "sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+          }
+        ]
+      },
+      "expect": [
+        "R-LM-2"
+      ]
+    },
+    {
+      "name": "R-LM-3: scope_hash lệch",
+      "kind": "manifest",
+      "base": "manifest",
+      "fixScope": false,
+      "patch": {
+        "scope_hash": "sha256:9999999999999999999999999999999999999999999999999999999999999999"
+      },
+      "expect": [
+        "R-LM-3"
+      ]
+    },
+    {
+      "name": "R-LM-4: snapshot release thiếu release",
+      "kind": "manifest",
+      "base": "manifest",
+      "patch": {
+        "release": "@null"
+      },
+      "expect": [
+        "R-LM-4"
+      ]
+    },
+    {
+      "name": "R-LM-4: snapshot merged mà có release",
+      "kind": "manifest",
+      "base": "manifest",
+      "patch": {
+        "snapshot": "merged"
+      },
+      "expect": [
+        "R-LM-4"
+      ]
+    },
+    {
+      "name": "R-LM-6: email trong đường tệp",
+      "kind": "manifest",
+      "base": "manifest",
+      "patch": {
+        "files": [
+          {
+            "path": "library/dev@example.com.json",
+            "size": 1,
+            "sha256": "3333333333333333333333333333333333333333333333333333333333333333"
+          }
+        ]
+      },
+      "expect": [
+        "R-LM-6"
+      ]
+    }
+  ]
+}
