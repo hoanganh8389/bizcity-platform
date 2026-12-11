@@ -94,12 +94,12 @@
         {
           "release": "0.8.0-beta.20",
           "head_sha": "de17fea2c31d7c909e45e2981e8a0c2381f3cfbf",
-          "generated_at": "2026-12-11T16:19:54Z",
+          "generated_at": "2026-12-11T16:47:38Z",
           "file": "open-silk/0.8.0-beta.20.json",
           "counts": {
             "symbols": 3472,
             "public": 3472,
-            "with_summary": 1802,
+            "with_summary": 1791,
             "with_role": 0
           },
           "packages": [
