@@ -1,6 +1,6 @@
 {
   "schema": "bizcity_task_board@1",
-  "generated": "2026-12-11T06:33:03.049Z",
+  "generated": "2026-12-11T14:28:45.771Z",
   "phases": [
     {
       "name": "PHASE-001-LUONG-DON-CRM-POS-KE-TOAN",
@@ -374,6 +374,12 @@
     {
       "name": "PHASE-005-LEAN-CODE",
       "path": "docs/phases/PHASE-005-LEAN-CODE",
+      "status": "Đang làm / có mã",
+      "items": []
+    },
+    {
+      "name": "PHASE-006-BUSINESS-APP-STARTER",
+      "path": "docs/phases/PHASE-006-BUSINESS-APP-STARTER",
       "status": "Đang làm / có mã",
       "items": []
     }
