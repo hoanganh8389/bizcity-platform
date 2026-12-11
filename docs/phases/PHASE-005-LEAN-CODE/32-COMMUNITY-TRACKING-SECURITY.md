@@ -142,7 +142,7 @@ Hằng ngày: repo hoạt động; function được theo dõi (tách symbol kh�
 | LCL-C03 | plugin tracking / bizcity-web | hàng đợi nạp GitHub chỉ đọc, kiểm + sổ đồng bộ + projection CPT; chuyển / dùng lại shortcode thư viện có sẵn; cài thử WP multisite staging |
 | LCL-C04 | plugin | UI cộng đồng, trang function / người đóng góp, kiểm duyệt bình luận, xếp hạng theo hạng mục và độ tươi; không ghi WP → GitHub |
 | LCL-C05 | platform + plugin | API sạch cho agent, đánh giá tìm kiếm, ứng viên cải tiến, link skill Library First / README; cải tiến có người duyệt |
-| LCL-C06 | platform + plugin + người rà bảo mật | bộ fixture đối kháng, test sập / replay / tần suất, rà bảo mật, sao lưu / khôi phục; lên sản xuất chỉ sau các cổng |
+| LCL-C06 | platform + plugin + người rà bảo mật | bộ fixture đối kháng, test sập / replay / tần suất, rà bảo mật, sao lưu / khôi phục; lên sản xuất chỉ sau các cổng — ☑ mã, ☐ sản xuất ([33](33-RED-TEAM-C06.md)) <!-- [2026-12-11 07:24 PM Johnny Chu - Chu Hoàng Anh] LCL-C06 --> |
 | LCL-C07 | tuỳ chọn, sau bằng chứng | đo runtime tự nguyện (tổng hợp, có hạn lưu / độ phủ), OAuth cộng đồng đã xác minh, xếp hạng nâng cao; ghi ngược cần duyệt riêng |
 
 Mọi repo: dùng `tools/agents-block.mjs` có sẵn để đồng bộ AGENTS và mẫu PR, thêm khối README sinh tự động có permalink thư viện của repo, tra đúng phiên bản, luồng đóng góp và tracker công khai. CI chỉ báo trước; chặn sau pilot và chữ chốt của chủ (Q-LCL-8). `standards.json` / CHANGELOG / chỉ mục Canon / bản đồ phase đổi cùng nhau khi chuẩn đổi (R-PLAT-7); test và bằng chứng qua `bizcity_verification_run@1`. README plugin WordPress: mô hình bảo mật, cài / cập nhật, cấu hình, khuôn endpoint, hạn lưu dữ liệu, sổ tay sự cố, cách test. Không giả xác minh. Chỉ qua PR GitHub, không vượt bảo vệ nhánh.
@@ -213,7 +213,27 @@ Trước tiên: hoạt động PR / merge / release từ GitHub + CPT tài sản
   - **ứng viên cải tiến** `library/_agent/candidates.json`: 40 ứng viên (38 "hoàn thiện metadata" cho tài sản đang được open-ketoan dùng, 2 ca tra trượt), mỗi ứng viên có bằng chứng + lý do, `status: proposed`; 6 tín hiệu chưa có nguồn ghi `not_measured` (nợ theo tài sản, hay lỗi, logic giống nhau, agent tra không thấy, đề xuất cộng đồng, hiệu năng). Không sửa mã.
   - **plugin REST chỉ đọc** `/wp-json/bizcity-library/v1/`: `libraries`, `assets`, `assets/{id}`, `assets/{id}/versions`, `search`, `activity`, `metrics`, `agent/search`, `agent/assets/{id}` — phân trang, ETag / 304, giới hạn tần suất theo IP băm, kèm thế hệ / chữ ký / độ tươi; endpoint agent dùng bộ tuần tự hoá riêng, không bình luận / tiêu đề / URL. Lõi PHP `TOL_Agent` port 1-1, **cùng kết quả tra + cùng báo cáo đánh giá với Node**. Ứng viên hiện ở trang quản trị cho người duyệt.
   - skill `library-first` §1b + EVAL L10 / L11.
-- **LCL-C06:** bộ red-team — chưa.
+- **LCL-C06:** ☑ mã <!-- [2026-12-11 07:24 PM Johnny Chu - Chu Hoàng Anh] LCL-C06 --> ([tracking-open-library](https://github.com/hoanganh8389/tracking-open-library) 0.4.0, PR #3), ☐ sản xuất (cổng ở [33 §3](33-RED-TEAM-C06.md)):
+  - **ma trận §10 ↔ test:** [33-RED-TEAM-C06](33-RED-TEAM-C06.md): 6 ☑ · 5 ◐ · 1 ☐ (§10.6 cần người rà bảo mật + Q-LCL-12).
+  - **rà bảo mật độc lập:** không có lỗi mức cao. Sửa F1–F11:
+    - đệm số đo không giữ feed, khoá có giới hạn;
+    - tập live tính sẵn (cột `bol_events.live`);
+    - repo lạ ⇒ 404; gộp IPv6 theo /64;
+    - trang người đóng góp chỉ cho người đáng tin, `noindex`; ẩn tiêu đề PR chưa merge;
+    - khoá GET_LOCK; trần số lần thuê; dọn hàng đợi;
+    - lỗi ghi sổ không còn bị coi là trùng.
+  - **tự tìm thêm N1–N5:**
+    - PCRE `$` khớp trước "\n" cuối, khiến PHP lỏng hơn bộ kiểm Node; thêm cờ `D` cho mọi mẫu;
+    - hai tài sản chỉ khác hoa thường dùng chung một bài;
+    - lệnh gỡ cài đặt bị chú thích nuốt;
+    - thông báo lỗi kích hoạt bị rỗng;
+    - vai trong danh mục không kiểm khuôn.
+  - **thêm:** đối soát từ GitHub API (lấy lại webhook bị lỡ, lùi dần); sao lưu / khôi phục `bizcity_library_backup@1` (có kiểm, chỉ thêm); chặn webhook dồn dập (429); trần hàng đợi (503).
+  - **bằng chứng:**
+    - T1–T11 (PHP 7.4 + 8.2); thử đột biến cho đối soát, cho `parse` sao lưu và cho cờ `D`;
+    - smoke red-team 10 bước trên Docker multisite: thế hệ độc ⇒ 0 XSS; replay và khôi phục sang site mới cùng băm; đối soát thật 268 sự kiện, chạy lại thêm 0;
+    - p95 trang ở 7.819 sự kiện ≤ 0,8 giây.
+  - **còn:** G-PERF-1 (mỗi lượt xem nạp cả tập live), G-TOMB-1, G-CI-1; cổng sản xuất chờ G-SEC-1, Q-LCL-11, Q-LCL-12.
 - Đo runtime (C07): chưa.
 
 ### B.3. Câu chờ chủ (không tự quyết)
@@ -224,4 +244,6 @@ Trước tiên: hoạt động PR / merge / release từ GitHub + CPT tài sản
 | ~~Q-LCL-10~~ | **Chốt 2026-12-11: giữ cả hai, chung trang tài sản** — `/tracking-open-library/` cộng đồng, `/developers/` API, đường chuẩn `/tracking-open-library/<library>/<asset>/` | một danh mục (V4 §4) |
 | Q-LCL-11 | GitHub App / webhook (installation ID, secret) và quyền admin WP staging + sản xuất | hạ tầng; agent không có quyền |
 | Q-LCL-12 | Ký manifest: khoá / danh tính workflow nào, khi Actions còn khoá thanh toán? | điều kiện của LCL-C02 |
+| Q-LCL-13 | Bảng "Người review": giữ như hiện nay (mọi review đã gửi, một PR tính một lần) hay chỉ tính review của thành viên / người cộng tác (`author_association`)? <!-- [2026-12-11 07:24 PM Johnny Chu - Chu Hoàng Anh] LCL-C06 --> | đổi định nghĩa số đo ⇒ `bol_rank@2`. Rà bảo mật C06 nêu: ai trên GitHub cũng review được. Đã chặn trang riêng và tiêu đề của người lạ; bảng xếp hạng chưa đổi |
+| Q-LCL-14 | Ai là người rà bảo mật ký duyệt trước khi lên sản xuất (§10.6, G-SEC-1)? | cổng sản xuất ([33 §3](33-RED-TEAM-C06.md)) |
 | — | "V3 Federation" mà V4 nhắc **chưa có trên `main`** | cần bản V3 để nhập, hoặc coi · 30 + · 32 là đủ |

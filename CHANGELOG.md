@@ -8,6 +8,13 @@
 - 2026-12-10 — **Giờ dấu R-SIG sai ở #104, #105** (<!-- [2026-12-10 05:43 PM Johnny Chu - Chu Hoàng Anh] STD-1 -->): dấu ghi 08:30 PM (#104, giờ thật 05:06 PM) và 09:00 PM (#105, giờ thật 05:17 PM) — giờ đoán, không lấy từ máy. Thêm dòng sửa ngay trên từng dấu, không sửa dấu cũ. Từ nay lấy giờ bằng `tools/ky-dau.mjs`.
 
 ### Thêm
+- 2026-12-11 — **LCL-C06: red-team, rà bảo mật, sao lưu / khôi phục** (chỉ tài liệu ở platform; <!-- [2026-12-11 07:24 PM Johnny Chu - Chu Hoàng Anh] LCL-C06 -->; PHASE-005 · 32 §9–§10).
+  - [33-RED-TEAM-C06](docs/phases/PHASE-005-LEAN-CODE/33-RED-TEAM-C06.md): ma trận §10 ↔ test (6 ☑ · 5 ◐ · 1 ☐), khoảng trống G-*, cổng lên sản xuất.
+  - Plugin tracking-open-library 0.4.0:
+    - đối soát GitHub API, sao lưu / khôi phục, chặn webhook dồn dập, trần hàng đợi;
+    - sửa 11 điểm rà bảo mật và 5 lỗi tự tìm thêm (PCRE `$` trước "\n" cuối, tài sản chỉ khác hoa thường dùng chung bài…);
+    - T10 / T11; smoke red-team 10 bước; p95 ở 7.819 sự kiện.
+  - Câu chờ chủ mới: Q-LCL-13 (cách tính người review, `bol_rank@2`), Q-LCL-14 (người rà bảo mật ký duyệt).
 - 2026-12-11 — **LCL-C05: góc nhìn agent, tra cứu có đánh giá, ứng viên cải tiến** (K1 — cộng thêm; <!-- [2026-12-11 06:37 PM Johnny Chu - Chu Hoàng Anh] LCL-C05 -->; PHASE-005 · 32 §7).
   - `tools/library-agent.mjs` (`build`, `check`, `search`): `library/_agent/<repo>/<bản>.json` (`bizcity_library_agent@1`, 11 trường allowlist, chữ làm sạch, chỉ dẫn nhúng ⇒ withheld), `synonyms.json` VI / EN, `eval/cases.json` ⇒ `report.json`, `candidates.json` (`status: proposed`, không sửa mã). SC-LAG-0…2 trong `npm test`.
   - Đánh giá 41 ca: `bol_search@1` hit@5 94,3 % (`find` cũ 40 %), ca âm sạch 100 %. Chuẩn LIBRARY-ACTIVITY 0.3.0-draft (R-LA-14…18). Skill `library-first` §1b.
