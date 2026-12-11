@@ -207,7 +207,13 @@ Trước tiên: hoạt động PR / merge / release từ GitHub + CPT tài sản
   - **kiểm duyệt bình luận** (§4): đăng nhập, chữ thuần (bỏ HTML, không tự link, ≤ 2000, UTF-8 hợp lệ), mọi bình luận chờ duyệt, giới hạn tần suất theo tài khoản + IP băm, báo cáo có nonce (đủ ngưỡng ⇒ chờ duyệt lại), nhật ký `bol_moderation_log`. Bình luận không là bằng chứng / số đo / dữ liệu cho agent. Không ghi WP → GitHub.
   - **bằng chứng:** `tests/run.php` T1–T8 (PHP 7.4 + 8.2; T8 số đo); WordPress 7.2 multisite (Docker) 12 bước ở docs/testing.md, replay 53 sự kiện bằng Node cùng băm plugin.
   - **chưa đo** (hiện công khai "chưa đo"): lượt gọi runtime, agent tra cứu, người góp nghiệp vụ / tài liệu / test, người đóng góp theo tài sản. Gỡ cạnh dùng lại chưa có loại sự kiện.
-- **LCL-C05…C06:** API cho agent, bộ red-team — chưa.
+- **LCL-C05:** ☑ <!-- [2026-12-11 06:37 PM Johnny Chu - Chu Hoàng Anh] LCL-C05 --> platform + plugin ([tracking-open-library](https://github.com/hoanganh8389/tracking-open-library) 0.3.0), ◐ triển khai (chưa cài bizcity.vn — Q-LCL-11):
+  - **góc nhìn agent** `bizcity_library_agent@1` (chuẩn LIBRARY-ACTIVITY 0.3.0 §3b, R-LA-14…18): `library/_agent/<repo>/<bản>.json` chỉ từ bản phát hành, 11 trường allowlist (import chính xác, chữ ký, mô tả, vai, locator repo@sha, nơi dùng); chữ làm sạch + cắt; chữ nghi chỉ dẫn nhúng ⇒ `withheld`. Là **artifact tĩnh dự phòng** (agent không phụ thuộc website), nằm trong manifest `library/`.
+  - **tra cứu `bol_search@1`** (không dấu, đồng nghĩa VI / EN `library/_agent/synonyms.json`, mọi vế phải khớp, khớp nghĩa trên phổ biến). **Đánh giá** 35 ca dương + 6 ca âm viết theo ý định (open-silk beta.18): hit@1 **74,3 %**, hit@5 **94,3 %**, MRR 0,834, ca âm sạch 100 % — `find` cũ cùng bộ ca: hit@1 37,1 %, hit@5 40 %. Ngưỡng SC-LAG-2: hit@5 ≥ 90, ca âm 100.
+  - **ứng viên cải tiến** `library/_agent/candidates.json`: 40 ứng viên (38 "hoàn thiện metadata" cho tài sản đang được open-ketoan dùng, 2 ca tra trượt), mỗi ứng viên có bằng chứng + lý do, `status: proposed`; 6 tín hiệu chưa có nguồn ghi `not_measured` (nợ theo tài sản, hay lỗi, logic giống nhau, agent tra không thấy, đề xuất cộng đồng, hiệu năng). Không sửa mã.
+  - **plugin REST chỉ đọc** `/wp-json/bizcity-library/v1/`: `libraries`, `assets`, `assets/{id}`, `assets/{id}/versions`, `search`, `activity`, `metrics`, `agent/search`, `agent/assets/{id}` — phân trang, ETag / 304, giới hạn tần suất theo IP băm, kèm thế hệ / chữ ký / độ tươi; endpoint agent dùng bộ tuần tự hoá riêng, không bình luận / tiêu đề / URL. Lõi PHP `TOL_Agent` port 1-1, **cùng kết quả tra + cùng báo cáo đánh giá với Node**. Ứng viên hiện ở trang quản trị cho người duyệt.
+  - skill `library-first` §1b + EVAL L10 / L11.
+- **LCL-C06:** bộ red-team — chưa.
 - Đo runtime (C07): chưa.
 
 ### B.3. Câu chờ chủ (không tự quyết)
