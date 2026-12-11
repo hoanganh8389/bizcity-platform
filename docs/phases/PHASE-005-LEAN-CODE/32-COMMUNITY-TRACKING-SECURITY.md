@@ -258,6 +258,45 @@ Trước tiên: hoạt động PR / merge / release từ GitHub + CPT tài sản
   - **Đường cũ:** `/tracking-open-library/<thư viện>/<tài sản>/` 301 về trang symbol khi symbol có trong bản mới nhất; link bài `bol_asset` trỏ thẳng đường mới; tài sản đã gỡ khỏi API giữ trang cũ. `?lib_repo=&lib_release=` (xem theo bản) vẫn chạy, mỗi dòng link về trang symbol.
   - **SEO:** tiêu đề, canonical, sitemap WordPress (`bolref`) cho symbol của bản mới nhất.
   - **Chưa làm ở lát này:** tham số / giá trị trả về / `@example` — cần bộ trích symbol trích thêm (ADR-0003), lát sau.
+- **LCL-I18N — đa ngôn ngữ, SEO và GEO cho thư viện (phương án, chờ chủ chốt Q-LCL-18…21)** <!-- [2026-12-11 10:41 PM Johnny Chu - Chu Hoàng Anh] LCL-I18N — phương án theo yêu cầu chủ 2026-12-11: tên / mô tả thư viện và symbol nhiều ngôn ngữ -->: thư viện, mô tả symbol và chữ giao diện có nhiều ngôn ngữ; thêm một ngôn ngữ chỉ là thêm dữ liệu, không sửa mã.
+  - **Nguyên tắc:**
+    - **Một nguồn, nhiều lớp dịch.** Mô tả gốc vẫn là câu đầu TSDoc trong repo (ADR-0003). Bản dịch nằm ở lớp riêng, không bao giờ ghi đè bản gốc. Symbol chưa có mô tả gốc ⇒ mọi ngôn ngữ đều hiện "chưa có mô tả"; không dịch từ chỗ trống, không bịa.
+    - **Bản dịch ghim vào bản gốc.** Mỗi câu dịch mang `src_sha256` của câu gốc. Câu gốc đổi ⇒ bản dịch thành `stale`: trang hiện câu gốc kèm nhãn "bản dịch đã cũ", không hiện câu dịch sai nghĩa.
+    - **Trạng thái rõ ràng:** `source` (ngôn ngữ gốc) · `reviewed` (người đã duyệt) · `machine` (dịch máy, chưa duyệt) · `stale`. Trang và API luôn nói câu đang hiện thuộc trạng thái nào.
+    - **Cùng đường tin cậy với dữ liệu hiện có:** bản dịch vào qua PR, nằm trong thế hệ, được `manifest.json` phủ và ký. WordPress không có endpoint ghi bản dịch.
+  - **Dữ liệu (platform):**
+    - `library/repos.json` thêm `source_lang` cho mỗi thư viện (ngôn ngữ của TSDoc thật, khai đúng sự thật) và `meta.<lang>` (`name`, `tagline`, `description`) cho thẻ thư viện.
+    - `library/index.json` thêm `languages` (danh sách ngôn ngữ được phép, vd `["vi","en"]`) và `default_lang`.
+    - Tệp mới `library/_i18n/<lang>/<repo>.json`, khuôn mới `bizcity_library_i18n@1`: `{ lang, repo, entries: { <asset_id>: { summary, src_sha256, status, reviewed_by?, reviewed_at? } } }`. Khoá là `asset_id`, nên một bản dịch dùng cho mọi bản phát hành có cùng câu gốc.
+    - `library/_i18n/glossary.json`: bảng thuật ngữ (vd "sổ cái" ↔ "ledger", "chứng từ" ↔ "voucher") để dịch máy và người duyệt dùng chung một cách gọi.
+    - `check-library` thêm kiểm: ngôn ngữ nằm trong `languages`; `asset_id` có thật; `src_sha256` khớp câu gốc (không khớp ⇒ `stale`, không phải lỗi); không HTML; giới hạn độ dài và lọc ký tự như `summary`; `reviewed` phải có `reviewed_by`.
+    - Bản ghi cho agent (`_agent/`) giữ nguyên 11 trường. Thêm `summary_lang` và bản theo ngôn ngữ ở `_agent/<lang>/…` là đổi hợp đồng ⇒ bump phiên bản bản ghi, PR chốt thiết kế trước.
+  - **Quy trình dịch:**
+    - `library-activity translate --lang <mã> [--repo <tên>]` sinh bản `machine` cho câu gốc chưa có bản dịch hoặc đã `stale`, dùng bảng thuật ngữ, rồi mở PR. Công cụ dịch nào dùng do chủ chọn (Q-LCL-19).
+    - Người duyệt sửa câu trong PR và đổi trạng thái sang `reviewed`. Cộng đồng góp bản dịch cũng qua PR, theo cùng luồng.
+    - Mỗi thư viện có báo cáo phủ: % symbol có mô tả gốc, % có bản dịch `reviewed` theo từng ngôn ngữ. Đây là số đo, không phải cổng (cùng chính sách "chỉ báo trước" của ADR-0003).
+  - **Đường dẫn và giao diện (plugin):**
+    - Ngôn ngữ mặc định không có tiền tố. Ngôn ngữ khác thêm một đoạn ngay sau gốc: `/open-library/en/open-silk/function/defineAction/` (phương án A, khuyến nghị). Lý do: nằm trọn trong luật rewrite của plugin, không giành `/en/` của cả site, không cần plugin đa ngôn ngữ. Mã ngôn ngữ (2 chữ, hoặc dạng `pt-br`) bị cấm dùng làm tên thư viện.
+    - Phương án B là `/en/open-library/…`, chỉ hợp khi cả bizcity.vn sẽ có bản tiếng Anh (WPML / Polylang). Chọn ở Q-LCL-18.
+    - Chữ giao diện ("Hàm", "Chưa có mô tả", "Có từ bản"…) đưa vào bảng `TOL_I18n` theo khoá, mỗi ngôn ngữ một mảng PHP (~80 câu), có test đủ khoá. Thêm ngôn ngữ ⇒ thêm một mảng. Không dùng .po / .mo: bảng nhỏ, kiểm được trong `tests/run.php`.
+    - Tên loại trong URL giữ tiếng Anh (`function`, `class`…) cho mọi ngôn ngữ, để đường dẫn ổn định và agent đoán được.
+    - Bộ chọn ngôn ngữ trên mỗi trang chỉ hiện ngôn ngữ có nội dung thật cho trang đó.
+  - **SEO:**
+    - Mỗi ngôn ngữ một URL, canonical trỏ về chính nó. `hreflang` cho mọi ngôn ngữ trang đó có, cộng `x-default` = ngôn ngữ gốc của thư viện. `<html lang>` theo ngôn ngữ của trang (lọc `language_attributes` trên đường của plugin).
+    - Sitemap `bolref` thêm `xhtml:link rel="alternate" hreflang` (hoặc một sitemap cho mỗi ngôn ngữ). Chỉ trang có câu `source` hoặc `reviewed` được liệt kê.
+    - Trang chỉ có bản `machine`: hiện câu dịch kèm nhãn "dịch máy, chưa duyệt". Khuyến nghị gắn `noindex` tới khi có người duyệt, tránh nội dung mỏng / trùng (Q-LCL-19).
+    - Tiêu đề và mô tả meta theo ngôn ngữ, vd "defineAction() — function in open-silk" / "defineAction() — hàm open-silk".
+  - **GEO (để công cụ AI tìm và trích đúng):**
+    - Mỗi trang symbol có JSON-LD: `TechArticle` + `about: SoftwareSourceCode` (`codeRepository`, `programmingLanguage`, `version`), `inLanguage`, `dateModified` = thời điểm của thế hệ, và `BreadcrumbList`. Chỉ đưa trường có thật.
+    - Đoạn mở đầu viết theo một khuôn cố định để dễ trích dẫn: "`X` là hàm trong `@bizcity/…` (open-silk 0.8.0-beta.18). Import: `…`." Đoạn này và bảng thông tin là HTML thường, không dựng bằng JS.
+    - Bản Markdown của mỗi trang (`…/defineAction.md`, khai bằng `<link rel="alternate" type="text/markdown">`) và `/open-library/llms.txt` cho từng ngôn ngữ, sinh từ bản ghi tĩnh. Mục OpenSilk trong `llms.txt` của bizcity.vn trỏ tới đó.
+    - Mọi câu trên trang đều có nguồn: link GitHub ghim SHA, bản phát hành, trạng thái dịch. Không câu quảng bá nào nằm trong trang tra cứu.
+  - **Lát:**
+    - **I18N-1** platform: khuôn `bizcity_library_i18n@1`, `source_lang` / `meta` / `languages`, `check-library`, bảng thuật ngữ, báo cáo phủ.
+    - **I18N-2** plugin: `TOL_I18n`, luật rewrite có ngôn ngữ, hreflang, sitemap, `<html lang>`, bộ chọn ngôn ngữ, test.
+    - **I18N-3** GEO: JSON-LD, bản `.md`, `llms.txt` theo ngôn ngữ.
+    - **I18N-4** quy trình dịch: lệnh `translate`, PR dịch máy, luồng duyệt, đóng góp của cộng đồng.
+    - Lát 1–2 chỉ bắt đầu sau khi chủ chốt Q-LCL-18 và Q-LCL-21; lát 4 chờ thêm Q-LCL-19.
 
 ### B.3. Câu chờ chủ (không tự quyết)
 
@@ -272,4 +311,8 @@ Trước tiên: hoạt động PR / merge / release từ GitHub + CPT tài sản
 | ~~Q-LCL-16~~ | **Chốt 2026-12-11: giữ mãi** số đếm runtime (chỉ số tổng) | R-LA-22 |
 | ~~Q-LCL-17~~ | **Chốt 2026-12-11: nhận hồ sơ qua GitHub OAuth, hiện handle và ảnh**; không email, không cấp quyền WordPress | R-LA-23; client ID / secret của OAuth App do chủ cấp (cùng Q-LCL-11) |
 | Q-LCL-14 | Ai là người rà bảo mật ký duyệt trước khi lên sản xuất (§10.6, G-SEC-1)? | cổng sản xuất ([33 §3](33-RED-TEAM-C06.md)) |
+| Q-LCL-18 | Đường dẫn ngôn ngữ của trang tra cứu: **A** `/open-library/en/<thư viện>/…` (ngôn ngữ mặc định không tiền tố) hay **B** `/en/open-library/…` (khi cả bizcity.vn có bản tiếng Anh)? Ngôn ngữ mặc định là `vi` (theo site) hay theo ngôn ngữ gốc của từng thư viện? <!-- [2026-12-11 10:41 PM Johnny Chu - Chu Hoàng Anh] LCL-I18N --> | khuyến nghị A + mặc định `vi`; đổi sau tốn 301 cho mọi URL |
+| Q-LCL-19 | Dịch máy: dùng công cụ nào (vd qua 1API)? Trang chỉ có bản dịch máy để `noindex` tới khi được duyệt, hay cho lập chỉ mục ngay (có nhãn)? Ai được duyệt (`reviewed_by`)? | khuyến nghị `noindex` tới khi duyệt |
+| Q-LCL-20 | Ngôn ngữ gốc TSDoc của open-silk: giữ tiếng Việt (như hiện nay) hay chuyển dần sang tiếng Anh theo R-OPENSILK-VOICE (open-silk hướng quốc tế)? Quyết định này định bên nào là `source`, bên nào là bản dịch. | việc của repo open-silk, không làm trong platform |
+| Q-LCL-21 | Bộ ngôn ngữ đầu tiên: chỉ `vi` + `en`, hay thêm ngôn ngữ khác ngay từ đầu? | mỗi ngôn ngữ thêm một bảng giao diện và một lượt dịch |
 | — | "V3 Federation" mà V4 nhắc **chưa có trên `main`** | cần bản V3 để nhập, hoặc coi · 30 + · 32 là đủ |
