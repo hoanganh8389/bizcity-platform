@@ -194,15 +194,21 @@ Trước tiên: hoạt động PR / merge / release từ GitHub + CPT tài sản
   - **sửa bộ trích V2-1** (pilot lộ ra): xuất lại từ gói ngoài allowlist (`module-sdk` ← `@bizcity/platform/core/*`) bị bỏ âm thầm khi cây không có `node_modules`. Nay ánh xạ gói workspace về mã nguồn theo `exports`, công khai theo lối vào; xuất lại không phân giải được ghi vào note gói. open-silk beta.16 / 17 / 18 sinh lại: **518 ⇒ 604 / 608 / 608** symbol công khai, không mất mã nào.
   - **hoạt động:** bộ chuẩn hoá GitHub tham chiếu (R-LA-12, 23 ca), biên nhận ⇒ `asset.*`, cạnh mới ⇒ `asset.reused`; sổ chỉ thêm `library/_activity/` (48 sự kiện) + `projection.json`; replay tất định (R-LA-13); fixture xuất bản **đã ký** + replay 4 thứ tự (SC-LA-3), SC-LA-4 trong `npm test`. Chuẩn LIBRARY-ACTIVITY 0.2.0-draft.
   - **còn, chờ chủ:** ký thật (Q-LCL-12; Actions khoá thanh toán); `catchup` / `merged` / `uses` theo lịch; pilot hai chiều (ketoan / cake / kiot cung cấp API — cần allowlist chủ duyệt).
-- **LCL-C03…C06:** plugin, webhook HMAC, hàng đợi, CPT, UI cộng đồng, API cho agent, bộ red-team — chưa có dòng mã nào.
+- **LCL-C03:** ◐ <!-- [2026-12-11 05:29 PM Johnny Chu - Chu Hoàng Anh] LCL-C03 — Q-LCL-9 / Q-LCL-10 chủ chốt 2026-12-11 --> plugin ở repo mới [`hoanganh8389/tracking-open-library`](https://github.com/hoanganh8389/tracking-open-library) (Q-LCL-9):
+  - **lõi PHP** port 1-1 `canon` / khuôn / R-LA-1…13 / R-LM-1…7 / bộ chuẩn hoá GitHub / replay; `tests/run.php` chạy **cùng vector** của platform (64 + 23 ca), fixture đã ký VERIFIED, sổ thật 48 sự kiện ⇒ **cùng băm projection với Node** (PHP 7.4 và 8.2).
+  - **lớp WP:** webhook `POST /wp-json/bizcity-library/v1/github` (HMAC trên thân thô trước khi giải mã, nạp bền `bol_sync_queue`, cùng delivery khác thân ⇒ quarantine), worker thuê dòng + thử lại, sổ chỉ thêm `bol_events`, đồng bộ manifest (khoá tin cậy từ wp-config; tệp ghim theo `source_sha`; giữ thế hệ tốt gần nhất), CPT projection `bol_library` / `bol_asset` / `bol_release` (+ `bol_contributor` đăng ký), shortcode `[bizcity_open_library]` chuyển từ bizcity-web và đọc tệp đã kiểm. Multisite: bảng theo từng site. Gỡ plugin giữ dữ liệu trừ khi `BOL_UNINSTALL_DROP`.
+  - **đường công khai** (Q-LCL-10, giữ cả hai): `/tracking-open-library/` cộng đồng, `/developers/` tra API, chung đường tài sản `/tracking-open-library/<library>/<asset>/`.
+  - **platform:** `library-activity publish-library` ⇒ `library/manifest.json` (merged, phủ đúng tập tệp `library/`, ghim commit nền), SC-LA-5 trong `npm test`. **UNSIGNED** tới Q-LCL-12 ⇒ theo ADR-0004 qđ 4 plugin **không kích hoạt trên production**; staging nhận khi `BOL_ALLOW_UNSIGNED` + `WP_ENVIRONMENT_TYPE` ≠ production.
+  - **còn:** cài staging bizcity.vn + webhook thật (Q-LCL-11 — hạ tầng, agent không có quyền); ký thật (Q-LCL-12).
+- **LCL-C04…C06:** UI cộng đồng, API cho agent, bộ red-team — chưa.
 - Đo runtime (C07): chưa.
 
 ### B.3. Câu chờ chủ (không tự quyết)
 
 | Mã | Câu | Ghi chú |
 |---|---|---|
-| Q-LCL-9 | Mở repo mới `hoanganh8389/tracking-open-library` hay đặt plugin trong bizcity-web (`include/open-library/` đã có)? | Q-LCL-3 (2026-12-10) ghi "chưa mở repo mới nếu chưa cần"; V4 ghi "repo plugin dự kiến". §3 đòi một plugin duy nhất, dùng lại shortcode |
-| Q-LCL-10 | Đường công khai: `bizcity.vn/tracking-open-library/` cho cộng đồng + `/developers/` cho API — giữ cả hai, cùng route tài sản chuẩn? | V4 §4 yêu cầu không trùng danh mục |
+| ~~Q-LCL-9~~ | **Chốt 2026-12-11: repo mới `hoanganh8389/tracking-open-library`** <!-- [2026-12-11 05:29 PM Johnny Chu - Chu Hoàng Anh] LCL-C03 --> | shortcode chuyển vào plugin; bản bizcity-web bị plugin thay khi cả hai cùng bật |
+| ~~Q-LCL-10~~ | **Chốt 2026-12-11: giữ cả hai, chung trang tài sản** — `/tracking-open-library/` cộng đồng, `/developers/` API, đường chuẩn `/tracking-open-library/<library>/<asset>/` | một danh mục (V4 §4) |
 | Q-LCL-11 | GitHub App / webhook (installation ID, secret) và quyền admin WP staging + sản xuất | hạ tầng; agent không có quyền |
 | Q-LCL-12 | Ký manifest: khoá / danh tính workflow nào, khi Actions còn khoá thanh toán? | điều kiện của LCL-C02 |
 | — | "V3 Federation" mà V4 nhắc **chưa có trên `main`** | cần bản V3 để nhập, hoặc coi · 30 + · 32 là đủ |
