@@ -60,6 +60,8 @@ Khoá riêng **không nằm trong repo**: `sign` từ chối khoá trong cây re
 
 Bên phát của platform (nguồn `platform`, observed — máy trích, không ai khai): biên nhận `bizcity_symbol_changes@1` ⇒ `asset.created / removed / changed` (+ `release.published`); cạnh dùng lại tĩnh `bizcity_library_uses@1` ⇒ `asset.reused` cho **cạnh mới** (phân giải được theo phiên bản ghim ⇒ verified; chưa ⇒ observed). Sổ chỉ thêm ở `library/_activity/<repo>.jsonl` (mỗi repo nguồn của sự kiện một tệp), `projection.json` là kết quả replay — SC-LA-4 trong `npm test` kiểm khuôn, không trùng, không xung đột, projection khớp.
 
+<!-- [2026-12-11 05:29 PM Johnny Chu - Chu Hoàng Anh] LCL-C03 --> **Manifest của `library/`** (bên đọc: plugin [tracking-open-library](https://github.com/hoanganh8389/tracking-open-library)): `publish-library --write` ⇒ `library/manifest.json`, snapshot `merged` của `hoanganh8389/bizcity-platform`, phủ **đúng** tập tệp dưới `library/` (trừ chính nó), `source_sha` = commit nền đã chứa mọi tệp (cây `library/` phải sạch khi dựng) ⇒ bên đọc tải tệp **ghim theo `source_sha`** (bất biến, không lệch bộ đệm CDN), thế hệ tăng mỗi lần dữ liệu đổi. SC-LA-5 (`check-library`, `npm test`): khuôn, tập tệp, cỡ + băm trên đĩa, và blob ở `source_sha` (bỏ qua có ghi chú khi clone nông). Đổi dữ liệu `library/` mà quên dựng lại ⇒ SC-LA-5 đỏ. Bản PHP của plugin chạy cùng vector + cùng sổ và ra **cùng băm projection** (R-LA-13).
+
 ## 4. Lệnh
 
 ```bash
@@ -73,11 +75,12 @@ node tools/library-activity.mjs releases <repo> [--repo <dir>] [--append]
 node tools/library-activity.mjs from-uses --new u.json [--old u.json] [--repo <dir>] [--append]
 node tools/library-activity.mjs from-github <payload.json> --event pull_request [--via api]
 node tools/library-activity.mjs replay [<tệp>…] [--json] [--write]   # SC-LA-3 (23 ca GitHub + fixture đã ký) trong --self-test · SC-LA-4: check-library
+node tools/library-activity.mjs publish-library [--write]           # library/manifest.json (sau khi commit dữ liệu) · SC-LA-5: check-library
 ```
 
 ## 5. Chưa có (không ghi "đạt")
 
 - Publisher ký thật trên nhánh bảo vệ (chờ Q-LCL-12; GitHub Actions đang khoá thanh toán). Fixture `tools/fixtures/library-activity/publish/` chứng minh luồng ký + kiểm + replay bằng khoá dùng một lần.
-- Bên nhận webhook thật (HMAC, hàng đợi, sổ `bol_events`, CPT) — LCL-C03; bên phát GitHub ở đây là bộ chuẩn hoá tham chiếu, chưa nối webhook.
+- Bên nhận webhook (HMAC, hàng đợi, sổ `bol_events`, CPT) đã có ở plugin tracking-open-library (LCL-C03) <!-- [2026-12-11 05:29 PM Johnny Chu - Chu Hoàng Anh] LCL-C03 -->, **chưa cài** trên bizcity.vn và chưa nối webhook GitHub thật (Q-LCL-11).
 - Loại sự kiện cho **cạnh dùng lại bị bỏ** (hiện chỉ đếm).
 - Chuỗi băm sự kiện trước (`prev_hash`): · 32 §3 để "tuỳ giai đoạn"; thêm ở bản sau khi có mốc lưu độc lập.

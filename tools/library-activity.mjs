@@ -16,7 +16,9 @@
 //   node tools/library-activity.mjs from-uses --new u.json [--old u.json] [--repo <dir>] [--append]   # cạnh dùng lại mới ⇒ asset.reused
 //   node tools/library-activity.mjs from-github <payload.json> --event pull_request [--via api] [--append]
 //   node tools/library-activity.mjs replay [<tệp>…] [--json] [--write]                       # projection tất định; --write ⇒ library/_activity/projection.json
-//   node tools/library-activity.mjs check-library                                            # SC-LA-4 (npm test)
+//   node tools/library-activity.mjs check-library                                            # SC-LA-4 + SC-LA-5 (npm test)
+// [2026-12-11 05:26 PM Johnny Chu - Chu Hoàng Anh] LCL-C03 — manifest của chính library/ cho bên đọc (plugin tracking-open-library):
+//   node tools/library-activity.mjs publish-library [--write]   # library/manifest.json (merged, UNSIGNED tới Q-LCL-12); tệp ghim theo source_sha = commit nền
 // Thoát: 0 ĐẠT · 1 KHÔNG ĐẠT · 2 dùng sai.
 import { spawnSync } from 'node:child_process';
 import { createHash, createPrivateKey, createPublicKey, generateKeyPairSync, sign as edSign, verify as edVerify } from 'node:crypto';
@@ -184,11 +186,11 @@ export function checkFiles(m, dir) {
   return out;
 }
 
-export function buildManifest({ dir, repoSlug, repoId, sourceSha, snapshot, release = null, generation, files, evidence = [], publisherSha, generatedAt = new Date().toISOString().replace(/\.\d+Z$/, 'Z') }) {
+export function buildManifest({ dir, repoSlug, repoId, sourceSha, snapshot, release = null, generation, files, evidence = [], publisherSha, generatedAt = new Date().toISOString().replace(/\.\d+Z$/, 'Z'), templates = ['bizcity_library_index@1', 'bizcity_symbol_changes@1', 'bizcity_symbol_inventory@1'] }) {
   const list = [...new Set(files)].sort().map((path) => { const b = readFileSync(join(dir, path)); return { path, size: b.length, sha256: sha256(b) }; });
   return {
     schema_version: 'bizcity_library_manifest@1',
-    template_versions: ['bizcity_library_index@1', 'bizcity_symbol_changes@1', 'bizcity_symbol_inventory@1'],
+    template_versions: templates,
     repo_id: repoId, repo_slug: repoSlug, snapshot, release, source_sha: sourceSha,
     publisher: { repo_slug: 'hoanganh8389/bizcity-platform', sha: publisherSha, tool: TOOL, tool_version: TOOL_VERSION },
     generation, scope_hash: scopeHashOf(list), files: list,
@@ -516,6 +518,36 @@ function args(argv) {
   return o;
 }
 const readJson = (p) => JSON.parse(readFileSync(p, 'utf8'));
+
+// [2026-12-11 05:26 PM Johnny Chu - Chu Hoàng Anh] LCL-C03 — manifest của library/ (bên đọc ghim tệp theo source_sha: bất biến, không lệch CDN). Commit nền phải đã chứa mọi tệp (cây library/ sạch khi dựng).
+export const LIB_MANIFEST = 'library/manifest.json';
+const LIB_PUBLISHER = { repoSlug: 'hoanganh8389/bizcity-platform', repoId: 1469851272 };
+const LIB_TEMPLATES = ['bizcity_library_activity@1', 'bizcity_library_index@1', 'bizcity_library_repos@1', 'bizcity_library_uses@1', 'bizcity_symbol_changes@1', 'bizcity_symbol_inventory@1'];
+export function libFiles(root = ROOT) {
+  const out = [];
+  const walk = (rel) => { for (const d of readdirSync(join(root, rel), { withFileTypes: true })) { const r = `${rel}/${d.name}`; if (d.isDirectory()) walk(r); else if (r !== LIB_MANIFEST) out.push(r); } };
+  walk('library');
+  return out.sort();
+}
+/** SC-LA-5: library/manifest.json đúng khuôn, phủ ĐÚNG tập tệp library/, cỡ + băm khớp đĩa và khớp blob ở source_sha (nếu clone có commit đó). */
+export function checkLibManifest(root = ROOT) {
+  const p = join(root, LIB_MANIFEST);
+  if (!existsSync(p)) return { errors: ['thiếu library/manifest.json — chạy: node tools/library-activity.mjs publish-library --write'], notes: [] };
+  const m = JSON.parse(readFileSync(p, 'utf8')); const errors = []; const notes = [];
+  for (const x of checkManifest(m)) errors.push(`${x.rule}: ${x.message}`);
+  if (errors.length) return { errors, notes };
+  if (m.repo_slug !== LIB_PUBLISHER.repoSlug || m.repo_id !== LIB_PUBLISHER.repoId || m.snapshot !== 'merged') errors.push('manifest phải là merged của hoanganh8389/bizcity-platform');
+  const want = libFiles(root); const got = m.files.map((f) => f.path);
+  if (canon(want) !== canon(got)) errors.push(`tập tệp lệch (thêm: ${want.filter((x) => !got.includes(x)).join(', ') || '—'}; bớt: ${got.filter((x) => !want.includes(x)).join(', ') || '—'})`);
+  for (const x of checkFiles(m, root)) errors.push(`${x.rule}: ${x.message}`);
+  if (errors.length) { errors.push('chạy: node tools/library-activity.mjs publish-library --write (sau khi commit dữ liệu)'); return { errors, notes }; }
+  if (spawnSync('git', ['cat-file', '-e', `${m.source_sha}^{commit}`], { cwd: root }).status !== 0) notes.push(`clone không có commit ${m.source_sha.slice(0, 8)} (shallow?) — bỏ qua so blob`);
+  else for (const f of m.files) {
+    const b = spawnSync('git', ['show', `${m.source_sha}:${f.path}`], { cwd: root, maxBuffer: 64 * 1024 * 1024 });
+    if (b.status !== 0 || sha256(b.stdout) !== f.sha256) errors.push(`${f.path}: blob ở source_sha ${m.source_sha.slice(0, 8)} khác manifest (bên đọc ghim theo commit này)`);
+  }
+  return { errors, notes, manifest: m };
+}
 const fail = (m) => { console.error(m); return 2; };
 
 export function main(argv = process.argv.slice(2)) {
@@ -648,6 +680,19 @@ export function main(argv = process.argv.slice(2)) {
     if (o.write && !files.length) { writeFileSync(projFile, `${JSON.stringify(projSummary(pr), null, 2)}\n`); console.log('đã ghi library/_activity/projection.json'); }
     return 0;
   }
+  if (cmd === 'publish-library') {
+    const dirty = spawnSync('git', ['status', '--porcelain', '--', 'library'], { cwd: ROOT, encoding: 'utf8' }).stdout.split('\n').filter((l) => l.trim() && !l.endsWith(LIB_MANIFEST));
+    if (dirty.length) return fail(`library/ có thay đổi chưa commit (${dirty.length}) — commit dữ liệu trước: bên đọc tải tệp ghim theo commit nền`);
+    const old = existsSync(join(ROOT, LIB_MANIFEST)) ? readJson(join(ROOT, LIB_MANIFEST)) : null;
+    if (old && !checkLibManifest().errors.length) { console.log(`library/manifest.json đã khớp (thế hệ ${old.generation}) — không đổi`); return 0; }
+    const head = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
+    const m = buildManifest({ dir: ROOT, ...LIB_PUBLISHER, sourceSha: head, snapshot: 'merged', generation: (old?.generation ?? 0) + 1, files: libFiles(), publisherSha: head, templates: LIB_TEMPLATES });
+    const errs = checkManifest(m);
+    if (errs.length) { for (const x of errs) console.error(`  ✘ ${x.rule}: ${x.message}`); return 1; }
+    console.log(`manifest thế hệ ${m.generation} @ ${head.slice(0, 8)}: ${m.files.length} tệp, ${m.files.reduce((a, f) => a + f.size, 0)} byte — UNSIGNED (ký: Q-LCL-12)`);
+    if (o.write) { writeFileSync(join(ROOT, LIB_MANIFEST), `${JSON.stringify(m, null, 2)}\n`); console.log(`đã ghi ${LIB_MANIFEST} — commit tệp này`); } else console.log('(chạy thử — thêm --write để ghi)');
+    return 0;
+  }
   if (cmd === 'check-library') {
     let n = 0; let bad = 0; const repos = loadRepos();
     for (const { f, list } of libEvents()) {
@@ -660,9 +705,13 @@ export function main(argv = process.argv.slice(2)) {
     const cur = existsSync(projFile) ? JSON.parse(readFileSync(projFile, 'utf8')) : null;
     if (n && canon(cur) !== canon(pr)) { console.error('  ✘ library/_activity/projection.json lệch sổ — chạy: node tools/library-activity.mjs replay --write'); bad++; }
     console.log(`SC-LA-4 sổ hoạt động library/_activity/: ${n} sự kiện, projection ${pr.hash.slice(0, 19)}… — ${bad ? 'KHÔNG ĐẠT' : 'ĐẠT'}`);
-    return bad ? 1 : 0;
+    const lm = checkLibManifest();
+    for (const x of lm.errors) console.error(`  ✘ ${x}`);
+    for (const x of lm.notes) console.log(`  · ${x}`);
+    console.log(`SC-LA-5 manifest library/ (bên đọc: tracking-open-library)${lm.manifest ? `: thế hệ ${lm.manifest.generation} @ ${lm.manifest.source_sha.slice(0, 8)}, ${lm.manifest.files.length} tệp` : ''} — ${lm.errors.length ? 'KHÔNG ĐẠT' : 'ĐẠT'}`);
+    return bad || lm.errors.length ? 1 : 0;
   }
-  return fail('lệnh: --self-test | check | manifest | sign | verify | from-changes | releases | from-uses | from-github | replay | check-library (xem đầu tệp)');
+  return fail('lệnh: --self-test | check | manifest | sign | verify | from-changes | releases | from-uses | from-github | replay | check-library | publish-library (xem đầu tệp)');
 }
 
 if (process.argv[1]?.replace(/\\/g, '/').endsWith('tools/library-activity.mjs')) process.exitCode = main(process.argv.slice(2));

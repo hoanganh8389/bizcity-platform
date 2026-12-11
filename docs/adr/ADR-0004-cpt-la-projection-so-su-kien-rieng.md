@@ -19,11 +19,13 @@ Cần chốt **ranh giới dữ liệu** trước khi viết plugin: ai là ngu�
 3. **Hợp đồng ranh giới là [`bizcity_library_activity@1`](../standard/BIZCITY-LIBRARY-ACTIVITY-v1.md).** Mọi bên phát (webhook GitHub, publisher, WordPress, đo tự nguyện) chuẩn hoá về khuôn này trước khi vào sổ. Khoá `(source, repo_id, upstream_key)`, `event_id` suy từ khoá; trùng cùng băm = một sự kiện, trùng khác băm = quarantine. Sửa / rút lại = sự kiện mới có `supersedes`. Tự khai không bao giờ là verified.
 4. **Snapshot đi kèm manifest `bizcity_library_manifest@1`**: băm + cỡ từng tệp, phạm vi, SHA nguồn, SHA publisher, thế hệ, ký ed25519. Bên đọc kiểm bằng **khoá tin cậy lưu ngoài dữ liệu tải về**; checksum đơn thuần không chứng minh nguồn. Chỉ thế hệ `VERIFIED` được kích hoạt; thế hệ lỗi ⇒ giữ bản tốt gần nhất, hiện STALE / QUARANTINED.
 5. **Một plugin, một danh mục:** lớp cộng đồng dùng lại shortcode `[bizcity_open_library]` hiện có qua migration / adapter, không mở danh mục thứ hai. Nơi đặt plugin (repo mới hay bizcity-web) là **Q-LCL-9, chưa chốt**.
+   <!-- [2026-12-11 05:29 PM Johnny Chu - Chu Hoàng Anh] LCL-C03 — Q-LCL-9 / Q-LCL-10 chủ chốt 2026-12-11 --> **Đã chốt 2026-12-11:** repo mới `hoanganh8389/tracking-open-library` (Q-LCL-9); `/tracking-open-library/` (cộng đồng) và `/developers/` (API) chung đường tài sản `/tracking-open-library/<library>/<asset>/` (Q-LCL-10). Shortcode chuyển vào plugin.
 6. **Bộ kiểm hợp đồng ở bizcity-platform** (`tools/library-activity.mjs`, SC-LA-1 / SC-LA-2 trong `npm test`), không phụ thuộc gói ngoài (R-PLAT-5). Plugin PHP hiện thực lại luật R-LA-* / R-LM-* và chạy **cùng bộ vector** để hai bên không lệch nhau.
 
 ## Hệ quả
 
 - Lát C01 chỉ có hợp đồng + bộ kiểm + vector; chưa có bên phát hay bên nhận thật. Không ghi "đạt" cho tracking.
+- <!-- [2026-12-11 05:29 PM Johnny Chu - Chu Hoàng Anh] LCL-C03 --> Lát C03: manifest `library/manifest.json` còn **UNSIGNED** (Q-LCL-12) ⇒ theo qđ 4 plugin không kích hoạt thế hệ trên production; `BOL_ALLOW_UNSIGNED` chỉ có hiệu lực khi môi trường WP không phải production (staging), hiện huy hiệu "chưa ký".
 - Ký thật cần publisher chạy trên nhánh bảo vệ với danh tính / khoá được chủ chọn (Q-LCL-12). GitHub Actions đang khoá thanh toán, nên lát C02 có thể phải ký từ máy được chỉ định; khi đó tệp khoá tin cậy ghi đúng `publisher_repo_slug`, và khoá thu hồi được.
 - Plugin sẽ cần bản PHP của R-LA-2 (băm `canon`) giống hệt bản Node; vector là chuẩn đối chiếu.
 - Chuỗi băm giữa các sự kiện để "tuỳ giai đoạn" như V4; chỉ thêm khi có mốc lưu độc lập (manifest ký trên GitHub).
