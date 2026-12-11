@@ -12,6 +12,8 @@ Phần A là đặc tả của chủ, giữ nguyên ý. Phần B đối chiếu 
 
 **Repo plugin dự kiến:** `hoanganh8389/tracking-open-library` · **Public:** `https://bizcity.vn/tracking-open-library/` · tài liệu API ở `/developers/`.
 
+> Đổi 2026-12-11 <!-- [2026-12-11 08:14 PM Johnny Chu - Chu Hoàng Anh] Q-LCL-10 -->: tài liệu API công khai ở `https://bizcity.vn/open-library/`; nhắc tới `/developers/` trong tài liệu này trước ngày đó là đường cũ.
+
 ### 1. Ý định của người sáng lập
 
 Xây cộng đồng mở nơi mỗi function là tài sản tri thức có chủ sở hữu, định danh, lịch sử, hợp đồng, phiên bản, bằng chứng, người đóng góp và mức độ sử dụng. Càng nhiều contributor cùng agent phát triển thì thư viện càng tốt, ít trùng hơn và người đóng góp càng được ghi nhận. Mọi hoạt động truy được về GitHub. Không biến bảng xếp hạng thành cuộc đua LOC, số commit hay số function tạo mới.
@@ -198,6 +200,7 @@ Trước tiên: hoạt động PR / merge / release từ GitHub + CPT tài sản
   - **lõi PHP** port 1-1 `canon` / khuôn / R-LA-1…13 / R-LM-1…7 / bộ chuẩn hoá GitHub / replay; `tests/run.php` chạy **cùng vector** của platform (64 + 23 ca), fixture đã ký VERIFIED, sổ thật 48 sự kiện ⇒ **cùng băm projection với Node** (PHP 7.4 và 8.2).
   - **lớp WP:** webhook `POST /wp-json/bizcity-library/v1/github` (HMAC trên thân thô trước khi giải mã, nạp bền `bol_sync_queue`, cùng delivery khác thân ⇒ quarantine), worker thuê dòng + thử lại, sổ chỉ thêm `bol_events`, đồng bộ manifest (khoá tin cậy từ wp-config; tệp ghim theo `source_sha`; giữ thế hệ tốt gần nhất), CPT projection `bol_library` / `bol_asset` / `bol_release` (+ `bol_contributor` đăng ký), shortcode `[bizcity_open_library]` chuyển từ bizcity-web và đọc tệp đã kiểm. Multisite: bảng theo từng site. Gỡ plugin giữ dữ liệu trừ khi `BOL_UNINSTALL_DROP`.
   - **đường công khai** (Q-LCL-10, giữ cả hai): `/tracking-open-library/` cộng đồng, `/developers/` tra API, chung đường tài sản `/tracking-open-library/<library>/<asset>/`.
+    - Đổi 2026-12-11 <!-- [2026-12-11 08:14 PM Johnny Chu - Chu Hoàng Anh] Q-LCL-10 -->: tra API ở `/open-library/` thay cho `/developers/` (trang đó thuộc open-hub).
   - **platform:** `library-activity publish-library` ⇒ `library/manifest.json` (merged, phủ đúng tập tệp `library/`, ghim commit nền), SC-LA-5 trong `npm test`. **UNSIGNED** tới Q-LCL-12 ⇒ theo ADR-0004 qđ 4 plugin **không kích hoạt trên production**; staging nhận khi `BOL_ALLOW_UNSIGNED` + `WP_ENVIRONMENT_TYPE` ≠ production.
   - **còn:** cài staging bizcity.vn + webhook thật (Q-LCL-11 — hạ tầng, agent không có quyền); ký thật (Q-LCL-12).
 - **LCL-C04:** ☑ mã <!-- [2026-12-11 06:09 PM Johnny Chu - Chu Hoàng Anh] LCL-C04 --> ([tracking-open-library](https://github.com/hoanganh8389/tracking-open-library) 0.2.0, PR #1), ◐ triển khai (chưa cài bizcity.vn — Q-LCL-11):
@@ -248,7 +251,7 @@ Trước tiên: hoạt động PR / merge / release từ GitHub + CPT tài sản
 | Mã | Câu | Ghi chú |
 |---|---|---|
 | ~~Q-LCL-9~~ | **Chốt 2026-12-11: repo mới `hoanganh8389/tracking-open-library`** <!-- [2026-12-11 05:29 PM Johnny Chu - Chu Hoàng Anh] LCL-C03 --> | shortcode chuyển vào plugin; bản bizcity-web bị plugin thay khi cả hai cùng bật |
-| ~~Q-LCL-10~~ | **Chốt 2026-12-11: giữ cả hai, chung trang tài sản** — `/tracking-open-library/` cộng đồng, `/developers/` API, đường chuẩn `/tracking-open-library/<library>/<asset>/` | một danh mục (V4 §4) |
+| ~~Q-LCL-10~~ | **Đổi 2026-12-11 (chủ): trang tra API là `bizcity.vn/open-library/`; `bizcity.vn/developers/` giữ cho open-hub** <!-- [2026-12-11 08:14 PM Johnny Chu - Chu Hoàng Anh] Q-LCL-10 --> (plugin 0.5.2 tự tìm trang có `[bizcity_open_library]`, ghi đè bằng `BOL_LIBRARY_PATH`). Chốt trước: **Chốt 2026-12-11: giữ cả hai, chung trang tài sản** — `/tracking-open-library/` cộng đồng, `/developers/` API, đường chuẩn `/tracking-open-library/<library>/<asset>/` | một danh mục (V4 §4) |
 | Q-LCL-11 | GitHub App / webhook (installation ID, secret) và quyền admin WP staging + sản xuất | hạ tầng; agent không có quyền |
 | Q-LCL-12 | Ký manifest: khoá / danh tính workflow nào, khi Actions còn khoá thanh toán? | điều kiện của LCL-C02 |
 | ~~Q-LCL-13~~ | **Chốt 2026-12-11: giữ `bol_rank@1`**; thêm huy hiệu "đã nhận hồ sơ" không đổi thứ hạng (R-LA-24) <!-- [2026-12-11 07:32 PM Johnny Chu - Chu Hoàng Anh] LCL-C07 --> | câu gốc: Bảng "Người review": giữ như hiện nay (mọi review đã gửi, một PR tính một lần) hay chỉ tính review của thành viên / người cộng tác (`author_association`)? <!-- [2026-12-11 07:24 PM Johnny Chu - Chu Hoàng Anh] LCL-C06 --> | đổi định nghĩa số đo ⇒ `bol_rank@2`. Rà bảo mật C06 nêu: ai trên GitHub cũng review được. Đã chặn trang riêng và tiêu đề của người lạ; bảng xếp hạng chưa đổi |
