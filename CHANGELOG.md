@@ -8,6 +8,11 @@
 - 2026-12-10 — **Giờ dấu R-SIG sai ở #104, #105** (<!-- [2026-12-10 05:43 PM Johnny Chu - Chu Hoàng Anh] STD-1 -->): dấu ghi 08:30 PM (#104, giờ thật 05:06 PM) và 09:00 PM (#105, giờ thật 05:17 PM) — giờ đoán, không lấy từ máy. Thêm dòng sửa ngay trên từng dấu, không sửa dấu cũ. Từ nay lấy giờ bằng `tools/ky-dau.mjs`.
 
 ### Thêm
+- 2026-12-11 — **LCL-C07: số đếm runtime tự nguyện** (K1 — cộng thêm; <!-- [2026-12-11 07:32 PM Johnny Chu - Chu Hoàng Anh] LCL-C07 -->; LIBRARY-ACTIVITY 0.4.0 §3c, R-LA-19…22; Q-LCL-15 / Q-LCL-16).
+  - `tools/library-runtime.mjs` (`check`, `build`, `--self-test`): tệp `library/_runtime/<repo dùng>/<YYYY-MM>.json` (`bizcity_library_runtime@1`) vào qua PR; sai một điều ⇒ từ chối cả tệp.
+  - `summary.json` (`bol_runtime@1`): tự khai, không ngoại suy, giữ mãi.
+  - Vector: `schema/library-runtime/vectors/` (29 ca, 7 đột biến). SC-LR-0 / SC-LR-1 trong `npm test`.
+  - Chưa có app nào gửi số (summary rỗng), nên trang vẫn hiện "chưa đo".
 - 2026-12-11 — **LCL-C06: red-team, rà bảo mật, sao lưu / khôi phục** (chỉ tài liệu ở platform; <!-- [2026-12-11 07:24 PM Johnny Chu - Chu Hoàng Anh] LCL-C06 -->; PHASE-005 · 32 §9–§10).
   - [33-RED-TEAM-C06](docs/phases/PHASE-005-LEAN-CODE/33-RED-TEAM-C06.md): ma trận §10 ↔ test (6 ☑ · 5 ◐ · 1 ☐), khoảng trống G-*, cổng lên sản xuất.
   - Plugin tracking-open-library 0.4.0:

@@ -116,7 +116,7 @@ node tools/library-activity.mjs publish-library [--write]           # library/ma
 node tools/library-agent.mjs build [--write]                       # library/_agent/: góc nhìn agent, eval/report.json, candidates.json (R-LA-14…18)
 node tools/library-agent.mjs check                                 # SC-LAG-1 + SC-LAG-2 (npm test); --self-test: SC-LAG-0
 node tools/library-agent.mjs search "<câu>" [--repo r] [--release v] [--kind k] [--role R] [--json]
-node tools/library-runtime.mjs check [<tệp>…]                     # R-LA-19…21; --self-test: vector + đột biến (C07, đang làm)
+node tools/library-runtime.mjs check [<tệp>…]                     # SC-LR-1 (npm test): mọi tệp + summary khớp nguồn; --self-test: SC-LR-0 (29 vector, 7 đột biến)
 node tools/library-runtime.mjs build [--write]                     # library/_runtime/summary.json
 ```
 

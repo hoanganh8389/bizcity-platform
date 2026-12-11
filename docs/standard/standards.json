@@ -268,7 +268,9 @@
         "SC-LA-5",
         "SC-LAG-0",
         "SC-LAG-1",
-        "SC-LAG-2"
+        "SC-LAG-2",
+        "SC-LR-0",
+        "SC-LR-1"
       ],
       "tool": "tools/library-activity.mjs"
     },
