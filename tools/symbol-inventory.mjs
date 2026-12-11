@@ -75,8 +75,11 @@ export function layerFrom(text) {
 export const cleanType = (s) => String(s).replace(/import\("[^"]*"\)\./g, '').replace(/\s+/g, ' ').trim();
 
 /** Bản đồ lối vào gói: `exports` (hoặc `types` / `main`) ⇒ [{ entry: '.', file: 'src/index.ts' }], kèm ghi chú phần không xác định được.
- *  `dist/x.js|d.ts` ⇒ `src/x.ts|tsx`; điều kiện `development` / `source` trỏ thẳng `.ts` được ưu tiên. Lối vào có `*` ⇒ không xác định (ghi chú). */
-export function entriesOf(pkg, exists) {
+ *  `dist/x.js|d.ts` ⇒ `src/x.ts|tsx`; điều kiện `development` / `source` trỏ thẳng `.ts` được ưu tiên. Lối vào có `*` ⇒ không xác định (ghi chú).
+ *  [2026-12-11 11:18 PM Johnny Chu - Chu Hoàng Anh] LCL-META — có `list()` (mọi tệp của gói, đường tương đối) ⇒ lối vào mẫu `./x/*` mở thành từng tệp CÓ THẬT khớp mẫu
+ *  (Node cho `*` khớp cả `/`); bỏ tệp test và `index` (trùng lối vào '.'). Không khớp tệp nào ⇒ vẫn ghi chú, không đoán. */
+export const WILD_SKIP = /(^|\/)(test|tests|__tests__|fixtures?)(\/|$)|\.(test|spec)$|\.d$|^index$/;
+export function entriesOf(pkg, exists, list) {
   const out = []; const notes = [];
   const pick = (v) => {
     if (typeof v === 'string') return v;
@@ -95,12 +98,32 @@ export function entriesOf(pkg, exists) {
   if (typeof map === 'string' || (map && !Object.keys(map).some((k) => k.startsWith('.')))) map = { '.': map };
   for (const [entry, v] of Object.entries(map).sort(([a], [b]) => cmp(a, b))) {
     if (entry === './package.json') continue;
-    if (entry.includes('*')) { notes.push(`lối vào "${entry}" là mẫu — không xác định được bề mặt công khai`); continue; }
+    if (entry.includes('*')) {
+      const t = pick(v);
+      if (!list || typeof t !== 'string' || entry.split('*').length !== 2 || t.split('*').length !== 2) { notes.push(`lối vào "${entry}" là mẫu — không xác định được bề mặt công khai`); continue; }
+      const base = t.replace(/^\.\//, '');
+      const pats = /\.(ts|tsx|mts)$/.test(base) && !base.endsWith('.d.ts') ? [base]
+        : ['.ts', '.tsx'].map((x) => base.replace(/^dist\//, 'src/').replace(/\.d\.ts$|\.m?js$/, x));
+      const [ep, es] = entry.split('*'); const hit = new Map();
+      for (const pat of pats) {
+        const [pp, ps] = pat.split('*');
+        for (const fl of list()) {
+          if (!fl.startsWith(pp) || !fl.endsWith(ps) || fl.length <= pp.length + ps.length) continue;
+          const cap = fl.slice(pp.length, fl.length - ps.length);
+          if (WILD_SKIP.test(cap)) continue;
+          const e = `${ep}${cap}${es}`; if (!hit.has(e)) hit.set(e, fl);
+        }
+      }
+      if (!hit.size) { notes.push(`lối vào mẫu "${entry}" không khớp tệp TypeScript nào trong src`); continue; }
+      for (const [e, fl] of hit) out.push({ entry: e, file: fl });
+      continue;
+    }
     const target = pick(v);
     const file = target ? toSrc(target) : null;
     if (!file) { notes.push(`lối vào "${entry}" không trỏ tới tệp TypeScript trong src`); continue; }
     out.push({ entry, file });
   }
+  out.sort((a, b) => cmp(a.entry, b.entry));
   return { entries: out, note: notes.join('; ').slice(0, 200) || undefined };
 }
 /** Gói workspace ⇒ `paths` cho TypeScript: lối vào cụ thể qua entriesOf; lối vào mẫu './x/*' theo điều kiện development / source (.ts) hoặc dist/*.d.ts ⇒ src/*.ts. */
@@ -490,7 +513,7 @@ export function extract(repo, policy, { ts, now = new Date() } = {}) {
   const packages = []; const pub = new Map(); const pkgOfDir = []; const lost = new Map();
   for (const pd of pkgDirs) {
     const pj = JSON.parse(readFileSync(join(pd, 'package.json'), 'utf8'));
-    const { entries, note } = entriesOf(pj, (rel) => existsSync(join(pd, rel)));
+    const { entries, note } = entriesOf(pj, (rel) => existsSync(join(pd, rel)), () => walk(pd).map((x) => relTo(pd, x))); // [2026-12-11 11:18 PM Johnny Chu - Chu Hoàng Anh] LCL-META
     const rel = relTo(repo, pd);
     packages.push({ name: pj.name, path: rel, entries: entries.map((x) => x.entry), ...(note ? { note } : {}) });
     pkgOfDir.push({ dir: `${rel}/`, name: pj.name, determinable: !note, hasEntries: entries.length > 0 });
@@ -592,6 +615,13 @@ function selfTestPure() {
     { entries: [{ entry: '.', file: 'src/index.ts' }, { entry: './web', file: 'src/web.tsx' }], note: undefined });
   const wild = entriesOf({ exports: { './*': { development: './src/*.ts', default: './dist/*.js' } } }, ex);
   if (wild.entries.length || !wild.note?.includes('mẫu')) bad.push('entriesOf: lối vào mẫu phải ghi chú, không đoán');
+  // [2026-12-11 11:18 PM Johnny Chu - Chu Hoàng Anh] LCL-META — có danh sách tệp ⇒ mở mẫu thành tệp có thật; bỏ test / index; không khớp ⇒ ghi chú
+  const fl = ['src/index.ts', 'src/core/actions.ts', 'src/db/sql.ts', 'src/core/x.test.ts', 'src/test/h.ts', 'src/ui/grid.tsx', 'README.md'];
+  eq('entriesOf mẫu + list', entriesOf({ exports: { './*': { development: './src/*.ts', default: './dist/*.js' } } }, ex, () => fl).entries,
+    [{ entry: './core/actions', file: 'src/core/actions.ts' }, { entry: './db/sql', file: 'src/db/sql.ts' }]);
+  eq('entriesOf mẫu dist ⇒ ts + tsx', entriesOf({ exports: { '.': './dist/index.js', './*': { types: './dist/*.d.ts' } } }, (x) => fl.includes(x), () => fl).entries.map((x) => x.entry),
+    ['.', './core/actions', './db/sql', './ui/grid']);
+  if (!entriesOf({ exports: { './*': './src/*.ts' } }, ex, () => ['README.md']).note?.includes('không khớp')) bad.push('entriesOf: mẫu không khớp tệp nào phải ghi chú');
   eq('entriesOf main', entriesOf({ main: './dist/index.js' }, ex).entries, [{ entry: '.', file: 'src/index.ts' }]);
   eq('publicId', [publicId('@b/sdk', '.', 'X'), publicId('@b/sdk', './web', 'Y')], ['@b/sdk#X', '@b/sdk/web#Y']);
   const base = VECTORS.bases.internal;
