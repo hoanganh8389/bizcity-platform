@@ -1,10 +1,17 @@
 {
-  "$comment": "[2026-12-10 11:11 PM Johnny Chu - Chu Hoàng Anh] LCQ-02 — danh sách cho phép của Bizcity Open Library (Q-LCL-4, ADR-0003): chỉ gói liệt kê ở đây vào bản công khai library/<repo>/<release>.json. ĐỀ XUẤT ban đầu (chủ duyệt ở #116, xem dấu dưới): open-silk — bốn gói có lối vào exports xác định được, là bề mặt cho dev app dùng. Chưa liệt kê: @bizcity/platform (exports dạng mẫu './*'), @bizcity/server, @bizcity/catalog, @bizcity/web-shell (chờ quyết), @bizcity/cli (không phải TypeScript). [2026-12-10 11:38 PM Johnny Chu - Chu Hoàng Anh] LCQ-02 — chủ duyệt allowlist open-silk ba gói (#116).",
+  "$comment": "[2026-12-10 11:11 PM Johnny Chu - Chu Hoàng Anh] LCQ-02 — danh sách cho phép của Bizcity Open Library (Q-LCL-4, ADR-0003): chỉ gói liệt kê ở đây vào bản công khai library/<repo>/<release>.json. ĐỀ XUẤT ban đầu (chủ duyệt ở #116, xem dấu dưới): open-silk — bốn gói có lối vào exports xác định được, là bề mặt cho dev app dùng. Chưa liệt kê: @bizcity/platform (exports dạng mẫu './*'), @bizcity/server, @bizcity/catalog, @bizcity/web-shell (chờ quyết), @bizcity/cli (không phải TypeScript). [2026-12-10 11:38 PM Johnny Chu - Chu Hoàng Anh] LCQ-02 — chủ duyệt allowlist open-silk ba gói (#116). [2026-12-11 11:18 PM Johnny Chu - Chu Hoàng Anh] LCL-META — chủ duyệt 2026-12-11 mở rộng sang Platform, Server, Web Shell (lối vào mẫu ./* mở thành từng tệp có thật); CLI chưa vào: không phải TypeScript, cần bảng lệnh khai báo (lát LCL-META-3).",
   "schema": "bizcity_library_allowlist@1",
   "repos": {
     "open-silk": {
-      "packages": ["@bizcity/module-sdk", "@bizcity/contracts", "@bizcity/testing"],
-      "note": "Chủ duyệt 2026-12-10 (#116)."
+      "packages": [
+        "@bizcity/module-sdk",
+        "@bizcity/contracts",
+        "@bizcity/testing",
+        "@bizcity/platform",
+        "@bizcity/server",
+        "@bizcity/web-shell"
+      ],
+      "note": "Chủ duyệt 2026-12-10 (#116): module-sdk, contracts, testing. Chủ duyệt 2026-12-11: platform, server, web-shell."
     }
   }
 }

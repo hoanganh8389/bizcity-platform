@@ -297,6 +297,32 @@ Trước tiên: hoạt động PR / merge / release từ GitHub + CPT tài sản
     - **I18N-3** GEO: JSON-LD, bản `.md`, `llms.txt` theo ngôn ngữ.
     - **I18N-4** quy trình dịch: lệnh `translate`, PR dịch máy, luồng duyệt, đóng góp của cộng đồng.
     - Lát 1–2 chỉ bắt đầu sau khi chủ chốt Q-LCL-18 và Q-LCL-21; lát 4 chờ thêm Q-LCL-19.
+    - **Chủ chốt 2026-12-11** <!-- [2026-12-11 11:21 PM Johnny Chu - Chu Hoàng Anh] LCL-I18N — Q-LCL-18 / 20 / 21 -->: phương án A; **tiếng Anh là chuẩn (ngôn ngữ gốc)**, tiếng Việt là bản i18n trên web. Theo A, đường không tiền tố là tiếng Anh, tiếng Việt ở `/open-library/vi/…`; `x-default` là tiếng Anh. Bộ ngôn ngữ đầu: `en` + `vi`. Q-LCL-19 (dịch máy) còn chờ.
+    - **Thứ tự:** I18N-1 (lớp dữ liệu dịch) làm **trước** việc viết lại TSDoc sang tiếng Anh. Mô tả tiếng Việt hiện có chuyển vào `library/_i18n/vi/` với trạng thái `reviewed` (người viết, không phải dịch máy), ghim vào câu tiếng Anh mới, để trang tiếng Việt không mất chữ.
+- **LCL-META — lấp khoảng trống metadata, mở rộng allowlist (chủ đặt ưu tiên 2026-12-11)** <!-- [2026-12-11 11:21 PM Johnny Chu - Chu Hoàng Anh] LCL-META -->:
+  - **Đo (open-silk 0.8.0-beta.20, sau khi mở rộng):** 3.472 symbol công khai (trước: 640). Mô tả TSDoc có ở khoảng 52%. Vai `@bizcity-role` 0%. Lớp `@bizcity-layer`: contracts 13%, testing 66%, web-shell 0%, các gói khác 100%.
+
+    | Gói | Symbol | Có mô tả | Có lớp |
+    |---|---|---|---|
+    | `@bizcity/platform` | 1.798 | 51% | 100% |
+    | `@bizcity/web-shell` | 990 | 54% | 0% |
+    | `@bizcity/contracts` | 417 | 51% | 13% |
+    | `@bizcity/module-sdk` (lối vào đầu) | 129 | 54% | 100% |
+    | `@bizcity/testing` | 94 | 55% | 66% |
+    | `@bizcity/server` | 44 | 64% | 100% |
+
+  - **META-1 (☑ mã, PR này):**
+    - Allowlist open-silk thêm `@bizcity/platform`, `@bizcity/server`, `@bizcity/web-shell` (chủ duyệt 2026-12-11).
+    - Bộ trích mở lối vào mẫu `./*` thành từng tệp có thật khớp mẫu, bỏ tệp test và `index` trùng lối vào `.`; không khớp tệp nào thì vẫn ghi chú, không đoán. Platform 166 lối vào, Web Shell 85.
+    - Chỉ dựng lại bản mới nhất (beta.20). Bản cũ giữ phạm vi cũ; biên nhận thay đổi beta.19..20 không đổi, nên không có hàng nghìn dòng "added" giả.
+    - Plugin 0.6.2: lối vào sâu tới 9 đoạn; bản chưa theo dõi gói của symbol hiện "chưa theo dõi" thay cho "không"; "Có từ bản" ghi rõ khi thư viện mới bắt đầu theo dõi gói từ bản đó.
+  - **META-2 — viết metadata trong open-silk (việc chính tiếp theo, sau I18N-1):**
+    - Câu đầu TSDoc tiếng Anh cho mọi symbol công khai, thẻ `@bizcity-role` (16 vai của ADR-0003), thẻ `@bizcity-layer` cho web-shell và contracts.
+    - Theo gói, mỗi gói một PR có giữ chỗ trong CLAIMS của open-silk: module-sdk → server → contracts → testing → platform (`core/*` trước) → web-shell.
+    - `symbol-inventory advise` đã nhắc symbol mới thiếu mô tả / vai; mỗi PR báo phủ trước / sau.
+    - Mô tả mới chỉ lên trang khi open-silk phát hành bản kế tiếp (bộ trích đọc theo tag).
+  - **META-3 — CLI (`@bizcity/cli`):** không phải TypeScript, bề mặt là lệnh chứ không phải hàm. Đề xuất: CLI xuất một bảng lệnh khai báo (tên, mô tả, cờ, action lõi tương ứng); bộ trích đọc bảng đó, không phân tích chữ USAGE. Trang `/open-library/open-silk/command/<lệnh>/` với kind mới `command`. Đổi khuôn `bizcity_symbol_inventory` (thêm kind) ⇒ PR chốt thiết kế trước.
+  - **META-4 — cỡ dữ liệu:** tệp mỗi bản tăng từ 0,6 MB lên 3,2 MB, bản ghi agent từ 0,46 MB lên 2,5 MB. Thư mục `library/` hiện 9,5 MB; plugin chặn đồng bộ ở 32 MB (`BOL_MAX_SYNC_BYTES`). Nếu mỗi bản mới đều trích đủ phạm vi, khoảng 4–5 bản nữa là chạm trần. Đề xuất: giữ tệp đầy đủ cho N bản gần nhất, cộng một tệp lịch sử gọn (`id` ⇒ các bản có mặt + băm chữ ký) để trang lịch sử vẫn đúng. Phải làm trước bản open-silk thứ ba kể từ nay.
 
 ### B.3. Câu chờ chủ (không tự quyết)
 
@@ -311,8 +337,8 @@ Trước tiên: hoạt động PR / merge / release từ GitHub + CPT tài sản
 | ~~Q-LCL-16~~ | **Chốt 2026-12-11: giữ mãi** số đếm runtime (chỉ số tổng) | R-LA-22 |
 | ~~Q-LCL-17~~ | **Chốt 2026-12-11: nhận hồ sơ qua GitHub OAuth, hiện handle và ảnh**; không email, không cấp quyền WordPress | R-LA-23; client ID / secret của OAuth App do chủ cấp (cùng Q-LCL-11) |
 | Q-LCL-14 | Ai là người rà bảo mật ký duyệt trước khi lên sản xuất (§10.6, G-SEC-1)? | cổng sản xuất ([33 §3](33-RED-TEAM-C06.md)) |
-| Q-LCL-18 | Đường dẫn ngôn ngữ của trang tra cứu: **A** `/open-library/en/<thư viện>/…` (ngôn ngữ mặc định không tiền tố) hay **B** `/en/open-library/…` (khi cả bizcity.vn có bản tiếng Anh)? Ngôn ngữ mặc định là `vi` (theo site) hay theo ngôn ngữ gốc của từng thư viện? <!-- [2026-12-11 10:41 PM Johnny Chu - Chu Hoàng Anh] LCL-I18N --> | khuyến nghị A + mặc định `vi`; đổi sau tốn 301 cho mọi URL |
+| ~~Q-LCL-18~~ | **Chốt 2026-12-11 (chủ): phương án A** — `/open-library/<ngôn ngữ>/<thư viện>/…`; đường không tiền tố là ngôn ngữ chuẩn (tiếng Anh). <!-- [2026-12-11 11:21 PM Johnny Chu - Chu Hoàng Anh] LCL-I18N --> Câu gốc: Đường dẫn ngôn ngữ của trang tra cứu: **A** `/open-library/en/<thư viện>/…` (ngôn ngữ mặc định không tiền tố) hay **B** `/en/open-library/…` (khi cả bizcity.vn có bản tiếng Anh)? Ngôn ngữ mặc định là `vi` (theo site) hay theo ngôn ngữ gốc của từng thư viện? <!-- [2026-12-11 10:41 PM Johnny Chu - Chu Hoàng Anh] LCL-I18N --> | khuyến nghị A + mặc định `vi`; đổi sau tốn 301 cho mọi URL |
 | Q-LCL-19 | Dịch máy: dùng công cụ nào (vd qua 1API)? Trang chỉ có bản dịch máy để `noindex` tới khi được duyệt, hay cho lập chỉ mục ngay (có nhãn)? Ai được duyệt (`reviewed_by`)? | khuyến nghị `noindex` tới khi duyệt |
-| Q-LCL-20 | Ngôn ngữ gốc TSDoc của open-silk: giữ tiếng Việt (như hiện nay) hay chuyển dần sang tiếng Anh theo R-OPENSILK-VOICE (open-silk hướng quốc tế)? Quyết định này định bên nào là `source`, bên nào là bản dịch. | việc của repo open-silk, không làm trong platform |
-| Q-LCL-21 | Bộ ngôn ngữ đầu tiên: chỉ `vi` + `en`, hay thêm ngôn ngữ khác ngay từ đầu? | mỗi ngôn ngữ thêm một bảng giao diện và một lượt dịch |
+| ~~Q-LCL-20~~ | **Chốt 2026-12-11 (chủ): tiếng Anh là chuẩn**; tiếng Việt là bản i18n trên web. <!-- [2026-12-11 11:21 PM Johnny Chu - Chu Hoàng Anh] LCL-I18N --> Câu gốc: Ngôn ngữ gốc TSDoc của open-silk: giữ tiếng Việt (như hiện nay) hay chuyển dần sang tiếng Anh theo R-OPENSILK-VOICE (open-silk hướng quốc tế)? Quyết định này định bên nào là `source`, bên nào là bản dịch. | việc của repo open-silk, không làm trong platform |
+| ~~Q-LCL-21~~ | **Chốt 2026-12-11 (chủ): `en` (chuẩn) + `vi`**. <!-- [2026-12-11 11:21 PM Johnny Chu - Chu Hoàng Anh] LCL-I18N --> Câu gốc: Bộ ngôn ngữ đầu tiên: chỉ `vi` + `en`, hay thêm ngôn ngữ khác ngay từ đầu? | mỗi ngôn ngữ thêm một bảng giao diện và một lượt dịch |
 | — | "V3 Federation" mà V4 nhắc **chưa có trên `main`** | cần bản V3 để nhập, hoặc coi · 30 + · 32 là đủ |
