@@ -24,6 +24,7 @@ Phép thử bất biến quan trọng phải **đỏ khi cố tình làm sai** (
 
 - Smoke: app khởi động trên Universal App Runner, readiness `READY` — <lệnh, kết quả>.
 - Bằng chứng: `bizcity_verification_run@1` — run_id, SHA, bản lõi, lệnh, môi trường. CI khoá thì ghi rõ là chạy cục bộ.
+- Ghi lượt: `npx bizcity-evidence run --kind acceptance --scope full -- <lệnh test>` (`@bizcity/testing`; sổ cục bộ `.bizcity/evidence/` — thêm vào .gitignore; chép `manifest.json` của lượt chốt vào `evidence/runs/<run_id>.json`). <!-- [2026-12-11 11:47 PM Johnny Chu - Chu Hoàng Anh] PHASE-006 — BAS-07 -->
 
 ## 4. Chất lượng mã
 
