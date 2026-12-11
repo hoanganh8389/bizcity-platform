@@ -5,7 +5,7 @@
   "release": "0.8.0-beta.20",
   "head_sha": "de17fea2c31d7c909e45e2981e8a0c2381f3cfbf",
   "dirty": false,
-  "generated_at": "2026-12-11T16:19:54Z",
+  "generated_at": "2026-12-11T16:47:38Z",
   "extractor": {
     "tool": "bizcity-platform/symbol-inventory",
     "typescript": "5.6.3"
@@ -14,7 +14,7 @@
   "counts": {
     "symbols": 3472,
     "public": 3472,
-    "with_summary": 1802,
+    "with_summary": 1791,
     "with_role": 0
   },
   "packages": [
@@ -4736,8 +4736,9 @@
         "source": "extracted"
       },
       "summary": {
-        "value": "[2026-11-04 03:40 AM Johnny Chu - Chu Hoàng Anh] PHASE-026 — S026-10 (D026-5): LỊCH SỬ của một mặt hàng — mã cũ / mới, ngày hiệu lực, người đổi, đổi phân loại, sửa / kích hoạt / cảnh báo có lý do.",
-        "source": "extracted"
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "TSDoc mở đầu bằng dấu thay đổi R-SIG — thêm câu mô tả lên dòng đầu"
       },
       "role": {
         "value": "UNKNOWN",
@@ -4769,8 +4770,9 @@
         "source": "extracted"
       },
       "summary": {
-        "value": "[2026-11-04 04:00 AM Johnny Chu - Chu Hoàng Anh] PHASE-026 — S026-11 (D026-5): TÁC ĐỘNG của một mặt hàng — mã này đang được dùng ở chứng từ, kho, tài khoản, bảng giá, kỳ đã khoá nào; đọc TRƯỚC khi đổi mã / đổi nhóm / ngừng dùng.",
-        "source": "extracted"
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "TSDoc mở đầu bằng dấu thay đổi R-SIG — thêm câu mô tả lên dòng đầu"
       },
       "role": {
         "value": "UNKNOWN",
@@ -5910,8 +5912,9 @@
         "source": "extracted"
       },
       "summary": {
-        "value": "[2026-11-21 08:55 AM Võ Hoàng] PHASE-031 — S031-23: làn `policy` — một bản chính sách đã áp trên hành trình của mặt hàng, kèm phong bì sổ đăng ký.",
-        "source": "extracted"
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "TSDoc mở đầu bằng dấu thay đổi R-SIG — thêm câu mô tả lên dòng đầu"
       },
       "role": {
         "value": "UNKNOWN",
@@ -5976,8 +5979,9 @@
         "source": "extracted"
       },
       "summary": {
-        "value": "[2026-11-21 08:55 AM Võ Hoàng] PHASE-031 — S031-23: kết quả L4b của một tham chiếu lúc nhận — `none` = chứng từ không được kiểm (không có policy_check).",
-        "source": "extracted"
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "TSDoc mở đầu bằng dấu thay đổi R-SIG — thêm câu mô tả lên dòng đầu"
       },
       "role": {
         "value": "UNKNOWN",
@@ -7187,8 +7191,9 @@
         "source": "extracted"
       },
       "summary": {
-        "value": "[2026-11-21 08:55 AM Võ Hoàng] PHASE-031 — S031-23 (0.4.0-draft): TRUY NGƯỢC CHÍNH SÁCH của một sự việc / bút toán / dòng — dòng sổ → sự việc → chính sách@bản (băm khớp?, hiệu lực?) → người phát hành, căn cứ pháp lý, kết quả L4b.",
-        "source": "extracted"
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "TSDoc mở đầu bằng dấu thay đổi R-SIG — thêm câu mô tả lên dòng đầu"
       },
       "role": {
         "value": "UNKNOWN",
@@ -18912,8 +18917,9 @@
         "source": "extracted"
       },
       "summary": {
-        "value": "[2026-11-29 01:29 AM Johnny Chu - Chu Hoàng Anh] S004-W2-4c — biến môi trường của APP (vd open-ketoan: BOOK_MODE).",
-        "source": "extracted"
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "TSDoc mở đầu bằng dấu thay đổi R-SIG — thêm câu mô tả lên dòng đầu"
       },
       "role": {
         "value": "UNKNOWN",
@@ -70179,8 +70185,9 @@
         "source": "extracted"
       },
       "summary": {
-        "value": "[2026-11-24 10:10 PM Johnny Chu - Chu Hoàng Anh] SPINE-5 — cột thêm cho UsersTable (migration 0183, bizcity_identity@1: danh tính WordPress của người dùng đăng nhập một lần).",
-        "source": "extracted"
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "TSDoc mở đầu bằng dấu thay đổi R-SIG — thêm câu mô tả lên dòng đầu"
       },
       "role": {
         "value": "UNKNOWN",
@@ -78060,8 +78067,9 @@
         "source": "extracted"
       },
       "summary": {
-        "value": "[2026-12-07 11:40 AM Johnny Chu - Chu Hoàng Anh] UAR-AT-01 — thao tác CÀI / GỠ module riêng, cạnh `migrate`: app ngoài monorepo (chỉ khai",
-        "source": "extracted"
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "TSDoc mở đầu bằng dấu thay đổi R-SIG — thêm câu mô tả lên dòng đầu"
       },
       "role": {
         "value": "UNKNOWN",
@@ -78252,8 +78260,9 @@
         "source": "extracted"
       },
       "summary": {
-        "value": "[2026-12-05 06:10 PM Johnny Chu - Chu Hoàng Anh] UAR-01 (ADR-0012 D5) — thao tác MIGRATE riêng: lõi + nguồn của app, khoá advisory + checksum của runMigrations.",
-        "source": "extracted"
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "TSDoc mở đầu bằng dấu thay đổi R-SIG — thêm câu mô tả lên dòng đầu"
       },
       "role": {
         "value": "UNKNOWN",
@@ -78284,8 +78293,9 @@
         "source": "extracted"
       },
       "summary": {
-        "value": "[2026-12-08 09:30 PM Johnny Chu - Chu Hoàng Anh] UAR-AT-35 — `bizcity migrate plan` (và `migrate apply --dry-run`): tệp migration CHƯA áp của lõi + nguồn app, cùng danh sách readiness dùng (UAR_SCHEMA_PENDING).",
-        "source": "extracted"
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "TSDoc mở đầu bằng dấu thay đổi R-SIG — thêm câu mô tả lên dòng đầu"
       },
       "role": {
         "value": "UNKNOWN",
@@ -82393,8 +82403,9 @@
         "source": "extracted"
       },
       "summary": {
-        "value": "[2026-12-09 10:21 PM Johnny Chu - Chu Hoàng Anh] DX-UI Q-DT-2 — ô nổi lọc MỘT cột (mở từ nút phễu ở tiêu đề): cùng phép + ô nhập với sheet lọc; Áp dụng / Bỏ lọc cột này ghi URL f.<cột>.<phép>, giữ bộ lọc cột khác.",
-        "source": "extracted"
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "TSDoc mở đầu bằng dấu thay đổi R-SIG — thêm câu mô tả lên dòng đầu"
       },
       "role": {
         "value": "UNKNOWN",

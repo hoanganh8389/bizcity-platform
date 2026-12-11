@@ -63,6 +63,8 @@ export function roleFrom(text) {
 export function summaryFrom(doc) {
   const s = String(doc ?? '').split(/\n\s*\n/)[0].replace(/\s+/g, ' ').trim();
   if (!s) return unknown('chưa có TSDoc');
+  // [2026-12-11 11:41 PM Johnny Chu - Chu Hoàng Anh] LCL-META — TSDoc mở đầu bằng dấu R-SIG ([YYYY-MM-DD …]) ⇒ chưa có câu mô tả; không lấy dấu làm mô tả, không đoán câu sau là mô tả
+  if (/^\[\d{4}-\d{2}-\d{2}[ \]]/.test(s)) return unknown('TSDoc mở đầu bằng dấu thay đổi R-SIG — thêm câu mô tả lên dòng đầu');
   const m = /^(.+?[.!?])(\s|$)/u.exec(s);
   return known(m ? m[1] : s);
 }
@@ -607,6 +609,8 @@ function selfTestPure() {
   if (roleFrom('XYZ').source !== 'unknown' || roleFrom(null).value !== 'UNKNOWN' || roleFrom('').source !== 'unknown') bad.push('roleFrom: mã sai / thiếu phải ra UNKNOWN');
   eq('summaryFrom', summaryFrom('Tính giá vốn. Chi tiết ở dưới.\n\nĐoạn hai'), { value: 'Tính giá vốn.', source: 'extracted' });
   if (summaryFrom('  ').source !== 'unknown') bad.push('summaryFrom: trống phải UNKNOWN');
+  if (summaryFrom('[2026-12-07 11:40 AM Ai Đó] UAR-AT-01 — thao tác cài.\nCâu sau.').source !== 'unknown') bad.push('summaryFrom: dấu R-SIG ở đầu không phải mô tả'); // [2026-12-11 11:41 PM Johnny Chu - Chu Hoàng Anh] LCL-META
+  eq('summaryFrom câu trước dấu', summaryFrom('Apply pending migrations.\n[2026-12-05 06:10 PM Ai Đó] UAR-01 — x'), { value: 'Apply pending migrations.', source: 'extracted' });
   eq('layerFrom', layerFrom('// Copyright\n// @bizcity-layer kernel\nx'), { value: 'kernel', source: 'extracted' });
   if (redact('xem ?token=abc và D:\\work').includes('abc') || leaksIn(redact('API_KEY=x; /home/u/a')).length) bad.push('redact: còn sót bí mật / đường dẫn máy');
   eq('cleanType', cleanType('(a: import("D:/x/y").Foo) => void'), '(a: Foo) => void');
