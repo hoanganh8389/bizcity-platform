@@ -200,7 +200,14 @@ Trước tiên: hoạt động PR / merge / release từ GitHub + CPT tài sản
   - **đường công khai** (Q-LCL-10, giữ cả hai): `/tracking-open-library/` cộng đồng, `/developers/` tra API, chung đường tài sản `/tracking-open-library/<library>/<asset>/`.
   - **platform:** `library-activity publish-library` ⇒ `library/manifest.json` (merged, phủ đúng tập tệp `library/`, ghim commit nền), SC-LA-5 trong `npm test`. **UNSIGNED** tới Q-LCL-12 ⇒ theo ADR-0004 qđ 4 plugin **không kích hoạt trên production**; staging nhận khi `BOL_ALLOW_UNSIGNED` + `WP_ENVIRONMENT_TYPE` ≠ production.
   - **còn:** cài staging bizcity.vn + webhook thật (Q-LCL-11 — hạ tầng, agent không có quyền); ký thật (Q-LCL-12).
-- **LCL-C04…C06:** UI cộng đồng, API cho agent, bộ red-team — chưa.
+- **LCL-C04:** ☑ mã <!-- [2026-12-11 06:09 PM Johnny Chu - Chu Hoàng Anh] LCL-C04 --> ([tracking-open-library](https://github.com/hoanganh8389/tracking-open-library) 0.2.0, PR #1), ◐ triển khai (chưa cài bizcity.vn — Q-LCL-11):
+  - **trang cộng đồng** `[tracking_open_library]` ở `/tracking-open-library/`: độ tươi công khai (thành công cuối, thế hệ, chữ ký, độ trễ hàng đợi, STALE), tab Hôm nay / 7 / 30 ngày / Tất cả theo Asia/Ho_Chi_Minh, lọc repo / loại / chỉ xác minh, bộ đếm, dòng hoạt động có link nguồn dựng từ locator, sức khoẻ thư viện, "chưa đo" ≠ 0.
+  - **xếp hạng `bol_rank@1`** (§5; [docs/ranking.md](https://github.com/hoanganh8389/tracking-open-library/blob/main/docs/ranking.md)): mỗi bảng một số đo, **không điểm tổng hợp**, hoà theo mã; dùng lại nhiều nhất (repo dùng xác minh ↓, sự kiện ↓), đang lên (cạnh mới so kỳ trước), sửa / tối ưu chỉ đã xác minh, tác giả PR (xác minh / chờ), review (một PR tính một), dùng theo vai (ô UNKNOWN). Người merge / người mở PR không là tác giả. Đầu vào = tập sự kiện sau lọc replay (R-LA-13) ⇒ trùng / xung đột / rút lại không thổi phồng.
+  - **trang tài sản** (cả tài sản được dùng lại; chủ = thư viện có symbol trong danh mục): chữ ký, mô tả, vai, dòng import, bản, nơi dùng, dòng thời gian; **trang người đóng góp** `/tracking-open-library/contributors/<id>/` theo vai (mã số GitHub; handle cần OAuth — C07).
+  - **kiểm duyệt bình luận** (§4): đăng nhập, chữ thuần (bỏ HTML, không tự link, ≤ 2000, UTF-8 hợp lệ), mọi bình luận chờ duyệt, giới hạn tần suất theo tài khoản + IP băm, báo cáo có nonce (đủ ngưỡng ⇒ chờ duyệt lại), nhật ký `bol_moderation_log`. Bình luận không là bằng chứng / số đo / dữ liệu cho agent. Không ghi WP → GitHub.
+  - **bằng chứng:** `tests/run.php` T1–T8 (PHP 7.4 + 8.2; T8 số đo); WordPress 7.2 multisite (Docker) 12 bước ở docs/testing.md, replay 53 sự kiện bằng Node cùng băm plugin.
+  - **chưa đo** (hiện công khai "chưa đo"): lượt gọi runtime, agent tra cứu, người góp nghiệp vụ / tài liệu / test, người đóng góp theo tài sản. Gỡ cạnh dùng lại chưa có loại sự kiện.
+- **LCL-C05…C06:** API cho agent, bộ red-team — chưa.
 - Đo runtime (C07): chưa.
 
 ### B.3. Câu chờ chủ (không tự quyết)

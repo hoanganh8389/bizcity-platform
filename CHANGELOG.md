@@ -8,6 +8,7 @@
 - 2026-12-10 — **Giờ dấu R-SIG sai ở #104, #105** (<!-- [2026-12-10 05:43 PM Johnny Chu - Chu Hoàng Anh] STD-1 -->): dấu ghi 08:30 PM (#104, giờ thật 05:06 PM) và 09:00 PM (#105, giờ thật 05:17 PM) — giờ đoán, không lấy từ máy. Thêm dòng sửa ngay trên từng dấu, không sửa dấu cũ. Từ nay lấy giờ bằng `tools/ky-dau.mjs`.
 
 ### Thêm
+- 2026-12-11 — **LCL-C04: UI cộng đồng ở plugin tracking-open-library 0.2.0** (<!-- [2026-12-11 06:09 PM Johnny Chu - Chu Hoàng Anh] LCL-C04 -->; PHASE-005 · 32): trang cộng đồng có độ tươi, xếp hạng theo hạng mục `bol_rank@1` (không điểm tổng hợp, người merge ≠ tác giả), trang tài sản / người đóng góp, kiểm duyệt bình luận. Chỉ tài liệu ở platform; mã ở repo plugin.
 - 2026-12-11 — **LCL-C03: manifest của `library/` cho plugin tracking-open-library** (K1 — cộng thêm; <!-- [2026-12-11 05:29 PM Johnny Chu - Chu Hoàng Anh] LCL-C03 -->; PHASE-005 · 32; Q-LCL-9 / Q-LCL-10 chủ chốt 2026-12-11).
   - `library-activity publish-library [--write]` ⇒ `library/manifest.json` (merged, phủ đúng tập tệp, ghim commit nền, thế hệ tăng); SC-LA-5 trong `npm test`. UNSIGNED tới Q-LCL-12.
   - Plugin ở repo mới [tracking-open-library](https://github.com/hoanganh8389/tracking-open-library): lõi PHP chạy cùng vector, cùng băm projection với Node; webhook HMAC chỉ đọc, hàng đợi bền, sổ chỉ thêm, đồng bộ có kiểm, CPT projection, shortcode `[bizcity_open_library]` chuyển vào.
