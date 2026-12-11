@@ -1,0 +1,12 @@
+{
+  "schema_version": "bizcity_library_trusted_keys@1",
+  "keys": [
+    {
+      "key_id": "fixture-key",
+      "alg": "ed25519",
+      "public_key": "oB9P0OYsS/kl1BbWBH0ebZgCLGCrUM5/5JMtW22RYhA=",
+      "status": "active",
+      "publisher_repo_slug": "hoanganh8389/bizcity-platform"
+    }
+  ]
+}

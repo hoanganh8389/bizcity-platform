@@ -1,0 +1,23 @@
+{
+  "schema": "bizcity_library_uses@1",
+  "consumer": "open-cake",
+  "head_sha": "1611257d635956ee553a596c03d5a1e347751b2d",
+  "dirty": false,
+  "generated_at": "2026-12-11T06:29:13Z",
+  "local_same_name": [],
+  "dependencies": [
+    {
+      "package": "@bizcity/contracts",
+      "provider": "open-silk",
+      "spec_kind": "release_tarball",
+      "version": "0.8.0-beta.10"
+    }
+  ],
+  "counts": {
+    "files": 188,
+    "edges": 0,
+    "resolved": 0,
+    "unresolved": 0
+  },
+  "edges": []
+}

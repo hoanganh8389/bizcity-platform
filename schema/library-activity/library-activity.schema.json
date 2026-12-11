@@ -112,6 +112,15 @@
         }
       }
     },
+    "repos": {
+      "$comment": "[2026-12-11 01:20 PM Johnny Chu - Chu Hoàng Anh] LCL-C02 — library/repos.json: tên ngắn ⇒ định danh GitHub bất biến (repo_id số) + nhánh mặc định. Bộ chuẩn hoá chỉ nhận sự kiện của repo có ở đây (so cả id lẫn slug). Không phải danh sách cho phép xuất bản API (đó là library/allowlist.json).",
+      "type": "object", "additionalProperties": false, "required": ["schema_version", "repos"],
+      "properties": {
+        "schema_version": { "const": "bizcity_library_repos@1" },
+        "repos": { "type": "object", "additionalProperties": { "type": "object", "additionalProperties": false, "required": ["repo_id", "repo_slug", "default_branch"],
+          "properties": { "repo_id": { "$ref": "#/$defs/repoId" }, "repo_slug": { "$ref": "#/$defs/repoSlug" }, "default_branch": { "type": "string", "pattern": "^[A-Za-z0-9._/-]{1,100}$" } } } }
+      }
+    },
     "trustedKeys": {
       "type": "object", "additionalProperties": false, "required": ["schema_version", "keys"],
       "$comment": "Lưu NGOÀI dữ liệu tải về (cấu hình phía đọc / wp-config / kho riêng), không bao giờ lấy từ manifest. Khoá thu hồi ⇒ chữ ký bằng khoá đó không còn được tin.",

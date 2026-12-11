@@ -10,15 +10,23 @@
 //   node tools/library-activity.mjs manifest --repo-slug o/r --repo-id N --source-sha <sha> --snapshot merged|release [--release v] --generation N --files <đường>… [--evidence type:value…] [--out f]
 //   node tools/library-activity.mjs sign --manifest f --key <pem NGOÀI repo> --key-id <id> [--out f]
 //   node tools/library-activity.mjs verify --manifest f [--dir <gốc tệp>] [--keys <tệp khoá tin cậy>] [--allow-unsigned]
+// [2026-12-11 01:20 PM Johnny Chu - Chu Hoàng Anh] LCL-C02 — bên phát + replay (sổ chỉ thêm library/_activity/<repo>.jsonl):
+//   node tools/library-activity.mjs from-changes <changes.json>… [--repo <dir>] [--append]   # biên nhận symbol ⇒ asset.* + release.published
+//   node tools/library-activity.mjs releases <repo> [--repo <dir>] [--append]                # release.published cho mọi bản trong library/index.json
+//   node tools/library-activity.mjs from-uses --new u.json [--old u.json] [--repo <dir>] [--append]   # cạnh dùng lại mới ⇒ asset.reused
+//   node tools/library-activity.mjs from-github <payload.json> --event pull_request [--via api] [--append]
+//   node tools/library-activity.mjs replay [<tệp>…] [--json] [--write]                       # projection tất định; --write ⇒ library/_activity/projection.json
+//   node tools/library-activity.mjs check-library                                            # SC-LA-4 (npm test)
 // Thoát: 0 ĐẠT · 1 KHÔNG ĐẠT · 2 dùng sai.
 import { spawnSync } from 'node:child_process';
 import { createHash, createPrivateKey, createPublicKey, generateKeyPairSync, sign as edSign, verify as edVerify } from 'node:crypto';
-import { existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdtempSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { isAbsolute, join, relative, resolve } from 'node:path';
+import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
 import { ROOT, validate } from './lib/json-schema.mjs';
 import { canon } from './code-quality-check.mjs';
 import { LEAKS } from './verification-run-check.mjs';
+import { verCmp } from './symbol-inventory.mjs';
 
 const DIR = join(ROOT, 'schema/library-activity');
 export const SCHEMA = JSON.parse(readFileSync(join(DIR, 'library-activity.schema.json'), 'utf8'));
@@ -194,6 +202,180 @@ export function signManifest(m, privateKey, keyId) {
   return { ...m, signature: { alg: 'ed25519', key_id: keyId, value } };
 }
 
+// ── C02: bên phát (chuẩn hoá) + replay ─────────────────────────────────────────────────────────
+// [2026-12-11 01:20 PM Johnny Chu - Chu Hoàng Anh] LCL-C02 — bộ chuẩn hoá tham chiếu (plugin PHP port lại, chạy cùng vector): GitHub PR / review ⇒ pr.*,
+//   biên nhận thay đổi symbol ⇒ asset.* + release.published, cạnh dùng lại tĩnh ⇒ asset.reused; replay sổ ⇒ projection tất định có băm (không phụ thuộc thứ tự nhận).
+export const REPOS_FILE = join(ROOT, 'library/repos.json');
+export function loadRepos(p = REPOS_FILE) {
+  const r = JSON.parse(readFileSync(p, 'utf8'));
+  const e = validate(SCHEMA, SCHEMA.$defs.repos, r);
+  if (e.length) throw new Error(`${relative(ROOT, p)}: ${e[0]}`);
+  return r;
+}
+const keyHash = (s) => sha256(s).slice(0, 16);
+const hashOf = (facts) => `sha256:${sha256(canon(facts))}`;
+const SHA_RE = /^[0-9a-f]{40}$/;
+const utc = (t) => { const d = new Date(t); return Number.isNaN(d.getTime()) ? null : d.toISOString().replace(/\.\d{3}Z$/, 'Z'); };
+const finish = (e) => ({ ...e, event_id: eventIdOf(e) });
+
+/** Tiêu đề PR ⇒ chữ thuần an toàn hoặc undefined (bỏ, không sửa hộ). Tiêu đề là dữ liệu không tin cậy (· 32 §2.2, §6). */
+export function safeTitle(t) {
+  if (typeof t !== 'string') return undefined;
+  const s = t.replace(/\s+/g, ' ').trim();
+  if (!s || s.length > 280) return undefined;
+  if (UNSAFE.some(([re]) => re.test(s)) || /[<>]|[a-z][a-z0-9+.-]*:\/\/|\bjavascript:|\bdata:/i.test(s)) return undefined;
+  return s;
+}
+
+/**
+ * GitHub (webhook hoặc REST) ⇒ một sự kiện pr.*. Trả { event } | { ignored } | { rejected } (R-LA-12).
+ * Chỉ đọc trường có kiểu (số, SHA, giờ, mã người); không đọc body / comment / URL. payload_hash băm **sự thật** của khoá (không băm body thô),
+ * nên giao lại (redelivery) hay REST đọc lại cùng sự thật ⇒ trùng, không xung đột.
+ */
+export function fromGithub(payload, { event, via = 'webhook', repos, receivedAt }) {
+  const rej = (m) => ({ rejected: `R-LA-12: ${m}` });
+  if (!payload || typeof payload !== 'object') return rej('payload không phải object');
+  const pr = via === 'api' ? payload : payload.pull_request;
+  const repo = via === 'api' ? payload.base?.repo : payload.repository;
+  if (via === 'webhook' && !['pull_request', 'pull_request_review'].includes(event)) return rej(`loại sự kiện ${event ?? '(thiếu header)'} không nhận`);
+  if (!pr || !Number.isInteger(pr.number) || pr.number < 1) return rej('thiếu pull_request.number');
+  const entry = Object.values(repos.repos).find((r) => r.repo_id === repo?.id);
+  if (!entry || entry.repo_slug !== repo?.full_name) return rej(`repo ${Number.isInteger(repo?.id) ? repo.id : '?'} ngoài library/repos.json`);
+  if (pr.base?.ref !== entry.default_branch) return rej('PR không vào nhánh mặc định');
+  const n = pr.number; const slug = entry.repo_slug;
+  const gh = (u) => (Number.isInteger(u?.id) && u.id > 0 ? `gh:${u.id}` : null);
+  const actors = (...xs) => xs.filter(([id]) => id).map(([id, role]) => ({ id, role }));
+  const head = SHA_RE.test(pr.head?.sha ?? '') ? pr.head.sha : null;
+  let t; let key; let at; let facts; let sha = head; let who = []; let prov = 'observed'; let state = 'pending'; let ref = { type: 'pr', value: `${slug}#${n}` };
+  const action = via === 'api' ? (pr.merged ? 'merged' : pr.state === 'closed' ? 'closed' : 'opened') : payload.action;
+  if (event === 'pull_request_review' && via === 'webhook') {
+    if (action !== 'submitted') return { ignored: `review ${action}` };
+    const rv = payload.review;
+    if (!Number.isInteger(rv?.id)) return rej('thiếu review.id');
+    t = 'pr.reviewed'; key = `pr/${n}/review/${rv.id}`; at = rv.submitted_at; state = 'not_applicable';
+    sha = SHA_RE.test(rv.commit_id ?? '') ? rv.commit_id : head;
+    who = actors([gh(rv.user), 'reviewer']); ref = { type: 'review', value: `${slug}#${n}/${rv.id}` };
+    facts = { n, review: rv.id, state: String(rv.state ?? ''), at: utc(at), reviewer: gh(rv.user) };
+  } else if (action === 'opened') { t = 'pr.opened'; key = `pr/${n}/opened`; at = pr.created_at; who = actors([gh(pr.user), 'opener']); facts = { n, at: utc(at), opener: gh(pr.user) }; }
+  else if (action === 'reopened') { t = 'pr.opened'; key = `pr/${n}/reopened/${utc(pr.updated_at)}`; at = pr.updated_at; who = actors([gh(pr.user), 'opener']); facts = { n, at: utc(at), reopened: true }; }
+  else if (action === 'synchronize') { if (!head) return rej('thiếu head.sha'); t = 'pr.updated'; key = `pr/${n}/updated/${head}`; at = pr.updated_at; facts = { n, head }; }
+  else if (action === 'edited') { t = 'pr.updated'; key = `pr/${n}/edited/${utc(pr.updated_at)}`; at = pr.updated_at; facts = { n, at: utc(at) }; }
+  else if (action === 'merged' || (action === 'closed' && pr.merged === true)) {
+    if (!SHA_RE.test(pr.merge_commit_sha ?? '')) return rej('PR merged mà thiếu merge_commit_sha');
+    t = 'pr.merged'; key = via === 'api' ? `pr/${n}/merged/api` : `pr/${n}/merged`; at = pr.merged_at; sha = pr.merge_commit_sha;
+    who = actors([gh(pr.user), 'author'], [gh(pr.merged_by), 'merger']);
+    facts = { n, merge: sha, at: utc(at), author: gh(pr.user), merger: gh(pr.merged_by) };
+    if (via === 'api') { prov = 'verified'; state = 'verified'; }
+  } else if (action === 'closed') { t = 'pr.closed_unmerged'; key = `pr/${n}/closed/${utc(pr.closed_at)}`; at = pr.closed_at; state = 'not_applicable'; facts = { n, at: utc(at) }; }
+  else return { ignored: `pull_request ${action}` };
+  if (!utc(at)) return rej(`thiếu / sai giờ của ${t}`);
+  const e = {
+    schema_version: 'bizcity_library_activity@1', source: 'github', upstream_key: key, repo_id: entry.repo_id, repo_slug: slug, event_type: t,
+    occurred_at: utc(at), received_at: utc(receivedAt ?? Date.now()), asset_ids: [], source_sha: sha, ...(sha ? {} : { source_sha_reason: 'GitHub không gửi SHA cho sự kiện này' }),
+    pr_number: n, release: null, source_ref: ref, public_actor_ids: who, provenance: prov, verification_state: state, visibility: 'public',
+    ...(['pr.opened', 'pr.updated', 'pr.merged'].includes(t) && safeTitle(pr.title) ? { summary: safeTitle(pr.title) } : {}),
+    payload_hash: hashOf(facts),
+  };
+  const out = finish(e);
+  const errs = checkActivity(out);
+  return errs.length ? rej(`sự kiện chuẩn hoá sai: ${errs[0].rule} ${errs[0].message}`) : { event: out };
+}
+
+const CHANGE_TYPE = { added: 'asset.created', removed: 'asset.removed', moved: 'asset.changed', signature: 'asset.changed', doc: 'asset.changed', visibility: 'asset.changed', role: 'asset.changed', unresolved: 'asset.changed' };
+const CHANGE_LABEL = { added: 'Thêm API công khai', removed: 'Bỏ API công khai', moved: 'Dời tệp khai báo', signature: 'Đổi chữ ký', doc: 'Đổi mô tả', visibility: 'Đổi phạm vi công khai', role: 'Đổi vai trò', unresolved: 'Có thể đã đổi tên (chưa chắc)' };
+export const spanOf = (c) => `${c.from.release ?? c.from.head_sha.slice(0, 12)}..${c.to.release ?? c.to.head_sha.slice(0, 12)}`;
+
+/** Biên nhận bizcity_symbol_changes@1 ⇒ sự kiện asset.* (+ release.published nếu `to` là bản phát hành). Nguồn platform, observed — máy trích, không ai khai. */
+export function fromChanges(c, entry, { occurredAt } = {}) {
+  const sha = SHA_RE.test(c.to.head_sha) ? c.to.head_sha : null;
+  const occ = utc(occurredAt ?? c.generated_at);
+  const base = { schema_version: 'bizcity_library_activity@1', source: 'platform', repo_id: entry.repo_id, repo_slug: entry.repo_slug, occurred_at: occ, received_at: c.generated_at,
+    source_sha: sha, ...(sha ? {} : { source_sha_reason: 'biên nhận không có SHA đích' }), release: c.to.release ?? null, public_actor_ids: [], provenance: 'observed', verification_state: 'not_applicable', visibility: 'public' };
+  const out = c.changes.map((x) => {
+    const prs = x.evidence?.prs ?? [];
+    return finish({ ...base, upstream_key: `changes/${spanOf(c)}/${x.type}/${keyHash(x.id)}`, event_type: CHANGE_TYPE[x.type],
+      asset_ids: x.type === 'unresolved' && x.candidate ? [x.id, x.candidate] : [x.id], pr_number: prs.length === 1 ? prs[0] : null,
+      source_ref: prs.length === 1 ? { type: 'pr', value: `${entry.repo_slug}#${prs[0]}` } : sha ? { type: 'commit', value: sha } : { type: 'release', value: c.to.release ?? 'unknown' },
+      summary: `${CHANGE_LABEL[x.type]}${prs.length > 1 ? ` (${prs.length} PR)` : ''}`, payload_hash: hashOf(x) });
+  });
+  if (c.to.release && sha) out.push(finish({ ...base, upstream_key: `release/${c.to.release}`, event_type: 'release.published', asset_ids: [], pr_number: null,
+    source_ref: { type: 'release', value: c.to.release }, summary: `Phát hành ${c.to.release}`, payload_hash: hashOf({ release: c.to.release, sha }) }));
+  return out;
+}
+
+/** Hai bản cạnh dùng lại (bizcity_library_uses@1) của MỘT repo dùng ⇒ asset.reused cho cạnh mới. Cạnh đã phân giải ⇒ verified (AST tại SHA); chưa phân giải ⇒ observed. Cạnh bỏ: chỉ đếm (chưa có loại sự kiện). */
+export function fromUses(prev, next, entry) {
+  const old = new Set((prev?.edges ?? []).map((x) => x.asset_id));
+  const fresh = next.edges.filter((x) => !old.has(x.asset_id) && !x.asset_id.endsWith('#*'));
+  const removed = (prev?.edges ?? []).filter((x) => !next.edges.some((y) => y.asset_id === x.asset_id)).length;
+  const events = fresh.map((x) => finish({
+    schema_version: 'bizcity_library_activity@1', source: 'platform', upstream_key: `uses/${next.consumer}/${next.head_sha.slice(0, 12)}/${keyHash(x.asset_id)}`,
+    repo_id: entry.repo_id, repo_slug: entry.repo_slug, event_type: 'asset.reused', occurred_at: next.generated_at, received_at: next.generated_at,
+    asset_ids: [x.asset_id], source_sha: next.head_sha, pr_number: null, release: x.release ?? null, source_ref: { type: 'commit', value: next.head_sha },
+    public_actor_ids: [], provenance: x.resolved === true ? 'verified' : 'observed', verification_state: x.resolved === true ? 'verified' : 'unverified', visibility: 'public',
+    summary: `${entry.repo_slug.split('/')[1]} import ${x.imports} chỗ${x.type_only ? ' (chỉ kiểu)' : ''}${x.resolved === true ? '' : ' — chưa phân giải được phiên bản'}`,
+    payload_hash: hashOf({ consumer: next.consumer, sha: next.head_sha, asset: x.asset_id, release: x.release ?? null }),
+  }));
+  return { events, removed };
+}
+
+/**
+ * Replay sổ ⇒ projection tất định (R-LA-13): khử trùng theo khoá, MỌI sự kiện của khoá xung đột vào quarantine (không chọn theo thứ tự đến),
+ * sự kiện bị `supersedes` bỏ khỏi tác dụng, gấp theo (occurred_at, event_id). Bản phát hành mới nhất theo semver — sự kiện cũ đến sau không làm lùi.
+ * `hash` chỉ băm `state` (số bản trùng không đổi băm).
+ */
+export function project(events, vc = verCmp) {
+  const counts = { events: events.length, invalid: 0, duplicates: 0, conflicts: 0, retracted: 0, applied: 0 };
+  const byKey = new Map();
+  for (const e of events) {
+    if (checkActivity(e).length) { counts.invalid++; continue; }
+    const k = dedupeKey(e); const g = byKey.get(k) ?? { hashes: new Set(), list: [] };
+    if (g.list.some((x) => x.payload_hash === e.payload_hash)) counts.duplicates++;
+    else g.list.push(e);
+    g.hashes.add(e.payload_hash); byKey.set(k, g);
+  }
+  const ok = [];
+  for (const g of byKey.values()) { if (g.hashes.size > 1) counts.conflicts += g.list.length; else ok.push(g.list[0]); }
+  const gone = new Set(ok.filter((e) => e.supersedes).map((e) => e.supersedes));
+  const live = ok.filter((e) => !gone.has(e.event_id)).sort((a, b) => cmpStr(a.occurred_at, b.occurred_at) || cmpStr(a.event_id, b.event_id));
+  counts.retracted = ok.length - live.length;
+  const state = { repos: {}, reuse: {} };
+  const R = (e) => (state.repos[e.repo_slug] ??= { prs: {}, releases: [], latest_release: null, assets: {}, discussions: 0, last_sync: null });
+  for (const e of live) {
+    counts.applied++;
+    const r = R(e);
+    const t = e.event_type;
+    if (t.startsWith('pr.')) {
+      const p = (r.prs[e.pr_number] ??= { state: 'proposed', reviews: 0, merge_sha: null, verified: false });
+      if (t === 'pr.opened' && p.state !== 'merged') p.state = 'proposed';
+      if (t === 'pr.reviewed') p.reviews++;
+      if (t === 'pr.closed_unmerged' && p.state !== 'merged') p.state = 'closed_unmerged';
+      if (t === 'pr.merged') { p.state = 'merged'; p.merge_sha = e.source_sha; p.verified ||= e.verification_state === 'verified'; }
+    } else if (t === 'release.published') {
+      if (!r.releases.includes(e.release)) r.releases = [...r.releases, e.release].sort(vc);
+      r.latest_release = r.releases.at(-1);
+    } else if (t === 'asset.reused') {
+      for (const id of e.asset_ids) { const s = (state.reuse[id] ??= { consumers: [], verified: false }); if (!s.consumers.includes(e.repo_slug)) s.consumers = [...s.consumers, e.repo_slug].sort(); s.verified ||= e.verification_state === 'verified'; }
+    } else if (t.startsWith('asset.')) {
+      for (const id of e.asset_ids) {
+        const a = (r.assets[id] ??= { status: 'active', changes: 0, fixed: 0, optimized: 0, verified: null, last_sha: null });
+        if (t === 'asset.created') a.status = 'active';
+        if (t === 'asset.removed') a.status = 'removed';
+        if (t === 'asset.deprecated') a.status = 'deprecated';
+        if (t === 'asset.changed') a.changes++;
+        if (t === 'asset.fixed') a.fixed++;
+        if (t === 'asset.optimized') a.optimized++;
+        if (t === 'asset.verified') a.verified = true;
+        if (t === 'asset.verification_failed') a.verified = false;
+        if (e.source_sha) a.last_sha = e.source_sha;
+      }
+    } else if (t.startsWith('discussion.')) r.discussions += t === 'discussion.created' ? 1 : t === 'discussion.removed' ? -1 : 0;
+    else if (t.startsWith('sync.')) r.last_sync = t;
+  }
+  return { schema: 'bizcity_library_projection@1', counts, state, hash: `sha256:${sha256(canon(state))}` };
+}
+const cmpStr = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+
 // ── self-test ──────────────────────────────────────────────────────────────────────────────────
 function mergePatch(base, patch) {
   if (patch === null || typeof patch !== 'object' || Array.isArray(patch)) return patch;
@@ -264,6 +446,61 @@ function selfTestRoundTrip() {
   return bad;
 }
 
+// [2026-12-11 01:20 PM Johnny Chu - Chu Hoàng Anh] LCL-C02 — SC-LA-3: vector GitHub + fixture xuất bản ĐÃ KÝ (khoá riêng đã huỷ, chỉ giữ khoá công khai) + replay đổi thứ tự / giao trùng / xung đột / sự kiện cũ đến muộn.
+const GH = JSON.parse(readFileSync(join(DIR, 'vectors/github.vectors.json'), 'utf8'));
+const FIXP = join(ROOT, 'tools/fixtures/library-activity/publish');
+const fillNull = (v) => (v === '@null' ? null : Array.isArray(v) ? v.map(fillNull) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, fillNull(x)])) : v);
+function selfTestC02() {
+  const bad = [];
+  for (const c of GH.cases) {
+    const payload = fillNull(mergePatch(structuredClone(GH.bases[c.base]), c.patch ?? {}));
+    const r = fromGithub(payload, { event: c.event, via: c.via ?? 'webhook', repos: GH.repos, receivedAt: GH.received_at });
+    const x = c.expect;
+    if (x.rejected) { if (!r.rejected?.startsWith('R-LA-12')) bad.push(`${c.name}: cần từ chối, được ${JSON.stringify(r).slice(0, 120)}`); continue; }
+    if (x.ignored) { if (!r.ignored) bad.push(`${c.name}: cần bỏ qua`); continue; }
+    const e = r.event; if (!e) { bad.push(`${c.name}: không ra sự kiện (${r.rejected ?? r.ignored})`); continue; }
+    const errs = checkActivity(e); if (errs.length) bad.push(`${c.name}: sự kiện sai ${errs[0].rule}`);
+    if (x.type && e.event_type !== x.type) bad.push(`${c.name}: loại ${e.event_type}`);
+    if (x.key && e.upstream_key !== x.key) bad.push(`${c.name}: khoá ${e.upstream_key}`);
+    if (x.provenance && e.provenance !== x.provenance) bad.push(`${c.name}: provenance ${e.provenance}`);
+    if (x.state && e.verification_state !== x.state) bad.push(`${c.name}: state ${e.verification_state}`);
+    if (x.sha && e.source_sha !== x.sha) bad.push(`${c.name}: sha ${e.source_sha}`);
+    if (x.summary !== undefined && ('summary' in e) !== x.summary) bad.push(`${c.name}: summary ${'summary' in e}`);
+    if (x.actors && canon(e.public_actor_ids.map((a) => `${a.id}:${a.role}`)) !== canon(x.actors)) bad.push(`${c.name}: người ${JSON.stringify(e.public_actor_ids)}`);
+    if (JSON.stringify(e).includes('evil.example') || JSON.stringify(e).includes('LGTM') || JSON.stringify(e).includes('alice')) bad.push(`${c.name}: rò body / URL / handle vào sự kiện`);
+  }
+  // giao lại cùng sự thật (tiêu đề đổi) ⇒ cùng event_id, cùng băm ⇒ trùng, không xung đột
+  const p1 = GH.bases.pr; const p2 = mergePatch(structuredClone(p1), { pull_request: { title: 'Tiêu đề khác' } });
+  const a = fromGithub(p1, { event: 'pull_request', repos: GH.repos, receivedAt: GH.received_at }).event;
+  const b = fromGithub(p2, { event: 'pull_request', repos: GH.repos, receivedAt: '2026-12-11T06:00:00Z' }).event;
+  const bt = checkBatch([a, b]);
+  if (a.event_id !== b.event_id || bt.unique !== 1 || bt.duplicates !== 1 || bt.conflicts.length) bad.push('giao lại cùng sự thật phải là một sự kiện');
+  // fixture xuất bản đã ký + replay
+  const keys = JSON.parse(readFileSync(join(FIXP, 'keys.json'), 'utf8'));
+  const m = JSON.parse(readFileSync(join(FIXP, 'manifest.json'), 'utf8'));
+  const exp = JSON.parse(readFileSync(join(FIXP, 'expected.json'), 'utf8'));
+  for (const x of [...checkManifest(m), ...checkFiles(m, FIXP)]) bad.push(`fixture manifest: ${x.rule} ${x.message}`);
+  if (signatureState(m, keys) !== 'VERIFIED') bad.push(`fixture manifest: chữ ký ${signatureState(m, keys)}`);
+  const evs = m.files.filter((f) => f.path.endsWith('.jsonl')).flatMap((f) => parseEvents(readFileSync(join(FIXP, f.path))));
+  const runs = { 'thứ tự ghi': evs, 'đảo ngược': [...evs].reverse(), 'giao trùng': [...evs, ...evs.slice(0, 4)], 'xen kẽ': evs.filter((_, i) => i % 2).concat(evs.filter((_, i) => !(i % 2))) };
+  for (const [n, list] of Object.entries(runs)) { const pr = project(list); if (pr.hash !== exp.projection_hash) bad.push(`replay ${n}: băm ${pr.hash} ≠ ${exp.projection_hash}`); }
+  const pr = project(evs); const st = pr.state.repos[exp.repo_slug];
+  if (st?.latest_release !== exp.latest_release) bad.push(`bản mới nhất ${st?.latest_release} ≠ ${exp.latest_release} (sự kiện cũ đến muộn không được làm lùi)`);
+  if (st?.prs?.[exp.pr]?.state !== 'merged' || st?.prs?.[exp.pr]?.verified !== true) bad.push('PR phải merged + verified (REST)');
+  if (pr.counts.retracted !== exp.retracted) bad.push(`số bị rút lại ${pr.counts.retracted} ≠ ${exp.retracted}`);
+  for (const [id, want] of Object.entries(exp.assets)) if (st?.assets?.[id]?.status !== want) bad.push(`tài sản ${id}: ${st?.assets?.[id]?.status} ≠ ${want}`);
+  const evil = { ...evs[0], payload_hash: `sha256:${'f'.repeat(64)}` };
+  const pc = project([...evs, evil]);
+  if (pc.counts.conflicts !== 2) bad.push(`xung đột phải quarantine cả hai bản (được ${pc.counts.conflicts})`);
+  const tmp = mkdtempSync(join(tmpdir(), 'lib-pub-'));
+  try {
+    for (const f of m.files) { mkdirSync(dirname(join(tmp, f.path)), { recursive: true }); writeFileSync(join(tmp, f.path), readFileSync(join(FIXP, f.path))); }
+    writeFileSync(join(tmp, m.files[0].path), `${readFileSync(join(tmp, m.files[0].path), 'utf8')} `);
+    if (!checkFiles(m, tmp).length) bad.push('artifact bị sửa mà không bị bắt (R-LM-5)');
+  } finally { rmSync(tmp, { recursive: true, force: true }); }
+  return bad;
+}
+
 // ── CLI ────────────────────────────────────────────────────────────────────────────────────────
 function args(argv) {
   const o = { _: [] };
@@ -271,7 +508,7 @@ function args(argv) {
     const a = argv[i];
     if (!a.startsWith('--')) { o._.push(a); continue; }
     const k = a.slice(2);
-    if (['self-test', 'allow-unsigned'].includes(k)) { o[k] = true; continue; }
+    if (['self-test', 'allow-unsigned', 'append', 'json', 'write'].includes(k)) { o[k] = true; continue; }
     const vals = [];
     while (i + 1 < argv.length && !argv[i + 1].startsWith('--')) vals.push(argv[++i]);
     o[k] = ['files', 'evidence'].includes(k) ? vals : vals[0];
@@ -292,7 +529,10 @@ export function main(argv = process.argv.slice(2)) {
     const rt = selfTestRoundTrip();
     for (const b of rt) console.error(`  ✘ ${b}`);
     console.log(`SC-LA-2 manifest dựng / ký / kiểm / tệp trên đĩa: ${rt.length ? 'KHÔNG ĐẠT' : 'ĐẠT'}`);
-    return bad.length || survived.length || rt.length ? 1 : 0;
+    const c2 = selfTestC02();
+    for (const b of c2) console.error(`  ✘ ${b}`);
+    console.log(`SC-LA-3 chuẩn hoá GitHub (${GH.cases.length} ca) + fixture xuất bản đã ký + replay: ${c2.length ? 'KHÔNG ĐẠT' : 'ĐẠT'}`);
+    return bad.length || survived.length || rt.length || c2.length ? 1 : 0;
   }
   const cmd = o._[0];
   if (cmd === 'check') {
@@ -347,7 +587,82 @@ export function main(argv = process.argv.slice(2)) {
     if (state === 'UNSIGNED') console.log('  UNSIGNED: băm chỉ chứng minh tệp nguyên vẹn so với manifest, KHÔNG chứng minh nguồn.');
     return state === 'VERIFIED' || (state === 'UNSIGNED' && o['allow-unsigned']) ? 0 : 1;
   }
-  return fail('lệnh: --self-test | check | manifest | sign | verify (xem đầu tệp)');
+  // [2026-12-11 01:20 PM Johnny Chu - Chu Hoàng Anh] LCL-C02 — bên phát + sổ chỉ thêm library/_activity/<repo>.jsonl + projection.json (replay, npm test so lại).
+  const ACT = join(ROOT, 'library/_activity');
+  const commitTime = (dir, sha) => { if (!dir || !sha) return undefined; const r = spawnSync('git', ['-C', dir, 'show', '-s', '--format=%cI', sha], { encoding: 'utf8' }); return r.status === 0 ? r.stdout.trim() : undefined; };
+  const keyOfSlug = (repos, slug) => Object.entries(repos.repos).find(([, r]) => r.repo_slug === slug)?.[0];
+  const emit = (events, repos) => {
+    if (!o.append) { for (const e of events) console.log(JSON.stringify(e)); return 0; }
+    let added = 0; let dup = 0;
+    for (const e of events) {
+      const name = keyOfSlug(repos, e.repo_slug); const f = join(ACT, `${name}.jsonl`);
+      const cur = existsSync(f) ? parseEvents(readFileSync(f)) : [];
+      const same = cur.find((x) => x.event_id === e.event_id);
+      if (same && same.payload_hash !== e.payload_hash) { console.error(`✘ R-LA-10 xung đột với sổ: ${e.upstream_key} — không ghi`); return 1; }
+      if (same) { dup++; continue; }
+      mkdirSync(ACT, { recursive: true }); appendFileSync(f, `${JSON.stringify(e)}\n`); added++;
+    }
+    console.error(`sổ library/_activity/: thêm ${added}, đã có ${dup}`);
+    return 0;
+  };
+  if (cmd === 'from-changes') {
+    const repos = loadRepos(); const out = [];
+    for (const f of o._.slice(1)) {
+      const c = JSON.parse(readFileSync(f, 'utf8')); const entry = repos.repos[c.repo];
+      if (!entry) return fail(`repo ${c.repo} chưa có trong library/repos.json`);
+      out.push(...fromChanges(c, entry, { occurredAt: commitTime(o.repo, c.to.head_sha) }));
+    }
+    return emit(out, repos);
+  }
+  if (cmd === 'releases') {
+    const repos = loadRepos(); const name = o._[1]; const entry = repos.repos[name];
+    const idx = JSON.parse(readFileSync(join(ROOT, 'library/index.json'), 'utf8')).repos[name];
+    if (!entry || !idx) return fail('dùng: releases <repo> [--repo <dir> để lấy giờ commit] [--append]');
+    return emit(idx.releases.map((r) => fromChanges({ repo: name, from: { release: null, head_sha: 'unknown' }, to: { release: r.release, head_sha: r.head_sha }, generated_at: r.generated_at, changes: [] }, entry, { occurredAt: commitTime(o.repo, r.head_sha) })).flat(), repos);
+  }
+  if (cmd === 'from-uses') {
+    if (!o.new) return fail('dùng: from-uses --new <uses.json> [--old <uses.json>] [--repo <dir repo dùng>] [--append]');
+    const repos = loadRepos(); const next = JSON.parse(readFileSync(o.new, 'utf8')); const entry = repos.repos[next.consumer];
+    if (!entry) return fail(`repo dùng ${next.consumer} chưa có trong library/repos.json`);
+    const t = commitTime(o.repo, next.head_sha);
+    const { events, removed } = fromUses(o.old ? JSON.parse(readFileSync(o.old, 'utf8')) : null, t ? { ...next, generated_at: utc(t) } : next, entry);
+    if (removed) console.error(`${removed} cạnh đã bỏ so với bản trước (chưa có loại sự kiện — chỉ đếm)`);
+    return emit(events, repos);
+  }
+  if (cmd === 'from-github') {
+    if (!o._[1]) return fail('dùng: from-github <payload.json> --event pull_request|pull_request_review [--via api] [--received-at t] [--append]');
+    const r = fromGithub(JSON.parse(readFileSync(o._[1], 'utf8')), { event: o.event, via: o.via ?? 'webhook', repos: loadRepos(), receivedAt: o['received-at'] });
+    if (r.rejected) { console.error(`✘ ${r.rejected}`); return 1; }
+    if (r.ignored) { console.log(`bỏ qua: ${r.ignored}`); return 0; }
+    return emit([r.event], loadRepos());
+  }
+  const libEvents = () => (existsSync(ACT) ? readdirSync(ACT).filter((f) => f.endsWith('.jsonl')).sort() : []).map((f) => ({ f, list: parseEvents(readFileSync(join(ACT, f))) }));
+  const projFile = join(ACT, 'projection.json');
+  const projSummary = (pr) => ({ schema: pr.schema, counts: pr.counts, hash: pr.hash });
+  if (cmd === 'replay') {
+    const files = o._.slice(1);
+    const all = files.length ? files.flatMap((f) => parseEvents(readFileSync(f))) : libEvents().flatMap((x) => x.list);
+    const pr = project(all);
+    if (o.json) console.log(JSON.stringify(pr, null, 2));
+    else console.log(`replay ${all.length} sự kiện: áp ${pr.counts.applied} · trùng ${pr.counts.duplicates} · xung đột ${pr.counts.conflicts} · sai ${pr.counts.invalid} · rút lại ${pr.counts.retracted} — ${pr.hash}`);
+    if (o.write && !files.length) { writeFileSync(projFile, `${JSON.stringify(projSummary(pr), null, 2)}\n`); console.log('đã ghi library/_activity/projection.json'); }
+    return 0;
+  }
+  if (cmd === 'check-library') {
+    let n = 0; let bad = 0; const repos = loadRepos();
+    for (const { f, list } of libEvents()) {
+      const r = checkBatch(list); n += list.length;
+      for (const x of [...r.errors, ...r.conflicts]) { console.error(`  ✘ library/_activity/${f}[${x.index}] ${x.rule}: ${x.message}`); bad++; }
+      if (r.duplicates) { console.error(`  ✘ library/_activity/${f}: ${r.duplicates} bản trùng (sổ phải đã khử trùng)`); bad++; }
+      for (const e of list) if (`${keyOfSlug(repos, e.repo_slug)}.jsonl` !== f) { console.error(`  ✘ library/_activity/${f}: sự kiện của ${e.repo_slug} nằm sai tệp`); bad++; break; }
+    }
+    const pr = projSummary(project(libEvents().flatMap((x) => x.list)));
+    const cur = existsSync(projFile) ? JSON.parse(readFileSync(projFile, 'utf8')) : null;
+    if (n && canon(cur) !== canon(pr)) { console.error('  ✘ library/_activity/projection.json lệch sổ — chạy: node tools/library-activity.mjs replay --write'); bad++; }
+    console.log(`SC-LA-4 sổ hoạt động library/_activity/: ${n} sự kiện, projection ${pr.hash.slice(0, 19)}… — ${bad ? 'KHÔNG ĐẠT' : 'ĐẠT'}`);
+    return bad ? 1 : 0;
+  }
+  return fail('lệnh: --self-test | check | manifest | sign | verify | from-changes | releases | from-uses | from-github | replay | check-library (xem đầu tệp)');
 }
 
 if (process.argv[1]?.replace(/\\/g, '/').endsWith('tools/library-activity.mjs')) process.exitCode = main(process.argv.slice(2));

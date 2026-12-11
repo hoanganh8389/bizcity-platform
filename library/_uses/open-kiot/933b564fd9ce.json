@@ -1,0 +1,29 @@
+{
+  "schema": "bizcity_library_uses@1",
+  "consumer": "open-kiot",
+  "head_sha": "933b564fd9ce2da9d96d331344e3cabf630d2dd8",
+  "dirty": false,
+  "generated_at": "2026-12-11T06:29:16Z",
+  "local_same_name": [],
+  "dependencies": [
+    {
+      "package": "@bizcity/contracts",
+      "provider": "open-silk",
+      "spec_kind": "release_tarball",
+      "version": "0.8.0-beta.10"
+    },
+    {
+      "package": "@bizcity/module-sdk",
+      "provider": "open-silk",
+      "spec_kind": "release_tarball",
+      "version": "0.8.0-beta.10"
+    }
+  ],
+  "counts": {
+    "files": 29,
+    "edges": 0,
+    "resolved": 0,
+    "unresolved": 0
+  },
+  "edges": []
+}

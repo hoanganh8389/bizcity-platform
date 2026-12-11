@@ -1,0 +1,3 @@
+# [2026-12-11 01:32 PM Johnny Chu - Chu Hoàng Anh] LCL-C02 — tệp được băm / ký trong manifest phải giữ nguyên byte khi checkout (autocrlf đổi LF ⇒ CRLF làm lệch sha256, R-LM-5).
+library/** -text
+tools/fixtures/library-activity/** -text

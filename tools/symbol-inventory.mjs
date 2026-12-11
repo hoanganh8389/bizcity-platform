@@ -22,6 +22,8 @@
 // [2026-12-10 11:53 PM Johnny Chu - Chu Hoàng Anh] LCQ-04 — V2-4 pilot chỉ báo (Q-LCL-8: advisory trước): `advise` so cây hiện tại với bản công khai mới nhất trong library/;
 //   symbol công khai MỚI hoặc ĐỔI CHỮ KÝ (gói trong allowlist) mà thiếu mô tả TSDoc / thẻ @bizcity-role ⇒ in nhắc. Luôn thoát 0 (trừ dùng sai / lỗi công cụ), không chặn.
 //   node tools/symbol-inventory.mjs advise --repo <dir> [--json]
+//   node tools/symbol-inventory.mjs merged --repo <dir> [--write]                               # LCL-C02: chênh lệch đã merge chưa phát hành ⇒ library/<repo>/merged/<sha>.json
+//   node tools/symbol-inventory.mjs uses --repo <dir> [--name <tên>] [--ts <dir>] [--write]      # LCL-C02: cạnh dùng lại tĩnh ⇒ library/_uses/<tên>/<sha12>.json
 //   node tools/symbol-inventory.mjs index [--check]                                            # sinh / kiểm library/index.json (SC-SYM-4, npm test)
 //   node tools/symbol-inventory.mjs changes --old a.json --new b.json [--repo <dir> để gắn PR] [--write]   # --write ⇒ library/<repo>/changes/<from>..<to>.json (chỉ hai bản công khai)
 // Thoát: 0 ĐẠT · 1 KHÔNG ĐẠT · 2 dùng sai.
@@ -101,6 +103,24 @@ export function entriesOf(pkg, exists) {
   }
   return { entries: out, note: notes.join('; ').slice(0, 200) || undefined };
 }
+/** Gói workspace ⇒ `paths` cho TypeScript: lối vào cụ thể qua entriesOf; lối vào mẫu './x/*' theo điều kiện development / source (.ts) hoặc dist/*.d.ts ⇒ src/*.ts. */
+export function workspacePaths(repo) {
+  const out = {};
+  for (const f of walkPkgJson(repo)) {
+    let j; try { j = JSON.parse(readFileSync(f, 'utf8')); } catch { continue; }
+    if (!j.name || dirname(f) === resolve(repo)) continue;
+    const pd = dirname(f);
+    for (const { entry, file } of entriesOf(j, (rel) => existsSync(join(pd, rel))).entries) out[`${j.name}${entry === '.' ? '' : entry.slice(1)}`] = [join(pd, file).replace(/\\/g, '/')];
+    for (const [entry, v] of Object.entries(j.exports && typeof j.exports === 'object' ? j.exports : {})) {
+      if (!entry.includes('*')) continue;
+      const t = typeof v === 'string' ? v : v?.development ?? v?.source ?? v?.types ?? v?.default;
+      if (typeof t !== 'string') continue;
+      const src = t.replace(/^\.\//, '').replace(/^dist\//, 'src/').replace(/\.d\.ts$|\.m?js$/, '.ts');
+      out[`${j.name}${entry.slice(1)}`] = [join(pd, src).replace(/\\/g, '/')];
+    }
+  }
+  return out;
+}
 /** Mã công khai: `<gói>` + (lối vào khác '.' ⇒ `/<lối vào>`) + `#<tên>`. */
 export const publicId = (pkgName, entry, name) => `${pkgName}${entry === '.' ? '' : entry.slice(1)}#${name}`;
 
@@ -118,7 +138,7 @@ export function semanticErrors(inv) {
     with_summary: inv.symbols.filter((s) => s.summary.source !== 'unknown').length, with_role: inv.symbols.filter((s) => s.role.source !== 'unknown').length };
   if (canon(c) !== canon(inv.counts)) e('R-SYM-3', `counts lệch: ${canon(inv.counts)} ≠ ${canon(c)}`);
   for (const s of inv.symbols) {
-    if (s.public.value === true && !s.id.startsWith(`${s.package}`)) e('R-SYM-4', `${s.id}: symbol công khai phải mang mã <gói>#<tên>`);
+    if (s.public.value === true && !s.id.startsWith(`${s.package}`) && !(s.public.entries ?? []).some((en) => s.id.startsWith(`${en}#`))) e('R-SYM-4', `${s.id}: symbol công khai phải mang mã <gói>#<tên>`);
     if (inv.visibility === 'public') {
       if (s.public.value !== true) e('R-SYM-5', `${s.id}: bản công khai chỉ chứa symbol công khai`);
       if (s.role.source === 'inferred') e('R-SYM-6', `${s.id}: bản công khai không mang vai trò suy đoán (ADR-0003)`);
@@ -143,7 +163,9 @@ const countsOf = (symbols) => ({ symbols: symbols.length, public: symbols.filter
 /** Bản nội bộ ⇒ bản công khai: chỉ gói trong allowlist, chỉ symbol công khai, bỏ vai trò suy đoán và đường dẫn dòng. */
 export function toPublic(inv, allowlist, release) {
   const pkgs = allowlist.repos?.[inv.repo]?.packages ?? [];
-  const symbols = inv.symbols.filter((s) => s.public.value === true && pkgs.includes(s.package))
+  // [2026-12-11 01:20 PM Johnny Chu - Chu Hoàng Anh] LCL-C02 — công khai theo lối vào thuộc gói trong allowlist (xuất lại từ gói ngoài allowlist vẫn là API của gói đó)
+  const viaAllowed = (s) => (s.public.entries ?? []).some((en) => pkgs.some((p) => en === p || en.startsWith(`${p}/`)));
+  const symbols = inv.symbols.filter((s) => s.public.value === true && (pkgs.includes(s.package) || viaAllowed(s)))
     .map((s) => ({ ...s, role: s.role.source === 'inferred' ? unknown('vai trò suy đoán không công bố') : s.role }));
   return { ...inv, visibility: 'public', release, packages: (inv.packages ?? []).filter((p) => pkgs.includes(p.name)), counts: countsOf(symbols), symbols };
 }
@@ -222,7 +244,7 @@ export function verCmp(a, b) {
 }
 export function buildIndex(dir = LIBRARY) {
   const repos = {};
-  for (const repo of existsSync(dir) ? readdirSync(dir).filter((d) => statSync(join(dir, d)).isDirectory()).sort() : []) {
+  for (const repo of existsSync(dir) ? readdirSync(dir).filter((d) => !d.startsWith('_') && statSync(join(dir, d)).isDirectory()).sort() : []) {
     const cd = join(dir, repo, 'changes');
     const ch = existsSync(cd) ? readdirSync(cd).filter((x) => x.endsWith('.json')).map((x) => ({ x, c: JSON.parse(readFileSync(join(cd, x), 'utf8')) })) : [];
     const releases = readdirSync(join(dir, repo)).filter((x) => x.endsWith('.json')).map((x) => {
@@ -231,9 +253,146 @@ export function buildIndex(dir = LIBRARY) {
       return { release: inv.release, head_sha: inv.head_sha, generated_at: inv.generated_at, file: `${repo}/${x}`, counts: inv.counts,
         packages: (inv.packages ?? []).map((p) => p.name), changes: c ? { from: c.c.from.release, file: `${repo}/changes/${c.x}`, counts: c.c.counts } : null };
     }).sort((p, q) => verCmp(p.release, q.release));
-    repos[repo] = { latest: releases.at(-1)?.release ?? null, releases };
+    // [2026-12-11 01:20 PM Johnny Chu - Chu Hoàng Anh] LCL-C02 — chênh lệch đã merge chưa phát hành: chỉ bản mới nhất (theo generated_at) có gốc là bản phát hành mới nhất; bản phát hành mới hơn ⇒ không còn mục merged.
+    const latest = releases.at(-1)?.release ?? null;
+    const md = join(dir, repo, 'merged');
+    const m = (existsSync(md) ? readdirSync(md).filter((x) => x.endsWith('.json')) : []).map((x) => ({ x, c: JSON.parse(readFileSync(join(md, x), 'utf8')) }))
+      .filter((y) => y.c.from.release === latest).sort((p, q) => cmp(p.c.generated_at, q.c.generated_at) || cmp(p.x, q.x)).at(-1);
+    repos[repo] = { latest, releases, ...(m ? { merged: { head_sha: m.c.to.head_sha, base_release: latest, generated_at: m.c.generated_at, file: `${repo}/merged/${m.x}`, counts: m.c.counts } } : {}) };
   }
   return { schema: 'bizcity_library_index@1', repos };
+}
+
+// ── cạnh dùng lại tĩnh (LCL-C02) ──────────────────────────────────────────────────────────────
+// [2026-12-11 01:20 PM Johnny Chu - Chu Hoàng Anh] LCL-C02 — `uses`: repo dùng ⇒ cạnh import tới gói trong allowlist, đọc bằng AST (ts.createSourceFile, không cần chương trình),
+//   phân giải theo phiên bản GHIM của repo dùng (tarball bản phát hành / bản npm chính xác) trong library/. Gói trùng tên nhưng khai trong chính repo dùng ⇒ KHÔNG phải dùng lại (bản sao / chủ khác).
+//   import ≠ gọi; `import * as` / import động / import chỉ để chạy ⇒ tên '*' (unknown). Không lưu đường tệp hay URL của repo dùng — chỉ số chỗ import và số tệp.
+const PKG_SKIP = new Set(['node_modules', 'dist', 'build', 'coverage']);
+function walkPkgJson(dir, out = []) {
+  for (const n of readdirSync(dir).sort()) {
+    if (PKG_SKIP.has(n) || n.startsWith('.')) continue;
+    const p = join(dir, n);
+    if (statSync(p).isDirectory()) walkPkgJson(p, out); else if (n === 'package.json') out.push(p);
+  }
+  return out;
+}
+/** Phân loại chỉ định phụ thuộc (không giữ chuỗi gốc — có thể là URL). */
+export function depSpec(spec, provider) {
+  const s = String(spec ?? '');
+  if (/^(workspace|file|link|portal):/.test(s)) return { kind: 'local', version: null };
+  const tb = /github\.com\/([^/]+)\/([^/]+)\/releases\/download\/v?([^/]+)\//.exec(s);
+  if (tb) return tb[2] === provider ? { kind: 'release_tarball', version: tb[3] } : { kind: 'foreign_tarball', version: null };
+  if (/^(git\+|git:|github:|https?:)/.test(s)) return { kind: 'git', version: null };
+  if (/^\d+\.\d+\.\d+(-[0-9A-Za-z.]+)?$/.test(s)) return { kind: 'registry_exact', version: s };
+  return { kind: 'registry_range', version: null };
+}
+/** Tên import ⇒ [{ spec, name, typeOnly }] từ một tệp (AST). */
+export function importsOf(ts, file, text) {
+  const sf = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, false, file.endsWith('x') ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
+  const out = [];
+  const add = (spec, name, typeOnly = false) => out.push({ spec, name, typeOnly });
+  const visit = (n) => {
+    if ((ts.isImportDeclaration(n) || ts.isExportDeclaration(n)) && n.moduleSpecifier && ts.isStringLiteral(n.moduleSpecifier)) {
+      const spec = n.moduleSpecifier.text;
+      if (ts.isImportDeclaration(n)) {
+        const c = n.importClause;
+        if (!c) add(spec, '*');
+        else {
+          if (c.name) add(spec, 'default', c.isTypeOnly);
+          const b = c.namedBindings;
+          if (b && ts.isNamespaceImport(b)) add(spec, '*', c.isTypeOnly);
+          if (b && ts.isNamedImports(b)) for (const el of b.elements) add(spec, (el.propertyName ?? el.name).text, c.isTypeOnly || el.isTypeOnly);
+        }
+      } else if (n.exportClause && ts.isNamedExports(n.exportClause)) for (const el of n.exportClause.elements) add(spec, (el.propertyName ?? el.name).text, n.isTypeOnly || el.isTypeOnly);
+      else add(spec, '*', n.isTypeOnly);
+    } else if (ts.isCallExpression(n) && n.expression.kind === ts.SyntaxKind.ImportKeyword && n.arguments[0] && ts.isStringLiteral(n.arguments[0])) add(n.arguments[0].text, '*');
+    ts.forEachChild(n, visit);
+  };
+  visit(sf);
+  return out;
+}
+export function extractUses(repo, { ts, consumer, allowlist = readJson(join(LIBRARY, 'allowlist.json')), now = new Date() }) {
+  const provided = new Map(); for (const [r, v] of Object.entries(allowlist.repos ?? {})) for (const p of v.packages) provided.set(p, r);
+  const names = [...provided.keys()].sort((a, b) => b.length - a.length);
+  const pkgFiles = walkPkgJson(repo);
+  const local = new Set(); const deps = new Map();
+  for (const f of pkgFiles) {
+    let j; try { j = JSON.parse(readFileSync(f, 'utf8')); } catch { continue; }
+    if (provided.has(j.name)) local.add(j.name);
+    for (const sec of ['dependencies', 'devDependencies', 'peerDependencies', 'optionalDependencies']) for (const [n, s] of Object.entries(j[sec] ?? {})) {
+      if (!provided.has(n)) continue;
+      const d = depSpec(s, provided.get(n)); const k = `${n}\u0000${d.kind}\u0000${d.version}`;
+      if (!deps.has(k)) deps.set(k, { package: n, provider: provided.get(n), spec_kind: d.kind, version: d.version });
+    }
+  }
+  const versionOf = (pkg) => { const vs = [...deps.values()].filter((d) => d.package === pkg && d.version).map((d) => d.version); return [...new Set(vs)].length === 1 ? vs[0] : null; };
+  const edges = new Map(); let scanned = 0; const localHits = new Set();
+  for (const f of walk(repo)) {
+    scanned++;
+    for (const im of importsOf(ts, f, readFileSync(f, 'utf8'))) {
+      const pkg = names.find((n) => im.spec === n || im.spec.startsWith(`${n}/`));
+      if (!pkg) continue;
+      if (local.has(pkg)) { localHits.add(pkg); continue; }
+      const id = `${im.spec}#${im.name}`;
+      const e = edges.get(id) ?? { asset_id: id, package: pkg, provider: provided.get(pkg), imports: 0, files: new Set(), type_only: true };
+      e.imports++; e.files.add(f); e.type_only &&= im.typeOnly; edges.set(id, e);
+    }
+  }
+  // phân giải + chuẩn hoá alias: một tài sản có thể công khai qua nhiều lối vào (contracts#sumMoney = module-sdk#sumMoney) ⇒ cạnh mang mã CHUẨN (mã trong library/), `via` = đường import thật.
+  const snap = new Map();
+  const load = (p) => {
+    if (!snap.has(p)) {
+      const inv = readJson(p); const alias = new Map();
+      for (const sy of inv.symbols) { alias.set(sy.id, sy.id); for (const en of sy.public.entries ?? []) if (!alias.has(`${en}#${sy.name}`)) alias.set(`${en}#${sy.name}`, sy.id); }
+      snap.set(p, { alias, notes: Object.fromEntries((inv.packages ?? []).map((k) => [k.name, k.note ?? ''])) });
+    }
+    return snap.get(p);
+  };
+  const grouped = new Map();
+  for (const e of edges.values()) {
+    const v = versionOf(e.package);
+    let r;
+    if (e.asset_id.endsWith('#*')) r = { id: e.asset_id, resolved: null, reason: 'import cả không gian tên / động — không biết tên' };
+    else if (!v) r = { id: e.asset_id, resolved: null, reason: 'không xác định được phiên bản ghim duy nhất' };
+    else {
+      const p = join(LIBRARY, e.provider, `${v}.json`);
+      if (!existsSync(p)) r = { id: e.asset_id, resolved: null, reason: `bản ${v} không có trong library/` };
+      else {
+        const sn = load(p); const nm = e.asset_id.split('#')[1]; const canonId = sn.alias.get(e.asset_id);
+        if (canonId) r = { id: canonId, resolved: true };
+        else if (new RegExp(`xuất lại không phân giải được:.*\\b${nm.replace(/[$]/g, '\\$')}\\b`).test(sn.notes[e.package] ?? '')) r = { id: e.asset_id, resolved: null, reason: `xuất lại từ gói ngoài, bộ trích chưa đọc được (${v})` };
+        else r = { id: e.asset_id, resolved: false, reason: `không có trong API công khai ${v}` };
+      }
+    }
+    const g = grouped.get(r.id) ?? { asset_id: r.id, package: r.id.split('#')[0].replace(/^(@[^/]+\/[^/]+|[^@/][^/]*).*$/, '$1'), provider: e.provider, release: v, imports: 0, files: new Set(), type_only: true, via: new Set(), resolved: r.resolved, reason: r.reason };
+    g.imports += e.imports; for (const f of e.files) g.files.add(f); g.type_only &&= e.type_only; g.via.add(e.asset_id); grouped.set(r.id, g);
+  }
+  const list = [...grouped.values()].sort((a, b) => cmp(a.asset_id, b.asset_id)).map((g) => {
+    const via = [...g.via].filter((x) => x !== g.asset_id).sort(cmp);
+    return { asset_id: g.asset_id, package: g.package, provider: g.provider, release: g.release, imports: g.imports, files: g.files.size, type_only: g.type_only,
+      ...(via.length ? { via } : {}), resolved: g.resolved, ...(g.reason ? { reason: g.reason } : {}) };
+  });
+  const head = git(repo, ['rev-parse', 'HEAD']) ?? 'unknown';
+  return {
+    schema: 'bizcity_library_uses@1', consumer, head_sha: head, dirty: !!git(repo, ['status', '--porcelain']),
+    generated_at: now.toISOString().replace(/\.\d{3}Z$/, 'Z'),
+    local_same_name: [...local].sort().map((name) => ({ package: name, imports: localHits.has(name) })),
+    dependencies: [...deps.values()].sort((a, b) => cmp(a.package, b.package) || cmp(a.spec_kind, b.spec_kind)),
+    counts: { files: scanned, edges: list.length, resolved: list.filter((x) => x.resolved === true).length, unresolved: list.filter((x) => x.resolved !== true).length },
+    edges: list,
+  };
+}
+export function checkUses(u) {
+  const se = validate(SCHEMA, SCHEMA.$defs.uses, u);
+  if (se.length) return se.map((m) => ({ rule: 'schema', message: m }));
+  const out = [];
+  const ids = u.edges.map((x) => x.asset_id);
+  if (canon(ids) !== canon([...new Set(ids)].sort(cmp))) out.push({ rule: 'R-SYM-2', message: 'edges phải xếp theo mã, không trùng' });
+  const c = { files: u.counts.files, edges: u.edges.length, resolved: u.edges.filter((x) => x.resolved === true).length, unresolved: u.edges.filter((x) => x.resolved !== true).length };
+  if (canon(c) !== canon(u.counts)) out.push({ rule: 'R-SYM-3', message: 'counts lệch' });
+  for (const x of u.edges) if (x.resolved !== true && !x.reason) out.push({ rule: 'R-SYM-10', message: `${x.asset_id}: chưa phân giải phải có lý do` });
+  const l = leaksIn(JSON.stringify(u)); if (l.length) out.push({ rule: 'R-SYM-7', message: l.join(', ') });
+  return out;
 }
 
 // ── tra thư viện (V2-3) ───────────────────────────────────────────────────────────────────────
@@ -315,6 +474,10 @@ export function extract(repo, policy, { ts, now = new Date() } = {}) {
   const cfgPath = ['tsconfig.base.json', 'tsconfig.json'].map((n) => join(repo, n)).find(existsSync);
   let options = { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext, moduleResolution: ts.ModuleResolutionKind.Bundler, strict: true };
   if (cfgPath) options = { ...ts.parseJsonConfigFileContent(ts.readConfigFile(cfgPath, ts.sys.readFile).config, ts.sys, repo).options, ...{ moduleResolution: ts.ModuleResolutionKind.Bundler, module: ts.ModuleKind.ESNext } };
+  // [2026-12-11 01:20 PM Johnny Chu - Chu Hoàng Anh] LCL-C02 — sửa thiếu: gói workspace xuất lại từ gói khác (module-sdk ← @bizcity/platform/core/*) không phân giải được khi
+  //   cây không có node_modules / dist ⇒ symbol bị bỏ âm thầm (defineAction, z, sql…). Ánh xạ tên gói workspace ⇒ mã nguồn theo exports (kể cả lối vào mẫu './*').
+  const ws = workspacePaths(repo);
+  if (Object.keys(ws).length) options = { ...options, baseUrl: options.baseUrl ?? repo, paths: { ...ws, ...(options.paths ?? {}) } };
   const program = ts.createProgram(files, { ...options, noEmit: true, skipLibCheck: true, allowJs: false });
   const checker = program.getTypeChecker();
   const inScope = new Set(files.map((f) => resolve(f)));
@@ -324,7 +487,7 @@ export function extract(repo, policy, { ts, now = new Date() } = {}) {
 
   // gói + bề mặt công khai
   const pkgDirs = [...new Set(dirs.map((d) => packageOf(repo, d)).filter(Boolean))].sort();
-  const packages = []; const pub = new Map(); const pkgOfDir = [];
+  const packages = []; const pub = new Map(); const pkgOfDir = []; const lost = new Map();
   for (const pd of pkgDirs) {
     const pj = JSON.parse(readFileSync(join(pd, 'package.json'), 'utf8'));
     const { entries, note } = entriesOf(pj, (rel) => existsSync(join(pd, rel)));
@@ -332,13 +495,20 @@ export function extract(repo, policy, { ts, now = new Date() } = {}) {
     packages.push({ name: pj.name, path: rel, entries: entries.map((x) => x.entry), ...(note ? { note } : {}) });
     pkgOfDir.push({ dir: `${rel}/`, name: pj.name, determinable: !note, hasEntries: entries.length > 0 });
     for (const { entry, file } of entries) for (const s of exportsOf(join(pd, file))) {
-      const r = resolveSym(s); const d = r.declarations?.[0]; if (!d) continue;
+      const r = resolveSym(s); const d = r.declarations?.[0];
+      if (!d) { lost.set(pj.name, [...(lost.get(pj.name) ?? []), s.getName()]); continue; }
       const k = keyOf(d); const cur = pub.get(k) ?? [];
       cur.push({ entry: `${pj.name}${entry === '.' ? '' : entry.slice(1)}`, id: publicId(pj.name, entry, s.getName()) });
       pub.set(k, cur);
     }
   }
 
+  // xuất lại không phân giải được ⇒ ghi vào note của gói (không bỏ âm thầm)
+  for (const pk of packages) {
+    const l = lost.get(pk.name); if (!l) continue;
+    const msg = `${l.length} xuất lại không phân giải được: ${l.slice(0, 6).join(', ')}${l.length > 6 ? '…' : ''}`;
+    pk.note = (pk.note ? `${pk.note}; ${msg}` : msg).slice(0, 200);
+  }
   const seen = new Map();
   for (const file of files) for (const s of exportsOf(file)) {
     const r = resolveSym(s); const d = r.declarations?.[0];
@@ -494,7 +664,13 @@ export function main(argv = process.argv.slice(2)) {
     let bad = 0; let n = 0;
     const al = join(LIBRARY, 'allowlist.json');
     for (const e of checkAllowlist(readJson(al))) { console.error(`  ✘ library/allowlist.json: ${e.message}`); bad++; }
-    for (const repo of existsSync(LIBRARY) ? readdirSync(LIBRARY).filter((d) => statSync(join(LIBRARY, d)).isDirectory()) : []) {
+    for (const repo of existsSync(LIBRARY) ? readdirSync(LIBRARY).filter((d) => !d.startsWith('_') && statSync(join(LIBRARY, d)).isDirectory()) : []) {
+      const md = join(LIBRARY, repo, 'merged');
+      for (const f of existsSync(md) ? readdirSync(md).filter((x) => x.endsWith('.json')) : []) {
+        n++; const c = readJson(join(md, f)); const errs = checkChanges(c);
+        if (c.visibility !== 'public' || c.repo !== repo || c.to.release !== null || `${c.to.head_sha}.json` !== f || !existsSync(join(LIBRARY, repo, `${c.from.release}.json`))) errs.push({ rule: 'R-SYM-9', message: 'library/<repo>/merged/ chỉ chứa chênh lệch công khai <sha>.json so với một bản phát hành có trong library/' });
+        for (const e of errs) { console.error(`  ✘ library/${repo}/merged/${f}: ${e.rule} ${e.message}`); bad++; }
+      }
       const cd = join(LIBRARY, repo, 'changes');
       for (const f of existsSync(cd) ? readdirSync(cd).filter((x) => x.endsWith('.json')) : []) {
         n++; const c = readJson(join(cd, f)); const errs = checkChanges(c);
@@ -508,6 +684,12 @@ export function main(argv = process.argv.slice(2)) {
         if (inv.repo !== repo || `${inv.release}.json` !== f) errs.push({ rule: 'R-SYM-9', message: 'tên thư mục / tệp phải là <repo>/<release>.json' });
         for (const e of errs) { console.error(`  ✘ library/${repo}/${f}: ${e.rule} ${e.message}`); bad++; }
       }
+    }
+    const ud = join(LIBRARY, '_uses');
+    for (const cons of existsSync(ud) ? readdirSync(ud) : []) for (const f of readdirSync(join(ud, cons)).filter((x) => x.endsWith('.json'))) {
+      n++; const u = readJson(join(ud, cons, f)); const errs = checkUses(u);
+      if (u.consumer !== cons || `${u.head_sha.slice(0, 12)}.json` !== f || u.dirty) errs.push({ rule: 'R-SYM-9', message: 'library/_uses/<repo dùng>/<sha12>.json, chỉ từ cây sạch' });
+      for (const e of errs) { console.error(`  ✘ library/_uses/${cons}/${f}: ${e.rule} ${e.message}`); bad++; }
     }
     console.log(`SC-SYM-3 thư viện công khai: allowlist + ${n} tệp — ${bad ? 'KHÔNG ĐẠT' : 'ĐẠT'}`);
     return bad ? 1 : 0;
@@ -582,8 +764,30 @@ export function main(argv = process.argv.slice(2)) {
     }
     return 0;
   }
+  if (cmd === 'uses') {
+    // [2026-12-11 01:20 PM Johnny Chu - Chu Hoàng Anh] LCL-C02 — cạnh dùng lại tĩnh của một repo dùng ⇒ library/_uses/<tên>/<sha12>.json (chỉ cây sạch).
+    const repo = arg(argv, '--repo') && resolve(arg(argv, '--repo'));
+    if (!repo) { console.error('Dùng: uses --repo <dir> [--name <tên>] [--ts <dir>] [--write]'); return 2; }
+    const pf = join(repo, 'bizcity.code-quality.json'); const policy = existsSync(pf) ? readJson(pf) : null;
+    const name = arg(argv, '--name') ?? policy?.repo;
+    if (!name || !/^[a-z][a-z0-9-]{1,49}$/.test(name)) { console.error('✘ cần --name <tên repo dùng> (chưa có bizcity.code-quality.json)'); return 2; }
+    const tsDir = arg(argv, '--ts') ?? (policy && join(repo, policy.tools_dir));
+    let ts; try { ts = loadTs(tsDir); } catch { console.error(`✘ không nạp được typescript từ ${tsDir ?? '(chưa có --ts)'}`); return 1; }
+    const u = extractUses(repo, { ts, consumer: name });
+    const errs = checkUses(u); for (const e of errs) console.error(`  ✘ ${e.rule} ${e.message}`);
+    for (const l of u.local_same_name) console.log(`  · ${l.package}: gói CÙNG TÊN khai trong ${name}${l.imports ? ' (có import)' : ''} — không tính là dùng lại`);
+    for (const d of u.dependencies) console.log(`  · phụ thuộc ${d.package} (${d.provider}): ${d.spec_kind}${d.version ? ` ${d.version}` : ''}`);
+    console.log(`${name}@${u.head_sha.slice(0, 8)}${u.dirty ? ' (có sửa chưa commit)' : ''}: ${u.counts.files} tệp, ${u.counts.edges} cạnh (${u.counts.resolved} phân giải được, ${u.counts.unresolved} chưa)`);
+    if (argv.includes('--json')) console.log(JSON.stringify(u, null, 2));
+    if (argv.includes('--write')) {
+      if (u.dirty || errs.length) { console.error('✘ chỉ ghi từ cây sạch và khi đạt khuôn'); return 1; }
+      const dest = join(LIBRARY, '_uses', name, `${u.head_sha.slice(0, 12)}.json`);
+      mkdirSync(dirname(dest), { recursive: true }); writeFileSync(dest, `${JSON.stringify(u, null, 2)}\n`); console.log(`đã ghi ${relTo(ROOT, dest)}`);
+    }
+    return errs.length ? 1 : 0;
+  }
   const repoArg = arg(argv, '--repo');
-  if (!['scan', 'public', 'release', 'advise'].includes(cmd) || !repoArg) { console.error('Dùng: node tools/symbol-inventory.mjs --self-test [--ts <dir>] | check | changes --old a --new b [--repo d] [--write] | scan --repo <dir> [--out f] | public --repo <dir> --release <v> [--write] | release --repo <dir> --release <v> | index [--check]'); return 2; }
+  if (!['scan', 'public', 'release', 'advise', 'merged'].includes(cmd) || !repoArg) { console.error('Dùng: node tools/symbol-inventory.mjs --self-test [--ts <dir>] | check | changes --old a --new b [--repo d] [--write] | scan --repo <dir> [--out f] | public --repo <dir> --release <v> [--write] | release --repo <dir> --release <v> | index [--check]'); return 2; }
   const repo = resolve(repoArg);
   const policy = readJson(arg(argv, '--policy') ?? join(repo, 'bizcity.code-quality.json'));
   const tsDir = arg(argv, '--ts') ?? join(repo, policy.tools_dir);
@@ -600,6 +804,28 @@ export function main(argv = process.argv.slice(2)) {
     if (argv.includes('--json')) { console.log(JSON.stringify({ repo: inv.repo, baseline: r?.latest ?? null, gaps }, null, 2)); return 0; }
     for (const g of gaps) console.log(`  ! ${g.id} (${g.why}) — thiếu ${g.missing.join(', ')}  ${g.path}:${g.line}`);
     console.log(`thư viện (chỉ báo, không chặn): ${gaps.length ? `${gaps.length} symbol công khai mới / đổi thiếu mô tả hoặc vai trò` : 'không có symbol công khai mới thiếu mô tả'} — so với ${inv.repo} ${r?.latest ?? '(chưa có bản trong library/)'}, gói: ${pkgs.join(', ') || '(không có trong allowlist)'}`);
+    return 0;
+  }
+  if (cmd === 'merged') {
+    // [2026-12-11 01:20 PM Johnny Chu - Chu Hoàng Anh] LCL-C02 — snapshot "merged" theo SHA (merge ≠ release): chênh lệch API công khai của HEAD so với bản phát hành mới nhất trong library/,
+    //   chỉ từ cây sạch, HEAD phải thuộc nhánh mặc định (origin/HEAD, mặc định origin/main). Tệp theo SHA, không ghi đè bản cũ.
+    if (inv.dirty) { console.error('✘ chỉ từ cây sạch'); return 1; }
+    const def = git(repo, ['symbolic-ref', '--short', 'refs/remotes/origin/HEAD']) ?? 'origin/main';
+    if (spawnSync('git', ['-C', repo, 'merge-base', '--is-ancestor', 'HEAD', def]).status !== 0) { console.error(`✘ HEAD không thuộc ${def} — merged chỉ cho mã đã vào nhánh mặc định`); return 1; }
+    const r = buildIndex().repos[inv.repo];
+    if (!r?.latest) { console.error(`✘ library/ chưa có bản phát hành nào của ${inv.repo}`); return 1; }
+    const prev = readJson(join(LIBRARY, r.releases.at(-1).file));
+    if (prev.head_sha === inv.head_sha) { console.log(`${inv.repo}: HEAD trùng bản phát hành ${r.latest} — không có gì chưa phát hành`); return 0; }
+    const c = buildChanges(prev, toPublic(inv, readJson(join(LIBRARY, 'allowlist.json')), null), { repo });
+    const ce = checkChanges(c); for (const e of ce) console.error(`  ✘ ${e.rule} ${e.message}`);
+    console.log(`merged ${inv.repo} ${r.latest} → ${inv.head_sha.slice(0, 8)} (chưa phát hành): ${Object.entries(c.counts).map(([k, v]) => `${k} ${v}`).join(' · ') || 'API công khai không đổi'}`);
+    if (ce.length) return 1;
+    if (argv.includes('--write')) {
+      const dest = join(LIBRARY, inv.repo, 'merged', `${inv.head_sha}.json`);
+      mkdirSync(dirname(dest), { recursive: true }); writeFileSync(dest, `${JSON.stringify(c, null, 2)}\n`);
+      writeFileSync(join(LIBRARY, 'index.json'), `${JSON.stringify(buildIndex(), null, 2)}\n`);
+      console.log(`đã ghi ${relTo(ROOT, dest)} + library/index.json`);
+    }
     return 0;
   }
   if (cmd === 'scan') {

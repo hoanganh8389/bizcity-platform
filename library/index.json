@@ -7,12 +7,12 @@
         {
           "release": "0.8.0-beta.16",
           "head_sha": "95933252491fc969c21e2dd4c4c7cc3c86275128",
-          "generated_at": "2026-12-10T16:44:19Z",
+          "generated_at": "2026-12-11T06:27:25Z",
           "file": "open-silk/0.8.0-beta.16.json",
           "counts": {
-            "symbols": 518,
-            "public": 518,
-            "with_summary": 267,
+            "symbols": 604,
+            "public": 604,
+            "with_summary": 316,
             "with_role": 0
           },
           "packages": [
@@ -25,12 +25,12 @@
         {
           "release": "0.8.0-beta.17",
           "head_sha": "6cf8bca3fc8b9d0d65478303852a3499b29a690c",
-          "generated_at": "2026-12-10T16:44:34Z",
+          "generated_at": "2026-12-11T06:27:36Z",
           "file": "open-silk/0.8.0-beta.17.json",
           "counts": {
-            "symbols": 518,
-            "public": 518,
-            "with_summary": 267,
+            "symbols": 608,
+            "public": 608,
+            "with_summary": 318,
             "with_role": 0
           },
           "packages": [
@@ -41,18 +41,21 @@
           "changes": {
             "from": "0.8.0-beta.16",
             "file": "open-silk/changes/0.8.0-beta.16..0.8.0-beta.17.json",
-            "counts": {}
+            "counts": {
+              "added": 4,
+              "signature": 1
+            }
           }
         },
         {
           "release": "0.8.0-beta.18",
           "head_sha": "8d2c1968be0017a39e077e3c6ae786f8ebd52eab",
-          "generated_at": "2026-12-10T16:44:46Z",
+          "generated_at": "2026-12-11T06:27:44Z",
           "file": "open-silk/0.8.0-beta.18.json",
           "counts": {
-            "symbols": 518,
-            "public": 518,
-            "with_summary": 267,
+            "symbols": 608,
+            "public": 608,
+            "with_summary": 318,
             "with_role": 0
           },
           "packages": [
@@ -66,7 +69,14 @@
             "counts": {}
           }
         }
-      ]
+      ],
+      "merged": {
+        "head_sha": "d54fa8e18f83688c8707f203908c09cd94adc0e0",
+        "base_release": "0.8.0-beta.18",
+        "generated_at": "2026-12-11T06:28:07Z",
+        "file": "open-silk/merged/d54fa8e18f83688c8707f203908c09cd94adc0e0.json",
+        "counts": {}
+      }
     }
   }
 }

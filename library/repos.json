@@ -1,0 +1,10 @@
+{
+  "schema_version": "bizcity_library_repos@1",
+  "repos": {
+    "bizcity-platform": { "repo_id": 1469851272, "repo_slug": "hoanganh8389/bizcity-platform", "default_branch": "main" },
+    "open-cake": { "repo_id": 1469796553, "repo_slug": "hoanganh8389/open-cake", "default_branch": "main" },
+    "open-ketoan": { "repo_id": 1438587746, "repo_slug": "hoanganh8389/open-ketoan", "default_branch": "main" },
+    "open-kiot": { "repo_id": 1479458479, "repo_slug": "hoanganh8389/open-kiot", "default_branch": "main" },
+    "open-silk": { "repo_id": 1474656658, "repo_slug": "hoanganh8389/open-silk", "default_branch": "main" }
+  }
+}

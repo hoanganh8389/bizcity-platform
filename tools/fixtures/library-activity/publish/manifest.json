@@ -1,0 +1,45 @@
+{
+  "schema_version": "bizcity_library_manifest@1",
+  "template_versions": [
+    "bizcity_library_index@1",
+    "bizcity_symbol_changes@1",
+    "bizcity_symbol_inventory@1"
+  ],
+  "repo_id": 1001,
+  "repo_slug": "demo-org/demo",
+  "snapshot": "release",
+  "release": "1.1.0",
+  "source_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "publisher": {
+    "repo_slug": "hoanganh8389/bizcity-platform",
+    "sha": "ffffffffffffffffffffffffffffffffffffffff",
+    "tool": "bizcity-platform/library-activity",
+    "tool_version": "1.0.0"
+  },
+  "generation": 1,
+  "scope_hash": "sha256:84a28a34ae94d0db882be275e04d44ae052b908cb02e319e7e9a667f35b6587b",
+  "files": [
+    {
+      "path": "library/_activity/app.jsonl",
+      "size": 2324,
+      "sha256": "bdd2ce720d07126547131befa6b4f44237856a34e30bbd1685244a7db00fb3ef"
+    },
+    {
+      "path": "library/_activity/demo.jsonl",
+      "size": 8628,
+      "sha256": "7b543b9a560da688bf3dffe83df9d0f13c954aadb1c37b646829bf477fbc6a9d"
+    },
+    {
+      "path": "library/demo/1.1.0.json",
+      "size": 110,
+      "sha256": "880e597b09d333e4c6c152a68d71b749ee45bf372bdec8dc6f6a37519dedd1f3"
+    }
+  ],
+  "evidence_refs": [],
+  "generated_at": "2026-12-11T05:10:00Z",
+  "signature": {
+    "alg": "ed25519",
+    "key_id": "fixture-key",
+    "value": "x9d2wbY6CwiZfE/E9ArU331gAdnTNuMcJhmkyMfsHNKzXQqImAHNwIYu3Fg9LccgvU+wFx9BgTfF1rqsKYtsDw=="
+  }
+}

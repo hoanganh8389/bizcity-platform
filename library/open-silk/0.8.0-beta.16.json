@@ -5,16 +5,16 @@
   "release": "0.8.0-beta.16",
   "head_sha": "95933252491fc969c21e2dd4c4c7cc3c86275128",
   "dirty": false,
-  "generated_at": "2026-12-10T16:44:19Z",
+  "generated_at": "2026-12-11T06:27:25Z",
   "extractor": {
     "tool": "bizcity-platform/symbol-inventory",
     "typescript": "5.6.3"
   },
   "scope_hash": "b76a97da8b2a8bf7b81330455b00a37881c18be0978477e5b7820725ee653611",
   "counts": {
-    "symbols": 518,
-    "public": 518,
-    "with_summary": 267,
+    "symbols": 604,
+    "public": 604,
+    "with_summary": 316,
     "with_role": 0
   },
   "packages": [
@@ -32,7 +32,8 @@
         ".",
         "./dev-loader",
         "./web"
-      ]
+      ],
+      "note": "2 xuất lại không phân giải được: z, sql"
     },
     {
       "name": "@bizcity/testing",
@@ -897,7 +898,7 @@
         ]
       },
       "signature": {
-        "value": "type CatalogEntity = \"group\" | \"branch\" | \"partner\" | \"account\" | \"item\" | \"unit\" | \"bank\"",
+        "value": "type CatalogEntity = \"group\" | \"unit\" | \"branch\" | \"partner\" | \"account\" | \"item\" | \"bank\"",
         "source": "extracted"
       },
       "summary": {
@@ -2107,7 +2108,7 @@
         ]
       },
       "signature": {
-        "value": "type DocLinkRole = \"source\" | \"reverses\" | \"replaces\" | \"settles\" | \"attachesTo\" | \"ledger\" | \"applies\" | \"uses\" | \"adjusts\"",
+        "value": "type DocLinkRole = \"ledger\" | \"source\" | \"reverses\" | \"replaces\" | \"settles\" | \"attachesTo\" | \"applies\" | \"uses\" | \"adjusts\"",
         "source": "extracted"
       },
       "summary": {
@@ -2137,7 +2138,8 @@
       "public": {
         "value": true,
         "entries": [
-          "@bizcity/contracts"
+          "@bizcity/contracts",
+          "@bizcity/module-sdk"
         ]
       },
       "signature": {
@@ -3110,7 +3112,8 @@
       "public": {
         "value": true,
         "entries": [
-          "@bizcity/contracts"
+          "@bizcity/contracts",
+          "@bizcity/module-sdk"
         ]
       },
       "signature": {
@@ -4049,7 +4052,8 @@
       "public": {
         "value": true,
         "entries": [
-          "@bizcity/contracts"
+          "@bizcity/contracts",
+          "@bizcity/module-sdk"
         ]
       },
       "signature": {
@@ -4585,7 +4589,8 @@
       "public": {
         "value": true,
         "entries": [
-          "@bizcity/contracts"
+          "@bizcity/contracts",
+          "@bizcity/module-sdk"
         ]
       },
       "signature": {
@@ -4617,7 +4622,8 @@
       "public": {
         "value": true,
         "entries": [
-          "@bizcity/contracts"
+          "@bizcity/contracts",
+          "@bizcity/module-sdk"
         ]
       },
       "signature": {
@@ -4683,7 +4689,8 @@
       "public": {
         "value": true,
         "entries": [
-          "@bizcity/contracts"
+          "@bizcity/contracts",
+          "@bizcity/module-sdk"
         ]
       },
       "signature": {
@@ -4781,11 +4788,12 @@
       "public": {
         "value": true,
         "entries": [
-          "@bizcity/contracts"
+          "@bizcity/contracts",
+          "@bizcity/module-sdk"
         ]
       },
       "signature": {
-        "value": "type ItemTrackingMode = \"unit\" | \"none\" | \"lot\" | \"lot_unit\"",
+        "value": "type ItemTrackingMode = \"none\" | \"lot\" | \"unit\" | \"lot_unit\"",
         "source": "extracted"
       },
       "summary": {
@@ -4814,7 +4822,8 @@
       "public": {
         "value": true,
         "entries": [
-          "@bizcity/contracts"
+          "@bizcity/contracts",
+          "@bizcity/module-sdk"
         ]
       },
       "signature": {
@@ -5691,7 +5700,7 @@
         ]
       },
       "signature": {
-        "value": "type LineagePolicyVerdict = \"warn\" | \"pass\" | \"none\"",
+        "value": "type LineagePolicyVerdict = \"none\" | \"warn\" | \"pass\"",
         "source": "extracted"
       },
       "summary": {
@@ -5954,7 +5963,8 @@
       "public": {
         "value": true,
         "entries": [
-          "@bizcity/contracts"
+          "@bizcity/contracts",
+          "@bizcity/module-sdk"
         ]
       },
       "signature": {
@@ -7337,7 +7347,8 @@
       "public": {
         "value": true,
         "entries": [
-          "@bizcity/contracts"
+          "@bizcity/contracts",
+          "@bizcity/module-sdk"
         ]
       },
       "signature": {
@@ -7874,7 +7885,8 @@
       "public": {
         "value": true,
         "entries": [
-          "@bizcity/contracts"
+          "@bizcity/contracts",
+          "@bizcity/module-sdk"
         ]
       },
       "signature": {
@@ -8844,7 +8856,7 @@
         ]
       },
       "signature": {
-        "value": "type UifTraceKey = \"uom\" | \"item_id\" | \"type_version\" | \"qty\" | \"tenant\" | \"purpose\" | \"doc_ref\" | \"location\" | \"acceptance_ref\" | \"lot\" | \"serial\" | \"holder\" | \"asset_id\" | \"production_order\"",
+        "value": "type UifTraceKey = \"uom\" | \"type_version\" | \"item_id\" | \"tenant\" | \"purpose\" | \"doc_ref\" | \"qty\" | \"location\" | \"acceptance_ref\" | \"lot\" | \"serial\" | \"holder\" | \"asset_id\" | \"production_order\"",
         "source": "extracted"
       },
       "summary": {
@@ -8939,7 +8951,8 @@
       "public": {
         "value": true,
         "entries": [
-          "@bizcity/contracts"
+          "@bizcity/contracts",
+          "@bizcity/module-sdk"
         ]
       },
       "signature": {
@@ -9106,7 +9119,8 @@
       "public": {
         "value": true,
         "entries": [
-          "@bizcity/contracts"
+          "@bizcity/contracts",
+          "@bizcity/module-sdk"
         ]
       },
       "signature": {
@@ -9702,7 +9716,8 @@
       "public": {
         "value": true,
         "entries": [
-          "@bizcity/contracts"
+          "@bizcity/contracts",
+          "@bizcity/module-sdk"
         ]
       },
       "signature": {
@@ -10170,7 +10185,8 @@
       "public": {
         "value": true,
         "entries": [
-          "@bizcity/contracts"
+          "@bizcity/contracts",
+          "@bizcity/module-sdk"
         ]
       },
       "signature": {
@@ -10603,7 +10619,8 @@
       "public": {
         "value": true,
         "entries": [
-          "@bizcity/contracts"
+          "@bizcity/contracts",
+          "@bizcity/module-sdk"
         ]
       },
       "signature": {
@@ -11593,7 +11610,8 @@
       "public": {
         "value": true,
         "entries": [
-          "@bizcity/contracts"
+          "@bizcity/contracts",
+          "@bizcity/module-sdk"
         ]
       },
       "signature": {
@@ -11890,7 +11908,8 @@
       "public": {
         "value": true,
         "entries": [
-          "@bizcity/contracts"
+          "@bizcity/contracts",
+          "@bizcity/module-sdk"
         ]
       },
       "signature": {
@@ -12356,7 +12375,7 @@
         ]
       },
       "signature": {
-        "value": "qtyMatchesUnits(l: Pick<z.infer<any>, \"unitQty\" | \"unitRatio\" | \"qty\">): boolean",
+        "value": "qtyMatchesUnits(l: Pick<z.infer<any>, \"qty\" | \"unitQty\" | \"unitRatio\">): boolean",
         "source": "extracted"
       },
       "summary": {
@@ -12715,7 +12734,8 @@
       "public": {
         "value": true,
         "entries": [
-          "@bizcity/contracts"
+          "@bizcity/contracts",
+          "@bizcity/module-sdk"
         ]
       },
       "signature": {
@@ -12748,7 +12768,8 @@
       "public": {
         "value": true,
         "entries": [
-          "@bizcity/contracts"
+          "@bizcity/contracts",
+          "@bizcity/module-sdk"
         ]
       },
       "signature": {
@@ -12849,7 +12870,8 @@
       "public": {
         "value": true,
         "entries": [
-          "@bizcity/contracts"
+          "@bizcity/contracts",
+          "@bizcity/module-sdk"
         ]
       },
       "signature": {
@@ -13309,7 +13331,8 @@
       "public": {
         "value": true,
         "entries": [
-          "@bizcity/contracts"
+          "@bizcity/contracts",
+          "@bizcity/module-sdk"
         ]
       },
       "signature": {
@@ -13507,7 +13530,8 @@
       "public": {
         "value": true,
         "entries": [
-          "@bizcity/contracts"
+          "@bizcity/contracts",
+          "@bizcity/module-sdk"
         ]
       },
       "signature": {
@@ -13573,11 +13597,12 @@
       "public": {
         "value": true,
         "entries": [
-          "@bizcity/contracts"
+          "@bizcity/contracts",
+          "@bizcity/module-sdk"
         ]
       },
       "signature": {
-        "value": "tracksUnits(m: \"unit\" | \"none\" | \"lot\" | \"lot_unit\"): boolean",
+        "value": "tracksUnits(m: \"none\" | \"lot\" | \"unit\" | \"lot_unit\"): boolean",
         "source": "extracted"
       },
       "summary": {
@@ -13643,7 +13668,7 @@
         ]
       },
       "signature": {
-        "value": "uifTraceKeys(capabilities: readonly string[], tracking?: readonly string[], nature?: \"service\" | \"physical\"): (\"uom\" | \"item_id\" | \"type_version\" | \"qty\" | \"tenant\" | \"purpose\" | \"doc_ref\" | \"location\" | \"acceptance_ref\" | \"lot\" | \"serial\" | \"holder\" | \"asset_id\" | \"production_order\")[]",
+        "value": "uifTraceKeys(capabilities: readonly string[], tracking?: readonly string[], nature?: \"service\" | \"physical\"): (\"uom\" | \"type_version\" | \"item_id\" | \"tenant\" | \"purpose\" | \"doc_ref\" | \"qty\" | \"location\" | \"acceptance_ref\" | \"lot\" | \"serial\" | \"holder\" | \"asset_id\" | \"production_order\")[]",
         "source": "extracted"
       },
       "summary": {
@@ -13903,11 +13928,12 @@
       "public": {
         "value": true,
         "entries": [
-          "@bizcity/contracts"
+          "@bizcity/contracts",
+          "@bizcity/module-sdk"
         ]
       },
       "signature": {
-        "value": "validateUnitTracking(mode: \"unit\" | \"none\" | \"lot\" | \"lot_unit\", qty: string, serials: readonly string[]): UnitTrackingIssue[]",
+        "value": "validateUnitTracking(mode: \"none\" | \"lot\" | \"unit\" | \"lot_unit\", qty: string, serials: readonly string[]): UnitTrackingIssue[]",
         "source": "extracted"
       },
       "summary": {
@@ -13958,6 +13984,333 @@
       }
     },
     {
+      "id": "@bizcity/module-sdk#ActionContext",
+      "kind": "interface",
+      "name": "ActionContext",
+      "path": "packages/platform/src/core/actions.ts",
+      "line": 82,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "interface ActionContext",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa có TSDoc"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#ActionDef",
+      "kind": "interface",
+      "name": "ActionDef",
+      "path": "packages/platform/src/core/actions.ts",
+      "line": 193,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "interface ActionDef",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa có TSDoc"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#ActionEffect",
+      "kind": "type",
+      "name": "ActionEffect",
+      "path": "packages/platform/src/core/actions.ts",
+      "line": 72,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "type ActionEffect = \"read\" | \"write\"",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa có TSDoc"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#ActionIdempotency",
+      "kind": "type",
+      "name": "ActionIdempotency",
+      "path": "packages/platform/src/core/actions.ts",
+      "line": 73,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "type ActionIdempotency = \"required\" | \"natural\" | \"none\"",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa có TSDoc"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#ActionSideEffect",
+      "kind": "type",
+      "name": "ActionSideEffect",
+      "path": "packages/platform/src/core/actions.ts",
+      "line": 80,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "type ActionSideEffect = \"settings\" | \"documents\" | \"ledger\" | \"masterdata\" | \"external\" | \"analysis\"",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "Capability Contract (CONG-BO-KIEN-TRUC §3): action ghi chạm vào đâu — ledger = có thể sinh bút toán (qua một cửa sổ cái).",
+        "source": "extracted"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#AnyActionDef",
+      "kind": "type",
+      "name": "AnyActionDef",
+      "path": "packages/platform/src/core/actions.ts",
+      "line": 274,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "type AnyActionDef = ActionDef<any, any>",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "Action bất kỳ (đã xoá kiểu input / output) — cho registry và danh sách action của một module.",
+        "source": "extracted"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#AppError",
+      "kind": "class",
+      "name": "AppError",
+      "path": "packages/platform/src/core/errors.ts",
+      "line": 15,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "class AppError",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa có TSDoc"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#AxisDef",
+      "kind": "interface",
+      "name": "AxisDef",
+      "path": "packages/platform/src/core/axes.ts",
+      "line": 14,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "interface AxisDef",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa có TSDoc"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#AxisPage",
+      "kind": "interface",
+      "name": "AxisPage",
+      "path": "packages/platform/src/core/axes.ts",
+      "line": 12,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "interface AxisPage",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa có TSDoc"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#AxisRecord",
+      "kind": "interface",
+      "name": "AxisRecord",
+      "path": "packages/platform/src/core/axes.ts",
+      "line": 11,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "interface AxisRecord",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "Một bản ghi của trục, đủ để đề xuất ánh xạ (proposeMapping khớp theo (kind, code); `name` để người duyệt nhìn).",
+        "source": "extracted"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
       "id": "@bizcity/module-sdk#CORE_VERSION",
       "kind": "const",
       "name": "CORE_VERSION",
@@ -13990,6 +14343,134 @@
       }
     },
     {
+      "id": "@bizcity/module-sdk#ChannelMessage",
+      "kind": "interface",
+      "name": "ChannelMessage",
+      "path": "packages/platform/src/core/notify-rules.ts",
+      "line": 44,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "interface ChannelMessage",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "Một tin gửi qua kênh ngoài tới một người.",
+        "source": "extracted"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#ChannelSender",
+      "kind": "interface",
+      "name": "ChannelSender",
+      "path": "packages/platform/src/core/notify-rules.ts",
+      "line": 51,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "interface ChannelSender",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "Bộ gửi của một kênh ngoài (app / add-on đăng ký; lõi không giữ khoá nhà cung cấp).",
+        "source": "extracted"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#DocTarget",
+      "kind": "interface",
+      "name": "DocTarget",
+      "path": "packages/platform/src/core/money-invariants.ts",
+      "line": 31,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "interface DocTarget",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "Chứng từ đang kiểm: mã ổn định + số người đọc được + nhãn loại.",
+        "source": "extracted"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#DocumentLinesProvider",
+      "kind": "type",
+      "name": "DocumentLinesProvider",
+      "path": "packages/platform/src/core/money-invariants.ts",
+      "line": 20,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "type DocumentLinesProvider = (tx: any, tenantId: string, docRefs: readonly string[]) => Promise<Map<string, MoneyLine[]>>",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "Trả thành tiền các dòng của từng chứng từ (theo tiền của chứng từ).",
+        "source": "extracted"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
       "id": "@bizcity/module-sdk#ENTRY_FILE",
       "kind": "const",
       "name": "ENTRY_FILE",
@@ -14005,6 +14486,236 @@
       },
       "signature": {
         "value": "const ENTRY_FILE: \"module.mjs\"",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa có TSDoc"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#Errors",
+      "kind": "const",
+      "name": "Errors",
+      "path": "packages/platform/src/core/errors.ts",
+      "line": 64,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "const Errors: { validation: (message: string, details?: unknown) => AppError; unauthorized: (message?: string | undefined) => AppError; forbidden: (message?: string | undefined) => AppError; notFound: (what: string) => AppError; conflict: (message: string, details?: unknown) => AppError; periodLocked: (message?: string, details?: unknown) => AppError; posting: (message: string, details?: unknown)…",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa có TSDoc"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#EventEnvelope",
+      "kind": "interface",
+      "name": "EventEnvelope",
+      "path": "packages/platform/src/core/events.ts",
+      "line": 44,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "interface EventEnvelope",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "Phong bì sự kiện (bizcity_event@1 §3).",
+        "source": "extracted"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#HOOKS",
+      "kind": "const",
+      "name": "HOOKS",
+      "path": "packages/platform/src/core/hooks.ts",
+      "line": 19,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "const HOOKS: readonly [\"masterdata.referenceCheck\", \"user.beforeDeactivate\"]",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa có TSDoc"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#HookContext",
+      "kind": "interface",
+      "name": "HookContext",
+      "path": "packages/platform/src/core/hooks.ts",
+      "line": 26,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "interface HookContext",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa có TSDoc"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#HookDef",
+      "kind": "type",
+      "name": "HookDef",
+      "path": "packages/platform/src/core/hooks.ts",
+      "line": 43,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "type HookDef = ReferenceCheckHookDef | BeforeDeactivateHookDef",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa có TSDoc"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#ITEM_MASTER",
+      "kind": "const",
+      "name": "ITEM_MASTER",
+      "path": "packages/platform/src/core/item-serials.ts",
+      "line": 24,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "const ITEM_MASTER: PortKey<ItemMasterPort>",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa có TSDoc"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#ITEM_STATE",
+      "kind": "const",
+      "name": "ITEM_STATE",
+      "path": "packages/platform/src/core/item-record.ts",
+      "line": 25,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "const ITEM_STATE: PortKey<ItemStatePort>",
         "source": "extracted"
       },
       "summary": {
@@ -14155,6 +14866,232 @@
       }
     },
     {
+      "id": "@bizcity/module-sdk#ItemLifecycleDeclaration",
+      "kind": "interface",
+      "name": "ItemLifecycleDeclaration",
+      "path": "packages/platform/src/core/item-types.ts",
+      "line": 115,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "interface ItemLifecycleDeclaration",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "Khai báo app (`bizcity_item_lifecycle_app@1`): chỉ `types` được đọc; `tests`, `journey`… là của bộ kiểm / màn hình.",
+        "source": "extracted"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#ItemMasterPort",
+      "kind": "interface",
+      "name": "ItemMasterPort",
+      "path": "packages/platform/src/core/item-serials.ts",
+      "line": 23,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "interface ItemMasterPort",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "Cổng ITEM_MASTER — TUỲ CHỌN, app cấp: trả các `item_id` CÓ trong bảng chủ của app.",
+        "source": "extracted"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#ItemStatePort",
+      "kind": "interface",
+      "name": "ItemStatePort",
+      "path": "packages/platform/src/core/item-record.ts",
+      "line": 24,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "interface ItemStatePort",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "Cổng ITEM_STATE — TUỲ CHỌN, do app cấp (`providePort`).",
+        "source": "extracted"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#ItemStateQuery",
+      "kind": "interface",
+      "name": "ItemStateQuery",
+      "path": "packages/platform/src/core/item-record.ts",
+      "line": 19,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "interface ItemStateQuery",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "Một ô số lượng cần đối chiếu: số `item_id` đang ở `state` (và, nếu có, theo vị trí / lô / serial / người giữ).",
+        "source": "extracted"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#ItemStepResult",
+      "kind": "interface",
+      "name": "ItemStepResult",
+      "path": "packages/platform/src/core/item-record.ts",
+      "line": 27,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "interface ItemStepResult",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa có TSDoc"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#LedgerLine",
+      "kind": "interface",
+      "name": "LedgerLine",
+      "path": "packages/platform/src/core/money-invariants.ts",
+      "line": 33,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "interface LedgerLine",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa có TSDoc"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#LifecycleCtx",
+      "kind": "interface",
+      "name": "LifecycleCtx",
+      "path": "packages/platform/src/core/module-plan.ts",
+      "line": 83,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "interface LifecycleCtx",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "Ngữ cảnh hook vòng đời — runtime cài / bật module truyền vào (S005-ML-2).",
+        "source": "extracted"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
       "id": "@bizcity/module-sdk#MANIFEST_FILE",
       "kind": "const",
       "name": "MANIFEST_FILE",
@@ -14253,6 +15190,39 @@
       }
     },
     {
+      "id": "@bizcity/module-sdk#ModuleLifecycle",
+      "kind": "interface",
+      "name": "ModuleLifecycle",
+      "path": "packages/platform/src/core/module-plan.ts",
+      "line": 84,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "interface ModuleLifecycle",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa có TSDoc"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
       "id": "@bizcity/module-sdk#ModuleManifestLike",
       "kind": "interface",
       "name": "ModuleManifestLike",
@@ -14272,6 +15242,38 @@
       },
       "summary": {
         "value": "Phần manifest `bizcity.module.json` mà SDK đọc.",
+        "source": "extracted"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#ModuleRequires",
+      "kind": "interface",
+      "name": "ModuleRequires",
+      "path": "packages/platform/src/core/module-plan.ts",
+      "line": 80,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "interface ModuleRequires",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "Phụ thuộc của module: bản lõi + module khác theo khoá (không theo gói npm — PHASE-005 · 50 §4).",
         "source": "extracted"
       },
       "role": {
@@ -14382,6 +15384,1145 @@
       }
     },
     {
+      "id": "@bizcity/module-sdk#MoneyLine",
+      "kind": "interface",
+      "name": "MoneyLine",
+      "path": "packages/platform/src/core/money-invariants.ts",
+      "line": 32,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "interface MoneyLine",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa có TSDoc"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#MoneyRule",
+      "kind": "type",
+      "name": "MoneyRule",
+      "path": "packages/platform/src/core/money-invariants.ts",
+      "line": 35,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "type MoneyRule = \"R-MONEY-11.line-amount\" | \"R-MONEY-11.lines-total\" | \"R-MONEY-11.debit-credit\" | \"R-MONEY-11.allocation\"",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa có TSDoc"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#NOTIFY_CHANNELS",
+      "kind": "const",
+      "name": "NOTIFY_CHANNELS",
+      "path": "packages/platform/src/core/notify-rules.ts",
+      "line": 33,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "const NOTIFY_CHANNELS: readonly [\"in_app\", \"email\", \"zalo\", \"webhook\"]",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa có TSDoc"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#NotificationRuleDef",
+      "kind": "interface",
+      "name": "NotificationRuleDef",
+      "path": "packages/platform/src/core/notify-rules.ts",
+      "line": 74,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "interface NotificationRuleDef",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa có TSDoc"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#NotifyChannel",
+      "kind": "type",
+      "name": "NotifyChannel",
+      "path": "packages/platform/src/core/notify-rules.ts",
+      "line": 34,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "type NotifyChannel = \"email\" | \"in_app\" | \"zalo\" | \"webhook\"",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa có TSDoc"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#NotifyInput",
+      "kind": "interface",
+      "name": "NotifyInput",
+      "path": "packages/platform/src/core/notify.ts",
+      "line": 12,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "interface NotifyInput",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa có TSDoc"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#PlannableModule",
+      "kind": "interface",
+      "name": "PlannableModule",
+      "path": "packages/platform/src/core/module-plan.ts",
+      "line": 101,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "interface PlannableModule",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "Đủ để lập kế hoạch: khoá, phiên bản, phụ thuộc.",
+        "source": "extracted"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#ReferenceCheckInput",
+      "kind": "interface",
+      "name": "ReferenceCheckInput",
+      "path": "packages/platform/src/core/hooks.ts",
+      "line": 22,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "interface ReferenceCheckInput",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa có TSDoc"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#RegisterOptions",
+      "kind": "interface",
+      "name": "RegisterOptions",
+      "path": "packages/platform/src/core/item-serials.ts",
+      "line": 44,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "interface RegisterOptions",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa có TSDoc"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#RegisteredItemType",
+      "kind": "interface",
+      "name": "RegisteredItemType",
+      "path": "packages/platform/src/core/item-types.ts",
+      "line": 18,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "interface RegisteredItemType",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "Loại đã đăng ký: khai báo + hồ sơ vàng gốc + độ sâu kế thừa.",
+        "source": "extracted"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#RegisteredSerial",
+      "kind": "type",
+      "name": "RegisteredSerial",
+      "path": "packages/platform/src/core/item-serials.ts",
+      "line": 50,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "type RegisteredSerial = ItemSerial & { created: boolean; itemVerified: boolean; }",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa có TSDoc"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#STATUS_GROUPS",
+      "kind": "const",
+      "name": "STATUS_GROUPS",
+      "path": "packages/platform/src/core/workflow.ts",
+      "line": 26,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "const STATUS_GROUPS: readonly [\"draft\", \"pending\", \"approved\", \"in_progress\", \"done\", \"cancelled\"]",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa có TSDoc"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#SecretDecl",
+      "kind": "interface",
+      "name": "SecretDecl",
+      "path": "packages/platform/src/core/secrets.ts",
+      "line": 34,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "interface SecretDecl",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "Một dòng manifest `secrets[]`.",
+        "source": "extracted"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#SecretInfo",
+      "kind": "interface",
+      "name": "SecretInfo",
+      "path": "packages/platform/src/core/secrets.ts",
+      "line": 36,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "interface SecretInfo",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "Điều giao diện được thấy về một bí mật — không bao giờ có giá trị.",
+        "source": "extracted"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#SecretScope",
+      "kind": "interface",
+      "name": "SecretScope",
+      "path": "packages/platform/src/core/secrets.ts",
+      "line": 32,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "interface SecretScope",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "Phạm vi của một bí mật: không truyền = cả đơn vị; `bookId` = theo sổ (pháp nhân); `branchCode` = theo chi nhánh.",
+        "source": "extracted"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#SecretScopeType",
+      "kind": "type",
+      "name": "SecretScopeType",
+      "path": "packages/platform/src/core/secrets.ts",
+      "line": 30,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "type SecretScopeType = \"tenant\" | \"branch\" | \"book\"",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa có TSDoc"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#SecretsApi",
+      "kind": "interface",
+      "name": "SecretsApi",
+      "path": "packages/platform/src/core/secrets.ts",
+      "line": 39,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "interface SecretsApi",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "`ctx.secrets` (BIZCITY-SECRETS-v1 §3).",
+        "source": "extracted"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#SerialStepEntry",
+      "kind": "interface",
+      "name": "SerialStepEntry",
+      "path": "packages/platform/src/core/item-serials.ts",
+      "line": 173,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "interface SerialStepEntry",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "Một bước theo từng đơn vị: `step` là bước vòng đời chuẩn (ItemStepInput) với `keys.serial` = `seri_item_id`, `keys.qty` = '1'.",
+        "source": "extracted"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#SerialStepResult",
+      "kind": "interface",
+      "name": "SerialStepResult",
+      "path": "packages/platform/src/core/item-serials.ts",
+      "line": 174,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "interface SerialStepResult",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa có TSDoc"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#StatusGroup",
+      "kind": "type",
+      "name": "StatusGroup",
+      "path": "packages/platform/src/core/workflow.ts",
+      "line": 27,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "type StatusGroup = \"draft\" | \"cancelled\" | \"pending\" | \"approved\" | \"in_progress\" | \"done\"",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa có TSDoc"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#SubscriberContext",
+      "kind": "interface",
+      "name": "SubscriberContext",
+      "path": "packages/platform/src/core/events.ts",
+      "line": 79,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "interface SubscriberContext",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa có TSDoc"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#SubscriberDef",
+      "kind": "interface",
+      "name": "SubscriberDef",
+      "path": "packages/platform/src/core/events.ts",
+      "line": 95,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "interface SubscriberDef",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa có TSDoc"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#Workflow",
+      "kind": "class",
+      "name": "Workflow",
+      "path": "packages/platform/src/core/workflow.ts",
+      "line": 141,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "class Workflow",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa có TSDoc"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#WorkflowActor",
+      "kind": "interface",
+      "name": "WorkflowActor",
+      "path": "packages/platform/src/core/workflow.ts",
+      "line": 77,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "interface WorkflowActor",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa có TSDoc"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#WorkflowDoc",
+      "kind": "interface",
+      "name": "WorkflowDoc",
+      "path": "packages/platform/src/core/workflow.ts",
+      "line": 76,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "interface WorkflowDoc",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "Chứng từ đang xét: trạng thái, người lập, số cấp duyệt cần (khi có `levels`).",
+        "source": "extracted"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#WorkflowStep",
+      "kind": "interface",
+      "name": "WorkflowStep",
+      "path": "packages/platform/src/core/workflow.ts",
+      "line": 80,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "interface WorkflowStep",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa có TSDoc"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#assertAllocation",
+      "kind": "function",
+      "name": "assertAllocation",
+      "path": "packages/platform/src/core/money-invariants.ts",
+      "line": 141,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "assertAllocation(doc: DocTarget, total: string | number, parts: readonly MoneyLine[], opts?: { scale?: number | undefined; field?: string | undefined; }): void",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "Σ phần phân bổ = tổng gốc (R-MONEY-11.allocation).",
+        "source": "extracted"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#assertBalanced",
+      "kind": "function",
+      "name": "assertBalanced",
+      "path": "packages/platform/src/core/money-invariants.ts",
+      "line": 119,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "assertBalanced(doc: DocTarget, entries: readonly LedgerLine[], opts?: { scale?: number | undefined; }): void",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "Σ Nợ = Σ Có (R-MONEY-11.debit-credit) ⇒ UNBALANCED_ENTRY.",
+        "source": "extracted"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#assertItemCapability",
+      "kind": "function",
+      "name": "assertItemCapability",
+      "path": "packages/platform/src/core/item-types.ts",
+      "line": 88,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "assertItemCapability(typeKey: string, capability: string, version?: number | undefined): void",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "Cổng năng lực (R-STD-UIF-12): action vật phẩm gọi trước khi làm; loại không bật năng lực ⇒ FORBIDDEN, kể cả khi gọi thẳng API / MCP.",
+        "source": "extracted"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#assertLinesTotal",
+      "kind": "function",
+      "name": "assertLinesTotal",
+      "path": "packages/platform/src/core/money-invariants.ts",
+      "line": 101,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "assertLinesTotal(doc: DocTarget, total: string | number, lines: readonly MoneyLine[], opts?: { scale?: number | undefined; field?: string | undefined; lineField?: string | undefined; }): void",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "Σ dòng = tổng chứng từ (R-MONEY-11.lines-total).",
+        "source": "extracted"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#availableItemTransitions",
+      "kind": "function",
+      "name": "availableItemTransitions",
+      "path": "packages/platform/src/core/item-types.ts",
+      "line": 95,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "availableItemTransitions(typeKey: string, fromState: string, version?: number | undefined): UifTransition[]",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "Chuyển hợp lệ của loại từ một trạng thái vật lý / custody: chuyển hồ sơ vàng loại đã hiện thực + chuyển thêm.",
+        "source": "extracted"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#defineAction",
+      "kind": "function",
+      "name": "defineAction",
+      "path": "packages/platform/src/core/actions.ts",
+      "line": 393,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "defineAction<I extends z.ZodObject, O extends z.ZodTypeAny>(def: ActionDef<I, O>): ActionDef<I, O>",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "Khai báo action; kiểm các luật đọc được từ khai báo (STD-ACT-2, -4, -6) ngay lúc nạp.",
+        "source": "extracted"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#defineAxis",
+      "kind": "function",
+      "name": "defineAxis",
+      "path": "packages/platform/src/core/axes.ts",
+      "line": 49,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "defineAxis<T extends AxisDef>(def: T): T",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "Khai một trục.",
+        "source": "extracted"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#defineHook",
+      "kind": "function",
+      "name": "defineHook",
+      "path": "packages/platform/src/core/hooks.ts",
+      "line": 47,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "defineHook(def: HookDef): HookDef",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa có TSDoc"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#defineItemType",
+      "kind": "function",
+      "name": "defineItemType",
+      "path": "packages/platform/src/core/item-types.ts",
+      "line": 47,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "defineItemType(raw: unknown): RegisteredItemType",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "Đăng ký (hoặc nâng phiên bản) một loại.",
+        "source": "extracted"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
       "id": "@bizcity/module-sdk#defineModule",
       "kind": "function",
       "name": "defineModule",
@@ -14401,6 +16542,135 @@
       },
       "summary": {
         "value": "Nối mã của module vào manifest `bizcity.module.json` (bizcity_module@1).",
+        "source": "extracted"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#defineNotificationRule",
+      "kind": "function",
+      "name": "defineNotificationRule",
+      "path": "packages/platform/src/core/notify-rules.ts",
+      "line": 126,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "defineNotificationRule(rule: NotificationRuleDef): SubscriberDef[]",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "Biên dịch một quy tắc thành các subscriber (một mỗi kênh, id `<quy tắc>.<kênh>`).",
+        "source": "extracted"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#defineSubscriber",
+      "kind": "function",
+      "name": "defineSubscriber",
+      "path": "packages/platform/src/core/events.ts",
+      "line": 123,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "defineSubscriber(def: SubscriberDef): SubscriberDef",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa có TSDoc"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#dependentsOf",
+      "kind": "function",
+      "name": "dependentsOf",
+      "path": "packages/platform/src/core/module-plan.ts",
+      "line": 133,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "dependentsOf(key: string, enabled: readonly PlannableModule[]): string[]",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "Tắt module `key` có làm hỏng module đang bật nào không (đặc tả 50 §4: chặn, nêu tên).",
+        "source": "extracted"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#docLink",
+      "kind": "function",
+      "name": "docLink",
+      "path": "packages/platform/src/core/money-invariants.ts",
+      "line": 38,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "docLink(docRef: string): string",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "Đường mở chứng từ trên màn hình: `<module>.<loại>:<khoá>` ⇒ `/app/<module>/<loại>/<khoá>` (cùng khuôn refLink của thực thể).",
         "source": "extracted"
       },
       "role": {
@@ -14478,6 +16748,38 @@
       }
     },
     {
+      "id": "@bizcity/module-sdk#getItemType",
+      "kind": "function",
+      "name": "getItemType",
+      "path": "packages/platform/src/core/item-types.ts",
+      "line": 35,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "getItemType(key: string, version?: number | undefined): RegisteredItemType | undefined",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "Phiên bản mới nhất của loại, hoặc phiên bản chỉ định.",
+        "source": "extracted"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
       "id": "@bizcity/module-sdk#inspectModuleDir",
       "kind": "function",
       "name": "inspectModuleDir",
@@ -14497,6 +16799,199 @@
       },
       "summary": {
         "value": "Khám một thư mục module.",
+        "source": "extracted"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#itemSerials",
+      "kind": "const",
+      "name": "itemSerials",
+      "path": "packages/platform/src/core/item-serials.ts",
+      "line": 244,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "const itemSerials: { register(ctx: ActionContext, inputs: readonly unknown[], opts?: RegisterOptions): Promise<RegisteredSerial[]>; get(ctx: ActionContext, ids: readonly string[]): Promise<ItemSerial[]>; find(ctx: ActionContext, q: { code: string; } | { serial_no: string; serial_ns?: string | undefined; item_id?: string | undefined; }): Promise<ItemSerial | null>; ofItem(ctx: ActionContext, itemI…",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "API đơn vị cho action của app (tenant + giao dịch lấy từ ctx).",
+        "source": "extracted"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#itemTransition",
+      "kind": "function",
+      "name": "itemTransition",
+      "path": "packages/platform/src/core/item-types.ts",
+      "line": 104,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "itemTransition(typeKey: string, fromState: string, transitionId: string, version?: number | undefined): UifTransition",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "Một bước chuyển cụ thể: ném CONFLICT nếu không hợp lệ từ trạng thái hiện tại (cổng thay cho \"UPDATE trạng thái\" — R-STD-UIF-6).",
+        "source": "extracted"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#listItemTypes",
+      "kind": "function",
+      "name": "listItemTypes",
+      "path": "packages/platform/src/core/item-types.ts",
+      "line": 40,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "listItemTypes(): RegisteredItemType[]",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa có TSDoc"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#loadItemTypes",
+      "kind": "function",
+      "name": "loadItemTypes",
+      "path": "packages/platform/src/core/item-types.ts",
+      "line": 121,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "loadItemTypes(decl: ItemLifecycleDeclaration, opts?: { module?: string | undefined; }): string[]",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "Đăng ký MỌI loại của khai báo (cha trước con, theo `extends`), rồi khai loại sự kiện `<module>.item.stepped` nếu có `module`.",
+        "source": "extracted"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#loadItemTypesFile",
+      "kind": "function",
+      "name": "loadItemTypesFile",
+      "path": "packages/platform/src/core/item-types.ts",
+      "line": 148,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "loadItemTypesFile(file: string, opts?: { module?: string | undefined; }): string[]",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "Như `loadItemTypes`, đọc từ tệp JSON (thường là `bizcity.item-lifecycle.json` ở gốc app).",
+        "source": "extracted"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#loadWorkflow",
+      "kind": "function",
+      "name": "loadWorkflow",
+      "path": "packages/platform/src/core/workflow.ts",
+      "line": 229,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "loadWorkflow(url: URL): Workflow",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "Nạp tệp workflow cạnh mã phân hệ: `loadWorkflow(new URL('./x.workflow.yaml', import.meta.url))`.",
         "source": "extracted"
       },
       "role": {
@@ -14574,6 +17069,294 @@
       }
     },
     {
+      "id": "@bizcity/module-sdk#parseWorkflow",
+      "kind": "function",
+      "name": "parseWorkflow",
+      "path": "packages/platform/src/core/workflow.ts",
+      "line": 213,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "parseWorkflow(text: string, source: string): Workflow",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "Đọc và kiểm một workflow từ nội dung YAML.",
+        "source": "extracted"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#planModules",
+      "kind": "function",
+      "name": "planModules",
+      "path": "packages/platform/src/core/module-plan.ts",
+      "line": 107,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "planModules<T extends PlannableModule>(mods: readonly T[]): { order: T[]; errors: string[]; }",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "Thứ tự cài / nâng theo đồ thị phụ thuộc (phụ thuộc trước).",
+        "source": "extracted"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#recordItemSteps",
+      "kind": "function",
+      "name": "recordItemSteps",
+      "path": "packages/platform/src/core/item-record.ts",
+      "line": 54,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "recordItemSteps(ctx: ActionContext, steps: readonly unknown[]): Promise<ItemStepResult[]>",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "Ghi MỘT nhóm bước (thường là các dòng của một chứng từ).",
+        "source": "extracted"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#recordSerialSteps",
+      "kind": "function",
+      "name": "recordSerialSteps",
+      "path": "packages/platform/src/core/item-serials.ts",
+      "line": 181,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "recordSerialSteps(ctx: ActionContext, entries: readonly SerialStepEntry[]): Promise<SerialStepResult[]>",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "Ghi bước vòng đời cho TỪNG đơn vị, gắn dòng chứng từ (ADR-0017 D6).",
+        "source": "extracted"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#registerDocumentLines",
+      "kind": "function",
+      "name": "registerDocumentLines",
+      "path": "packages/platform/src/core/money-invariants.ts",
+      "line": 23,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "registerDocumentLines(type: string, provider: DocumentLinesProvider): void",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "App khai nguồn dòng cho một loại chứng từ (`<module>.<loại>`).",
+        "source": "extracted"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#registerItemStepEvent",
+      "kind": "function",
+      "name": "registerItemStepEvent",
+      "path": "packages/platform/src/core/item-events.ts",
+      "line": 11,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "registerItemStepEvent(module: string): string",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "App khai: module này phát `<module>.item.stepped`.",
+        "source": "extracted"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#registerNotificationChannel",
+      "kind": "function",
+      "name": "registerNotificationChannel",
+      "path": "packages/platform/src/core/notify-rules.ts",
+      "line": 60,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "registerNotificationChannel(s: ChannelSender): void",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "Đăng ký bộ gửi một kênh.",
+        "source": "extracted"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#registerSerialsTx",
+      "kind": "function",
+      "name": "registerSerialsTx",
+      "path": "packages/platform/src/core/item-serials.ts",
+      "line": 56,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "registerSerialsTx(tx: Transaction<Database>, tenantId: string, actor: string, raw: readonly unknown[], opts?: RegisterOptions, master?: ItemMasterPort | null | undefined): Promise<RegisteredSerial[]>",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "Đăng ký nhiều đơn vị trong giao dịch `tx` của đơn vị `tenantId` — dùng ở action (qua `itemSerials.register`) hoặc việc chuyển dữ liệu của app.",
+        "source": "extracted"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#satisfies",
+      "kind": "function",
+      "name": "satisfies",
+      "path": "packages/platform/src/core/module-plan.ts",
+      "line": 68,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "satisfies(version: string, range: string, opts?: { includePrerelease?: boolean | undefined; }): boolean",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "`version` thoả `range`?",
+        "source": "extracted"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
       "id": "@bizcity/module-sdk#screenErrors",
       "kind": "function",
       "name": "screenErrors",
@@ -14638,6 +17421,38 @@
       }
     },
     {
+      "id": "@bizcity/module-sdk#validRange",
+      "kind": "function",
+      "name": "validRange",
+      "path": "packages/platform/src/core/module-plan.ts",
+      "line": 63,
+      "package": "@bizcity/platform",
+      "exported": true,
+      "public": {
+        "value": true,
+        "entries": [
+          "@bizcity/module-sdk"
+        ]
+      },
+      "signature": {
+        "value": "validRange(range: string): boolean",
+        "source": "extracted"
+      },
+      "summary": {
+        "value": "Khoảng semver hợp lệ (mọi điều kiện đọc được).",
+        "source": "extracted"
+      },
+      "role": {
+        "value": "UNKNOWN",
+        "source": "unknown",
+        "reason": "chưa khai thẻ @bizcity-role"
+      },
+      "layer": {
+        "value": "P",
+        "source": "extracted"
+      }
+    },
+    {
       "id": "@bizcity/module-sdk/dev-loader#DROP_IN_SDK",
       "kind": "const",
       "name": "DROP_IN_SDK",
@@ -14652,7 +17467,7 @@
         ]
       },
       "signature": {
-        "value": "const DROP_IN_SDK: Readonly<{ defineEntity: any; field: any; defineScreen: any; defineModule: (def: { manifest: ModuleManifestLike; actions?: AnyActionDef[] | undefined; subscribers?: SubscriberDef[] | undefined; hooks?: HookDef[] | undefined; } & ModuleExtension) => ModuleDef; defineAction: any; z: any; Errors: any; }>",
+        "value": "const DROP_IN_SDK: Readonly<{ defineEntity: (input: EntityInput) => EntityDef; field: { text: (label: string, o?: Opts) => FieldDef; code: (label: string, o?: Opts) => FieldDef; number: (label: string, o?: Opts) => FieldDef; money: (label: string, o?: Opts) => FieldDef; bool: (label: string, o?: Opts) => FieldDef; enum: (label: string, values: readonly string[], o?: Opts) => FieldDef; date: (labe…",
         "source": "extracted"
       },
       "summary": {
@@ -16253,7 +19068,7 @@
         ]
       },
       "signature": {
-        "value": "addArtifact(root: string, runId: string, rel: string, data: any, opts: { media_type: string; visibility?: \"internal\" | \"public\" | \"private\" | undefined; }): Artifact",
+        "value": "addArtifact(root: string, runId: string, rel: string, data: any, opts: { media_type: string; visibility?: \"public\" | \"internal\" | \"private\" | undefined; }): Artifact",
         "source": "extracted"
       },
       "summary": {

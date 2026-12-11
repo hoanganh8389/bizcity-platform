@@ -2,7 +2,7 @@
 
 <!-- [2026-12-11 01:12 PM Johnny Chu - Chu Hoàng Anh] LCL-C01 — chuẩn mới, trụ cột T7: hợp đồng sự kiện + manifest ký của PHASE-005 · 32 (đặc tả V4, chủ duyệt về nguyên tắc 2026-12-11) và ADR-0004. Chỉ hợp đồng + bộ kiểm; chưa có publisher ký thật, plugin hay webhook. -->
 
-> **Phiên bản:** 0.1.0-draft · 2026-12-11 · **Trạng thái:** Bản nháp. Chưa bên nào phát / nhận sự kiện thật; publisher ký chờ Q-LCL-12, plugin chờ Q-LCL-9…11.
+> **Phiên bản:** 0.2.0-draft · 2026-12-11 <!-- [2026-12-11 01:32 PM Johnny Chu - Chu Hoàng Anh] LCL-C02 — 0.2.0: bộ chuẩn hoá (R-LA-12), replay (R-LA-13), sổ library/_activity/ --> · **Trạng thái:** Bản nháp. Bên phát tham chiếu + sổ chỉ thêm ở bizcity-platform đã chạy (pilot open-silk → open-ketoan); chưa có bên nhận WordPress; publisher ký thật chờ Q-LCL-12, plugin chờ Q-LCL-9…11.
 > **Máy đọc:** [`schema/library-activity/library-activity.schema.json`](../../schema/library-activity/library-activity.schema.json) · vector [`schema/library-activity/vectors/library-activity.vectors.json`](../../schema/library-activity/vectors/library-activity.vectors.json) · bộ kiểm `node tools/library-activity.mjs`
 > **Đứng cạnh:** [CODE-QUALITY](BIZCITY-CODE-QUALITY-v1.md) §10 (bộ trích symbol, `library/`) · [VERIFICATION-RUN](BIZCITY-VERIFICATION-RUN-v1.md) (bằng chứng — sự kiện chỉ **trỏ** tới, không chép) · [ADR-0004](../adr/ADR-0004-cpt-la-projection-so-su-kien-rieng.md) (CPT là projection, sổ sự kiện riêng) · [PHASE-005 · 32](../phases/PHASE-005-LEAN-CODE/32-COMMUNITY-TRACKING-SECURITY.md)
 
@@ -51,6 +51,15 @@ Trường: `template_versions` (khuôn của các tệp), `repo_id`, `repo_slug`
 
 Khoá riêng **không nằm trong repo**: `sign` từ chối khoá trong cây repo. Khoá trong vector chỉ có phần công khai, sinh một lần, không dùng cho bản xuất bản thật.
 
+## 3a. Bên phát, sổ, replay (0.2.0)
+
+| Luật | Nội dung |
+|---|---|
+| R-LA-12 | **Chuẩn hoá GitHub** (`fromGithub`, bản tham chiếu cho plugin): chỉ `pull_request` / `pull_request_review`; repo phải có trong `library/repos.json` khớp **cả** `repo_id` lẫn slug; PR vào nhánh mặc định; số / SHA / giờ sai kiểu ⇒ từ chối. Không đọc body, comment, URL, handle. Khoá theo sự thật: `pr/<n>/opened`, `pr/<n>/updated/<head>`, `pr/<n>/edited/<giờ>`, `pr/<n>/reopened/<giờ>`, `pr/<n>/merged` (webhook: observed / pending), `pr/<n>/merged/api` (REST: verified), `pr/<n>/closed/<giờ>`, `pr/<n>/review/<id>`. `payload_hash` băm **sự thật của khoá**, không băm body ⇒ giao lại (kể cả tiêu đề đổi) = trùng, không xung đột. Tiêu đề chỉ vào `summary` khi là chữ thuần an toàn, không thì bỏ (không sửa hộ). Hành động khác (labeled, assigned…) ⇒ bỏ qua. |
+| R-LA-13 | **Replay** (`project`): bỏ sự kiện sai khuôn; khử trùng theo khoá; khoá có hai băm ⇒ **mọi** bản của khoá vào quarantine (không chọn theo thứ tự đến); sự kiện bị `supersedes` mất tác dụng; gấp theo `(occurred_at, event_id)`; bản phát hành mới nhất theo semver (sự kiện cũ đến muộn không làm lùi); PR đã merged không bị sự kiện mở / đóng sau làm lùi. `hash = sha256(canon(state))` — không phụ thuộc thứ tự nhận hay số bản trùng. Plugin phải ra cùng băm trên cùng sổ. |
+
+Bên phát của platform (nguồn `platform`, observed — máy trích, không ai khai): biên nhận `bizcity_symbol_changes@1` ⇒ `asset.created / removed / changed` (+ `release.published`); cạnh dùng lại tĩnh `bizcity_library_uses@1` ⇒ `asset.reused` cho **cạnh mới** (phân giải được theo phiên bản ghim ⇒ verified; chưa ⇒ observed). Sổ chỉ thêm ở `library/_activity/<repo>.jsonl` (mỗi repo nguồn của sự kiện một tệp), `projection.json` là kết quả replay — SC-LA-4 trong `npm test` kiểm khuôn, không trùng, không xung đột, projection khớp.
+
 ## 4. Lệnh
 
 ```bash
@@ -59,10 +68,16 @@ node tools/library-activity.mjs check <tệp.json|.jsonl>…
 node tools/library-activity.mjs manifest --repo-slug o/r --repo-id N --source-sha <sha> --snapshot release --release <v> --generation N --files library/…
 node tools/library-activity.mjs sign --manifest m.json --key <pem ngoài repo> --key-id <id>
 node tools/library-activity.mjs verify --manifest m.json --dir . --keys <khoá tin cậy> [--allow-unsigned]
+node tools/library-activity.mjs from-changes <changes.json>… [--repo <dir>] [--append]   # --append ⇒ library/_activity/, bỏ bản đã có, xung đột ⇒ dừng
+node tools/library-activity.mjs releases <repo> [--repo <dir>] [--append]
+node tools/library-activity.mjs from-uses --new u.json [--old u.json] [--repo <dir>] [--append]
+node tools/library-activity.mjs from-github <payload.json> --event pull_request [--via api]
+node tools/library-activity.mjs replay [<tệp>…] [--json] [--write]   # SC-LA-3 (23 ca GitHub + fixture đã ký) trong --self-test · SC-LA-4: check-library
 ```
 
 ## 5. Chưa có (không ghi "đạt")
 
-- Publisher ký thật trên nhánh bảo vệ (LCL-C02, chờ Q-LCL-12; GitHub Actions đang khoá thanh toán).
-- Bên phát sự kiện (webhook → chuẩn hoá) và bên nhận (sổ `bol_events`, hàng đợi, CPT) — LCL-C02 / C03.
+- Publisher ký thật trên nhánh bảo vệ (chờ Q-LCL-12; GitHub Actions đang khoá thanh toán). Fixture `tools/fixtures/library-activity/publish/` chứng minh luồng ký + kiểm + replay bằng khoá dùng một lần.
+- Bên nhận webhook thật (HMAC, hàng đợi, sổ `bol_events`, CPT) — LCL-C03; bên phát GitHub ở đây là bộ chuẩn hoá tham chiếu, chưa nối webhook.
+- Loại sự kiện cho **cạnh dùng lại bị bỏ** (hiện chỉ đếm).
 - Chuỗi băm sự kiện trước (`prev_hash`): · 32 §3 để "tuỳ giai đoạn"; thêm ở bản sau khi có mốc lưu độc lập.
