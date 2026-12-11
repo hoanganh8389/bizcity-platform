@@ -3,9 +3,9 @@
  "notice": "Ứng viên, không phải việc đã duyệt: người phụ trách chuyển thành issue; agent chỉ nhận việc đã duyệt, viết test đỏ trước, sửa ở repo chủ, mở PR. Không sửa mã trực tiếp từ danh sách này.",
  "priority_rule": "số repo dùng giảm dần → loại việc (tương thích, chữ bị giữ, metadata, cùng chữ ký, tra trượt) → mã tài sản → mã ứng viên; không trọng số",
  "counts": {
-  "candidates": 40,
+  "candidates": 41,
   "by_action": {
-   "Bổ sung từ khoá / đồng nghĩa hoặc mô tả": 2,
+   "Bổ sung từ khoá / đồng nghĩa hoặc mô tả": 3,
    "Hoàn thiện metadata": 38
   }
  },
@@ -80,6 +80,7 @@
 {"id":"cand_00cedc97f7927c31","signal":"Tài sản đang được dùng thiếu mô tả / vai (bảng §7: thiếu tài liệu input / output)","action":"Hoàn thiện metadata","asset_id":"@bizcity/module-sdk/web#WebSlot","library":"open-silk","release":"0.8.0-beta.20","repos":1,"reason":"thiếu mô tả TSDoc + @bizcity-role; 1 repo đang dùng","evidence":[{"kind":"inventory","ref":"hoanganh8389/open-silk@de17fea2c31d7c909e45e2981e8a0c2381f3cfbf:packages/module-sdk/src/web.ts#L19"},{"kind":"uses","ref":"open-ketoan → open-silk@0.8.0-beta.16"}],"status":"proposed"},
 {"id":"cand_6f2f19e2f68d9a6f","signal":"Tài sản đang được dùng thiếu mô tả / vai (bảng §7: thiếu tài liệu input / output)","action":"Hoàn thiện metadata","asset_id":"@bizcity/module-sdk/web#defineWebModule","library":"open-silk","release":"0.8.0-beta.20","repos":1,"reason":"thiếu mô tả TSDoc + @bizcity-role; 1 repo đang dùng","evidence":[{"kind":"inventory","ref":"hoanganh8389/open-silk@de17fea2c31d7c909e45e2981e8a0c2381f3cfbf:packages/module-sdk/src/web.ts#L62"},{"kind":"uses","ref":"open-ketoan → open-silk@0.8.0-beta.16"}],"status":"proposed"},
 {"id":"cand_99947ebfdd12db13","signal":"Tài sản đang được dùng thiếu mô tả / vai (bảng §7: thiếu tài liệu input / output)","action":"Hoàn thiện metadata","asset_id":"@bizcity/module-sdk/web#webModuleParts","library":"open-silk","release":"0.8.0-beta.20","repos":1,"reason":"thiếu mô tả TSDoc + @bizcity-role; 1 repo đang dùng","evidence":[{"kind":"inventory","ref":"hoanganh8389/open-silk@de17fea2c31d7c909e45e2981e8a0c2381f3cfbf:packages/module-sdk/src/web.ts#L95"},{"kind":"uses","ref":"open-ketoan → open-silk@0.8.0-beta.16"}],"status":"proposed"},
+{"id":"cand_390db0e1c27c8193","signal":"Ca đánh giá tra cứu trượt","action":"Bổ sung từ khoá / đồng nghĩa hoặc mô tả","asset_id":null,"library":"open-silk","release":"0.8.0-beta.18","repos":0,"reason":"\"lô hạn dùng trên dòng hàng\" không về đúng tài sản trong 5 kết quả đầu","evidence":[{"kind":"search_eval","ref":"library/_agent/eval/report.json"}],"status":"proposed"},
 {"id":"cand_d639282aa4d9e1a5","signal":"Ca đánh giá tra cứu trượt","action":"Bổ sung từ khoá / đồng nghĩa hoặc mô tả","asset_id":null,"library":"open-silk","release":"0.8.0-beta.18","repos":0,"reason":"\"convert cents back to amount\" không về đúng tài sản trong 5 kết quả đầu","evidence":[{"kind":"search_eval","ref":"library/_agent/eval/report.json"}],"status":"proposed"},
 {"id":"cand_f63bdb702e9476d7","signal":"Ca đánh giá tra cứu trượt","action":"Bổ sung từ khoá / đồng nghĩa hoặc mô tả","asset_id":null,"library":"open-silk","release":"0.8.0-beta.18","repos":0,"reason":"\"tra mã tại ngày hiệu lực\" không về đúng tài sản trong 5 kết quả đầu","evidence":[{"kind":"search_eval","ref":"library/_agent/eval/report.json"}],"status":"proposed"}
 ]
