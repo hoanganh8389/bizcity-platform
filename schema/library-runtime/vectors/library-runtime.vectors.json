@@ -1,0 +1,58 @@
+{
+ "schema_version": "bizcity_library_runtime_vectors@1",
+ "note": "[2026-12-11 07:32 PM Johnny Chu - Chu Hoàng Anh] LCL-C07 — vector R-LA-19…21. Mỗi ca = base + patch (object gộp sâu, mảng thay cả, \"$delete\" xoá khoá). Dữ liệu giả, không phải số đo thật.",
+ "repos": {
+  "open-ketoan": { "repo_id": 1438587746, "repo_slug": "hoanganh8389/open-ketoan" },
+  "open-silk": { "repo_id": 1474656658, "repo_slug": "hoanganh8389/open-silk" }
+ },
+ "catalog": {
+  "0.8.0-beta.18": ["@bizcity/contracts#roundMoney", "@bizcity/module-sdk#defineAction"],
+  "0.8.0-beta.17": ["@bizcity/contracts#roundMoney"]
+ },
+ "path": "open-ketoan/2026-12.json",
+ "base": {
+  "schema_version": "bizcity_library_runtime@1",
+  "consumer": { "repo_slug": "hoanganh8389/open-ketoan", "repo_id": 1438587746 },
+  "period": "2026-12",
+  "tz": "Asia/Ho_Chi_Minh",
+  "environment": "production",
+  "sampling": { "method": "full", "rate": 1 },
+  "coverage": { "instances_reporting": 2, "instances_total": 3, "note": "2 trên 3 bản cài bật báo cáo" },
+  "collector": { "name": "bizcity-runtime-counter", "version": "0.1.0" },
+  "days": [
+   { "date": "2026-12-01", "counts": [ { "asset_id": "@bizcity/contracts#roundMoney", "release": "0.8.0-beta.18", "calls": 1200 }, { "asset_id": "@bizcity/module-sdk#defineAction", "release": "0.8.0-beta.18", "calls": 40 } ] },
+   { "date": "2026-12-02", "counts": [ { "asset_id": "@bizcity/contracts#roundMoney", "release": "0.8.0-beta.17", "calls": 7 } ] }
+  ]
+ },
+ "cases": [
+  { "name": "hợp lệ", "valid": true },
+  { "name": "lấy mẫu", "valid": true, "patch": { "sampling": { "method": "sampled", "rate": 0.25 } } },
+  { "name": "không biết tổng instance", "valid": true, "patch": { "coverage": { "instances_total": null } } },
+  { "name": "môi trường test (hợp lệ, không vào bảng)", "valid": true, "patch": { "environment": "test" } },
+  { "name": "ngày không có lượt gọi", "valid": true, "patch": { "days": [ { "date": "2026-12-05", "counts": [] } ] } },
+  { "name": "trường lạ ở gốc", "rule": "R-LA-19", "patch": { "tenant_id": "x" } },
+  { "name": "trường lạ ở dòng đếm (người dùng)", "rule": "R-LA-19", "patch": { "days": [ { "date": "2026-12-01", "counts": [ { "asset_id": "@bizcity/contracts#roundMoney", "release": "0.8.0-beta.18", "calls": 1, "user": "a" } ] } ] } },
+  { "name": "khuôn khác", "rule": "R-LA-19", "patch": { "schema_version": "bizcity_library_runtime@2" } },
+  { "name": "thiếu sampling", "rule": "R-LA-19", "patch": { "sampling": "$delete" } },
+  { "name": "môi trường lạ", "rule": "R-LA-19", "patch": { "environment": "prod" } },
+  { "name": "múi giờ sai", "rule": "R-LA-19", "patch": { "tz": "GMT+7; rm -rf" } },
+  { "name": "rate ngoài khoảng", "rule": "R-LA-19", "patch": { "sampling": { "method": "sampled", "rate": 0 } } },
+  { "name": "full mà rate < 1", "rule": "R-LA-20", "patch": { "sampling": { "method": "full", "rate": 0.5 } } },
+  { "name": "báo nhiều hơn tổng", "rule": "R-LA-20", "patch": { "coverage": { "instances_reporting": 4, "instances_total": 3 } } },
+  { "name": "repo dùng không theo dõi", "rule": "R-LA-20", "patch": { "consumer": { "repo_slug": "someone/fork", "repo_id": 99 } } },
+  { "name": "repo_id lệch", "rule": "R-LA-20", "patch": { "consumer": { "repo_id": 1 } } },
+  { "name": "đường tệp lệch", "rule": "R-LA-20", "path": "open-silk/2026-12.json" },
+  { "name": "ngày ngoài tháng", "rule": "R-LA-20", "patch": { "days": [ { "date": "2026-11-30", "counts": [] } ] } },
+  { "name": "ngày 31 của tháng 30 ngày", "rule": "R-LA-20", "path": "open-ketoan/2026-11.json", "patch": { "period": "2026-11", "days": [ { "date": "2026-11-31", "counts": [] } ] } },
+  { "name": "ngày lùi", "rule": "R-LA-20", "patch": { "days": [ { "date": "2026-12-03", "counts": [] }, { "date": "2026-12-02", "counts": [] } ] } },
+  { "name": "lượt gọi âm", "rule": "R-LA-20", "patch": { "days": [ { "date": "2026-12-01", "counts": [ { "asset_id": "@bizcity/contracts#roundMoney", "release": "0.8.0-beta.18", "calls": -5 } ] } ] } },
+  { "name": "lượt gọi thập phân", "rule": "R-LA-20", "patch": { "days": [ { "date": "2026-12-01", "counts": [ { "asset_id": "@bizcity/contracts#roundMoney", "release": "0.8.0-beta.18", "calls": 1.5 } ] } ] } },
+  { "name": "trùng cặp tài sản / bản trong ngày", "rule": "R-LA-20", "patch": { "days": [ { "date": "2026-12-01", "counts": [ { "asset_id": "@bizcity/contracts#roundMoney", "release": "0.8.0-beta.18", "calls": 1 }, { "asset_id": "@bizcity/contracts#roundMoney", "release": "0.8.0-beta.18", "calls": 2 } ] } ] } },
+  { "name": "tài sản không có", "rule": "R-LA-20", "patch": { "days": [ { "date": "2026-12-01", "counts": [ { "asset_id": "@bizcity/contracts#roundMony", "release": "0.8.0-beta.18", "calls": 1 } ] } ] } },
+  { "name": "tài sản không có ở bản đã khai", "rule": "R-LA-20", "patch": { "days": [ { "date": "2026-12-01", "counts": [ { "asset_id": "@bizcity/module-sdk#defineAction", "release": "0.8.0-beta.17", "calls": 1 } ] } ] } },
+  { "name": "ghi chú có email", "rule": "R-LA-20", "patch": { "coverage": { "note": "liên hệ ops@example.com" } } },
+  { "name": "ghi chú có URL", "rule": "R-LA-20", "patch": { "coverage": { "note": "xem https://internal.example/dash" } } },
+  { "name": "collector có đường dẫn máy", "rule": "R-LA-20", "patch": { "collector": { "name": "C:\\Users\\x\\counter" } } },
+  { "name": "ghi chú có thẻ HTML", "rule": "R-LA-19", "patch": { "coverage": { "note": "<script>x</script>" } } }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "schema_version": "bizcity_library_runtime_summary@1",
+ "algorithm": "bol_runtime@1",
+ "provenance": "declared",
+ "retention": "forever",
+ "note": "Số tự khai của app, không xác minh, không ngoại suy; chỉ environment production vào bảng \"Gọi nhiều nhất\" (R-LA-21).",
+ "sources": [],
+ "columns": [
+  "date",
+  "asset_id",
+  "release",
+  "consumer",
+  "environment",
+  "calls"
+ ],
+ "rows": []
+}
