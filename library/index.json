@@ -2,7 +2,7 @@
   "schema": "bizcity_library_index@1",
   "repos": {
     "open-silk": {
-      "latest": "0.8.0-beta.18",
+      "latest": "0.8.0-beta.20",
       "releases": [
         {
           "release": "0.8.0-beta.16",
@@ -68,15 +68,54 @@
             "file": "open-silk/changes/0.8.0-beta.17..0.8.0-beta.18.json",
             "counts": {}
           }
+        },
+        {
+          "release": "0.8.0-beta.19",
+          "head_sha": "556406c5812437844a3f4d1f532ff07d34f7e76a",
+          "generated_at": "2026-12-11T14:31:43Z",
+          "file": "open-silk/0.8.0-beta.19.json",
+          "counts": {
+            "symbols": 608,
+            "public": 608,
+            "with_summary": 318,
+            "with_role": 0
+          },
+          "packages": [
+            "@bizcity/contracts",
+            "@bizcity/module-sdk",
+            "@bizcity/testing"
+          ],
+          "changes": {
+            "from": "0.8.0-beta.18",
+            "file": "open-silk/changes/0.8.0-beta.18..0.8.0-beta.19.json",
+            "counts": {}
+          }
+        },
+        {
+          "release": "0.8.0-beta.20",
+          "head_sha": "de17fea2c31d7c909e45e2981e8a0c2381f3cfbf",
+          "generated_at": "2026-12-11T14:31:56Z",
+          "file": "open-silk/0.8.0-beta.20.json",
+          "counts": {
+            "symbols": 640,
+            "public": 640,
+            "with_summary": 334,
+            "with_role": 0
+          },
+          "packages": [
+            "@bizcity/contracts",
+            "@bizcity/module-sdk",
+            "@bizcity/testing"
+          ],
+          "changes": {
+            "from": "0.8.0-beta.19",
+            "file": "open-silk/changes/0.8.0-beta.19..0.8.0-beta.20.json",
+            "counts": {
+              "added": 32
+            }
+          }
         }
-      ],
-      "merged": {
-        "head_sha": "d54fa8e18f83688c8707f203908c09cd94adc0e0",
-        "base_release": "0.8.0-beta.18",
-        "generated_at": "2026-12-11T06:28:07Z",
-        "file": "open-silk/merged/d54fa8e18f83688c8707f203908c09cd94adc0e0.json",
-        "counts": {}
-      }
+      ]
     }
   }
 }

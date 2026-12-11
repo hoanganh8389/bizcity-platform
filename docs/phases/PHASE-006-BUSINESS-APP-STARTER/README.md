@@ -3,7 +3,7 @@
 <!-- [2026-12-11 09:27 PM Johnny Chu - Chu Hoàng Anh] BAS-00 — PHASE-006 W0: Bizcity Business App Starter — kiểm kê, quyết định chờ chủ duyệt, gói việc -->
 
 > **Áp dụng cho:** bizcity-platform (mẫu tài liệu, mở rộng bộ kiểm, chỉ mục thư viện) · opensilk-skills (`opensilk-init`, kit `opensilk.mjs plan`) · open-silk (mẫu UAR `templates/tarball-app`, `@bizcity/cli template`) · một repo pilot · Open-Setup (rollout sau pilot)
-> **Trạng thái:** ◐ W0 — kiểm kê xong ([10-KIEM-KE-BAS-00](10-KIEM-KE-BAS-00.md)); **chờ chủ duyệt Q-BAS-1…5** trước khi làm BAS-01 trở đi.
+> **Trạng thái:** ◐ — BAS-00 xong ([10-KIEM-KE-BAS-00](10-KIEM-KE-BAS-00.md)); **Q-BAS-1…5 chủ duyệt 2026-12-11** ("đồng ý duyệt"); BAS-01 xong (chỉ mục beta.19 / beta.20, INDEX_STALE) <!-- [2026-12-11 09:33 PM Johnny Chu - Chu Hoàng Anh] BAS-01 — INDEX_STALE trong skill library-first -->
 > **Nguồn yêu cầu:** `BIZCITY-BUSINESS-APP-STARTER-v1.md` (đề xuất của chủ, 2026-12-11; không chép vào repo). Tên gói, cổng, chỉ số, AT-01…16 lấy theo tài liệu đó; chỗ nào khác hiện trạng repo đã ghi ở kiểm kê.
 
 ## 0. Một câu
@@ -21,9 +21,9 @@ Phase này **không** tạo chuẩn, registry, runtime, generator hay điểm Tr
 | `tools/capability-check.mjs`, `tools/standard-check.mjs`, `symbol-inventory advise`, `library-activity check-library`, LCQ, Evidence Ledger | máy kiểm — mở rộng, không viết checker thứ hai |
 | open-silk `templates/tarball-app`, `@bizcity/cli template create / module new` | khung app chạy được trên UAR |
 
-## 1. Quyết định cần chủ duyệt (Q-BAS-1…5)
+## 1. Quyết định đã chốt (2026-12-11 — Q-BAS-1…5, chủ dự án "đồng ý duyệt")
 
-| Mã | Câu hỏi | Đề xuất |
+| Mã | Câu hỏi | Quyết định (đề xuất được duyệt nguyên văn) |
 |---|---|---|
 | Q-BAS-1 | Mã phase, mã gói | Phase **PHASE-006**, gói **BAS-00…06**, mã cổng theo tài liệu (INIT, DISCOVER, ARCH, LIBRARY, QUALITY, EVIDENCE, CLEANUP, PUBLISH), acceptance **BAS-AT-01…16**. Không tạo chuẩn `bizcity_*@1` mới: Starter là mẫu + hướng dẫn vận hành chuẩn có sẵn |
 | Q-BAS-2 | Lối vào khởi tạo | **Mở rộng `opensilk-init`** (opensilk-skills) thay vì công cụ init mới: kit cài bộ tài liệu Starter (ghim SHA bizcity-platform), capability map lấy từ `opensilk.mjs plan` + `library-agent search` đúng bản ghim. Mẫu tài liệu đặt ở `bizcity-platform/templates/business-app-starter/` (nguồn duy nhất) |
@@ -35,8 +35,8 @@ Phase này **không** tạo chuẩn, registry, runtime, generator hay điểm Tr
 
 | Gói | Repo chủ trì | Việc | Cổng thoát | Trạng thái |
 |---|---|---|---|---|
-| BAS-00 | bizcity-platform | kiểm kê chuẩn, công cụ, lối khởi tạo đang có; khoảng trống; quyết định | chủ duyệt Q-BAS-1…5 | ◐ hồ sơ này |
-| BAS-01 | bizcity-platform | catchup chỉ mục open-silk beta.19 / beta.20 (`symbol-inventory` release / catchup, `library-agent build`); `library-agent search --release <bản không có>` trả `INDEX_STALE` + bản gần nhất, không im lặng dùng bản cũ | `symbol-inventory index --check` + `library-agent check` ĐẠT; ca INDEX_STALE có test | ☐ |
+| BAS-00 | bizcity-platform | kiểm kê chuẩn, công cụ, lối khởi tạo đang có; khoảng trống; quyết định | chủ duyệt Q-BAS-1…5 | ✔ #138; duyệt 2026-12-11 |
+| BAS-01 | bizcity-platform | catchup chỉ mục open-silk beta.19 / beta.20 (`symbol-inventory` release / catchup, `library-agent build`); `library-agent search --release <bản không có>` trả `INDEX_STALE` + bản gần nhất, không im lặng dùng bản cũ | `symbol-inventory index --check` + `library-agent check` ĐẠT; ca INDEX_STALE có test | ✔ open-silk 0.8.0-beta.19 (608 symbol, không đổi) và 0.8.0-beta.20 (640, thêm 32 — `@bizcity/testing/conformance`) qua `symbol-inventory catchup`; `library-agent search` báo `INDEX_STALE` (mã 3, JSON, bản cũ gần nhất), self-test có vector, đột biến đỏ; skill library-first ghi cách xử lý |
 | BAS-02 | bizcity-platform | `templates/business-app-starter/`: AGENTS.md (khối chung qua `agents-block.mjs`), CLAUDE.md trỏ AGENTS, `docs/00-CANON.md`, `docs/BUSINESS-SPEC.md` (phiếu cho người không kỹ thuật: ví dụ đầu vào / đầu ra), `docs/CAPABILITY-MAP.md`, `docs/ACCEPTANCE.md`, mẫu PR, README | `standard-check`, `agents-block --check` ĐẠT; người không kỹ thuật điền được phiếu mẫu (BAS-AT-16) | ☐ |
 | BAS-03 | opensilk-skills | `opensilk-init` cài Starter (ghim SHA), không ghi đè nội dung có sẵn; capability map sinh từ `opensilk.mjs plan` + tra thư viện đúng bản ghim, mỗi dòng có query / release / locator hoặc lý do fallback | BAS-AT-01, 02, 04, 05 | ☐ |
 | BAS-04 | bizcity-platform | mở rộng `capability-check` (độ đủ của CAPABILITY-MAP: không ô trống, `BLOCKED` / `UNKNOWN` không tính đạt, `NOT_APPLICABLE` có lý do) + fixture âm; nối cổng INIT / DISCOVER / LIBRARY ở nấc advisory | self-test có ca âm; chạy được trên repo pilot | ☐ |
@@ -57,4 +57,5 @@ Phase này **không** tạo chuẩn, registry, runtime, generator hay điểm Tr
 
 ## 4. Nhật ký
 
+- 2026-12-11 09:33 PM — Chủ dự án "đồng ý duyệt" Q-BAS-1…5. BAS-01 xong: chỉ mục open-silk tới 0.8.0-beta.20; `INDEX_STALE` trong `library-agent search` và skill library-first.
 - 2026-12-11 21:27 — BAS-00: chủ dự án giao tài liệu Starter ("nghiên cứu và update yêu cầu tài liệu này vào việc kế tiếp"). Kiểm kê trên `origin/main` ([10-KIEM-KE-BAS-00](10-KIEM-KE-BAS-00.md)); đề xuất Q-BAS-1…5, chờ chủ duyệt.

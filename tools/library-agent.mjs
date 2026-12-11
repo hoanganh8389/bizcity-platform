@@ -242,6 +242,14 @@ export function buildCandidates({ views, evals, changes }) {
     candidates: out.map((x) => ({ ...x, status: 'proposed' })),
   };
 }
+// [2026-12-11 09:33 PM Johnny Chu - Chu Hoàng Anh] BAS-01 — INDEX_STALE: bản ghim chưa có chỉ mục ⇒ báo rõ (mã 3, JSON), gợi ý bản cũ gần nhất chỉ để tham khảo; không ghi --release ⇒ nhắc bản đang dùng
+/** Bản ghim `requested` có chỉ mục không. Không có ⇒ INDEX_STALE + bản CŨ gần nhất (chỉ để tham khảo; phải kiểm source tại tag). */
+export function indexStatus(releases, requested) {
+  const have = [...releases].sort(verCmp);
+  if (have.includes(requested)) return { status: 'ok', requested, nearest_older: null, available: have };
+  const older = have.filter((r) => verCmp(r, requested) < 0);
+  return { status: 'INDEX_STALE', requested, nearest_older: older.at(-1) ?? null, available: have };
+}
 function latestRelease(views, library) { return views.filter((v) => v.library === library).map((v) => v.release).sort(verCmp).at(-1); }
 
 // ── dựng / kiểm ────────────────────────────────────────────────────────────────────────────────
@@ -291,6 +299,15 @@ export const VECTORS = join(ROOT, 'schema/library-activity/vectors/library-agent
 /** Dựng tài sản giả từ vector (cùng cách ở tests/run.php của plugin). */
 export const vecAsset = (x) => ({ id: x.id, name: x.name, kind: x.kind, package: 'p', summary: { value: x.summary, source: x.summary === null ? 'unknown' : 'extracted' }, signature: { value: `${x.kind} ${x.name}`, source: 'extracted' }, role: { value: null, source: 'unknown' }, used_by: Array.from({ length: x.used }, (_, i) => ({ repo: `r${i}`, release: null })) });
 export function selfTest() {
+  // [2026-12-11 09:33 PM Johnny Chu - Chu Hoàng Anh] BAS-01 — INDEX_STALE: bản ghim chưa có chỉ mục ⇒ báo rõ (mã 3, JSON), gợi ý bản cũ gần nhất chỉ để tham khảo; không ghi --release ⇒ nhắc bản đang dùng
+  const st0 = [];
+  const a = indexStatus(['0.8.0-beta.18', '0.8.0-beta.16', '0.8.0-beta.17'], '0.8.0-beta.20');
+  if (a.status !== 'INDEX_STALE' || a.nearest_older !== '0.8.0-beta.18') st0.push(`INDEX_STALE bản mới hơn: ${JSON.stringify(a)}`);
+  const b = indexStatus(['0.8.0-beta.16', '0.8.0-beta.18'], '0.8.0-beta.17');
+  if (b.status !== 'INDEX_STALE' || b.nearest_older !== '0.8.0-beta.16') st0.push(`INDEX_STALE bản ở giữa: ${JSON.stringify(b)}`);
+  if (indexStatus(['0.8.0-beta.18'], '0.8.0-beta.18').status !== 'ok') st0.push('bản có chỉ mục phải ok');
+  if (indexStatus(['0.8.0-beta.18'], '0.8.0-beta.2').nearest_older !== null) st0.push('không có bản cũ hơn ⇒ nearest_older null');
+  if (st0.length) return st0;
   const V = readJson(VECTORS); const bad = []; const eq = (name, got, want) => { if (canon(got) !== canon(want)) bad.push(`${name}: ${JSON.stringify(got)} ≠ ${JSON.stringify(want)}`); };
   for (const c of V.clean) eq(`clean ${c.name}`, clean(c.in, c.max), c.out);
   for (const c of V.fold) eq(`fold ${c.in}`, fold(c.in), c.out);
@@ -330,8 +347,15 @@ export function main(argv = process.argv.slice(2)) {
     if (o.kind && !KINDS.includes(o.kind)) return (console.error(`--kind: ${KINDS.join(' | ')}`), 2);
     const idx = readJson(join(LIB, 'index.json')); const repo = o.repo ?? 'open-silk'; const r = idx.repos[repo];
     if (!r) return (console.error(`không có thư viện ${repo}`), 2);
+    if (!o.release) console.error(`(không ghi --release ⇒ dùng bản mới nhất trong chỉ mục: ${repo}@${r.latest} — ghi bản app đang ghim để tra đúng)`);
     const rel = o.release ?? r.latest; const p = join(OUT, repo, `${rel}.json`);
-    if (!existsSync(p)) return (console.error(`không có ${repo}@${rel} (có: ${r.releases.map((x) => x.release).join(', ')})`), 2);
+    const st = indexStatus(r.releases.map((x) => x.release), rel);
+    if (st.status !== 'ok' || !existsSync(p)) {
+      const hint = st.nearest_older ? `bản cũ gần nhất có chỉ mục: ${st.nearest_older} (chỉ tham khảo)` : 'không có bản cũ hơn';
+      if (o.json) console.log(JSON.stringify({ search_version: SEARCH, library: repo, ...st, status: 'INDEX_STALE', action: 'kiểm source tại tag của bản ghim (git grep, exports, .d.ts); báo thiếu chỉ mục để chạy symbol-inventory catchup' }, null, 1));
+      else console.error(`INDEX_STALE: chưa có chỉ mục ${repo}@${rel} — ${hint}. Kiểm source tại tag v${rel}; chạy: node tools/symbol-inventory.mjs catchup --repo <bản sao ${repo}>`);
+      return 3;
+    }
     const v = readJson(p); const res = search(v.assets, q, loadSyn(), { kind: o.kind, role: o.role, package: o.package, limit: o.limit });
     const by = new Map(v.assets.map((a) => [a.id, a]));
     if (o.json) { console.log(JSON.stringify({ search_version: SEARCH, library: repo, release: rel, notice: NOTICE, results: res.map((x) => ({ ...x, asset: by.get(x.id) })) }, null, 1)); return 0; }

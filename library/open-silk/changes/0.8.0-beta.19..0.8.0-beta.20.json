@@ -1,0 +1,467 @@
+{
+  "schema": "bizcity_symbol_changes@1",
+  "repo": "open-silk",
+  "visibility": "public",
+  "from": {
+    "release": "0.8.0-beta.19",
+    "head_sha": "556406c5812437844a3f4d1f532ff07d34f7e76a"
+  },
+  "to": {
+    "release": "0.8.0-beta.20",
+    "head_sha": "de17fea2c31d7c909e45e2981e8a0c2381f3cfbf"
+  },
+  "generated_at": "2026-12-11T14:32:07Z",
+  "counts": {
+    "added": 32
+  },
+  "changes": [
+    {
+      "id": "@bizcity/testing/conformance#BASELINE_CONTRACT",
+      "type": "added",
+      "after": {
+        "path": "packages/testing/src/conformance/baseline.ts",
+        "kind": "const",
+        "signature": "const BASELINE_CONTRACT: \"bizcity_check_baseline@1\""
+      },
+      "evidence": {
+        "prs": [],
+        "source": "unknown",
+        "reason": "không có PR gộp nào chạm tệp (commit thẳng?)"
+      }
+    },
+    {
+      "id": "@bizcity/testing/conformance#Baseline",
+      "type": "added",
+      "after": {
+        "path": "packages/testing/src/conformance/types.ts",
+        "kind": "interface",
+        "signature": "interface Baseline"
+      },
+      "evidence": {
+        "prs": [],
+        "source": "unknown",
+        "reason": "không có PR gộp nào chạm tệp (commit thẳng?)"
+      }
+    },
+    {
+      "id": "@bizcity/testing/conformance#BaselineDebt",
+      "type": "added",
+      "after": {
+        "path": "packages/testing/src/conformance/types.ts",
+        "kind": "interface",
+        "signature": "interface BaselineDebt"
+      },
+      "evidence": {
+        "prs": [],
+        "source": "unknown",
+        "reason": "không có PR gộp nào chạm tệp (commit thẳng?)"
+      }
+    },
+    {
+      "id": "@bizcity/testing/conformance#CHECK_FILE",
+      "type": "added",
+      "after": {
+        "path": "packages/testing/src/conformance/discover.ts",
+        "kind": "const",
+        "signature": "const CHECK_FILE: RegExp"
+      },
+      "evidence": {
+        "prs": [],
+        "source": "unknown",
+        "reason": "không có PR gộp nào chạm tệp (commit thẳng?)"
+      }
+    },
+    {
+      "id": "@bizcity/testing/conformance#CheckContextBase",
+      "type": "added",
+      "after": {
+        "path": "packages/testing/src/conformance/types.ts",
+        "kind": "interface",
+        "signature": "interface CheckContextBase"
+      },
+      "evidence": {
+        "prs": [],
+        "source": "unknown",
+        "reason": "không có PR gộp nào chạm tệp (commit thẳng?)"
+      }
+    },
+    {
+      "id": "@bizcity/testing/conformance#CheckDef",
+      "type": "added",
+      "after": {
+        "path": "packages/testing/src/conformance/types.ts",
+        "kind": "interface",
+        "signature": "interface CheckDef"
+      },
+      "evidence": {
+        "prs": [],
+        "source": "unknown",
+        "reason": "không có PR gộp nào chạm tệp (commit thẳng?)"
+      }
+    },
+    {
+      "id": "@bizcity/testing/conformance#CheckDir",
+      "type": "added",
+      "after": {
+        "path": "packages/testing/src/conformance/discover.ts",
+        "kind": "interface",
+        "signature": "interface CheckDir"
+      },
+      "evidence": {
+        "prs": [],
+        "source": "unknown",
+        "reason": "không có PR gộp nào chạm tệp (commit thẳng?)"
+      }
+    },
+    {
+      "id": "@bizcity/testing/conformance#CheckRunResult",
+      "type": "added",
+      "after": {
+        "path": "packages/testing/src/conformance/types.ts",
+        "kind": "interface",
+        "signature": "interface CheckRunResult"
+      },
+      "evidence": {
+        "prs": [],
+        "source": "unknown",
+        "reason": "không có PR gộp nào chạm tệp (commit thẳng?)"
+      }
+    },
+    {
+      "id": "@bizcity/testing/conformance#ContextOptions",
+      "type": "added",
+      "after": {
+        "path": "packages/testing/src/conformance/context.ts",
+        "kind": "interface",
+        "signature": "interface ContextOptions"
+      },
+      "evidence": {
+        "prs": [],
+        "source": "unknown",
+        "reason": "không có PR gộp nào chạm tệp (commit thẳng?)"
+      }
+    },
+    {
+      "id": "@bizcity/testing/conformance#DiscoveredCheck",
+      "type": "added",
+      "after": {
+        "path": "packages/testing/src/conformance/types.ts",
+        "kind": "interface",
+        "signature": "interface DiscoveredCheck"
+      },
+      "evidence": {
+        "prs": [],
+        "source": "unknown",
+        "reason": "không có PR gộp nào chạm tệp (commit thẳng?)"
+      }
+    },
+    {
+      "id": "@bizcity/testing/conformance#Enforce",
+      "type": "added",
+      "after": {
+        "path": "packages/testing/src/conformance/types.ts",
+        "kind": "type",
+        "signature": "type Enforce = \"error\" | \"info\" | \"planned\""
+      },
+      "evidence": {
+        "prs": [],
+        "source": "unknown",
+        "reason": "không có PR gộp nào chạm tệp (commit thẳng?)"
+      }
+    },
+    {
+      "id": "@bizcity/testing/conformance#Finding",
+      "type": "added",
+      "after": {
+        "path": "packages/testing/src/conformance/types.ts",
+        "kind": "interface",
+        "signature": "interface Finding"
+      },
+      "evidence": {
+        "prs": [],
+        "source": "unknown",
+        "reason": "không có PR gộp nào chạm tệp (commit thẳng?)"
+      }
+    },
+    {
+      "id": "@bizcity/testing/conformance#JudgedCheck",
+      "type": "added",
+      "after": {
+        "path": "packages/testing/src/conformance/types.ts",
+        "kind": "interface",
+        "signature": "interface JudgedCheck"
+      },
+      "evidence": {
+        "prs": [],
+        "source": "unknown",
+        "reason": "không có PR gộp nào chạm tệp (commit thẳng?)"
+      }
+    },
+    {
+      "id": "@bizcity/testing/conformance#Lane",
+      "type": "added",
+      "after": {
+        "path": "packages/testing/src/conformance/types.ts",
+        "kind": "type",
+        "signature": "type Lane = \"selfcheck\" | \"diagnostics\""
+      },
+      "evidence": {
+        "prs": [],
+        "source": "unknown",
+        "reason": "không có PR gộp nào chạm tệp (commit thẳng?)"
+      }
+    },
+    {
+      "id": "@bizcity/testing/conformance#PoolResult",
+      "type": "added",
+      "after": {
+        "path": "packages/testing/src/conformance/pool.ts",
+        "kind": "interface",
+        "signature": "interface PoolResult"
+      },
+      "evidence": {
+        "prs": [],
+        "source": "unknown",
+        "reason": "không có PR gộp nào chạm tệp (commit thẳng?)"
+      }
+    },
+    {
+      "id": "@bizcity/testing/conformance#RunOptions",
+      "type": "added",
+      "after": {
+        "path": "packages/testing/src/conformance/run.ts",
+        "kind": "interface",
+        "signature": "interface RunOptions"
+      },
+      "evidence": {
+        "prs": [],
+        "source": "unknown",
+        "reason": "không có PR gộp nào chạm tệp (commit thẳng?)"
+      }
+    },
+    {
+      "id": "@bizcity/testing/conformance#RunReport",
+      "type": "added",
+      "after": {
+        "path": "packages/testing/src/conformance/run.ts",
+        "kind": "interface",
+        "signature": "interface RunReport"
+      },
+      "evidence": {
+        "prs": [],
+        "source": "unknown",
+        "reason": "không có PR gộp nào chạm tệp (commit thẳng?)"
+      }
+    },
+    {
+      "id": "@bizcity/testing/conformance#Status",
+      "type": "added",
+      "after": {
+        "path": "packages/testing/src/conformance/types.ts",
+        "kind": "type",
+        "signature": "type Status = \"error\" | \"warn\" | \"pass\" | \"skip\" | \"fail\" | \"planned\" | \"debt\""
+      },
+      "evidence": {
+        "prs": [],
+        "source": "unknown",
+        "reason": "không có PR gộp nào chạm tệp (commit thẳng?)"
+      }
+    },
+    {
+      "id": "@bizcity/testing/conformance#addedDebts",
+      "type": "added",
+      "after": {
+        "path": "packages/testing/src/conformance/baseline.ts",
+        "kind": "function",
+        "signature": "addedDebts(previous: Baseline | null | undefined, next: Baseline): { check: string; fp: string; }[]"
+      },
+      "evidence": {
+        "prs": [],
+        "source": "unknown",
+        "reason": "không có PR gộp nào chạm tệp (commit thẳng?)"
+      }
+    },
+    {
+      "id": "@bizcity/testing/conformance#applyBaseline",
+      "type": "added",
+      "after": {
+        "path": "packages/testing/src/conformance/baseline.ts",
+        "kind": "function",
+        "signature": "applyBaseline(checkId: string, findings: Finding[], baseline: Baseline | null | undefined): { fixed: string[]; }"
+      },
+      "evidence": {
+        "prs": [],
+        "source": "unknown",
+        "reason": "không có PR gộp nào chạm tệp (commit thẳng?)"
+      }
+    },
+    {
+      "id": "@bizcity/testing/conformance#baseContext",
+      "type": "added",
+      "after": {
+        "path": "packages/testing/src/conformance/context.ts",
+        "kind": "function",
+        "signature": "baseContext({ root, mode, args, db }: ContextOptions): CheckContextBase"
+      },
+      "evidence": {
+        "prs": [],
+        "source": "unknown",
+        "reason": "không có PR gộp nào chạm tệp (commit thẳng?)"
+      }
+    },
+    {
+      "id": "@bizcity/testing/conformance#buildBaseline",
+      "type": "added",
+      "after": {
+        "path": "packages/testing/src/conformance/baseline.ts",
+        "kind": "function",
+        "signature": "buildBaseline(results: JudgedCheck[], previous: Baseline | null | undefined, today?: string): Baseline"
+      },
+      "evidence": {
+        "prs": [],
+        "source": "unknown",
+        "reason": "không có PR gộp nào chạm tệp (commit thẳng?)"
+      }
+    },
+    {
+      "id": "@bizcity/testing/conformance#buildContext",
+      "type": "added",
+      "after": {
+        "path": "packages/testing/src/conformance/context.ts",
+        "kind": "function",
+        "signature": "buildContext(opts: ContextOptions): Promise<unknown>"
+      },
+      "evidence": {
+        "prs": [],
+        "source": "unknown",
+        "reason": "không có PR gộp nào chạm tệp (commit thẳng?)"
+      }
+    },
+    {
+      "id": "@bizcity/testing/conformance#countDebts",
+      "type": "added",
+      "after": {
+        "path": "packages/testing/src/conformance/baseline.ts",
+        "kind": "function",
+        "signature": "countDebts(b: Baseline | null | undefined): number"
+      },
+      "evidence": {
+        "prs": [],
+        "source": "unknown",
+        "reason": "không có PR gộp nào chạm tệp (commit thẳng?)"
+      }
+    },
+    {
+      "id": "@bizcity/testing/conformance#discoverChecks",
+      "type": "added",
+      "after": {
+        "path": "packages/testing/src/conformance/discover.ts",
+        "kind": "function",
+        "signature": "discoverChecks(dirs: CheckDir[]): Promise<DiscoveredCheck[]>"
+      },
+      "evidence": {
+        "prs": [],
+        "source": "unknown",
+        "reason": "không có PR gộp nào chạm tệp (commit thẳng?)"
+      }
+    },
+    {
+      "id": "@bizcity/testing/conformance#fingerprint",
+      "type": "added",
+      "after": {
+        "path": "packages/testing/src/conformance/baseline.ts",
+        "kind": "function",
+        "signature": "fingerprint(checkId: string, f: Finding): string"
+      },
+      "evidence": {
+        "prs": [],
+        "source": "unknown",
+        "reason": "không có PR gộp nào chạm tệp (commit thẳng?)"
+      }
+    },
+    {
+      "id": "@bizcity/testing/conformance#judge",
+      "type": "added",
+      "after": {
+        "path": "packages/testing/src/conformance/run.ts",
+        "kind": "function",
+        "signature": "judge(x: { check: DiscoveredCheck; ok?: boolean | undefined; result?: any; error?: string | undefined; skip?: string | undefined; ms?: number | undefined; }, baseline: Baseline | null, root: string): JudgedCheck"
+      },
+      "evidence": {
+        "prs": [],
+        "source": "unknown",
+        "reason": "không có PR gộp nào chạm tệp (commit thẳng?)"
+      }
+    },
+    {
+      "id": "@bizcity/testing/conformance#loadChecks",
+      "type": "added",
+      "after": {
+        "path": "packages/testing/src/conformance/discover.ts",
+        "kind": "function",
+        "signature": "loadChecks(url: string): Promise<CheckDef<any>[]>"
+      },
+      "evidence": {
+        "prs": [],
+        "source": "unknown",
+        "reason": "không có PR gộp nào chạm tệp (commit thẳng?)"
+      }
+    },
+    {
+      "id": "@bizcity/testing/conformance#readBaseline",
+      "type": "added",
+      "after": {
+        "path": "packages/testing/src/conformance/run.ts",
+        "kind": "function",
+        "signature": "readBaseline(file: string | undefined): Baseline | null"
+      },
+      "evidence": {
+        "prs": [],
+        "source": "unknown",
+        "reason": "không có PR gộp nào chạm tệp (commit thẳng?)"
+      }
+    },
+    {
+      "id": "@bizcity/testing/conformance#runChecks",
+      "type": "added",
+      "after": {
+        "path": "packages/testing/src/conformance/run.ts",
+        "kind": "function",
+        "signature": "runChecks(o: RunOptions): Promise<RunReport>"
+      },
+      "evidence": {
+        "prs": [],
+        "source": "unknown",
+        "reason": "không có PR gộp nào chạm tệp (commit thẳng?)"
+      }
+    },
+    {
+      "id": "@bizcity/testing/conformance#runPool",
+      "type": "added",
+      "after": {
+        "path": "packages/testing/src/conformance/pool.ts",
+        "kind": "function",
+        "signature": "runPool(tasks: WorkerTask[], { size, timeoutMs }?: { size?: number | undefined; timeoutMs?: number | undefined; }): Promise<PoolResult[]>"
+      },
+      "evidence": {
+        "prs": [],
+        "source": "unknown",
+        "reason": "không có PR gộp nào chạm tệp (commit thẳng?)"
+      }
+    },
+    {
+      "id": "@bizcity/testing/conformance#updateBaseline",
+      "type": "added",
+      "after": {
+        "path": "packages/testing/src/conformance/run.ts",
+        "kind": "function",
+        "signature": "updateBaseline(report: RunReport, file: string, { allowIncrease, today }?: { allowIncrease?: boolean | undefined; today?: string | undefined; }): { before: number; after: number; added: { check: string; fp: string; }[]; }"
+      },
+      "evidence": {
+        "prs": [],
+        "source": "unknown",
+        "reason": "không có PR gộp nào chạm tệp (commit thẳng?)"
+      }
+    }
+  ]
+}

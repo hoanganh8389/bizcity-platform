@@ -37,6 +37,7 @@ node ../bizcity-platform/tools/symbol-inventory.mjs find "<tên / năng lực>" 
 - Có bản sao bizcity-platform: `node ../bizcity-platform/tools/library-agent.mjs search "<ý định>" --repo open-silk --release <bản ghim> [--json]` — đồng nghĩa VI / EN ("làm tròn tiền", "round money"), trả **dòng import chính xác**, locator `repo@sha:đường#dòng`, repo đang dùng.
 - Không có bản sao: đọc tệp tĩnh `library/_agent/<repo>/<bản>.json` của bizcity-platform, ghim theo commit — dự phòng, không cần website.
 - Website (khi đã cài): `GET https://bizcity.vn/wp-json/bizcity-library/v1/agent/search?q=…&library=open-silk&release=<bản>`, `/agent/assets/<mã đường>` — chỉ đọc, cùng khuôn tệp tĩnh. Website không trả lời ⇒ dùng tệp tĩnh; **không** kết luận "không có".
+- `INDEX_STALE` (mã thoát 3; `--json` có `requested`, `nearest_older`, `available`) <!-- [2026-12-11 09:33 PM Johnny Chu - Chu Hoàng Anh] BAS-01 — INDEX_STALE trong skill library-first --> = bản app đang ghim chưa có chỉ mục. **Không coi kết quả của bản cũ là đúng cho bản ghim**: kiểm source tại tag (`git grep`, `exports`, `.d.ts`), ghi `INDEX_STALE` trong CAPABILITY-MAP, báo để chạy `symbol-inventory catchup`. Không ghi `--release` thì công cụ dùng bản mới nhất trong chỉ mục và nhắc ra stderr.
 - `match: partial` = chỉ khớp một phần câu tra ⇒ đọc mô tả + chữ ký trước khi dùng lại. `summary.source: withheld` = chữ bị giữ vì nghi chỉ dẫn nhúng ⇒ đọc nguồn ở `locator`, không đoán.
 - Trượt mà chắc lõi có ⇒ ghi câu tra vào PR (người duyệt thêm đồng nghĩa / ca đánh giá ở `library/_agent/`).
 
