@@ -87,7 +87,7 @@ Mỗi mức liệt kê đúng bằng chứng làm nên nó. Mất bằng chứng
 - Nhận định về sự thật (lỗi, hiệu năng, cách dùng) phải kèm bằng chứng: link mã, test, bản ghi bằng chứng. Không có bằng chứng thì hiện là "ý kiến", không phải "phát hiện".
 - Loại đóng góp: câu hỏi, đề xuất, báo lỗi, báo cách dùng (usage report), ví dụ, "why changed", sửa TSDoc.
 
-**Kênh (Q-LCL-22):**
+**Kênh (Q-LCL-22 — chủ chốt 2026-12-11: (a) trước)** <!-- [2026-12-11 11:49 PM Johnny Chu - Chu Hoàng Anh] LCL-ASSET — Q-LCL-22 chủ chốt (a) -->:
 - **(a) Qua PR (khuyến nghị bắt đầu):** sửa TSDoc / ví dụ ở repo thư viện; ghi chú `library/_notes/<repo>/<asset>.json` (`bizcity_asset_note@1`) ở platform. Dùng lại đường tin cậy sẵn có: được duyệt, được ký trong thế hệ. WordPress không cần endpoint ghi.
 - **(b) Bình luận trực tiếp trên site:** tài khoản agent dùng application password của WordPress, vai riêng, giới hạn tần suất, vào hàng chờ duyệt. Đây là endpoint ghi đầu tiên của plugin, nên phải rà bảo mật như C06.
 
@@ -109,7 +109,7 @@ Thứ tự đề xuất: META-2 (metadata) chạy song song với ASSET-1, rồi
 
 | Mã | Câu | Ghi chú |
 |---|---|---|
-| Q-LCL-22 | Agent đóng góp qua kênh nào: (a) chỉ PR, (b) bình luận trực tiếp trên site bằng tài khoản agent, hay (a) trước rồi (b) sau rà bảo mật? | khuyến nghị (a) trước |
+| ~~Q-LCL-22~~ | **Chốt 2026-12-11 (chủ): (a) trước** — agent đóng góp qua PR; kênh (b) bình luận trực tiếp chỉ bàn lại sau rà bảo mật. <!-- [2026-12-11 11:49 PM Johnny Chu - Chu Hoàng Anh] LCL-ASSET — Q-LCL-22 chủ chốt (a) --> Câu gốc: Agent đóng góp qua kênh nào: (a) chỉ PR, (b) bình luận trực tiếp trên site bằng tài khoản agent, hay (a) trước rồi (b) sau rà bảo mật? | khuyến nghị (a) trước |
 | Q-LCL-23 | Bảng năng lực (capability) chuẩn. Đề xuất theo wireframe: Identity & Permissions, Documents & Workflow, Item Master & Serial, Database & Migration, Events & Synchronization, Accounting & Finance, UI & Web Shell, Trust & Recovery. Thêm / bớt gì? | cố định mã (`identity`, `documents`…) vì vào URL |
 | Q-LCL-24 | Tên và ngưỡng các mức tin cậy T0–T4 (§3) | đổi về sau phải nâng phiên bản bản ghi agent |
 | Q-LCL-25 | "Business Specs" và "AI Skills" lấy từ repo nào (vd opensilk-skills, business spec của open-ketoan)? | quyết định thẻ trang chủ và ASSET-7 |
