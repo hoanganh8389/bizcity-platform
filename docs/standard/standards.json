@@ -459,12 +459,13 @@
     {
       "id": "bizcity_site_provisioning@1",
       "file": "BIZCITY-SITE-PROVISIONING-v1.md",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "accepted",
       "pillar": "T10",
       "reference": [
         "open-ketoan",
-        "open-core"
+        "open-core",
+        "html-to-anything"
       ],
       "checks": [],
       "moved_from": "open-ketoan docs/contracts/BIZCITY-SITE-PROVISIONING-v1.md@4e5cbc8"
