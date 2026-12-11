@@ -324,6 +324,8 @@ Trước tiên: hoạt động PR / merge / release từ GitHub + CPT tài sản
   - **META-3 — CLI (`@bizcity/cli`):** không phải TypeScript, bề mặt là lệnh chứ không phải hàm. Đề xuất: CLI xuất một bảng lệnh khai báo (tên, mô tả, cờ, action lõi tương ứng); bộ trích đọc bảng đó, không phân tích chữ USAGE. Trang `/open-library/open-silk/command/<lệnh>/` với kind mới `command`. Đổi khuôn `bizcity_symbol_inventory` (thêm kind) ⇒ PR chốt thiết kế trước.
   - **META-4 — cỡ dữ liệu:** tệp mỗi bản tăng từ 0,6 MB lên 3,2 MB, bản ghi agent từ 0,46 MB lên 2,5 MB. Thư mục `library/` hiện 9,5 MB; plugin chặn đồng bộ ở 32 MB (`BOL_MAX_SYNC_BYTES`). Nếu mỗi bản mới đều trích đủ phạm vi, khoảng 4–5 bản nữa là chạm trần. Đề xuất: giữ tệp đầy đủ cho N bản gần nhất, cộng một tệp lịch sử gọn (`id` ⇒ các bản có mặt + băm chữ ký) để trang lịch sử vẫn đúng. Phải làm trước bản open-silk thứ ba kể từ nay.
 
+- **LCL-ASSET — mỗi function là một tài sản (yêu cầu chủ 2026-12-11)** <!-- [2026-12-11 11:32 PM Johnny Chu - Chu Hoàng Anh] LCL-ASSET -->: mười nhóm thông tin của trang tài sản, sáu cách khám phá (năng lực, ý định nghiệp vụ, ngành nghề, mức kiểm chứng…), mức tin cậy T0–T4, agent cùng đóng góp. Phương án và câu chờ Q-LCL-22…25: [34](34-FUNCTION-LA-TAI-SAN.md).
+
 ### B.3. Câu chờ chủ (không tự quyết)
 
 | Mã | Câu | Ghi chú |
