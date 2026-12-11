@@ -234,7 +234,11 @@ Trước tiên: hoạt động PR / merge / release từ GitHub + CPT tài sản
     - smoke red-team 10 bước trên Docker multisite: thế hệ độc ⇒ 0 XSS; replay và khôi phục sang site mới cùng băm; đối soát thật 268 sự kiện, chạy lại thêm 0;
     - p95 trang ở 7.819 sự kiện ≤ 0,8 giây.
   - **còn:** G-PERF-1 (mỗi lượt xem nạp cả tập live), G-TOMB-1, G-CI-1; cổng sản xuất chờ G-SEC-1, Q-LCL-11, Q-LCL-12.
-- Đo runtime (C07): chưa.
+- **LCL-C07:** ◐ đang làm <!-- [2026-12-11 07:32 PM Johnny Chu - Chu Hoàng Anh] LCL-C07 --> — thiết kế chốt ở [chuẩn LIBRARY-ACTIVITY 0.4.0 §3c–§3d](../../standard/BIZCITY-LIBRARY-ACTIVITY-v1.md) (R-LA-19…24):
+  - số đếm runtime tự nguyện, gửi bằng tệp tổng hợp qua PR (`library/_runtime/`), tự khai, chỉ môi trường production vào bảng, không ngoại suy, giữ mãi;
+  - nhận hồ sơ qua GitHub OAuth (state + PKCE, không lưu token, không email, không cấp quyền), hiện handle và ảnh;
+  - huy hiệu tin cậy không đổi thứ hạng.
+  - Ghi ngược WordPress → GitHub: không làm trong C07.
 
 ### B.3. Câu chờ chủ (không tự quyết)
 
@@ -244,6 +248,9 @@ Trước tiên: hoạt động PR / merge / release từ GitHub + CPT tài sản
 | ~~Q-LCL-10~~ | **Chốt 2026-12-11: giữ cả hai, chung trang tài sản** — `/tracking-open-library/` cộng đồng, `/developers/` API, đường chuẩn `/tracking-open-library/<library>/<asset>/` | một danh mục (V4 §4) |
 | Q-LCL-11 | GitHub App / webhook (installation ID, secret) và quyền admin WP staging + sản xuất | hạ tầng; agent không có quyền |
 | Q-LCL-12 | Ký manifest: khoá / danh tính workflow nào, khi Actions còn khoá thanh toán? | điều kiện của LCL-C02 |
-| Q-LCL-13 | Bảng "Người review": giữ như hiện nay (mọi review đã gửi, một PR tính một lần) hay chỉ tính review của thành viên / người cộng tác (`author_association`)? <!-- [2026-12-11 07:24 PM Johnny Chu - Chu Hoàng Anh] LCL-C06 --> | đổi định nghĩa số đo ⇒ `bol_rank@2`. Rà bảo mật C06 nêu: ai trên GitHub cũng review được. Đã chặn trang riêng và tiêu đề của người lạ; bảng xếp hạng chưa đổi |
+| ~~Q-LCL-13~~ | **Chốt 2026-12-11: giữ `bol_rank@1`**; thêm huy hiệu "đã nhận hồ sơ" không đổi thứ hạng (R-LA-24) <!-- [2026-12-11 07:32 PM Johnny Chu - Chu Hoàng Anh] LCL-C07 --> | câu gốc: Bảng "Người review": giữ như hiện nay (mọi review đã gửi, một PR tính một lần) hay chỉ tính review của thành viên / người cộng tác (`author_association`)? <!-- [2026-12-11 07:24 PM Johnny Chu - Chu Hoàng Anh] LCL-C06 --> | đổi định nghĩa số đo ⇒ `bol_rank@2`. Rà bảo mật C06 nêu: ai trên GitHub cũng review được. Đã chặn trang riêng và tiêu đề của người lạ; bảng xếp hạng chưa đổi |
+| ~~Q-LCL-15~~ | **Chốt 2026-12-11: số đếm runtime vào bằng tệp tổng hợp qua PR** (`bizcity_library_runtime@1`), không mở endpoint ghi trên WordPress | R-LA-19…21 |
+| ~~Q-LCL-16~~ | **Chốt 2026-12-11: giữ mãi** số đếm runtime (chỉ số tổng) | R-LA-22 |
+| ~~Q-LCL-17~~ | **Chốt 2026-12-11: nhận hồ sơ qua GitHub OAuth, hiện handle và ảnh**; không email, không cấp quyền WordPress | R-LA-23; client ID / secret của OAuth App do chủ cấp (cùng Q-LCL-11) |
 | Q-LCL-14 | Ai là người rà bảo mật ký duyệt trước khi lên sản xuất (§10.6, G-SEC-1)? | cổng sản xuất ([33 §3](33-RED-TEAM-C06.md)) |
 | — | "V3 Federation" mà V4 nhắc **chưa có trên `main`** | cần bản V3 để nhập, hoặc coi · 30 + · 32 là đủ |

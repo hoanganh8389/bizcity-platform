@@ -2,7 +2,7 @@
 
 <!-- [2026-12-11 01:12 PM Johnny Chu - Chu Hoàng Anh] LCL-C01 — chuẩn mới, trụ cột T7: hợp đồng sự kiện + manifest ký của PHASE-005 · 32 (đặc tả V4, chủ duyệt về nguyên tắc 2026-12-11) và ADR-0004. Chỉ hợp đồng + bộ kiểm; chưa có publisher ký thật, plugin hay webhook. -->
 
-> **Phiên bản:** 0.3.0-draft · 2026-12-11 <!-- [2026-12-11 06:37 PM Johnny Chu - Chu Hoàng Anh] LCL-C05 — 0.3.0: góc nhìn agent, tra cứu, ứng viên cải tiến (§3b) --> · trước đó 0.2.0-draft <!-- [2026-12-11 01:32 PM Johnny Chu - Chu Hoàng Anh] LCL-C02 — 0.2.0: bộ chuẩn hoá (R-LA-12), replay (R-LA-13), sổ library/_activity/ --> · **Trạng thái:** Bản nháp. Bên phát tham chiếu + sổ chỉ thêm ở bizcity-platform đã chạy (pilot open-silk → open-ketoan); chưa có bên nhận WordPress; publisher ký thật chờ Q-LCL-12, plugin chờ Q-LCL-9…11.
+> **Phiên bản:** 0.4.0-draft · 2026-12-11 <!-- [2026-12-11 07:32 PM Johnny Chu - Chu Hoàng Anh] LCL-C07 — 0.4.0: số đếm runtime tự nguyện (§3c), nhận hồ sơ người đóng góp qua OAuth (§3d); Q-LCL-13, Q-LCL-15…17 chủ chốt 2026-12-11 --> · trước đó 0.3.0-draft <!-- [2026-12-11 06:37 PM Johnny Chu - Chu Hoàng Anh] LCL-C05 — 0.3.0: góc nhìn agent, tra cứu, ứng viên cải tiến (§3b) --> · trước đó 0.2.0-draft <!-- [2026-12-11 01:32 PM Johnny Chu - Chu Hoàng Anh] LCL-C02 — 0.2.0: bộ chuẩn hoá (R-LA-12), replay (R-LA-13), sổ library/_activity/ --> · **Trạng thái:** Bản nháp. Bên phát tham chiếu + sổ chỉ thêm ở bizcity-platform đã chạy (pilot open-silk → open-ketoan); chưa có bên nhận WordPress; publisher ký thật chờ Q-LCL-12, plugin chờ Q-LCL-9…11.
 > **Máy đọc:** [`schema/library-activity/library-activity.schema.json`](../../schema/library-activity/library-activity.schema.json) · vector [`schema/library-activity/vectors/library-activity.vectors.json`](../../schema/library-activity/vectors/library-activity.vectors.json) · bộ kiểm `node tools/library-activity.mjs`
 > **Đứng cạnh:** [CODE-QUALITY](BIZCITY-CODE-QUALITY-v1.md) §10 (bộ trích symbol, `library/`) · [VERIFICATION-RUN](BIZCITY-VERIFICATION-RUN-v1.md) (bằng chứng — sự kiện chỉ **trỏ** tới, không chép) · [ADR-0004](../adr/ADR-0004-cpt-la-projection-so-su-kien-rieng.md) (CPT là projection, sổ sự kiện riêng) · [PHASE-005 · 32](../phases/PHASE-005-LEAN-CODE/32-COMMUNITY-TRACKING-SECURITY.md)
 
@@ -76,6 +76,29 @@ Bên phát của platform (nguồn `platform`, observed — máy trích, không 
 
 SC-LAG-0 (`--self-test`: vector làm sạch / chỉ dẫn nhúng / tra cứu), SC-LAG-1 (tệp `library/_agent/` = dựng lại từ nguồn, không tệp thừa), SC-LAG-2 (đánh giá ≥ `floor`) trong `npm test`. `library/_agent/` nằm trong manifest `library/` (SC-LA-5) ⇒ plugin nhận qua cùng đường đồng bộ đã kiểm; agent đọc tệp tĩnh khi website không chạy.
 
+## 3c. Số đếm runtime tự nguyện (0.4.0)
+
+<!-- [2026-12-11 07:32 PM Johnny Chu - Chu Hoàng Anh] LCL-C07 — Q-LCL-15 (tệp tổng hợp qua PR), Q-LCL-16 (giữ mãi) chủ chốt 2026-12-11 -->
+App **tự nguyện** báo số lần gọi một tài sản của thư viện. Số này là số tổng theo ngày, không phải sự kiện, và không có dữ liệu thô. Nó vào bizcity-platform qua **PR có người duyệt** (Q-LCL-15). Không mở đường ghi mới trên WordPress: plugin nhận số đếm qua manifest `library/` như mọi tệp khác.
+
+| Mã | Luật |
+|---|---|
+| R-LA-19 | **Tệp `bizcity_library_runtime@1`** ở `library/_runtime/<repo dùng>/<YYYY-MM>.json`, một tệp cho một repo dùng trong một tháng.<br>**Trường:**<br>• `consumer`: `repo_slug`, `repo_id`; phải là repo đang theo dõi trong `library/repos.json`.<br>• `period`: `YYYY-MM`, khớp tên tệp.<br>• `tz`: múi giờ IANA mà app dùng để chia ngày.<br>• `environment`: `production`, `staging`, `dev` hoặc `test`.<br>• `sampling`: `{ method: full \| sampled, rate }`, với rate từ 0 đến 1.<br>• `coverage`: `{ instances_reporting, instances_total \| null, note ≤ 200 }`.<br>• `collector`: `{ name, version }`.<br>• `days[]`: mỗi ngày `{ date, counts[] }`, mỗi dòng đếm `{ asset_id, release, calls }`.<br>**Không có trường nào khác:** không mã đơn vị / khách, không người dùng, không đầu vào hay đầu ra của lời gọi, không URL, không đường dẫn máy. |
+| R-LA-20 | **Kiểm khi nhận** (bộ kiểm `tools/library-runtime.mjs`):<br>• Khuôn đóng, không có trường lạ.<br>• Ngày thuộc `period`, tăng dần, không trùng.<br>• `calls` là số nguyên từ 0 đến 10¹², không trùng cặp (tài sản, bản) trong một ngày.<br>• `asset_id` phải có trong bản kiểm kê **phát hành** `release` của thư viện chủ.<br>• Repo dùng phải là repo đang theo dõi, và đường tệp phải khớp `consumer` + `period`.<br>• Chữ tự do (`note`, `collector`) không được chứa email, URL hay đường dẫn máy.<br>Sai một điều ⇒ từ chối **cả tệp**. Tài sản không phân giải được thì không đoán thay. |
+| R-LA-21 | **Đếm `bol_runtime@1`:**<br>• Nguồn gốc luôn là `declared` (tự khai), không bao giờ `verified`.<br>• Chỉ `environment: production` vào bảng "Gọi nhiều nhất". Các môi trường khác hiện riêng, có nhãn.<br>• **Không ngoại suy:** `sampled` hiện đúng số đã báo, kèm tỉ lệ lấy mẫu; không nhân lên. Không ước số toàn cục.<br>• Mỗi số hiện kèm độ phủ: số app báo cáo, số instance báo / tổng instance.<br>• Bảng xếp theo tổng lượt gọi ↓ → số repo báo ↓ → mã ↑, tách riêng khỏi `bol_rank@1`.<br>• Ngày lấy theo nhãn ngày trong tệp, theo `tz` mà app khai.<br>• `library/_runtime/summary.json` (`bizcity_library_runtime_summary@1`) dựng tất định từ các tệp đã kiểm, kèm sha256 từng tệp nguồn. |
+| R-LA-22 | **Hạn lưu: giữ mãi** (Q-LCL-16): chỉ là số tổng, không có dữ liệu cá nhân. **Sửa** một tháng = PR thay tệp của tháng đó, có người duyệt; lịch sử ở git. Không công cụ nào tự sửa tệp của app. Gỡ dữ liệu của một app = PR xoá tệp, ghi lý do. |
+
+## 3d. Nhận hồ sơ người đóng góp, huy hiệu tin cậy (0.4.0)
+
+<!-- [2026-12-11 07:32 PM Johnny Chu - Chu Hoàng Anh] LCL-C07 — Q-LCL-17 (nhận hồ sơ, hiện handle + ảnh), Q-LCL-13 (giữ bol_rank@1) chủ chốt 2026-12-11 -->
+
+| Mã | Luật |
+|---|---|
+| R-LA-23 | **Nhận hồ sơ qua GitHub OAuth** (bên nhận WordPress, tuỳ chọn):<br>• `state` ngẫu nhiên gắn cookie HttpOnly của phiên, dùng một lần, hết hạn sau 10 phút. PKCE S256.<br>• Phạm vi rỗng: chỉ hồ sơ công khai, không lấy email.<br>• Token chỉ dùng một lần ở máy chủ để đọc mã số GitHub, rồi thu hồi (nếu được) và bỏ; không bao giờ lưu.<br>• Chỉ lưu `gh:<mã số>` ⇒ `{ login, claimed_at }`.<br>• Nhận hồ sơ **không** tạo tài khoản WordPress và **không** cấp quyền nào.<br>• Chỉ người đã có trang người đóng góp mới nhận hồ sơ được (đã có sự kiện xác minh hoặc PR đã merge là tác giả).<br>• Gỡ liên kết qua OAuth lần nữa, hoặc nhờ quản trị (`wp tol claims remove`).<br>• Ảnh đại diện dựng từ mã số (`avatars.githubusercontent.com/u/<mã số>`), không lấy URL từ dữ liệu.<br>• Handle phải khớp `^[A-Za-z0-9-]{1,39}$`, kèm ngày nhận (GitHub cho phép đổi tên). |
+| R-LA-24 | **Huy hiệu "đã nhận hồ sơ"** hiện cạnh người đó ở trang và bảng. Huy hiệu **không** đổi thứ hạng: `bol_rank@1` giữ nguyên (Q-LCL-13). Không có điểm tổng hợp, không có trọng số. |
+
+Ghi ngược WordPress → GitHub vẫn **không** thuộc C07; muốn làm cần đồng ý rõ, adapter riêng và ADR riêng (· 32 §4).
+
 ## 4. Lệnh
 
 ```bash
@@ -93,6 +116,8 @@ node tools/library-activity.mjs publish-library [--write]           # library/ma
 node tools/library-agent.mjs build [--write]                       # library/_agent/: góc nhìn agent, eval/report.json, candidates.json (R-LA-14…18)
 node tools/library-agent.mjs check                                 # SC-LAG-1 + SC-LAG-2 (npm test); --self-test: SC-LAG-0
 node tools/library-agent.mjs search "<câu>" [--repo r] [--release v] [--kind k] [--role R] [--json]
+node tools/library-runtime.mjs check [<tệp>…]                     # R-LA-19…21; --self-test: vector + đột biến (C07, đang làm)
+node tools/library-runtime.mjs build [--write]                     # library/_runtime/summary.json
 ```
 
 ## 5. Chưa có (không ghi "đạt")
