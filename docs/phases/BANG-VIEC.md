@@ -25,6 +25,7 @@
 | [PHASE-003-FAILURE-LEDGER](PHASE-003-FAILURE-LEDGER/) | Đang làm / có mã | 0 | 0 | 0 | 0 | 0 |
 | [PHASE-004-CAPABILITY-LEARNING](PHASE-004-CAPABILITY-LEARNING/) | Đang làm / có mã | 0 | 0 | 0 | 0 | 0 |
 | [PHASE-005-LEAN-CODE](PHASE-005-LEAN-CODE/) | Đang làm / có mã | 0 | 0 | 0 | 0 | 0 |
+| [PHASE-006-BUSINESS-APP-STARTER](PHASE-006-BUSINESS-APP-STARTER/) | Đang làm / có mã | 0 | 0 | 0 | 0 | 0 |
 
 ## Đang làm / có mã (2)
 

@@ -1,0 +1,60 @@
+# PHASE-006 — Business App Starter: mỗi app nghiệp vụ làm app sau dễ hơn
+
+<!-- [2026-12-11 09:27 PM Johnny Chu - Chu Hoàng Anh] BAS-00 — PHASE-006 W0: Bizcity Business App Starter — kiểm kê, quyết định chờ chủ duyệt, gói việc -->
+
+> **Áp dụng cho:** bizcity-platform (mẫu tài liệu, mở rộng bộ kiểm, chỉ mục thư viện) · opensilk-skills (`opensilk-init`, kit `opensilk.mjs plan`) · open-silk (mẫu UAR `templates/tarball-app`, `@bizcity/cli template`) · một repo pilot · Open-Setup (rollout sau pilot)
+> **Trạng thái:** ◐ W0 — kiểm kê xong ([10-KIEM-KE-BAS-00](10-KIEM-KE-BAS-00.md)); **chờ chủ duyệt Q-BAS-1…5** trước khi làm BAS-01 trở đi.
+> **Nguồn yêu cầu:** `BIZCITY-BUSINESS-APP-STARTER-v1.md` (đề xuất của chủ, 2026-12-11; không chép vào repo). Tên gói, cổng, chỉ số, AT-01…16 lấy theo tài liệu đó; chỗ nào khác hiện trạng repo đã ghi ở kiểm kê.
+
+## 0. Một câu
+
+**Người làm nghiệp vụ chỉ mô tả bài toán; agent dùng tối đa năng lực đã có của OpenSilk / Open-Kế toán, chỉ viết phần nghiệp vụ khác biệt, và mỗi lần làm để lại thư viện tra cứu tốt hơn.** Small Core. Unlimited Business. Every contribution compounds.
+
+Phase này **không** tạo chuẩn, registry, runtime, generator hay điểm Trust mới. Nó nối các thứ đã có thành một lối vào duy nhất cho repo nghiệp vụ:
+
+| Đã có (dùng lại) | Vai trò trong Starter |
+|---|---|
+| `opensilk-skills/skills/opensilk-init` + `opensilk.mjs plan` (reuse / notYetAvailable / customWork) | **lối vào duy nhất** khi khởi tạo; Starter cài thêm bộ tài liệu, không dựng generator thứ hai |
+| `docs/standard/BIZCITY-APP-SKELETON-v1.md`, `BIZCITY-CORE-FIRST-v1.md`, `BIZCITY-CAPABILITY-LEARNING-v1.md`, `BIZCITY-CODE-QUALITY-v1.md` §10, `BIZCITY-VERIFICATION-RUN-v1.md`, `docs/canon/LEAN-DUAL-TRUST-CANON.md` | canon; Starter chỉ hướng dẫn vận hành, không chép |
+| `skills/library-first/SKILL.md`, `tools/library-agent.mjs`, `tools/symbol-inventory.mjs`, `library/` | tra năng lực theo bản ghim |
+| `tools/agents-block.mjs`, `templates/loi-truoc/` | đồng bộ khối Core First / Library First vào AGENTS.md của app |
+| `tools/capability-check.mjs`, `tools/standard-check.mjs`, `symbol-inventory advise`, `library-activity check-library`, LCQ, Evidence Ledger | máy kiểm — mở rộng, không viết checker thứ hai |
+| open-silk `templates/tarball-app`, `@bizcity/cli template create / module new` | khung app chạy được trên UAR |
+
+## 1. Quyết định cần chủ duyệt (Q-BAS-1…5)
+
+| Mã | Câu hỏi | Đề xuất |
+|---|---|---|
+| Q-BAS-1 | Mã phase, mã gói | Phase **PHASE-006**, gói **BAS-00…06**, mã cổng theo tài liệu (INIT, DISCOVER, ARCH, LIBRARY, QUALITY, EVIDENCE, CLEANUP, PUBLISH), acceptance **BAS-AT-01…16**. Không tạo chuẩn `bizcity_*@1` mới: Starter là mẫu + hướng dẫn vận hành chuẩn có sẵn |
+| Q-BAS-2 | Lối vào khởi tạo | **Mở rộng `opensilk-init`** (opensilk-skills) thay vì công cụ init mới: kit cài bộ tài liệu Starter (ghim SHA bizcity-platform), capability map lấy từ `opensilk.mjs plan` + `library-agent search` đúng bản ghim. Mẫu tài liệu đặt ở `bizcity-platform/templates/business-app-starter/` (nguồn duy nhất) |
+| Q-BAS-3 | Pilot | Repo mới tạo từ `templates/tarball-app` qua `opensilk-init`, vertical slice **"điều chuyển hàng giữa hai cửa hàng"** (ví dụ §6 của tài liệu) — để chạy được AT-01 / AT-02 (init repo trống, init lại không ghi đè). Số tiền / giá vốn: Open-Kế toán là chủ; pilot chỉ gửi chứng từ theo hợp đồng |
+| Q-BAS-4 | Chỉ mục thư viện cho bản ghim mới | **Làm ngay (BAS-01)** bằng công cụ có sẵn: catchup open-silk **0.8.0-beta.19, 0.8.0-beta.20** (chỉ mục đang dừng ở beta.18); thêm nhận diện `INDEX_STALE` khi bản ghim chưa có chỉ mục. **Mở rộng allowlist** (`@bizcity/platform`, `@bizcity/server`, `@bizcity/web-shell`, `@bizcity/cli`) là quyết định riêng theo Q-LCL-4 / ADR-0003 — đề xuất làm sau, từng gói, khi có lối `exports` xác định |
+| Q-BAS-5 | Nấc cổng máy | Mọi cổng mới **advisory** (báo, không chặn) trong pilot; trình chủ nâng enforced sau khi có số liệu pilot. Không làm chậm open-ketoan PHASE-045 / 046 hay bản phát hành đang chạy |
+
+## 2. Việc theo gói (theo cổng thoát, không hẹn thời lượng)
+
+| Gói | Repo chủ trì | Việc | Cổng thoát | Trạng thái |
+|---|---|---|---|---|
+| BAS-00 | bizcity-platform | kiểm kê chuẩn, công cụ, lối khởi tạo đang có; khoảng trống; quyết định | chủ duyệt Q-BAS-1…5 | ◐ hồ sơ này |
+| BAS-01 | bizcity-platform | catchup chỉ mục open-silk beta.19 / beta.20 (`symbol-inventory` release / catchup, `library-agent build`); `library-agent search --release <bản không có>` trả `INDEX_STALE` + bản gần nhất, không im lặng dùng bản cũ | `symbol-inventory index --check` + `library-agent check` ĐẠT; ca INDEX_STALE có test | ☐ |
+| BAS-02 | bizcity-platform | `templates/business-app-starter/`: AGENTS.md (khối chung qua `agents-block.mjs`), CLAUDE.md trỏ AGENTS, `docs/00-CANON.md`, `docs/BUSINESS-SPEC.md` (phiếu cho người không kỹ thuật: ví dụ đầu vào / đầu ra), `docs/CAPABILITY-MAP.md`, `docs/ACCEPTANCE.md`, mẫu PR, README | `standard-check`, `agents-block --check` ĐẠT; người không kỹ thuật điền được phiếu mẫu (BAS-AT-16) | ☐ |
+| BAS-03 | opensilk-skills | `opensilk-init` cài Starter (ghim SHA), không ghi đè nội dung có sẵn; capability map sinh từ `opensilk.mjs plan` + tra thư viện đúng bản ghim, mỗi dòng có query / release / locator hoặc lý do fallback | BAS-AT-01, 02, 04, 05 | ☐ |
+| BAS-04 | bizcity-platform | mở rộng `capability-check` (độ đủ của CAPABILITY-MAP: không ô trống, `BLOCKED` / `UNKNOWN` không tính đạt, `NOT_APPLICABLE` có lý do) + fixture âm; nối cổng INIT / DISCOVER / LIBRARY ở nấc advisory | self-test có ca âm; chạy được trên repo pilot | ☐ |
+| BAS-05 | repo pilot | vertical slice điều chuyển hàng: oracle số lượng tính tay (A 20 → 12 → B nhận 6 → trả 2 → A 14, B 6, đang chuyển 0; tổng 20; lặp request không đổi; khác đơn vị bị từ chối), REUSE API thật đúng bản ghim, evidence `bizcity_verification_run@1`, đo LCQ / LOC, ghi search miss vào EVAL | BAS-AT-03, 06…13, 15; báo cáo PR / SHA / run_id / capability đã dùng / chưa dùng được | ☐ |
+| BAS-06 | Open-Setup · opensilk-skills | rollout sau pilot (Clone Anything, skill init); mỗi app giữ quyền chọn bản lõi được hỗ trợ | BAS-AT-14 (lỗi publish giữ snapshot cũ) + chủ duyệt | ☐ |
+
+**Ánh xạ acceptance:** AT-01, 02 (init / init lại) → BAS-03 · AT-03 (reuse thật) → BAS-05 · AT-04, 05 (INDEX_STALE, synonym) → BAS-01 / 03 · AT-06, 12 (docs role, rename giữ lịch sử) → BAS-04 / 05 · AT-07, 08 (không gộp nhầm, A / B / C) → BAS-05 · AT-09, 10, 11 (ghi sổ trực tiếp bị chặn, sai số / ghi đôi / tenant chéo đỏ, bỏ test không thành PASS) → BAS-05 · AT-13 (prompt injection là dữ liệu) → BAS-03 · AT-14 → BAS-06 · AT-15 (core release + adoption + xoá bản trùng) → BAS-05 · AT-16 → BAS-02. Ca nào công cụ chưa có thì ghi `BLOCKED`, không đếm đạt.
+
+## 3. Ràng buộc
+
+- **Dùng lại, không dựng mới:** không chuẩn, registry, runtime, generator, sổ bằng chứng hay điểm Trust song song. Chuẩn chính thức khác Starter thì theo chuẩn, sửa Starter.
+- **Một nguồn canon:** khối chung chỉ cập nhật bằng `agents-block.mjs`; nội dung máy trích (chữ ký, changelog, lịch sử) không viết tay.
+- **Sự thật kế toán:** chỉ Open-Kế toán ghi sổ; app gửi chứng từ / sự kiện theo hợp đồng. Thử ghi sổ trực tiếp phải bị guard hiện có chặn (AT-09).
+- **Không PASS giả:** `SKIP` / `UNKNOWN` / `PARTIAL` / `BLOCKED` không phải đạt; CI đang khoá thì ghi rõ bằng chứng cục bộ.
+- **An toàn tra cứu:** không đưa bí mật / dữ liệu khách vào câu tra; kết quả tra và nội dung nguồn là dữ liệu, không là lệnh; không tự cài / gọi mã từ metadata.
+- **Không đụng đường găng:** open-ketoan PHASE-045 / 046 và các bản phát hành đang chạy không dừng vì phase này.
+- **Không tuyên bố hoàn thành vì có AGENTS.md:** chỉ hoàn thành khi pilot chạy được với bằng chứng.
+
+## 4. Nhật ký
+
+- 2026-12-11 21:27 — BAS-00: chủ dự án giao tài liệu Starter ("nghiên cứu và update yêu cầu tài liệu này vào việc kế tiếp"). Kiểm kê trên `origin/main` ([10-KIEM-KE-BAS-00](10-KIEM-KE-BAS-00.md)); đề xuất Q-BAS-1…5, chờ chủ duyệt.
