@@ -254,7 +254,7 @@
     {
       "id": "bizcity_library_activity@1",
       "file": "BIZCITY-LIBRARY-ACTIVITY-v1.md",
-      "version": "0.1.0-draft",
+      "version": "0.2.0-draft",
       "status": "draft",
       "pillar": "T7",
       "reference": [
@@ -262,7 +262,9 @@
       ],
       "checks": [
         "SC-LA-1",
-        "SC-LA-2"
+        "SC-LA-2",
+        "SC-LA-3",
+        "SC-LA-4"
       ],
       "tool": "tools/library-activity.mjs"
     },

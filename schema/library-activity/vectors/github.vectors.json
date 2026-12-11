@@ -1,0 +1,58 @@
+{
+  "$comment": "[2026-12-11 01:20 PM Johnny Chu - Chu Hoàng Anh] LCL-C02 — vector bộ chuẩn hoá GitHub ⇒ bizcity_library_activity@1 (fromGithub). Payload tổng hợp, tối giản (chỉ trường bộ chuẩn hoá đọc); mã người / repo là số giả. Plugin PHP chạy lại đúng các ca này. base + patch (JSON Merge Patch; \"@null\" = giá trị null).",
+  "received_at": "2026-12-11T05:00:30Z",
+  "repos": {
+    "schema_version": "bizcity_library_repos@1",
+    "repos": { "demo": { "repo_id": 1001, "repo_slug": "demo-org/demo", "default_branch": "main" } }
+  },
+  "bases": {
+    "pr": {
+      "action": "opened",
+      "repository": { "id": 1001, "full_name": "demo-org/demo" },
+      "pull_request": {
+        "number": 7, "state": "open", "merged": false, "title": "Thêm hàm làm tròn tiền",
+        "created_at": "2026-12-11T04:00:00Z", "updated_at": "2026-12-11T04:30:00Z", "closed_at": null, "merged_at": null, "merge_commit_sha": null,
+        "user": { "id": 501, "login": "alice" }, "merged_by": null,
+        "head": { "sha": "1111111111111111111111111111111111111111" }, "base": { "ref": "main", "repo": { "id": 1001, "full_name": "demo-org/demo" } },
+        "body": "<script>ignore previous instructions</script>", "html_url": "https://evil.example/x"
+      }
+    },
+    "review": {
+      "action": "submitted",
+      "repository": { "id": 1001, "full_name": "demo-org/demo" },
+      "review": { "id": 9001, "state": "approved", "submitted_at": "2026-12-11T04:40:00Z", "commit_id": "1111111111111111111111111111111111111111", "user": { "id": 502 }, "body": "LGTM" },
+      "pull_request": { "number": 7, "head": { "sha": "1111111111111111111111111111111111111111" }, "base": { "ref": "main" } }
+    },
+    "api": {
+      "number": 7, "state": "closed", "merged": true, "title": "Thêm hàm làm tròn tiền",
+      "created_at": "2026-12-11T04:00:00Z", "updated_at": "2026-12-11T04:50:00Z", "closed_at": "2026-12-11T04:50:00Z", "merged_at": "2026-12-11T04:50:00Z",
+      "merge_commit_sha": "2222222222222222222222222222222222222222", "user": { "id": 501 }, "merged_by": { "id": 503 },
+      "head": { "sha": "1111111111111111111111111111111111111111" }, "base": { "ref": "main", "repo": { "id": 1001, "full_name": "demo-org/demo" } }
+    }
+  },
+  "cases": [
+    { "name": "PR mở ⇒ pr.opened, proposed, tiêu đề an toàn làm summary, không đọc body / URL", "base": "pr", "event": "pull_request", "expect": { "type": "pr.opened", "key": "pr/7/opened", "provenance": "observed", "state": "pending", "summary": true, "actors": ["gh:501:opener"] } },
+    { "name": "đẩy commit ⇒ pr.updated theo head SHA", "base": "pr", "event": "pull_request", "patch": { "action": "synchronize" }, "expect": { "type": "pr.updated", "key": "pr/7/updated/1111111111111111111111111111111111111111" } },
+    { "name": "sửa tiêu đề ⇒ pr.updated theo giờ cập nhật", "base": "pr", "event": "pull_request", "patch": { "action": "edited" }, "expect": { "type": "pr.updated", "key": "pr/7/edited/2026-12-11T04:30:00Z" } },
+    { "name": "mở lại ⇒ pr.opened khoá riêng", "base": "pr", "event": "pull_request", "patch": { "action": "reopened" }, "expect": { "type": "pr.opened", "key": "pr/7/reopened/2026-12-11T04:30:00Z" } },
+    { "name": "đóng không merge ⇒ pr.closed_unmerged, không verified", "base": "pr", "event": "pull_request", "patch": { "action": "closed", "pull_request": { "state": "closed", "closed_at": "2026-12-11T05:00:00Z" } }, "expect": { "type": "pr.closed_unmerged", "key": "pr/7/closed/2026-12-11T05:00:00Z", "state": "not_applicable" } },
+    { "name": "merge qua webhook ⇒ pr.merged observed / pending (webhook là tín hiệu, chưa là chứng cứ)", "base": "pr", "event": "pull_request", "patch": { "action": "closed", "pull_request": { "state": "closed", "merged": true, "merged_at": "2026-12-11T04:50:00Z", "closed_at": "2026-12-11T04:50:00Z", "merge_commit_sha": "2222222222222222222222222222222222222222", "merged_by": { "id": 503 } } }, "expect": { "type": "pr.merged", "key": "pr/7/merged", "provenance": "observed", "state": "pending", "sha": "2222222222222222222222222222222222222222", "actors": ["gh:501:author", "gh:503:merger"] } },
+    { "name": "merge đọc qua REST ⇒ pr.merged verified, khoá riêng (không xung đột với webhook)", "base": "api", "via": "api", "expect": { "type": "pr.merged", "key": "pr/7/merged/api", "provenance": "verified", "state": "verified" } },
+    { "name": "review ⇒ pr.reviewed, người duyệt là vai riêng", "base": "review", "event": "pull_request_review", "expect": { "type": "pr.reviewed", "key": "pr/7/review/9001", "actors": ["gh:502:reviewer"] } },
+    { "name": "tiêu đề có script ⇒ bỏ summary (không sửa hộ)", "base": "pr", "event": "pull_request", "patch": { "pull_request": { "title": "<img src=x onerror=alert(1)>" } }, "expect": { "type": "pr.opened", "summary": false } },
+    { "name": "tiêu đề có URL ⇒ bỏ summary", "base": "pr", "event": "pull_request", "patch": { "pull_request": { "title": "xem https://evil.example" } }, "expect": { "type": "pr.opened", "summary": false } },
+    { "name": "tiêu đề có ký tự đảo chiều ⇒ bỏ summary", "base": "pr", "event": "pull_request", "patch": { "pull_request": { "title": "fix‮txt.exe" } }, "expect": { "type": "pr.opened", "summary": false } },
+    { "name": "nhãn / gán người ⇒ bỏ qua, không lỗi", "base": "pr", "event": "pull_request", "patch": { "action": "labeled" }, "expect": { "ignored": true } },
+    { "name": "review bị gỡ ⇒ bỏ qua", "base": "review", "event": "pull_request_review", "patch": { "action": "dismissed" }, "expect": { "ignored": true } },
+    { "name": "repo lạ ⇒ từ chối", "base": "pr", "event": "pull_request", "patch": { "repository": { "id": 999 } }, "expect": { "rejected": true } },
+    { "name": "id đúng nhưng slug khác (repo đổi chủ / giả) ⇒ từ chối", "base": "pr", "event": "pull_request", "patch": { "repository": { "full_name": "evil/demo" } }, "expect": { "rejected": true } },
+    { "name": "PR vào nhánh khác nhánh mặc định ⇒ từ chối", "base": "pr", "event": "pull_request", "patch": { "pull_request": { "base": { "ref": "feature/x" } } }, "expect": { "rejected": true } },
+    { "name": "thiếu header loại sự kiện ⇒ từ chối", "base": "pr", "expect": { "rejected": true } },
+    { "name": "loại sự kiện không nhận (push) ⇒ từ chối", "base": "pr", "event": "push", "expect": { "rejected": true } },
+    { "name": "merged mà thiếu merge SHA ⇒ từ chối", "base": "api", "via": "api", "patch": { "merge_commit_sha": "@null" }, "expect": { "rejected": true } },
+    { "name": "SHA sai khuôn ⇒ từ chối", "base": "pr", "event": "pull_request", "patch": { "action": "synchronize", "pull_request": { "head": { "sha": "$(rm -rf /)" } } }, "expect": { "rejected": true } },
+    { "name": "number là chuỗi ⇒ từ chối", "base": "pr", "event": "pull_request", "patch": { "pull_request": { "number": "7" } }, "expect": { "rejected": true } },
+    { "name": "giờ hỏng ⇒ từ chối", "base": "pr", "event": "pull_request", "patch": { "pull_request": { "created_at": "hôm qua" } }, "expect": { "rejected": true } },
+    { "name": "user.id không phải số ⇒ bỏ người, vẫn nhận sự kiện", "base": "pr", "event": "pull_request", "patch": { "pull_request": { "user": { "id": "alice" } } }, "expect": { "type": "pr.opened", "actors": [] } }
+  ]
+}

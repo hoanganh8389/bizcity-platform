@@ -1,0 +1,12 @@
+{
+  "schema": "bizcity_library_projection@1",
+  "counts": {
+    "events": 48,
+    "invalid": 0,
+    "duplicates": 0,
+    "conflicts": 0,
+    "retracted": 0,
+    "applied": 48
+  },
+  "hash": "sha256:a7b6eee4a27c9892dbab6aec59c503d33e5da8a857f37aa74efd7f2f18a0cc72"
+}

@@ -1,0 +1,13 @@
+{
+  "$comment": "[2026-12-11 01:20 PM Johnny Chu - Chu Hoàng Anh] LCL-C02 — fixture xuất bản đã ký + replay. Khoá riêng đã huỷ ngay sau khi ký; keys.json chỉ có khoá công khai. Băm projection chốt một lần (golden), các khẳng định dưới kiểm độc lập.",
+  "repo_slug": "demo-org/demo",
+  "projection_hash": "sha256:9ef7249a827f126eee370c466360fab4b40c404e518abc536a9265c1ae574262",
+  "latest_release": "1.1.0",
+  "pr": 7,
+  "retracted": 1,
+  "assets": {
+    "@demo/sdk#roundMoney": "active",
+    "@demo/sdk#oldHelper": "active",
+    "@demo/sdk#sumMoney": "active"
+  }
+}

@@ -152,6 +152,8 @@
             "type": "object", "additionalProperties": false, "required": ["releases"],
             "properties": {
               "latest": { "type": ["string", "null"] },
+              "merged": { "$comment": "[2026-12-11 01:20 PM Johnny Chu - Chu Hoàng Anh] LCL-C02 — chênh lệch đã merge chưa phát hành, gốc là bản phát hành mới nhất", "type": "object", "additionalProperties": false, "required": ["head_sha", "base_release", "file", "counts"],
+                "properties": { "head_sha": { "type": "string", "pattern": "^[0-9a-f]{40}$" }, "base_release": { "type": "string", "maxLength": 60 }, "generated_at": { "$ref": "#/$defs/time" }, "file": { "$ref": "#/$defs/relPath" }, "counts": { "type": "object" } } },
               "releases": {
                 "type": "array",
                 "items": {
@@ -170,6 +172,24 @@
             }
           }
         }
+      }
+    },
+    "uses": {
+      "$comment": "[2026-12-11 01:20 PM Johnny Chu - Chu Hoàng Anh] LCL-C02 — cạnh dùng lại tĩnh của một repo dùng (library/_uses/<tên>/<sha12>.json): import tới gói trong allowlist, phân giải theo phiên bản ghim. Không đường tệp, không chuỗi phụ thuộc gốc (có thể là URL). import ≠ gọi; tên * = không biết.",
+      "type": "object", "additionalProperties": false, "required": ["schema", "consumer", "head_sha", "dirty", "generated_at", "local_same_name", "dependencies", "counts", "edges"],
+      "properties": {
+        "schema": { "const": "bizcity_library_uses@1" },
+        "consumer": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,49}$" },
+        "head_sha": { "type": "string", "pattern": "^([0-9a-f]{40}|unknown)$" },
+        "dirty": { "type": "boolean" },
+        "generated_at": { "$ref": "#/$defs/time" },
+        "local_same_name": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["package", "imports"], "properties": { "package": { "type": "string", "maxLength": 200 }, "imports": { "type": "boolean" } } } },
+        "dependencies": { "type": "array", "maxItems": 200, "items": { "type": "object", "additionalProperties": false, "required": ["package", "provider", "spec_kind", "version"],
+          "properties": { "package": { "type": "string", "maxLength": 200 }, "provider": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,49}$" }, "spec_kind": { "enum": ["local", "release_tarball", "foreign_tarball", "git", "registry_exact", "registry_range"] }, "version": { "type": ["string", "null"], "maxLength": 60 } } } },
+        "counts": { "type": "object", "additionalProperties": false, "required": ["files", "edges", "resolved", "unresolved"], "properties": { "files": { "type": "integer", "minimum": 0 }, "edges": { "type": "integer", "minimum": 0 }, "resolved": { "type": "integer", "minimum": 0 }, "unresolved": { "type": "integer", "minimum": 0 } } },
+        "edges": { "type": "array", "maxItems": 5000, "items": { "type": "object", "additionalProperties": false, "required": ["asset_id", "package", "provider", "release", "imports", "files", "type_only", "resolved"],
+          "properties": { "asset_id": { "type": "string", "minLength": 3, "maxLength": 330 }, "package": { "type": "string", "maxLength": 200 }, "provider": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,49}$" }, "release": { "type": ["string", "null"], "maxLength": 60 },
+            "imports": { "type": "integer", "minimum": 1 }, "files": { "type": "integer", "minimum": 1 }, "type_only": { "type": "boolean" }, "via": { "type": "array", "maxItems": 20, "items": { "type": "string", "maxLength": 330 } }, "resolved": { "type": ["boolean", "null"] }, "reason": { "type": "string", "maxLength": 200 } } } }
       }
     }
   }

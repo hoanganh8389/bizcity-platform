@@ -1,0 +1,464 @@
+{
+  "schema": "bizcity_library_uses@1",
+  "consumer": "open-ketoan",
+  "head_sha": "7a285e7ca52540c65b79d748bff6694174ccef21",
+  "dirty": false,
+  "generated_at": "2026-12-11T06:28:54Z",
+  "local_same_name": [],
+  "dependencies": [
+    {
+      "package": "@bizcity/contracts",
+      "provider": "open-silk",
+      "spec_kind": "registry_range",
+      "version": null
+    },
+    {
+      "package": "@bizcity/contracts",
+      "provider": "open-silk",
+      "spec_kind": "release_tarball",
+      "version": "0.8.0-beta.16"
+    },
+    {
+      "package": "@bizcity/module-sdk",
+      "provider": "open-silk",
+      "spec_kind": "registry_range",
+      "version": null
+    },
+    {
+      "package": "@bizcity/module-sdk",
+      "provider": "open-silk",
+      "spec_kind": "release_tarball",
+      "version": "0.8.0-beta.16"
+    }
+  ],
+  "counts": {
+    "files": 2044,
+    "edges": 41,
+    "resolved": 38,
+    "unresolved": 3
+  },
+  "edges": [
+    {
+      "asset_id": "@bizcity/contracts#*",
+      "package": "@bizcity/contracts",
+      "provider": "open-silk",
+      "release": "0.8.0-beta.16",
+      "imports": 1,
+      "files": 1,
+      "type_only": false,
+      "resolved": null,
+      "reason": "import cả không gian tên / động — không biết tên"
+    },
+    {
+      "asset_id": "@bizcity/contracts#CatalogFinding",
+      "package": "@bizcity/contracts",
+      "provider": "open-silk",
+      "release": "0.8.0-beta.16",
+      "imports": 1,
+      "files": 1,
+      "type_only": true,
+      "resolved": true
+    },
+    {
+      "asset_id": "@bizcity/contracts#CatalogHintDef",
+      "package": "@bizcity/contracts",
+      "provider": "open-silk",
+      "release": "0.8.0-beta.16",
+      "imports": 4,
+      "files": 4,
+      "type_only": true,
+      "resolved": true
+    },
+    {
+      "asset_id": "@bizcity/contracts#CatalogWarnAck",
+      "package": "@bizcity/contracts",
+      "provider": "open-silk",
+      "release": "0.8.0-beta.16",
+      "imports": 1,
+      "files": 1,
+      "type_only": true,
+      "resolved": true
+    },
+    {
+      "asset_id": "@bizcity/contracts#ERROR_CODES",
+      "package": "@bizcity/contracts",
+      "provider": "open-silk",
+      "release": "0.8.0-beta.16",
+      "imports": 1,
+      "files": 1,
+      "type_only": false,
+      "resolved": true
+    },
+    {
+      "asset_id": "@bizcity/contracts#LegalBasis",
+      "package": "@bizcity/contracts",
+      "provider": "open-silk",
+      "release": "0.8.0-beta.16",
+      "imports": 1,
+      "files": 1,
+      "type_only": true,
+      "resolved": true
+    },
+    {
+      "asset_id": "@bizcity/contracts#PartnerInput",
+      "package": "@bizcity/contracts",
+      "provider": "open-silk",
+      "release": "0.8.0-beta.16",
+      "imports": 1,
+      "files": 1,
+      "type_only": true,
+      "resolved": true
+    },
+    {
+      "asset_id": "@bizcity/contracts#Remedy",
+      "package": "@bizcity/contracts",
+      "provider": "open-silk",
+      "release": "0.8.0-beta.16",
+      "imports": 2,
+      "files": 2,
+      "type_only": true,
+      "resolved": true
+    },
+    {
+      "asset_id": "@bizcity/contracts#RemedyStep",
+      "package": "@bizcity/contracts",
+      "provider": "open-silk",
+      "release": "0.8.0-beta.16",
+      "imports": 1,
+      "files": 1,
+      "type_only": true,
+      "resolved": true
+    },
+    {
+      "asset_id": "@bizcity/contracts#STOP_THE_LINE_STEP",
+      "package": "@bizcity/contracts",
+      "provider": "open-silk",
+      "release": "0.8.0-beta.16",
+      "imports": 2,
+      "files": 2,
+      "type_only": false,
+      "resolved": true
+    },
+    {
+      "asset_id": "@bizcity/contracts#ScreenRef",
+      "package": "@bizcity/contracts",
+      "provider": "open-silk",
+      "release": "0.8.0-beta.16",
+      "imports": 1,
+      "files": 1,
+      "type_only": true,
+      "resolved": true
+    },
+    {
+      "asset_id": "@bizcity/contracts#allocate",
+      "package": "@bizcity/contracts",
+      "provider": "open-silk",
+      "release": "0.8.0-beta.16",
+      "imports": 6,
+      "files": 6,
+      "type_only": false,
+      "via": [
+        "@bizcity/module-sdk#allocate"
+      ],
+      "resolved": true
+    },
+    {
+      "asset_id": "@bizcity/contracts#applyRuleReview",
+      "package": "@bizcity/contracts",
+      "provider": "open-silk",
+      "release": "0.8.0-beta.16",
+      "imports": 1,
+      "files": 1,
+      "type_only": false,
+      "resolved": true
+    },
+    {
+      "asset_id": "@bizcity/contracts#hintHash",
+      "package": "@bizcity/contracts",
+      "provider": "open-silk",
+      "release": "0.8.0-beta.16",
+      "imports": 1,
+      "files": 1,
+      "type_only": false,
+      "resolved": true
+    },
+    {
+      "asset_id": "@bizcity/contracts#newId",
+      "package": "@bizcity/contracts",
+      "provider": "open-silk",
+      "release": "0.8.0-beta.16",
+      "imports": 1,
+      "files": 1,
+      "type_only": false,
+      "resolved": true
+    },
+    {
+      "asset_id": "@bizcity/contracts#registerErrorRemedies",
+      "package": "@bizcity/contracts",
+      "provider": "open-silk",
+      "release": "0.8.0-beta.16",
+      "imports": 1,
+      "files": 1,
+      "type_only": false,
+      "resolved": true
+    },
+    {
+      "asset_id": "@bizcity/contracts#registerFindingsData",
+      "package": "@bizcity/contracts",
+      "provider": "open-silk",
+      "release": "0.8.0-beta.16",
+      "imports": 1,
+      "files": 1,
+      "type_only": false,
+      "resolved": true
+    },
+    {
+      "asset_id": "@bizcity/contracts#roundMoney",
+      "package": "@bizcity/contracts",
+      "provider": "open-silk",
+      "release": "0.8.0-beta.16",
+      "imports": 38,
+      "files": 38,
+      "type_only": false,
+      "via": [
+        "@bizcity/module-sdk#roundMoney"
+      ],
+      "resolved": true
+    },
+    {
+      "asset_id": "@bizcity/contracts#sumMoney",
+      "package": "@bizcity/contracts",
+      "provider": "open-silk",
+      "release": "0.8.0-beta.16",
+      "imports": 1,
+      "files": 1,
+      "type_only": false,
+      "via": [
+        "@bizcity/module-sdk#sumMoney"
+      ],
+      "resolved": true
+    },
+    {
+      "asset_id": "@bizcity/contracts#warnCodes",
+      "package": "@bizcity/contracts",
+      "provider": "open-silk",
+      "release": "0.8.0-beta.16",
+      "imports": 1,
+      "files": 1,
+      "type_only": false,
+      "resolved": true
+    },
+    {
+      "asset_id": "@bizcity/module-sdk#ActionContext",
+      "package": "@bizcity/module-sdk",
+      "provider": "open-silk",
+      "release": "0.8.0-beta.16",
+      "imports": 49,
+      "files": 49,
+      "type_only": true,
+      "resolved": true
+    },
+    {
+      "asset_id": "@bizcity/module-sdk#AnyActionDef",
+      "package": "@bizcity/module-sdk",
+      "provider": "open-silk",
+      "release": "0.8.0-beta.16",
+      "imports": 4,
+      "files": 4,
+      "type_only": true,
+      "resolved": true
+    },
+    {
+      "asset_id": "@bizcity/module-sdk#AppError",
+      "package": "@bizcity/module-sdk",
+      "provider": "open-silk",
+      "release": "0.8.0-beta.16",
+      "imports": 3,
+      "files": 3,
+      "type_only": false,
+      "resolved": true
+    },
+    {
+      "asset_id": "@bizcity/module-sdk#Errors",
+      "package": "@bizcity/module-sdk",
+      "provider": "open-silk",
+      "release": "0.8.0-beta.16",
+      "imports": 62,
+      "files": 62,
+      "type_only": false,
+      "resolved": true
+    },
+    {
+      "asset_id": "@bizcity/module-sdk#ModuleDef",
+      "package": "@bizcity/module-sdk",
+      "provider": "open-silk",
+      "release": "0.8.0-beta.16",
+      "imports": 2,
+      "files": 2,
+      "type_only": true,
+      "resolved": true
+    },
+    {
+      "asset_id": "@bizcity/module-sdk#ModuleManifestLike",
+      "package": "@bizcity/module-sdk",
+      "provider": "open-silk",
+      "release": "0.8.0-beta.16",
+      "imports": 3,
+      "files": 3,
+      "type_only": true,
+      "resolved": true
+    },
+    {
+      "asset_id": "@bizcity/module-sdk#defineAction",
+      "package": "@bizcity/module-sdk",
+      "provider": "open-silk",
+      "release": "0.8.0-beta.16",
+      "imports": 206,
+      "files": 206,
+      "type_only": false,
+      "resolved": true
+    },
+    {
+      "asset_id": "@bizcity/module-sdk#defineHook",
+      "package": "@bizcity/module-sdk",
+      "provider": "open-silk",
+      "release": "0.8.0-beta.16",
+      "imports": 1,
+      "files": 1,
+      "type_only": false,
+      "resolved": true
+    },
+    {
+      "asset_id": "@bizcity/module-sdk#defineModule",
+      "package": "@bizcity/module-sdk",
+      "provider": "open-silk",
+      "release": "0.8.0-beta.16",
+      "imports": 17,
+      "files": 17,
+      "type_only": false,
+      "resolved": true
+    },
+    {
+      "asset_id": "@bizcity/module-sdk#defineSubscriber",
+      "package": "@bizcity/module-sdk",
+      "provider": "open-silk",
+      "release": "0.8.0-beta.16",
+      "imports": 10,
+      "files": 10,
+      "type_only": false,
+      "resolved": true
+    },
+    {
+      "asset_id": "@bizcity/module-sdk#docRef",
+      "package": "@bizcity/module-sdk",
+      "provider": "open-silk",
+      "release": "0.8.0-beta.16",
+      "imports": 1,
+      "files": 1,
+      "type_only": false,
+      "resolved": true
+    },
+    {
+      "asset_id": "@bizcity/module-sdk#parseWorkflow",
+      "package": "@bizcity/module-sdk",
+      "provider": "open-silk",
+      "release": "0.8.0-beta.16",
+      "imports": 1,
+      "files": 1,
+      "type_only": false,
+      "resolved": true
+    },
+    {
+      "asset_id": "@bizcity/module-sdk#screenErrors",
+      "package": "@bizcity/module-sdk",
+      "provider": "open-silk",
+      "release": "0.8.0-beta.16",
+      "imports": 1,
+      "files": 1,
+      "type_only": false,
+      "resolved": true
+    },
+    {
+      "asset_id": "@bizcity/module-sdk#sql",
+      "package": "@bizcity/module-sdk",
+      "provider": "open-silk",
+      "release": "0.8.0-beta.16",
+      "imports": 56,
+      "files": 56,
+      "type_only": false,
+      "resolved": null,
+      "reason": "xuất lại từ gói ngoài, bộ trích chưa đọc được (0.8.0-beta.16)"
+    },
+    {
+      "asset_id": "@bizcity/module-sdk#z",
+      "package": "@bizcity/module-sdk",
+      "provider": "open-silk",
+      "release": "0.8.0-beta.16",
+      "imports": 220,
+      "files": 220,
+      "type_only": false,
+      "resolved": null,
+      "reason": "xuất lại từ gói ngoài, bộ trích chưa đọc được (0.8.0-beta.16)"
+    },
+    {
+      "asset_id": "@bizcity/module-sdk/web#WEB_SLOTS",
+      "package": "@bizcity/module-sdk",
+      "provider": "open-silk",
+      "release": "0.8.0-beta.16",
+      "imports": 1,
+      "files": 1,
+      "type_only": false,
+      "resolved": true
+    },
+    {
+      "asset_id": "@bizcity/module-sdk/web#WebModuleDef",
+      "package": "@bizcity/module-sdk",
+      "provider": "open-silk",
+      "release": "0.8.0-beta.16",
+      "imports": 1,
+      "files": 1,
+      "type_only": true,
+      "resolved": true
+    },
+    {
+      "asset_id": "@bizcity/module-sdk/web#WebModuleParts",
+      "package": "@bizcity/module-sdk",
+      "provider": "open-silk",
+      "release": "0.8.0-beta.16",
+      "imports": 1,
+      "files": 1,
+      "type_only": true,
+      "resolved": true
+    },
+    {
+      "asset_id": "@bizcity/module-sdk/web#WebSlot",
+      "package": "@bizcity/module-sdk",
+      "provider": "open-silk",
+      "release": "0.8.0-beta.16",
+      "imports": 1,
+      "files": 1,
+      "type_only": true,
+      "resolved": true
+    },
+    {
+      "asset_id": "@bizcity/module-sdk/web#defineWebModule",
+      "package": "@bizcity/module-sdk",
+      "provider": "open-silk",
+      "release": "0.8.0-beta.16",
+      "imports": 15,
+      "files": 15,
+      "type_only": false,
+      "resolved": true
+    },
+    {
+      "asset_id": "@bizcity/module-sdk/web#webModuleParts",
+      "package": "@bizcity/module-sdk",
+      "provider": "open-silk",
+      "release": "0.8.0-beta.16",
+      "imports": 2,
+      "files": 2,
+      "type_only": false,
+      "resolved": true
+    }
+  ]
+}

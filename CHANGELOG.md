@@ -3,10 +3,15 @@
 ## [Chưa phát hành]
 
 ### Sửa
+- 2026-12-11 — **Bộ trích symbol bỏ sót API xuất lại từ gói ngoài allowlist** (<!-- [2026-12-11 01:32 PM Johnny Chu - Chu Hoàng Anh] LCL-C02 -->): `@bizcity/module-sdk` xuất lại `defineAction`, `Errors`, `ActionContext`… từ `@bizcity/platform/core/*`; cây không có `node_modules` ⇒ TypeScript không phân giải ⇒ bỏ âm thầm. Sửa: ánh xạ gói workspace về mã nguồn theo `exports` (kể cả `./*`), công khai theo lối vào thuộc allowlist, xuất lại không phân giải được ghi vào note gói. Sinh lại open-silk 0.8.0-beta.16 / 17 / 18: 518 ⇒ 604 / 608 / 608, không mất mã nào. Lộ ra nhờ pilot dùng lại (open-ketoan import `defineAction` 206 chỗ).
 - 2026-12-10 — **`tools/agents-block.mjs` gộp mục "Lõi hay app?" theo dòng** (<!--  LCQ-03 -->): dòng cùng nhãn giữ bản của repo, dòng riêng (dấu R-SIG, dòng thêm) giữ chỗ, chỉ thêm dòng mẫu còn thiếu. Lần đồng bộ đầu (open-ketoan #1325) thay cả mục và xoá dấu CLL-06, chữ "kế toán", ví dụ cll:0002 — đã khôi phục tay trong PR đó; self-test có ca mới.
 - 2026-12-10 — **Giờ dấu R-SIG sai ở #104, #105** (<!-- [2026-12-10 05:43 PM Johnny Chu - Chu Hoàng Anh] STD-1 -->): dấu ghi 08:30 PM (#104, giờ thật 05:06 PM) và 09:00 PM (#105, giờ thật 05:17 PM) — giờ đoán, không lấy từ máy. Thêm dòng sửa ngay trên từng dấu, không sửa dấu cũ. Từ nay lấy giờ bằng `tools/ky-dau.mjs`.
 
 ### Thêm
+- 2026-12-11 — **LCL-C02: merged ≠ release, dùng lại tĩnh, bên phát + sổ hoạt động + replay** (K1 — cộng thêm; <!-- [2026-12-11 01:32 PM Johnny Chu - Chu Hoàng Anh] LCL-C02 -->; PHASE-005 · 32).
+  - `symbol-inventory merged` ⇒ `library/<repo>/merged/<sha>.json`; `symbol-inventory uses` ⇒ `library/_uses/<repo dùng>/<sha12>.json` (`bizcity_library_uses@1`, AST, phiên bản ghim, alias quy về mã chuẩn). Pilot open-ketoan → open-silk: 41 cạnh, 38 phân giải.
+  - `library-activity`: `from-github` (chuẩn hoá tham chiếu, R-LA-12, 23 ca), `from-changes`, `releases`, `from-uses`, `replay` (R-LA-13), `check-library`; `library/repos.json` (`bizcity_library_repos@1`); sổ chỉ thêm `library/_activity/` 48 sự kiện + `projection.json`.
+  - Fixture xuất bản đã ký + replay đổi thứ tự / giao trùng / xung đột / bản cũ đến muộn (SC-LA-3); SC-LA-4 trong `npm test`. Chuẩn LIBRARY-ACTIVITY 0.2.0-draft. Chưa ký bản thật (Q-LCL-12).
 - 2026-12-11 — **Hợp đồng `bizcity_library_activity@1` + `bizcity_library_manifest@1`, ADR-0004** (K1 — hợp đồng + bộ kiểm, cộng thêm; <!-- [2026-12-11 01:12 PM Johnny Chu - Chu Hoàng Anh] LCL-C01 -->; PHASE-005 · 32 lát LCL-C01).
   - Sự kiện cộng đồng chỉ thêm: khoá `(source, repo_id, upstream_key)`, `event_id` suy từ khoá, trùng cùng băm = một, khác băm = quarantine; tự khai không bao giờ verified; người là mã số + vai; không URL / email / bí mật / đường dẫn máy / markup / ký tự ẩn.
   - Manifest snapshot: băm + cỡ từng tệp dưới `library/`, phạm vi, SHA nguồn / publisher, thế hệ, chữ ký ed25519 kiểm bằng khoá tin cậy lưu ngoài; không chữ ký ⇒ UNSIGNED, không bao giờ VERIFIED. `sign` từ chối khoá riêng nằm trong repo.
