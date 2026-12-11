@@ -246,6 +246,19 @@ Trước tiên: hoạt động PR / merge / release từ GitHub + CPT tài sản
   - Smoke WordPress + GitHub giả lập: nhận / gỡ, phát lại state, thiếu / sai cookie, state dị dạng, huỷ trên GitHub, tài khoản chưa có trang, chặn tần suất, tắt OAuth, ghi đè địa chỉ bị bỏ qua ở production; token luôn bị thu hồi, không lưu email; bảng runtime / trang tài sản / REST khớp dữ liệu thử; tệp có mã độc bị loại cả tệp. Smoke tìm ra một lỗi (WordPress xoá `$_GET['error']` ⇒ huỷ hiện "lỗi"), đã sửa trong PR #4.
   - **Còn chờ để bật thật:** chủ tạo GitHub OAuth App (callback `https://bizcity.vn/tracking-open-library/claim/callback/`) và đặt `BOL_GITHUB_CLIENT_ID` / `BOL_GITHUB_CLIENT_SECRET` trong `wp-config.php` — gắn với Q-LCL-11 (lên sản xuất). Chưa app nào gửi số runtime, nên trang vẫn "chưa đo" tới khi có PR tệp đầu tiên.
 
+- **LCL-REF — tra cứu kiểu Reference (chủ duyệt 2026-12-11)** <!-- [2026-12-11 10:03 PM Johnny Chu - Chu Hoàng Anh] LCL-REF -->: `/open-library/` thành trang tra cứu như `developer.wordpress.org/reference/`, mỗi symbol công khai một trang.
+  - **Đường dẫn (chủ chốt):**
+    - `/open-library/` — trang chủ tra cứu: ô tìm, mỗi thư viện một thẻ, số symbol theo loại (bản mới nhất), bảng các bản phát hành;
+    - `/open-library/<thư viện>/` — trang thư viện: loại, gói, bản, ô tìm;
+    - `/open-library/<thư viện>/<loại>/` — danh sách theo loại (`function`, `class`, `interface`, `type`, `const`), A–Z, lọc gói, tìm, 100 dòng một trang;
+    - `/open-library/<thư viện>/<loại>/<tên>/` — **trang chuẩn duy nhất** của symbol. `?lib_release=<bản>` xem bản cũ; canonical luôn là đường không tham số.
+    - Gốc `/open-library/` lấy theo trang đã đăng có `[bizcity_open_library]` (hoặc `BOL_LIBRARY_PATH`); các đường con dựng bằng luật rewrite trỏ vào chính trang đó, nên giữ mẫu trang của site (vd open-hub "Khung trống").
+  - **Trang symbol:** đường dẫn vụn; mô tả (thiếu ⇒ "chưa có mô tả", không bịa); chữ ký; dòng `import` theo `public.entries` (không theo `package`: symbol xuất lại khai ở gói khác); gói, loại, vai, lớp; nguồn GitHub `tệp#Ldòng` ghim `head_sha`; "có từ bản"; lịch sử theo bản (có / không, chữ ký, thay đổi + PR từ biên nhận); symbol cùng tệp; hoạt động cộng đồng (trạng thái, dùng lại, runtime, dòng thời gian) và bình luận khi tài sản có bài `bol_asset`.
+  - **Không tạo bài viết cho từng symbol:** trang dựng thẳng từ tệp đã kiểm của thế hệ đang dùng (đệm theo thế hệ). Tên không có ⇒ 404 thật. Hai gói cùng loại + tên ⇒ trang chọn gói.
+  - **Đường cũ:** `/tracking-open-library/<thư viện>/<tài sản>/` 301 về trang symbol khi symbol có trong bản mới nhất; link bài `bol_asset` trỏ thẳng đường mới; tài sản đã gỡ khỏi API giữ trang cũ. `?lib_repo=&lib_release=` (xem theo bản) vẫn chạy, mỗi dòng link về trang symbol.
+  - **SEO:** tiêu đề, canonical, sitemap WordPress (`bolref`) cho symbol của bản mới nhất.
+  - **Chưa làm ở lát này:** tham số / giá trị trả về / `@example` — cần bộ trích symbol trích thêm (ADR-0003), lát sau.
+
 ### B.3. Câu chờ chủ (không tự quyết)
 
 | Mã | Câu | Ghi chú |
