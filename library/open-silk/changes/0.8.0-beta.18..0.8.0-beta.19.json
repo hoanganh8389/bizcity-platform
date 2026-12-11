@@ -1,0 +1,16 @@
+{
+  "schema": "bizcity_symbol_changes@1",
+  "repo": "open-silk",
+  "visibility": "public",
+  "from": {
+    "release": "0.8.0-beta.18",
+    "head_sha": "8d2c1968be0017a39e077e3c6ae786f8ebd52eab"
+  },
+  "to": {
+    "release": "0.8.0-beta.19",
+    "head_sha": "556406c5812437844a3f4d1f532ff07d34f7e76a"
+  },
+  "generated_at": "2026-12-11T14:31:52Z",
+  "counts": {},
+  "changes": []
+}
