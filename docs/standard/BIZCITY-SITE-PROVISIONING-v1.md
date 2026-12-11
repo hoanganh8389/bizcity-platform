@@ -3,7 +3,8 @@
 > **Nơi ở:** open-platform (`bizcity-platform/docs/standard/`) từ 2026-11-28 — bản chủ. Bản ở [open-ketoan `docs/contracts/BIZCITY-SITE-PROVISIONING-v1.md`](https://github.com/hoanganh8389/open-ketoan/blob/main/docs/contracts/BIZCITY-SITE-PROVISIONING-v1.md) là bản chép giữ cho bộ kiểm của open-ketoan (SC-CON-4 / SC-CON-5 / SC-DOC-4), có dòng "Bản chủ" trỏ về đây — sửa ở đây trước rồi chép sang; thay hẳn bằng liên kết ở C6. Mã hiện thực: [open-core](https://github.com/hoanganh8389/open-core) `@bizcity/platform`.
 <!-- [2026-11-22 03:26 PM Johnny Chu - Chu Hoàng Anh] PHASE-039 — B5c: chuyển hợp đồng từ docs/phases/PHASE-039-NHIEU-CSDL-SITE-REGISTRY/30-HOP-DONG-PROVISIONING.md (bản nháp W0, chỉnh theo mã B5a / B5b / B5c); thêm phân trang con trỏ §4.4 -->
 
-> **Phiên bản:** 1.0.0 · 2026-11-22 · **Trạng thái:** Ổn định
+> **Phiên bản:** 1.1.0 · 2026-12-11 · **Trạng thái:** Ổn định <!-- [2026-12-11 08:09 PM Johnny Chu - Chu Hoàng Anh] W005-1 — nhiều xưởng một hợp đồng (open-setup PHASE-005 §3): capabilities, productInput, export; thêm, không đổi cái cũ -->
+> **Từ 1.1.0 — nhiều xưởng:** mọi sản phẩm mà open-setup tạo cho khách (Open Kế Toán, Open Kiot, Open Cake, OpenVibe…) làm theo hợp đồng này. Mỗi bên làm hợp đồng gọi là một **xưởng**. Lệnh tuỳ chọn và trường riêng của sản phẩm: §9.
 > **Nguồn sự thật:** `apps/api/src/modules/sites/` (route, dịch vụ) · lõi `packages/platform/src/db/site-*.ts` · kiểm `apps/api/test/site-provisioning-*.test.ts`
 > **Chủ hợp đồng:** Open Kế Toán. **Phía gọi:** plugin WordPress (dự kiến — chủ dự án 2026-11-22), Site Manager (`bizcity_site_manager`), script vận hành. Sổ vận hành: [../ops/NHIEU-SITE.md](https://github.com/hoanganh8389/open-ketoan/blob/main/docs/ops/NHIEU-SITE.md) · kiến trúc: [ADR-0036](https://github.com/hoanganh8389/open-ketoan/blob/main/docs/adr/ADR-0036-mot-ban-ma-moi-site-mot-database.md), luật [R-SITE](https://github.com/hoanganh8389/open-ketoan/blob/main/docs/rules/RULE-SITE.md).
 > **Chưa có mã:** khoá bản quyền `biz-…` (§8).
@@ -45,7 +46,8 @@
 | `DELETE` | `/sites/{siteId}` | Xoá mềm (cần đang khoá + bản sao lưu ≤ 24 giờ đã kiểm) | `202 { jobId }` |
 | `POST` | `/sites/{siteId}/owner/reset-password` <!-- [2026-11-22 08:45 PM Johnny Chu - Chu Hoàng Anh] PHASE-039 — B8 (S039-21/22): thêm, không đổi cái cũ --> | Mật khẩu ban đầu **mới** cho email chủ site, ở mọi đơn vị của site; thu mọi phiên đang mở. Site phải `active`. Mật khẩu trả một lần như lúc tạo (§4.3) | `202 { jobId }` |
 | `GET` | `/jobs/{jobId}` | Trạng thái việc | `200 Job` |
-| `GET` | `/health` | `{ contract, appVersion, requiredSchema, sites: {trạng thái: số}, attention: {dấu: số} }` | `200` |
+| `GET` | `/health` | `{ contract, appVersion, requiredSchema, sites: {trạng thái: số}, attention: {dấu: số}, capabilities? }` — `capabilities` từ 1.1.0 (§9) | `200` |
+| `GET` | `/sites/{siteId}/export` <!-- [2026-12-11 08:09 PM Johnny Chu - Chu Hoàng Anh] W005-1 — nhiều xưởng một hợp đồng (open-setup PHASE-005 §3): capabilities, productInput, export; thêm, không đổi cái cũ --> | Tuỳ chọn (§9): toàn bộ dữ liệu của site dạng JSON, cho chủ site tải về | `200` |
 
 **Mọi lệnh ghi** (kể cả tên miền) cần header `Idempotency-Key`. Lệnh `202` là việc chạy nền: hỏi `GET /jobs/{jobId}` tới `done` / `failed`. Một site chỉ chạy một việc vòng đời (khoá / mở / sao lưu / khôi phục / xoá) cùng lúc — việc thứ hai trả `409 SITE_BUSY`. Việc không cập nhật quá 2 giờ (máy chủ khởi động lại giữa chừng) thành `failed` mã `JOB_INTERRUPTED`.
 
@@ -212,3 +214,42 @@ Luật:
 5. Trạng thái khoá **không** ảnh hưởng ghi sổ, báo cáo, API, sao lưu.
 
 Tên miền gốc không nằm trong hợp đồng: `domain` ở §4.1 là tên miền đầy đủ, do phía gọi chọn trong các tên miền gốc đã cấu hình (D039-18).
+
+## 9. Nhiều xưởng (1.1.0)
+<!-- [2026-12-11 08:09 PM Johnny Chu - Chu Hoàng Anh] W005-1 — nhiều xưởng một hợp đồng (open-setup PHASE-005 §3): capabilities, productInput, export; thêm, không đổi cái cũ -->
+
+open-setup (Site Manager) là nhà máy chung tạo app cho khách; bizcity-web là cửa trước (đăng nhập bizcity.vn). Mỗi sản phẩm là một xưởng làm hợp đồng này (open-setup [PHASE-005](https://github.com/hoanganh8389/bizcity-open-setup/blob/main/docs/phases/PHASE-005-OPENVIBE-NHA-MAY-CHUNG/README.md)). Phần thêm dưới đây không đổi nghĩa trường nào, nên vẫn là `@1` (§7).
+
+### 9.1 Lệnh bắt buộc và lệnh tuỳ chọn
+
+| Nhóm | Lệnh |
+|---|---|
+| Bắt buộc với mọi xưởng | `GET /health`, `POST /sites`, `GET /sites`, `GET /sites/{siteId}`, `GET /jobs/{jobId}`, `POST …/suspend`, `POST …/resume`, `POST …/backups`, `GET …/backups`, `DELETE /sites/{siteId}` |
+| Tuỳ chọn, khai trong `capabilities` | `owner.reset-password` · `license` (§8) · `domains` · `restore` · `export` |
+
+- `GET /health` có thêm `capabilities`: mảng tên lệnh tuỳ chọn mà xưởng có. Nhà máy chỉ hiện nút cho lệnh có trong mảng.
+- **Thiếu `capabilities` thì hiểu là có đủ mọi lệnh của bản 1.0.0** (`owner.reset-password`, `domains`, `restore`), để Open Kế Toán không phải đổi gì.
+- Gọi lệnh tuỳ chọn mà xưởng không có: `404` như đường không tồn tại.
+- `requiredSchema`, `schemaVersion`, `database` chỉ có ở xưởng có lược đồ database (Open Kế Toán); xưởng khác bỏ trống.
+
+### 9.2 `productInput`
+
+`POST /sites` nhận thêm `productInput`: đối tượng tự do, mỗi xưởng tự kiểm và trả `400 VALIDATION_FAILED` khi sai. Nhà máy chuyển nguyên văn từ cửa trước, không đọc.
+
+| Xưởng | `productInput` |
+|---|---|
+| Open Kế Toán | không dùng (`sample`, `displayName`, `owner` như §4.1) |
+| OpenVibe (html-to-anything host) | `{ "source": { "link": "https://…" } \| { "html": "…", "kind": "html" \| "jsx" }, "data": "personal" \| "shared" }` |
+
+`owner` không bắt buộc với xưởng không có tài khoản trong app (OpenVibe: chủ app là tài khoản bizcity.vn, giữ ở nhà máy). Việc `provision` báo bước của riêng xưởng (OpenVibe: `validate` → `fetch_source` → `write_files` → `activate`); phía gọi đã phải chịu được tên bước lạ (§4.3).
+
+### 9.3 `export`
+
+`GET /sites/{siteId}/export` trả `200 { siteId, slug, exportedAt, data }`. `data` do xưởng định nghĩa (OpenVibe: `[{ scope, key, value, updatedAt }]`). Không trả đường dẫn tệp trên máy chủ, không trả mật khẩu.
+
+### 9.4 Xưởng hiện có
+
+| Xưởng | `capabilities` | Mã |
+|---|---|---|
+| Open Kế Toán | (không khai: đủ lệnh 1.0.0) | open-ketoan `apps/api/src/modules/sites/` |
+| OpenVibe | `["export"]` | [html-to-anything](https://github.com/hoanganh8389/html-to-anything) `src/host.mjs` · kiểm `tests/host.test.mjs` |

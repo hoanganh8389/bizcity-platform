@@ -2,6 +2,9 @@
 
 ## [Chưa phát hành]
 
+### Thêm (chuẩn)
+- 2026-12-11 — **SITE-PROVISIONING 1.1.0: một hợp đồng cho nhiều xưởng** (K1 — cộng thêm; <!-- [2026-12-11 08:09 PM Johnny Chu - Chu Hoàng Anh] W005-1 — nhiều xưởng một hợp đồng (open-setup PHASE-005 §3): capabilities, productInput, export; thêm, không đổi cái cũ -->; open-setup PHASE-005 W005-1). `/health` thêm `capabilities` (thiếu = đủ lệnh 1.0.0, Open Kế Toán không đổi gì); `POST /sites` thêm `productInput`; lệnh tuỳ chọn `GET /sites/{id}/export`. Xưởng thứ hai: OpenVibe (html-to-anything 0.3.0 `host`, 30 test). Vẫn `@1`.
+
 ### Sửa
 - 2026-12-11 — **Bộ trích symbol bỏ sót API xuất lại từ gói ngoài allowlist** (<!-- [2026-12-11 01:32 PM Johnny Chu - Chu Hoàng Anh] LCL-C02 -->): `@bizcity/module-sdk` xuất lại `defineAction`, `Errors`, `ActionContext`… từ `@bizcity/platform/core/*`; cây không có `node_modules` ⇒ TypeScript không phân giải ⇒ bỏ âm thầm. Sửa: ánh xạ gói workspace về mã nguồn theo `exports` (kể cả `./*`), công khai theo lối vào thuộc allowlist, xuất lại không phân giải được ghi vào note gói. Sinh lại open-silk 0.8.0-beta.16 / 17 / 18: 518 ⇒ 604 / 608 / 608, không mất mã nào. Lộ ra nhờ pilot dùng lại (open-ketoan import `defineAction` 206 chỗ).
 - 2026-12-10 — **`tools/agents-block.mjs` gộp mục "Lõi hay app?" theo dòng** (<!--  LCQ-03 -->): dòng cùng nhãn giữ bản của repo, dòng riêng (dấu R-SIG, dòng thêm) giữ chỗ, chỉ thêm dòng mẫu còn thiếu. Lần đồng bộ đầu (open-ketoan #1325) thay cả mục và xoá dấu CLL-06, chữ "kế toán", ví dụ cll:0002 — đã khôi phục tay trong PR đó; self-test có ca mới.
