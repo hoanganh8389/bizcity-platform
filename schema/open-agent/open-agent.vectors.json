@@ -1,0 +1,419 @@
+{
+ "$comment": "MAT-10a — bizcity_agent_receipt@1 + bizcity_open_agent@1. Khoá dùng một lần, chỉ có phần công khai.",
+ "receipts": {
+  "good": {
+   "schema_version": "bizcity_agent_receipt@1",
+   "receipt_id": "oar_a9175fd9ba6670a927ce2204a6252e36",
+   "agent": "oa_aa07fbccad93d41624bc1ef38a4e632e",
+   "run_id": "run-20261212-0001",
+   "repo": "example/shop-app",
+   "work": {
+    "base_sha": "1111111111111111111111111111111111111111",
+    "files": 3,
+    "files_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   },
+   "discovery": [
+    "thu-vien open-silk@0.8.0-beta.21 bol_search@2 sha256:6ecbb841236d q=\"làm tròn tiền\" => @bizcity/contracts#roundMoney"
+   ],
+   "decisions": [
+    {
+     "capability": "money.rounding",
+     "decision": "REUSE",
+     "assets": [
+      "@bizcity/contracts#roundMoney"
+     ]
+    },
+    {
+     "capability": "shop.loyalty",
+     "decision": "NEW",
+     "reason": "không có trong thư viện"
+    }
+   ],
+   "evidence": [
+    "20261212T071553626Z-6454fc94fe26cacb"
+   ],
+   "policy": "opensilk_common@1",
+   "created_at": "2026-12-12T10:00:00Z",
+   "signature": {
+    "alg": "ed25519",
+    "public_key": "LC+yMLcLl2ZEWxORj2ZaKHrrNH7pdd09KAQbozzycLQ=",
+    "value": "oiPPNEv9wLItQ/OtnoYKfPg6tlU3P5cVbS5EW8MJd7oPjMq2ZmgmUCy3H2c9+KGcn8FodSbI/96kZpsvB5c5Ag=="
+   }
+  },
+  "other": {
+   "schema_version": "bizcity_agent_receipt@1",
+   "receipt_id": "oar_8346da49cde77adea43bde77b6d7f248",
+   "agent": "oa_f219bcbe3296b5c8b826b4ca178127dd",
+   "run_id": "run-20261212-0001",
+   "repo": "example/shop-app",
+   "work": {
+    "base_sha": "1111111111111111111111111111111111111111",
+    "files": 3,
+    "files_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   },
+   "discovery": [
+    "thu-vien open-silk@0.8.0-beta.21 bol_search@2 sha256:6ecbb841236d q=\"làm tròn tiền\" => @bizcity/contracts#roundMoney"
+   ],
+   "decisions": [
+    {
+     "capability": "money.rounding",
+     "decision": "REUSE",
+     "assets": [
+      "@bizcity/contracts#roundMoney"
+     ]
+    },
+    {
+     "capability": "shop.loyalty",
+     "decision": "NEW",
+     "reason": "không có trong thư viện"
+    }
+   ],
+   "evidence": [
+    "20261212T071553626Z-6454fc94fe26cacb"
+   ],
+   "policy": "opensilk_common@1",
+   "created_at": "2026-12-12T10:00:00Z",
+   "signature": {
+    "alg": "ed25519",
+    "public_key": "9lD5ZHRktSGBjs4PVUwelYyQSS3AOPfUIsGaJnGCmME=",
+    "value": "MJRAmoTmxT0tdZPQfi3mBbxUPkFwGq2sfRGs5g3pNfvXt/sDhcglWL0m9u1MIL3Mgk47oDyT0PqC5EUlXk+DBQ=="
+   }
+  },
+  "extra": {
+   "schema_version": "bizcity_agent_receipt@1",
+   "receipt_id": "oar_e9dfc87f6558504545121789a222593e",
+   "agent": "oa_aa07fbccad93d41624bc1ef38a4e632e",
+   "run_id": "run-20261212-0001",
+   "repo": "example/shop-app",
+   "work": {
+    "base_sha": "1111111111111111111111111111111111111111",
+    "files": 3,
+    "files_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   },
+   "discovery": [
+    "thu-vien open-silk@0.8.0-beta.21 bol_search@2 sha256:6ecbb841236d q=\"làm tròn tiền\" => @bizcity/contracts#roundMoney"
+   ],
+   "decisions": [
+    {
+     "capability": "money.rounding",
+     "decision": "REUSE",
+     "assets": [
+      "@bizcity/contracts#roundMoney"
+     ]
+    },
+    {
+     "capability": "shop.loyalty",
+     "decision": "NEW",
+     "reason": "không có trong thư viện"
+    }
+   ],
+   "evidence": [
+    "20261212T071553626Z-6454fc94fe26cacb"
+   ],
+   "policy": "opensilk_common@1",
+   "created_at": "2026-12-12T10:00:00Z",
+   "signature": {
+    "alg": "ed25519",
+    "public_key": "LC+yMLcLl2ZEWxORj2ZaKHrrNH7pdd09KAQbozzycLQ=",
+    "value": "ep/sWRhWY4/FAuscuJ/mX5DbKuFZIsUxsnOqpAHERutyHUPjVkj//Hm+8PptdRHGSjdKKJlFjqPypZ4acSjKBg=="
+   },
+   "model": "x"
+  },
+  "leak": {
+   "schema_version": "bizcity_agent_receipt@1",
+   "receipt_id": "oar_27a9cca8a1dccf9fcf5819e1ce448c72",
+   "agent": "oa_aa07fbccad93d41624bc1ef38a4e632e",
+   "run_id": "run-20261212-0001",
+   "repo": "example/shop-app",
+   "work": {
+    "base_sha": "1111111111111111111111111111111111111111",
+    "files": 3,
+    "files_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   },
+   "discovery": [
+    "thu-vien open-silk@0.8.0-beta.21 bol_search@2 sha256:6ecbb841236d q=\"làm tròn tiền\" => @bizcity/contracts#roundMoney"
+   ],
+   "decisions": [
+    {
+     "capability": "a.b",
+     "decision": "NEW",
+     "reason": "hỏi khach@congty.vn"
+    }
+   ],
+   "evidence": [
+    "20261212T071553626Z-6454fc94fe26cacb"
+   ],
+   "policy": "opensilk_common@1",
+   "created_at": "2026-12-12T10:00:00Z",
+   "signature": {
+    "alg": "ed25519",
+    "public_key": "LC+yMLcLl2ZEWxORj2ZaKHrrNH7pdd09KAQbozzycLQ=",
+    "value": "pBiRb8VGujQTOsdR7MFmN6MTgodU+quTfIDaXz9AjpzHjCKUVRmNqu2xltAPOsxFtW1WRwRnHXqjEe6UhTfNDw=="
+   }
+  },
+  "noasset": {
+   "schema_version": "bizcity_agent_receipt@1",
+   "receipt_id": "oar_db8c7b8bc5ad1828f1615a1aaa310761",
+   "agent": "oa_aa07fbccad93d41624bc1ef38a4e632e",
+   "run_id": "run-20261212-0001",
+   "repo": "example/shop-app",
+   "work": {
+    "base_sha": "1111111111111111111111111111111111111111",
+    "files": 3,
+    "files_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   },
+   "discovery": [
+    "thu-vien open-silk@0.8.0-beta.21 bol_search@2 sha256:6ecbb841236d q=\"làm tròn tiền\" => @bizcity/contracts#roundMoney"
+   ],
+   "decisions": [
+    {
+     "capability": "a.b",
+     "decision": "REUSE"
+    }
+   ],
+   "evidence": [
+    "20261212T071553626Z-6454fc94fe26cacb"
+   ],
+   "policy": "opensilk_common@1",
+   "created_at": "2026-12-12T10:00:00Z",
+   "signature": {
+    "alg": "ed25519",
+    "public_key": "LC+yMLcLl2ZEWxORj2ZaKHrrNH7pdd09KAQbozzycLQ=",
+    "value": "2uYhoRlJg2cadVOpQS/yQIBiZpYxHBCi1YyojpV0S1YEbCk4vNyaqrCp8R6Yz3to3xWhngFPWRq/tMXKRlT6DA=="
+   }
+  }
+ },
+ "config": {
+  "schema_version": "bizcity_open_agent@1",
+  "repo": "example/shop-app",
+  "agents": [
+   {
+    "id": "oa_aa07fbccad93d41624bc1ef38a4e632e",
+    "public_key": "LC+yMLcLl2ZEWxORj2ZaKHrrNH7pdd09KAQbozzycLQ=",
+    "status": "active",
+    "handle": "shop-helper"
+   }
+  ],
+  "share": null
+ },
+ "cases": [
+  {
+   "name": "chữ ký đúng, repo đã nhận khoá, nội dung khớp",
+   "files_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "expect": "CLAIMED/MATCHES"
+  },
+  {
+   "name": "không có cấu hình: chỉ là tự khai, vẫn hợp lệ",
+   "config": false,
+   "expect": "DECLARED/UNKNOWN"
+  },
+  {
+   "name": "agent khác, repo chưa nhận",
+   "receipt": "other",
+   "expect": "DECLARED/UNKNOWN"
+  },
+  {
+   "name": "khoá đã thu hồi",
+   "config": {
+    "agents": [
+     {
+      "id": "oa_aa07fbccad93d41624bc1ef38a4e632e",
+      "public_key": "LC+yMLcLl2ZEWxORj2ZaKHrrNH7pdd09KAQbozzycLQ=",
+      "status": "revoked"
+     }
+    ]
+   },
+   "expect": "REVOKED/UNKNOWN"
+  },
+  {
+   "name": "cấu hình chép sang bản fork không có tác dụng",
+   "config": {
+    "repo": "someone/shop-app"
+   },
+   "expect": "DECLARED/UNKNOWN"
+  },
+  {
+   "name": "biên nhận nộp ở repo khác",
+   "repo": "someone/else",
+   "expect": "INVALID/UNKNOWN"
+  },
+  {
+   "name": "nội dung đổi sau khi ký",
+   "files_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "expect": "CLAIMED/DIFFERS"
+  },
+  {
+   "name": "sửa quyết định sau khi ký",
+   "patch": {
+    "decisions": []
+   },
+   "expect": "INVALID/UNKNOWN"
+  },
+  {
+   "name": "đổi mã agent",
+   "patch": {
+    "agent": "oa_f219bcbe3296b5c8b826b4ca178127dd"
+   },
+   "expect": "INVALID/UNKNOWN"
+  },
+  {
+   "name": "mượn khoá công khai của agent khác",
+   "patch": {
+    "agent": "oa_f219bcbe3296b5c8b826b4ca178127dd",
+    "signature": {
+     "public_key": "9lD5ZHRktSGBjs4PVUwelYyQSS3AOPfUIsGaJnGCmME="
+    }
+   },
+   "expect": "INVALID/UNKNOWN"
+  },
+  {
+   "name": "đổi receipt_id",
+   "patch": {
+    "receipt_id": "oar_00000000000000000000000000000000"
+   },
+   "expect": "INVALID/UNKNOWN"
+  },
+  {
+   "name": "trường lạ (tên model) dù đã ký",
+   "receipt": "extra",
+   "expect": "INVALID/UNKNOWN"
+  },
+  {
+   "name": "email trong lý do dù đã ký",
+   "receipt": "leak",
+   "expect": "INVALID/UNKNOWN"
+  },
+  {
+   "name": "REUSE mà không nêu tài sản",
+   "receipt": "noasset",
+   "expect": "INVALID/UNKNOWN"
+  },
+  {
+   "name": "cấu hình đúng",
+   "check": "config",
+   "expect": "VALID"
+  },
+  {
+   "name": "cấu hình có chia sẻ",
+   "check": "config",
+   "patch": {
+    "share": {
+     "public": true,
+     "since": "2026-12-12T10:00:00Z"
+    }
+   },
+   "expect": "VALID"
+  },
+  {
+   "name": "mã agent không suy từ khoá",
+   "check": "config",
+   "patch": {
+    "agents": [
+     {
+      "id": "oa_00000000000000000000000000000000",
+      "public_key": "LC+yMLcLl2ZEWxORj2ZaKHrrNH7pdd09KAQbozzycLQ=",
+      "status": "active"
+     }
+    ]
+   },
+   "expect": "INVALID"
+  },
+  {
+   "name": "khoá riêng lọt vào cấu hình",
+   "check": "config",
+   "patch": {
+    "agents": [
+     {
+      "id": "oa_aa07fbccad93d41624bc1ef38a4e632e",
+      "public_key": "LC+yMLcLl2ZEWxORj2ZaKHrrNH7pdd09KAQbozzycLQ=",
+      "status": "active",
+      "private_key": "x"
+     }
+    ]
+   },
+   "expect": "INVALID"
+  },
+  {
+   "name": "đúng repo, không phân biệt hoa thường",
+   "check": "applies",
+   "repo": "Example/Shop-App",
+   "expect": "true"
+  },
+  {
+   "name": "repo fork",
+   "check": "applies",
+   "repo": "someone/shop-app",
+   "expect": "false"
+  },
+  {
+   "name": "thứ tự tệp không đổi băm",
+   "check": "digest",
+   "raw": [
+    ":100644 100644 1111111111111111111111111111111111111111 2222222222222222222222222222222222222222 M",
+    "src/a.ts",
+    ":000000 100644 0000000000000000000000000000000000000000 3333333333333333333333333333333333333333 A",
+    "src/b.ts"
+   ],
+   "same_as": [
+    ":000000 100644 0000000000000000000000000000000000000000 3333333333333333333333333333333333333333 A",
+    "src/b.ts",
+    ":100644 100644 1111111111111111111111111111111111111111 2222222222222222222222222222222222222222 M",
+    "src/a.ts"
+   ],
+   "expect": "SAME"
+  },
+  {
+   "name": "nền khác nhưng nội dung mới như nhau (rebase)",
+   "check": "digest",
+   "raw": [
+    ":100644 100644 1111111111111111111111111111111111111111 2222222222222222222222222222222222222222 M",
+    "src/a.ts",
+    ":000000 100644 0000000000000000000000000000000000000000 3333333333333333333333333333333333333333 A",
+    "src/b.ts"
+   ],
+   "same_as": [
+    ":100644 100644 9999999999999999999999999999999999999999 2222222222222222222222222222222222222222 M",
+    "src/a.ts",
+    ":000000 100644 0000000000000000000000000000000000000000 3333333333333333333333333333333333333333 A",
+    "src/b.ts"
+   ],
+   "expect": "SAME"
+  },
+  {
+   "name": "biên nhận không tự làm đổi băm",
+   "check": "digest",
+   "raw": [
+    ":100644 100644 1111111111111111111111111111111111111111 2222222222222222222222222222222222222222 M",
+    "src/a.ts",
+    ":000000 100644 0000000000000000000000000000000000000000 3333333333333333333333333333333333333333 A",
+    "src/b.ts"
+   ],
+   "same_as": [
+    ":100644 100644 1111111111111111111111111111111111111111 2222222222222222222222222222222222222222 M",
+    "src/a.ts",
+    ":000000 100644 0000000000000000000000000000000000000000 3333333333333333333333333333333333333333 A",
+    "src/b.ts",
+    ":000000 100644 0000000000000000000000000000000000000000 7777777777777777777777777777777777777777 A",
+    ".bizcity/receipts/oar_x.json"
+   ],
+   "expect": "SAME"
+  },
+  {
+   "name": "một tệp khác nội dung",
+   "check": "digest",
+   "raw": [
+    ":100644 100644 1111111111111111111111111111111111111111 2222222222222222222222222222222222222222 M",
+    "src/a.ts",
+    ":000000 100644 0000000000000000000000000000000000000000 3333333333333333333333333333333333333333 A",
+    "src/b.ts"
+   ],
+   "same_as": [
+    ":100644 100644 1111111111111111111111111111111111111111 8888888888888888888888888888888888888888 M",
+    "src/a.ts",
+    ":000000 100644 0000000000000000000000000000000000000000 3333333333333333333333333333333333333333 A",
+    "src/b.ts"
+   ],
+   "expect": "OTHER"
+  }
+ ]
+}
