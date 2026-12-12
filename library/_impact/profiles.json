@@ -1,10 +1,10 @@
 {
   "schema_version": "bizcity_capability_profile@1",
-  "status": "proposed",
+  "status": "approved",
   "decision": "Q-LCL-26",
   "note": {
-    "en": "Required profile proposed by the owner's impact brief of 2026-12-12; a discussion minimum, not an approved rubric. PASS covers only the claims listed here.",
-    "vi": "Hồ sơ yêu cầu do bản yêu cầu của chủ ngày 12/12/2026 đề xuất; mức tối thiểu để bàn, chưa phải thước đo đã duyệt. PASS chỉ nói về các tuyên bố liệt kê ở đây."
+    "en": "Required profile approved by the owner on 2026-12-12 (Q-LCL-26). It states what must be proven, not what has been proven. PASS covers only the claims listed here.",
+    "vi": "Hồ sơ yêu cầu được chủ duyệt ngày 12/12/2026 (Q-LCL-26). Hồ sơ nêu điều phải chứng minh, không phải điều đã chứng minh. PASS chỉ nói về các tuyên bố liệt kê ở đây."
   },
   "dimensions": {
     "unit": { "en": "Unit", "vi": "Đơn vị mã" },

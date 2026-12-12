@@ -16,15 +16,15 @@
   "repo_slug": "hoanganh8389/bizcity-platform",
   "snapshot": "merged",
   "release": null,
-  "source_sha": "ffec4d100069925787ca9b7d785830f1e217c07f",
+  "source_sha": "c3947183e680da393349fbf7e9df000347ad6006",
   "publisher": {
     "repo_slug": "hoanganh8389/bizcity-platform",
-    "sha": "ffec4d100069925787ca9b7d785830f1e217c07f",
+    "sha": "c3947183e680da393349fbf7e9df000347ad6006",
     "tool": "bizcity-platform/library-activity",
     "tool_version": "1.0.0"
   },
-  "generation": 9,
-  "scope_hash": "sha256:621c81b1c06dffd542354c369e42cc5e33745c1cb05940e80a7c1808199a3833",
+  "generation": 10,
+  "scope_hash": "sha256:799b7450dbd53654c94d7bd81c0e8ac99ecd4570fe2e20bb15420baeb75561bd",
   "files": [
     {
       "path": "library/_activity/open-ketoan.jsonl",
@@ -94,7 +94,7 @@
     {
       "path": "library/_impact/IMPACT.md",
       "size": 6792,
-      "sha256": "5ec82521e78d3bebf8d76683d392389e325a3c785bc9c3a5c905054953d4e63c"
+      "sha256": "7b76f70ea66c09437eb705564907ca21592cd18e4d2e43de6f994f9c312cc1cc"
     },
     {
       "path": "library/_impact/evidence/open-silk/0.8.0-beta.21.json",
@@ -109,17 +109,17 @@
     {
       "path": "library/_impact/open-silk/0.8.0-beta.21.json",
       "size": 40546,
-      "sha256": "6cc0af3cb07f921258a7aa6f7fd761ec75790b7282d4747c50ab657ebcb9d60e"
+      "sha256": "be05a82818695b320eec102016852b2264fdb35708108ec926f60b65e597e8c9"
     },
     {
       "path": "library/_impact/profiles.json",
-      "size": 25826,
-      "sha256": "ed2c0b8bc755551fd148a7d189dd40084c5e3677ee615791d1474cc16826f78c"
+      "size": 25834,
+      "sha256": "36cbd911b28982074c502add271d5b5eb80db91dbe875299c8ffa476e65499f6"
     },
     {
       "path": "library/_impact/summary.json",
       "size": 10430,
-      "sha256": "249e86d1cb93dc5aff9a4c07e961bc5df247c8911b6cc73a4cba3b1affa77f9e"
+      "sha256": "5050dbc0e573d999231b6f488754f75398b1e79d960009150c380683053d1a12"
     },
     {
       "path": "library/_runtime/summary.json",
@@ -218,10 +218,10 @@
     }
   ],
   "evidence_refs": [],
-  "generated_at": "2026-12-12T07:24:07Z",
+  "generated_at": "2026-12-12T07:37:39Z",
   "signature": {
     "alg": "ed25519",
     "key_id": "bizcity-library-2026",
-    "value": "JwjeUl58JONwowijy9RLr5Fs5H2L0e7/n0Ft5kOcT4ucZ8MBSpfKfuAON+3uXDXH9ceHvRQLxrd3Vu3FeOJJAQ=="
+    "value": "XL/5EzBhUMXXlcWzNuLX9SBdE4sETOriahYOkHA8JIBC2BVxNO0n9moZ+5r+yrMkGWEEmZLnKV3GBJ9zlX0ODw=="
   }
 }
