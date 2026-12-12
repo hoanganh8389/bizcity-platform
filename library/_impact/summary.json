@@ -8,8 +8,8 @@
    "status": "BLOCKED",
    "home": "opensilk-benchmarks",
    "reason": {
-    "en": "Design only. Needs the owner's order to run, an API key and a disposable container; no run exists yet.",
-    "vi": "Mới có thiết kế. Cần chủ ra lệnh chạy, khoá API và container dùng một lần; chưa có lượt nào."
+    "en": "Three trial runs (0.59 USD) were accepted, but no app used the core, so that task cannot measure the library. A task that needs the core comes next.",
+    "vi": "Ba lượt thử (0,59 USD) đều đạt, nhưng không app nào dùng lõi nên bài đó không đo được thư viện. Bước kế tiếp là một bài cần tới lõi."
    }
   }
  ],
