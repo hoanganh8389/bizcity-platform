@@ -1,6 +1,6 @@
 {
   "schema": "bizcity_task_board@1",
-  "generated": "2026-12-11T15:10:29.553Z",
+  "generated": "2026-12-12T08:48:56.997Z",
   "phases": [
     {
       "name": "PHASE-001-LUONG-DON-CRM-POS-KE-TOAN",
@@ -380,6 +380,12 @@
     {
       "name": "PHASE-006-BUSINESS-APP-STARTER",
       "path": "docs/phases/PHASE-006-BUSINESS-APP-STARTER",
+      "status": "Đang làm / có mã",
+      "items": []
+    },
+    {
+      "name": "PHASE-007-ECOSYSTEM-MATURITY",
+      "path": "docs/phases/PHASE-007-ECOSYSTEM-MATURITY",
       "status": "Đang làm / có mã",
       "items": []
     }

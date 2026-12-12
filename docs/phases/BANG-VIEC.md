@@ -2,7 +2,7 @@
 
 <!-- Tệp sinh tự động bởi bizcity-platform tools/bang-viec.mjs (R-STD-DLV-6) — không sửa tay; đổi trạng thái ở checklist / README của phase rồi sinh lại. -->
 
-> **Tệp sinh tự động — không sửa tay.** Sinh lại: `node ../bizcity-platform/tools/bang-viec.mjs --repo . --write` · ngày sinh 2026-12-11
+> **Tệp sinh tự động — không sửa tay.** Sinh lại: `node ../bizcity-platform/tools/bang-viec.mjs --repo . --write` · ngày sinh 2026-12-12
 
 | Cột | Số việc |
 |---|---|
@@ -26,6 +26,7 @@
 | [PHASE-004-CAPABILITY-LEARNING](PHASE-004-CAPABILITY-LEARNING/) | Đang làm / có mã | 0 | 0 | 0 | 0 | 0 |
 | [PHASE-005-LEAN-CODE](PHASE-005-LEAN-CODE/) | Đang làm / có mã | 0 | 0 | 0 | 0 | 0 |
 | [PHASE-006-BUSINESS-APP-STARTER](PHASE-006-BUSINESS-APP-STARTER/) | Đang làm / có mã | 0 | 0 | 0 | 0 | 0 |
+| [PHASE-007-ECOSYSTEM-MATURITY](PHASE-007-ECOSYSTEM-MATURITY/) | Đang làm / có mã | 0 | 0 | 0 | 0 | 0 |
 
 ## Đang làm / có mã (2)
 
