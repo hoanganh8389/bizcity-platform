@@ -30,7 +30,7 @@ export const DIMS = ['unit', 'db', 'security', 'idempotency', 'oracle', 'recover
 export const NEEDS = ['required', 'conditional', 'not_applicable'];
 export const STATES = ['PASS', 'FAIL', 'PARTIAL', 'BLOCKED', 'UNKNOWN', 'STALE', 'NA'];
 const GAPS = ['no_test', 'no_imported_run', 'no_benchmark_run'];
-const MEASURABLE = ['inventory', 'search_eval', 'matrix'];
+const MEASURABLE = ['inventory', 'search_eval', 'search_holdout', 'matrix'];
 const ID_RE = /^[a-z][a-z0-9-]{0,39}$/;
 
 const readJson = (p) => JSON.parse(readFileSync(p, 'utf8'));
@@ -233,6 +233,7 @@ const MEASURE = {
     status: search.release === latest ? 'MEASURED' : 'STALE', release: search.release, n: k.value === 'negatives_clean' ? search.counts.negative : search.counts.positive,
     [k.value === 'mrr' ? 'value' : 'percent']: search.bol_search[k.value], baseline: search.baseline_find?.[k.value] ?? null,
   },
+  search_holdout: (k, { search, latest }) => search?.holdout && MEASURE.search_eval(k, { search: { ...search.holdout, release: search.release }, latest }),
   matrix: (k, { matrix }) => (matrix.runs.length ? { release: matrix.release, ...matrix.totals[k.value] } : null),
   benchmark: () => ({ status: 'UNKNOWN', reason: 'no_published_run' }),
   owner_repo: () => ({ status: 'UNKNOWN', reason: 'not_collected' }),

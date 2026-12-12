@@ -4,6 +4,7 @@
   "kpis": [
     { "id": "discovery.hit-at-1", "en": "Correct function is the first search result", "vi": "Hàm đúng đứng đầu kết quả tìm", "metrics": [], "gap": "catalog has Recall@5 only", "source": "search_eval", "value": "hit_at_1" },
     { "id": "discovery.hit-at-5", "en": "Correct function is in the first five results", "vi": "Hàm đúng nằm trong năm kết quả đầu", "metrics": ["AD06"], "source": "search_eval", "value": "hit_at_5" },
+    { "id": "discovery.hit-at-5-new", "en": "Correct function is in the first five results, on new questions the search was never adjusted to", "vi": "Hàm đúng nằm trong năm kết quả đầu, với câu hỏi mới chưa từng dùng để chỉnh tìm kiếm", "metrics": ["AD06"], "source": "search_holdout", "value": "hit_at_5" },
     { "id": "discovery.mrr", "en": "Mean reciprocal rank of search", "vi": "Thứ hạng nghịch đảo trung bình của tìm kiếm", "metrics": [], "gap": "not in catalog", "source": "search_eval", "value": "mrr" },
     { "id": "discovery.no-match", "en": "Queries with no answer return nothing wrong", "vi": "Câu hỏi không có đáp án không trả kết quả sai", "metrics": [], "gap": "catalog has Precision@5 only", "source": "search_eval", "value": "negatives_clean" },
     { "id": "discovery.time-to-api", "en": "Time to find and use the right function", "vi": "Thời gian tìm và dùng đúng hàm", "metrics": ["ZF01", "ZF02"], "source": "benchmark" },

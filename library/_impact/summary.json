@@ -95,10 +95,10 @@
      "metrics": [],
      "gap": "catalog has Recall@5 only",
      "source": "search_eval",
-     "status": "STALE",
-     "release": "0.8.0-beta.18",
+     "status": "MEASURED",
+     "release": "0.8.0-beta.21",
      "n": 40,
-     "percent": 72.5,
+     "percent": 67.5,
      "baseline": 32.5
     },
     {
@@ -109,11 +109,25 @@
       "AD06"
      ],
      "source": "search_eval",
-     "status": "STALE",
-     "release": "0.8.0-beta.18",
+     "status": "MEASURED",
+     "release": "0.8.0-beta.21",
      "n": 40,
-     "percent": 92.5,
+     "percent": 90,
      "baseline": 35
+    },
+    {
+     "id": "discovery.hit-at-5-new",
+     "en": "Correct function is in the first five results, on new questions the search was never adjusted to",
+     "vi": "Hàm đúng nằm trong năm kết quả đầu, với câu hỏi mới chưa từng dùng để chỉnh tìm kiếm",
+     "metrics": [
+      "AD06"
+     ],
+     "source": "search_holdout",
+     "status": "MEASURED",
+     "release": "0.8.0-beta.21",
+     "n": 24,
+     "percent": 75,
+     "baseline": 16.7
     },
     {
      "id": "discovery.mrr",
@@ -122,10 +136,10 @@
      "metrics": [],
      "gap": "not in catalog",
      "source": "search_eval",
-     "status": "STALE",
-     "release": "0.8.0-beta.18",
+     "status": "MEASURED",
+     "release": "0.8.0-beta.21",
      "n": 40,
-     "value": 0.82,
+     "value": 0.781,
      "baseline": 0.331
     },
     {
@@ -135,8 +149,8 @@
      "metrics": [],
      "gap": "catalog has Precision@5 only",
      "source": "search_eval",
-     "status": "STALE",
-     "release": "0.8.0-beta.18",
+     "status": "MEASURED",
+     "release": "0.8.0-beta.21",
      "n": 6,
      "percent": 100,
      "baseline": null

@@ -1,6 +1,6 @@
 {
  "schema_version": "bizcity_library_agent@1",
- "search_version": "bol_search@1",
+ "search_version": "bol_search@2",
  "library": "open-silk",
  "repo_slug": "hoanganh8389/open-silk",
  "release": "0.8.0-beta.18",

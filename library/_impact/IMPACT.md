@@ -52,10 +52,11 @@ What is measured today, what is not, and which run proves it. `UNKNOWN` means no
 
 | Indicator | Catalog metric | Status | Value | Baseline | n | Release |
 |---|---|---|---|---|---|---|
-| Correct function is the first search result | not in catalog | STALE | 72.5% | 32.5% | 40 | 0.8.0-beta.18 |
-| Correct function is in the first five results | AD06 | STALE | 92.5% | 35% | 40 | 0.8.0-beta.18 |
-| Mean reciprocal rank of search | not in catalog | STALE | 0.82 | 0.331 | 40 | 0.8.0-beta.18 |
-| Queries with no answer return nothing wrong | not in catalog | STALE | 100% | — | 6 | 0.8.0-beta.18 |
+| Correct function is the first search result | not in catalog | MEASURED | 67.5% | 32.5% | 40 | 0.8.0-beta.21 |
+| Correct function is in the first five results | AD06 | MEASURED | 90% | 35% | 40 | 0.8.0-beta.21 |
+| Correct function is in the first five results, on new questions the search was never adjusted to | AD06 | MEASURED | 75% | 16.7% | 24 | 0.8.0-beta.21 |
+| Mean reciprocal rank of search | not in catalog | MEASURED | 0.781 | 0.331 | 40 | 0.8.0-beta.21 |
+| Queries with no answer return nothing wrong | not in catalog | MEASURED | 100% | — | 6 | 0.8.0-beta.21 |
 | Time to find and use the right function | ZF01, ZF02 | UNKNOWN (no_published_run) | — | — | — | — |
 | Functions with a description | AD01 | MEASURED | 2052 / 3486 (58.9%) | — | 3486 | 0.8.0-beta.21 |
 | Functions with a declared role | AD01 | MEASURED | 512 / 3486 (14.7%) | — | 3486 | 0.8.0-beta.21 |
