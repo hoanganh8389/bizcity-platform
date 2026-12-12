@@ -52,9 +52,9 @@ What is measured today, what is not, and which run proves it. `UNKNOWN` means no
 | Indicator | Catalog metric | Status | Value | Baseline | n | Release |
 |---|---|---|---|---|---|---|
 | Correct function is the first search result | not in catalog | MEASURED | 72.5% | 32.5% | 40 | 0.8.0-beta.22 |
-| Correct function is in the first five results | AD06 | MEASURED | 92.5% | 35% | 40 | 0.8.0-beta.22 |
-| Correct function is in the first five results, on new questions the search was never adjusted to | AD06 | MEASURED | 83.3% | 16.7% | 24 | 0.8.0-beta.22 |
-| Mean reciprocal rank of search | not in catalog | MEASURED | 0.804 | 0.331 | 40 | 0.8.0-beta.22 |
+| Correct function is in the first five results | AD06 | MEASURED | 90% | 35% | 40 | 0.8.0-beta.22 |
+| Correct function is in the first five results, on new questions the search was never adjusted to | AD06 | MEASURED | 79.2% | 16.7% | 24 | 0.8.0-beta.22 |
+| Mean reciprocal rank of search | not in catalog | MEASURED | 0.801 | 0.331 | 40 | 0.8.0-beta.22 |
 | Queries with no answer return nothing wrong | not in catalog | MEASURED | 100% | — | 6 | 0.8.0-beta.22 |
 | Time to find and use the right function | ZF01, ZF02 | UNKNOWN (no_published_run) | — | — | — | — |
 | Functions with a description | AD01 | MEASURED | 3488 / 3488 (100%) | — | 3488 | 0.8.0-beta.22 |

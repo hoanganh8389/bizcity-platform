@@ -1,17 +1,17 @@
 {
  "schema_version": "bizcity_library_search_eval@1",
- "search_version": "bol_search@4",
+ "search_version": "bol_search@5",
  "library": "open-silk",
  "release": "0.8.0-beta.22",
- "cases_sha256": "sha256:bbb43417eee2beda5927cbb9996326f9c99e4cbf6462f0e6b2729a10b23bb211",
+ "cases_sha256": "sha256:361374fccbdcd6d5293ad70045d004a46276cacb2fae90da55738afa1da7ff85",
  "counts": {
   "positive": 40,
   "negative": 6
  },
  "bol_search": {
   "hit_at_1": 72.5,
-  "hit_at_5": 92.5,
-  "mrr": 0.804,
+  "hit_at_5": 90,
+  "mrr": 0.801,
   "negatives_clean": 100
  },
  "baseline_find": {
@@ -21,6 +21,7 @@
  },
  "misses": [
   "convert cents back to amount",
+  "tra mã tại ngày hiệu lực",
   "tạo csdl test mới",
   "lô hạn dùng trên dòng hàng"
  ],
@@ -35,8 +36,8 @@
 {"q":"chia tiền theo tỷ trọng","kind":"positive","rank":1,"rank_find":null,"top":["@bizcity/contracts#allocate","@bizcity/platform/core/document-spine#resolveMoney","@bizcity/contracts#paymentAllocationSchema"]},
 {"q":"lịch khấu hao đều theo kỳ","kind":"positive","rank":1,"rank_find":1,"top":["@bizcity/contracts#schedule","@bizcity/platform/core/jobs#registerJobs","@bizcity/platform/system/diagnostics#saveDiagnosticRun"]},
 {"q":"quy ngoại tệ về tiền hạch toán","kind":"positive","rank":2,"rank_find":null,"top":["@bizcity/platform/core/document-spine#resolveMoney","@bizcity/contracts#toBaseAmount","@bizcity/contracts#BASE_CURRENCY"]},
-{"q":"kiểm nợ bằng có","kind":"positive","rank":1,"rank_find":null,"top":["@bizcity/module-sdk#assertBalanced","@bizcity/testing/conformance#runChecks","@bizcity/platform/entity/replica#REPLICA_COLUMNS"]},
-{"q":"assert debit credit balanced","kind":"positive","rank":1,"rank_find":1,"top":["@bizcity/module-sdk#assertBalanced","@bizcity/testing/conformance#addedDebts","@bizcity/module-sdk#ItemStateQuery"]},
+{"q":"kiểm nợ bằng có","kind":"positive","rank":1,"rank_find":null,"top":["@bizcity/module-sdk#assertBalanced","@bizcity/platform/core/evidence-export#verifySeals","@bizcity/testing/conformance#runChecks"]},
+{"q":"assert debit credit balanced","kind":"positive","rank":1,"rank_find":1,"top":["@bizcity/module-sdk#assertBalanced","@bizcity/testing/conformance#addedDebts","@bizcity/platform/core/http#zodIssueTexts"]},
 {"q":"tổng dòng bằng tổng chứng từ","kind":"positive","rank":4,"rank_find":null,"top":["@bizcity/platform/core/devtools/cong-cu#mountCongCuRoutes","@bizcity/web-shell#tableSummary","@bizcity/web-shell/dock-kit#WindowDock"]},
 {"q":"tao ulid moi","kind":"positive","rank":1,"rank_find":null,"top":["@bizcity/contracts#ulidFrom","@bizcity/contracts#newId","@bizcity/platform/core/auth-session#issueSession"]},
 {"q":"thời điểm trong ulid","kind":"positive","rank":2,"rank_find":1,"top":["@bizcity/contracts#ulidFrom","@bizcity/contracts#ulidTime","@bizcity/web-shell/format#date"]},
@@ -46,20 +47,20 @@
 {"q":"gợi ý giá cho đơn vị tính khác","kind":"positive","rank":3,"rank_find":null,"top":["@bizcity/web-shell/roles-create-model#slugCode","@bizcity/contracts#ENTITY_LINK_KINDS","@bizcity/contracts#suggestPrice"]},
 {"q":"so sánh số thập phân chính xác","kind":"positive","rank":1,"rank_find":1,"top":["@bizcity/contracts#qtyCmp","@bizcity/web-shell#compareDecimal","@bizcity/contracts#decimalFromDb"]},
 {"q":"normalize decimal string","kind":"positive","rank":1,"rank_find":1,"top":["@bizcity/contracts#normalizeDecimal","@bizcity/contracts#DecimalCheck","@bizcity/contracts#DecimalReason"]},
-{"q":"đọc số numeric từ csdl","kind":"positive","rank":1,"rank_find":null,"top":["@bizcity/contracts#decimalFromDb","@bizcity/module-sdk#DocTarget","@bizcity/module-sdk#WorkflowDoc"]},
+{"q":"đọc số numeric từ csdl","kind":"positive","rank":1,"rank_find":null,"top":["@bizcity/contracts#decimalFromDb","@bizcity/platform/db/site#siteScopedKey","@bizcity/module-sdk#DocTarget"]},
 {"q":"khuôn chứng từ nhập mua hàng","kind":"positive","rank":1,"rank_find":null,"top":["@bizcity/contracts#purchaseDocumentSchema","@bizcity/contracts#purchaseReturnDocumentSchema","@bizcity/contracts#TradeDocument"]},
-{"q":"trả hàng cho nhà cung cấp","kind":"positive","rank":1,"rank_find":1,"top":["@bizcity/contracts#purchaseReturnDocumentSchema","@bizcity/contracts#DocType","@bizcity/contracts#PostingModes"]},
+{"q":"trả hàng cho nhà cung cấp","kind":"positive","rank":1,"rank_find":1,"top":["@bizcity/contracts#purchaseReturnDocumentSchema","@bizcity/platform/core/ports#hasPort","@bizcity/contracts#DocType"]},
 {"q":"phiếu thu tiền khách hàng","kind":"positive","rank":1,"rank_find":1,"top":["@bizcity/contracts#customerPaymentDocumentSchema","@bizcity/contracts#CustomerPaymentDocument","@bizcity/contracts#isCashDocument"]},
 {"q":"chuyển kho giữa hai chi nhánh","kind":"positive","rank":1,"rank_find":1,"top":["@bizcity/contracts#transferDocumentSchema","@bizcity/contracts#cashTransferDocumentSchema","@bizcity/contracts#TransferDocument"]},
 {"q":"chiều hoá đơn bán ra mua vào","kind":"positive","rank":1,"rank_find":1,"top":["@bizcity/contracts#invoiceDirection","@bizcity/contracts#invoiceInputSchema","@bizcity/contracts#APPROVABLE_DOC_TYPES"]},
-{"q":"mã hàng trên chứng từ","kind":"positive","rank":1,"rank_find":1,"top":["@bizcity/contracts#skusOf","@bizcity/module-sdk/web#SlotProps","@bizcity/contracts#docMaTuPhanHoi"]},
-{"q":"khai báo action cho module","kind":"positive","rank":1,"rank_find":null,"top":["@bizcity/module-sdk#defineAction","@bizcity/platform/core/registry-index#checkRegistry","@bizcity/platform/core/library-actions#LibraryModuleSource"]},
+{"q":"mã hàng trên chứng từ","kind":"positive","rank":1,"rank_find":1,"top":["@bizcity/contracts#skusOf","@bizcity/module-sdk/web#SlotProps","@bizcity/platform/core/auth#registerDocumentType"]},
+{"q":"khai báo action cho module","kind":"positive","rank":1,"rank_find":null,"top":["@bizcity/module-sdk#defineAction","@bizcity/platform/core/library-actions#moduleVerdict","@bizcity/platform/core/registry-index#checkRegistry"]},
 {"q":"define a module","kind":"positive","rank":1,"rank_find":4,"top":["@bizcity/module-sdk#defineModule","@bizcity/module-sdk/web#defineWebModule","@bizcity/module-sdk#defineAction"]},
-{"q":"lịch thử lại khi lỗi","kind":"positive","rank":4,"rank_find":null,"top":["@bizcity/web-shell/lock-model#LoadKind","@bizcity/platform/core/jobs-actions#jobsListAction","@bizcity/contracts#CHU_MAT_KET_NOI"]},
+{"q":"lịch thử lại khi lỗi","kind":"positive","rank":5,"rank_find":null,"top":["@bizcity/platform/core/jobs#registerJobs","@bizcity/web-shell/lock-model#LoadKind","@bizcity/platform/core/jobs-actions#jobsListAction"]},
 {"q":"che dữ liệu trong thông báo lỗi","kind":"positive","rank":1,"rank_find":null,"top":["@bizcity/contracts#cheThongBao","@bizcity/contracts#noiDungChep","@bizcity/contracts#cauMacDinh"]},
-{"q":"tra mã tại ngày hiệu lực","kind":"positive","rank":5,"rank_find":null,"top":["@bizcity/contracts#ResolveFailureCode","@bizcity/contracts#itemRefSchema","@bizcity/platform/core/libraries/engine#overrideAt"]},
+{"q":"tra mã tại ngày hiệu lực","kind":"positive","rank":6,"rank_find":null,"top":["@bizcity/contracts#ResolveFailureCode","@bizcity/contracts#itemRefSchema","@bizcity/platform/core/libraries/index#validateInLibrary"]},
 {"q":"verify evidence run","kind":"positive","rank":1,"rank_find":1,"top":["@bizcity/testing/evidence#verifyRun","@bizcity/platform/core/evidence-actions#evidenceVerifyAction","@bizcity/testing/evidence#verifyRunDir"]},
-{"q":"tạo csdl test mới","kind":"positive","rank":9,"rank_find":null,"top":["@bizcity/platform/db/site#guardClient","@bizcity/platform/db/site-provisioner#SiteInitializer","@bizcity/platform/db/site#backgroundSiteIds"]},
+{"q":"tạo csdl test mới","kind":"positive","rank":10,"rank_find":null,"top":["@bizcity/platform/db/site#guardClient","@bizcity/platform/config/env#checkEnv","@bizcity/platform/db/site-provisioner#SiteInitializer"]},
 {"q":"tính lương nhân viên","kind":"negative","ok":true,"top":["@bizcity/platform/core/actions#ActionMeta","@bizcity/platform/core/libraries/attest#libraryAttestations","@bizcity/web-shell#lockLeft"]},
 {"q":"payroll tax withholding","kind":"negative","ok":true,"top":[]},
 {"q":"gửi email marketing","kind":"negative","ok":true,"top":["@bizcity/platform/core/mailer#currentMailer","@bizcity/platform/core/notify-rules#notifyPrefsAction"]},
@@ -79,9 +80,9 @@
   },
   "cases_sha256": "sha256:17853222781ba92c7fe5632c497ac434cd93f01d467611b244ef17525f7bda96",
   "bol_search": {
-   "hit_at_1": 62.5,
-   "hit_at_5": 83.3,
-   "mrr": 0.723,
+   "hit_at_1": 66.7,
+   "hit_at_5": 79.2,
+   "mrr": 0.728,
    "negatives_clean": null
   },
   "baseline_find": {
@@ -91,9 +92,23 @@
   },
   "misses": [
    "tệp nhật ký máy chủ nằm ở đâu",
+   "những ngày đã niêm phong bằng chứng",
    "bản ghi có hiệu lực tại ngày",
    "kiểm bản sao lưu bằng cơ sở dữ liệu tạm",
    "chạy thử nhập dữ liệu"
   ]
+ },
+ "independent": {
+  "counts": {
+   "positive": 100,
+   "negative": 0
+  },
+  "cases_sha256": "sha256:ce2528dd22f83a78ad7e3d27b9333b29c5ec342ebc4ed69a720b433fdcc2e2e2",
+  "bol_search": {
+   "hit_at_1": 42,
+   "hit_at_5": 65,
+   "mrr": 0.518,
+   "negatives_clean": null
+  }
  }
 }
