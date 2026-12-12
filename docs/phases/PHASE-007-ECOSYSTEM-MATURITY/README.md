@@ -1,0 +1,58 @@
+# PHASE-007 — Độ trưởng thành hệ sinh thái: đo giá trị AI tạo ra và khép vòng học
+
+<!-- [2026-12-12 03:48 PM Johnny Chu - Chu Hoàng Anh] MAT-00 — PHASE-007 mở theo đề xuất "Ecosystem Maturity & AI Impact Scoreboard v1.1" của chủ 2026-12-12 -->
+
+> **Áp dụng cho:** bizcity-platform (đo, tổng hợp) · opensilk-benchmarks (thí nghiệm) · open-silk, open-ketoan (dùng thư viện, xử lý phát hiện) · tracking-open-library (hiển thị)
+> **Trạng thái:** ◐ — MAT-01, MAT-07a xong; MAT-07b có công cụ, chưa chạy thử với người đóng góp. Ngưỡng, cấp độ và mọi cổng bắt buộc **chờ chủ duyệt** (§3).
+> **Nguồn yêu cầu:** `BIZCITY-ECOSYSTEM-MATURITY-AI-IMPACT-v1.1.md` (đề xuất của chủ, 2026-12-12; không chép vào repo). Chỗ khác với hiện trạng đã ghi ở [10-KIEM-KE](10-KIEM-KE-CHI-SO.md).
+
+## 0. Một câu
+
+**Hệ sinh thái trưởng thành khi người dùng làm xong việc nhanh hơn, rẻ hơn, ít phải can thiệp hơn mà vẫn đúng và an toàn, và mỗi lần dùng làm lần sau dễ hơn.** Số commit, số hàm, số test không phải thước đo.
+
+Phase này không tạo sổ, chuẩn, registry, bộ kiểm hay điểm Trust mới. Nó nối các số đã có và chỉ bổ sung chỗ thật sự thiếu ([10 §1](10-KIEM-KE-CHI-SO.md)).
+
+## 1. Việc theo gói
+
+| Gói | Repo chủ trì | Việc | Cổng thoát | Trạng thái |
+|---|---|---|---|---|
+| MAT-01 | bizcity-platform | kiểm lại mốc đầu; nối chỉ số đề xuất vào danh mục 59 chỉ số; chỉ ra chỗ trùng, chỗ thiếu, chỗ lệch | mọi chỉ số có chỗ đo hoặc ghi thiếu; số kiểm lại được từ dữ liệu gốc | ✔ [10-KIEM-KE](10-KIEM-KE-CHI-SO.md) |
+| MAT-02 | opensilk-benchmarks | chạy thử thí nghiệm Library Impact (LI-0…LI-2) | có lượt thật, gồm cả lượt hỏng | ⛔ chờ Q-LCL-28: khoá API của chủ và lệnh "chạy" |
+| MAT-03 | bizcity-platform · open-silk | khi nào dùng, khi nào không, ví dụ chạy được, vai; sửa câu tra trượt | độ phủ có mẫu số; bộ câu độc lập mới | ☐ nối với ASSET-2, META-2 ở [PHASE-005 · 34](../PHASE-005-LEAN-CODE/34-FUNCTION-LA-TAI-SAN.md) |
+| MAT-04 | open-silk · các kit | đóng pilot Starter | theo [PHASE-006](../PHASE-006-BUSINESS-APP-STARTER/README.md) | ➡ làm ở PHASE-006 (BAS-05, BAS-06), không đếm lại ở đây |
+| MAT-05 | bizcity-platform · tracking-open-library | nối CLL, Failure Ledger, bằng chứng, hoạt động thư viện thành phễu; cảnh báo số cũ | dựng lại tất định, không đếm hai lần | ☐ sau MAT-07b |
+| MAT-06 | Open Workspace | thử với người không kỹ thuật (kế toán, bán hàng, kho, chủ shop) | có đồng ý tham gia, có đáp án nghiệp vụ | ☐ sau MAT-02 |
+| MAT-07a | bizcity-platform | định nghĩa PR đủ điều kiện; đo 50 PR gần nhất của bốn repo | chạy lại ra cùng tệp; không lưu tên người | ✔ `tools/pr-cohort.mjs` (SC-MAT-0, SC-MAT-1); [mốc đầu](10-KIEM-KE-CHI-SO.md#3-mốc-đầu-tra-thư-viện-trước-khi-viết) |
+| MAT-07b | bizcity-platform · open-ketoan | biên nhận tra cứu do máy sinh, chạy lại được; thử ở open-ketoan, chỉ nhắc, không chặn | có số: độ phủ, báo nhầm, thời gian mất thêm | ◐ công cụ xong (`library-agent search --receipt`, `verify-receipts`); chờ Q-MAT-3 để thử |
+| MAT-07c | tracking-open-library | hiện phễu trên trang cộng đồng | dữ liệu đã ký; không đếm hai lần | ☐ sau khi MAT-07b có dữ liệu thật |
+| MAT-07d | bizcity-platform · repo chủ | khép ít nhất một vòng: quan sát → sửa → phát hành → app khác dùng → kiểm lại | chuỗi liên kết đủ, không tính issue đóng suông | ☐ ứng viên: phát hiện 7 của pilot (open-silk #676), chờ bản phát hành |
+| MAT-07e | — | nâng cổng thành bắt buộc | chủ duyệt sau khi có số của MAT-07b | ☐ |
+
+## 2. Thứ tự làm
+
+1. **MAT-07b:** thử biên nhận ở các PR của chủ trước, rồi mới tới người đóng góp. Mốc đầu cho thấy phần thiếu lớn nhất ở PR từ tài khoản chủ.
+2. **MAT-02:** khi có khoá API. Chưa có lượt này thì **không có số nào** về token, tiền hay thời gian.
+3. **MAT-07d**, rồi MAT-05, MAT-07c. Làm bảng hiển thị trước khi có dữ liệu chỉ cho ra ô trống.
+
+## 3. Chờ chủ
+
+| Mã | Câu | Đề xuất |
+|---|---|---|
+| Q-MAT-1 | Sáu cấp trưởng thành: đặt mã gì? Bản đề xuất dùng L1–L6, trùng với bốn mức adoption L1–L4 (R-SB-8) | **M1–M6**; báo riêng theo repo và bản, không cộng thành một điểm |
+| Q-MAT-2 | Ngưỡng: bản đề xuất và danh mục 59 chỉ số khác nhau ([10 §2](10-KIEM-KE-CHI-SO.md)) | giữ danh mục; ngưỡng của bản đề xuất chỉ dùng làm cổng lên cấp |
+| Q-MAT-3 | Thử biên nhận ở open-ketoan và open-silk, chỉ nhắc trong 30 PR đủ điều kiện đầu tiên? | đồng ý; đo thêm thời gian mất và số lần nhắc nhầm |
+| Q-MAT-4 | Luật "PR đủ điều kiện" ([10 §3](10-KIEM-KE-CHI-SO.md)): thêm tệp mã hoặc symbol xuất / action; sửa mã cũ để "chưa rõ" | duyệt như đang đo; xem lại sau pilot |
+| Q-MAT-5 | Thêm ba chỉ số thiếu vào danh mục: độ phủ tra cứu, độ phủ gắn PR / vai, số câu trượt được ghi lại | thêm sau khi pilot có số, cùng một lần nâng `metric_schema_version` |
+| Q-MAT-6 | Thí nghiệm: bản đề xuất muốn 3 cấu hình × 5 bài; thiết kế LI hiện có là 3 nhóm × 5 lượt trên một bài | chạy thiết kế hiện có trước (đo được nhiễu giữa các lượt), rồi mới mở sang 5 bài |
+
+## 4. Ràng buộc
+
+- Số chưa đo ghi `UNKNOWN` kèm lý do. Không suy ra tiết kiệm từ số import hay số lần tra.
+- Thiếu biên nhận **không** có nghĩa là người làm không tra. Không xếp hạng, không phạt cá nhân từ số này; tệp đo không lưu tên.
+- Biên nhận chỉ chứng minh câu tra đó ra kết quả đó trên bản đó. Nó không chứng minh đã tra *trước* khi viết, cũng không chứng minh hàm chạy đúng.
+- Câu tra nêu ý định, không chứa dữ liệu khách. Công cụ từ chối câu có email hoặc dãy số dài.
+- Không đổi canon, thước đo Trust, nhóm A–E của SilkBench hay cổng đang chạy.
+
+## 5. Nhật ký
+
+- 2026-12-12 03:48 PM — Mở phase; MAT-01, MAT-07a xong; công cụ của MAT-07b xong. Còn sáu câu chờ chủ.
