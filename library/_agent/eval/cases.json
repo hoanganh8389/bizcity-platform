@@ -2,7 +2,7 @@
  "schema_version": "bizcity_library_search_eval@1",
  "note": "Ca đánh giá tra cứu bol_search trên open-silk (bản ở trường release). Câu tra viết như agent / dev hỏi (ý định, tiếng Việt có / không dấu, tiếng Anh), KHÔNG chép tên hàm. expect = các mã chấp nhận được; rỗng = ca âm (không được có kết quả khớp đủ). Thêm ca qua PR; không sửa ca cho vừa kết quả — sửa đồng nghĩa / mô tả. floor = ngưỡng SC-LAG-2 (chỉ được nâng).",
  "library": "open-silk",
- "release": "0.8.0-beta.21",
+ "release": "0.8.0-beta.22",
  "floor": { "hit_at_5": 90, "negatives_clean": 100 },
  "cases": [
   { "q": "làm tròn số tiền", "expect": ["@bizcity/contracts#roundMoney", "@bizcity/contracts#roundCurrency", "@bizcity/contracts#roundDong"] },

@@ -4,13 +4,12 @@
 
 What is measured today, what is not, and which run proves it. `UNKNOWN` means nobody has measured it; it never means zero.
 
-## open-silk 0.8.0-beta.21
+## open-silk 0.8.0-beta.22
 
 - Required claims verified: **47 / 55**
 - Critical gates met: **5 / 12**
 - Required profile: approved (Q-LCL-26)
-- Run `20261212T070820559Z-771b2f738cac122a` PASS 120/121, dirty tree: kept in history, not used as proof
-- Run `20261212T071553626Z-6454fc94fe26cacb` PASS 121/121
+- Run `20261212T163627888Z-34e7fdb0f0f36b1b` PASS 118/118
 
 ### Required
 
@@ -52,15 +51,15 @@ What is measured today, what is not, and which run proves it. `UNKNOWN` means no
 
 | Indicator | Catalog metric | Status | Value | Baseline | n | Release |
 |---|---|---|---|---|---|---|
-| Correct function is the first search result | not in catalog | MEASURED | 67.5% | 32.5% | 40 | 0.8.0-beta.21 |
-| Correct function is in the first five results | AD06 | MEASURED | 90% | 35% | 40 | 0.8.0-beta.21 |
-| Correct function is in the first five results, on new questions the search was never adjusted to | AD06 | MEASURED | 75% | 16.7% | 24 | 0.8.0-beta.21 |
-| Mean reciprocal rank of search | not in catalog | MEASURED | 0.781 | 0.331 | 40 | 0.8.0-beta.21 |
-| Queries with no answer return nothing wrong | not in catalog | MEASURED | 100% | — | 6 | 0.8.0-beta.21 |
+| Correct function is the first search result | not in catalog | MEASURED | 67.5% | 32.5% | 40 | 0.8.0-beta.22 |
+| Correct function is in the first five results | AD06 | MEASURED | 90% | 35% | 40 | 0.8.0-beta.22 |
+| Correct function is in the first five results, on new questions the search was never adjusted to | AD06 | MEASURED | 75% | 16.7% | 24 | 0.8.0-beta.22 |
+| Mean reciprocal rank of search | not in catalog | MEASURED | 0.776 | 0.331 | 40 | 0.8.0-beta.22 |
+| Queries with no answer return nothing wrong | not in catalog | MEASURED | 100% | — | 6 | 0.8.0-beta.22 |
 | Time to find and use the right function | ZF01, ZF02 | UNKNOWN (no_published_run) | — | — | — | — |
-| Functions with a description | AD01 | MEASURED | 2052 / 3486 (58.9%) | — | 3486 | 0.8.0-beta.21 |
-| Functions with a declared role | AD01 | MEASURED | 512 / 3486 (14.7%) | — | 3486 | 0.8.0-beta.21 |
-| Functions with a declared layer | AD01 | MEASURED | 2455 / 3486 (70.4%) | — | 3486 | 0.8.0-beta.21 |
+| Functions with a description | AD01 | MEASURED | 3488 / 3488 (100%) | — | 3488 | 0.8.0-beta.22 |
+| Functions with a declared role | AD01 | MEASURED | 3488 / 3488 (100%) | — | 3488 | 0.8.0-beta.22 |
+| Functions with a declared layer | AD01 | MEASURED | 3488 / 3488 (100%) | — | 3488 | 0.8.0-beta.22 |
 | Functions that say when to use and when to avoid them | AD08 | UNKNOWN (not_collected) | — | — | — | — |
 | Capabilities with an example that runs | BR05 | UNKNOWN (not_collected) | — | — | — | — |
 | Tokens per accepted task compared with the baseline | PE01 | UNKNOWN (no_published_run) | — | — | — | — |
@@ -79,8 +78,8 @@ What is measured today, what is not, and which run proves it. `UNKNOWN` means no
 | Stock, cash, receivables, payables and ledger reconcile | TR01 | UNKNOWN (not_collected) | — | — | — | — |
 | Upgrades that succeed | TR05, TR06, ZF09 | UNKNOWN (not_collected) | — | — | — | — |
 | Measured recovery time and recovery point | OP02, OP03, OP05 | UNKNOWN (not_collected) | — | — | — | — |
-| Required claims with proof on this release | BR02 | MEASURED | 47 / 55 (85.5%) | — | 55 | 0.8.0-beta.21 |
-| Critical gates met on this release | TR09 | MEASURED | 5 / 12 (41.7%) | — | 12 | 0.8.0-beta.21 |
+| Required claims with proof on this release | BR02 | MEASURED | 47 / 55 (85.5%) | — | 55 | 0.8.0-beta.22 |
+| Critical gates met on this release | TR09 | MEASURED | 5 / 12 (41.7%) | — | 12 | 0.8.0-beta.22 |
 
 ## Experiments
 

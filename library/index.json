@@ -2,7 +2,7 @@
   "schema": "bizcity_library_index@1",
   "repos": {
     "open-silk": {
-      "latest": "0.8.0-beta.21",
+      "latest": "0.8.0-beta.22",
       "releases": [
         {
           "release": "0.8.0-beta.16",
@@ -144,6 +144,37 @@
               "role": 500,
               "doc": 249,
               "added": 14
+            }
+          }
+        },
+        {
+          "release": "0.8.0-beta.22",
+          "head_sha": "c309670c5ce9c883a5c0c7c38252344cc9c019a2",
+          "generated_at": "2026-12-12T16:38:40Z",
+          "file": "open-silk/0.8.0-beta.22.json",
+          "counts": {
+            "symbols": 3488,
+            "public": 3488,
+            "with_summary": 3488,
+            "with_role": 3488
+          },
+          "packages": [
+            "@bizcity/contracts",
+            "@bizcity/module-sdk",
+            "@bizcity/platform",
+            "@bizcity/server",
+            "@bizcity/testing",
+            "@bizcity/web-shell"
+          ],
+          "changes": {
+            "from": "0.8.0-beta.21",
+            "file": "open-silk/changes/0.8.0-beta.21..0.8.0-beta.22.json",
+            "counts": {
+              "signature": 703,
+              "visibility": 25,
+              "doc": 1434,
+              "role": 2974,
+              "added": 2
             }
           }
         }
