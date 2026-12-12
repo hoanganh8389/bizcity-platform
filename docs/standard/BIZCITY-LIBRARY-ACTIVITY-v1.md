@@ -128,3 +128,14 @@ node tools/library-impact.mjs build [--write]                      # library/_im
 - Loại sự kiện cho **cạnh dùng lại bị bỏ** (hiện chỉ đếm).
 - <!-- [2026-12-11 06:37 PM Johnny Chu - Chu Hoàng Anh] LCL-C05 --> Tra cứu ngữ nghĩa (vector) và tra cứu thật của agent: `bol_search@1` là so chữ + đồng nghĩa; số lượt agent tra / không thấy chưa đo (C07, tự nguyện). Tín hiệu "nợ theo tài sản", "hay lỗi", "logic giống nhau giữa repo", "hiệu năng" chưa có nguồn ⇒ `not_measured`.
 - Chuỗi băm sự kiện trước (`prev_hash`): · 32 §3 để "tuỳ giai đoạn"; thêm ở bản sau khi có mốc lưu độc lập.
+
+## Thư viện tự bổ sung <!-- [2026-12-13 12:12 AM Johnny Chu - Chu Hoàng Anh] LCL -->
+
+| Ai làm | Việc | Máy làm |
+|---|---|---|
+| Người đóng góp / agent | viết `@bizcity-use` ngay trên hàm, trong PR của mã | `library-use collect` gom vào `synonyms.json`; thẻ thắng dòng cũ, gỡ thẻ thì gỡ dòng |
+| Người đóng góp | `library-use remind --repo <dir>` trước khi mở PR | nhắc hàm mới / đổi còn thiếu thẻ, không chặn |
+| Chủ repo | đồng ý liệt kê, commit biên nhận | `community-repos`, `community-receipts` đọc lại |
+| Máy có khoá ký | `library-refresh --open-silk <dir> --apply` | gom, dựng, ký, `npm test`, mở PR (`--merge` để tự gộp) |
+
+Chữ từ mã đi qua bộ làm sạch và bộ lọc chỉ dẫn nhúng; chỉ dùng để khớp khi tra, không trả ra API. Không tự nhận chữ từ repo ngoài dự án.
