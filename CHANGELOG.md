@@ -3,6 +3,7 @@
 ## [Chưa phát hành]
 
 ### Thêm (chuẩn)
+- 2026-12-12 — **`bizcity_core_first@1` 1.3.1: làm rõ phạm vi** (<!-- [2026-12-12 10:19 PM Johnny Chu - Chu Hoàng Anh] CORE-FIRST-PHAM-VI -->): §0b tách hai quyết định. Chọn giải pháp (Value First, skill AgentLess) đi trước; Core First chỉ áp khi đã chọn xây trên OpenSilk. Không đổi luật, không đổi SC-STD-4, repo không phải sửa gì.
 - 2026-12-11 — **SITE-PROVISIONING 1.1.0: một hợp đồng cho nhiều xưởng** (K1 — cộng thêm; <!-- [2026-12-11 08:09 PM Johnny Chu - Chu Hoàng Anh] W005-1 — nhiều xưởng một hợp đồng (open-setup PHASE-005 §3): capabilities, productInput, export; thêm, không đổi cái cũ -->; open-setup PHASE-005 W005-1). `/health` thêm `capabilities` (thiếu = đủ lệnh 1.0.0, Open Kế Toán không đổi gì); `POST /sites` thêm `productInput`; lệnh tuỳ chọn `GET /sites/{id}/export`. Xưởng thứ hai: OpenVibe (html-to-anything 0.3.0 `host`, 30 test). Vẫn `@1`.
 
 ### Sửa
