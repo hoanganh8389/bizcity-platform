@@ -4,7 +4,7 @@
 // [2026-12-11 06:34 PM Johnny Chu - Chu Hoàng Anh] LCL-C05 — góc nhìn cho agent + tra cứu + đánh giá tra cứu + ứng viên cải tiến (PHASE-005 · 32 §7, chuẩn LIBRARY-ACTIVITY §9).
 //   Góc nhìn agent bizcity_library_agent@1: chỉ trường allowlist từ bản kiểm kê PHÁT HÀNH (không bình luận, không tiêu đề PR / issue, không HTML, không URL ngoài),
 //   chữ được làm sạch + giới hạn, chữ nghi chỉ dẫn nhúng ⇒ withheld (người duyệt xem nguồn). Artifact tĩnh library/_agent/ = dự phòng khi website không chạy.
-//   Tra cứu bol_search@1: mọi từ phải khớp (không dấu, đồng nghĩa VI / EN ở library/_agent/synonyms.json); khớp nghĩa xếp trên độ phổ biến (số repo dùng chỉ để hoà).
+//   Tra cứu bol_search@2: mọi từ phải khớp (không dấu, đồng nghĩa VI / EN ở library/_agent/synonyms.json); khớp nghĩa xếp trên độ phổ biến (số repo dùng chỉ để hoà).
 //   Ứng viên cải tiến bizcity_library_candidates@1: tín hiệu đo được ⇒ việc đề xuất, kèm bằng chứng + lý do; trạng thái luôn "proposed" — KHÔNG sửa mã, người duyệt chuyển thành issue.
 //   node tools/library-agent.mjs build [--write]        # library/_agent/<repo>/<bản>.json + eval/report.json + candidates.json (chạy thử: in khác biệt)
 //   node tools/library-agent.mjs check                  # SC-LAG-1: tệp sinh khớp nguồn; SC-LAG-2: đánh giá tra cứu không thấp hơn ngưỡng đã ghi (npm test)
@@ -19,7 +19,7 @@ import { canon } from './code-quality-check.mjs';
 import { findSymbols, verCmp } from './symbol-inventory.mjs';
 
 export const VIEW = 'bizcity_library_agent@1';
-export const SEARCH = 'bol_search@1';
+export const SEARCH = 'bol_search@2'; // [2026-12-12 02:54 PM Johnny Chu - Chu Hoàng Anh] LCL-ASSET — @2: chữ phải bắt đầu ở đầu từ; nhiều vế khớp hơn đứng trước, rồi mới tới điểm (thư viện lớn lên 608 ⇒ 3.486 tài sản)
 export const CANDIDATES = 'bizcity_library_candidates@1';
 export const EVAL = 'bizcity_library_search_eval@1';
 const LIB = join(ROOT, 'library');
@@ -119,7 +119,7 @@ export function buildView(library, inv, { repoSlug, invFile, invBytes, used }) {
   };
 }
 
-// ── tra cứu bol_search@1 (port 1-1 ở plugin: TOL_Agent::search) ────────────────────────────────
+// ── tra cứu bol_search@2 (port 1-1 ở plugin: TOL_Agent::search) ────────────────────────────────
 export const words = (name) => fold(String(name).replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2').replace(/[_$]+/g, ' ')).trim();
 const tokens = (s) => s.split(/[^a-z0-9_@#/.-]+/).filter(Boolean);
 /** Câu tra ⇒ các vế; mỗi vế là các cách viết tương đương (cụm đồng nghĩa dài khớp trước). */
@@ -138,14 +138,18 @@ export function terms(query, syn) {
 function docOf(a) {
   return { compact: fold(a.name), words: ` ${words(a.name)} `, id: fold(a.id), sum: a.summary.value === null ? '' : fold(a.summary.value), sig: a.signature.value === null ? '' : fold(a.signature.value) };
 }
+/** Chữ bắt đầu ở đầu một từ ("money" trong "round money": có; "han" trong "change": không). */
+const wordStart = (s, x) => { for (let i = s.indexOf(x); i >= 0; i = s.indexOf(x, i + 1)) if (i === 0 || !/[a-z0-9]/.test(s[i - 1])) return true; return false; };
+/** Như trên nhưng bỏ dấu cách giữa các từ của tên: "csdltest" khớp "csdl test moi", không khớp từ giữa một từ. */
+const nameStart = (w, c) => { const p = w.trim().split(' '); return p.some((_, i) => p.slice(i).join('').startsWith(c)); };
 function scoreAlt(d, alt) {
   const c = alt.replace(/ /g, '');
   if (d.compact === c) return [8, 'name'];
   if (d.words.includes(` ${alt} `)) return [6, 'name'];
-  if (c.length >= 3 && d.compact.includes(c)) return [5, 'name'];
-  if (c.length >= 3 && d.id.includes(c)) return [3, 'id'];
-  if (alt.length >= 3 ? d.sum.includes(alt) : ` ${d.sum} `.includes(` ${alt} `)) return [2, 'summary'];
-  if (alt.length >= 3 && d.sig.includes(alt)) return [1, 'signature'];
+  if (c.length >= 3 && nameStart(d.words, c)) return [5, 'name'];
+  if (c.length >= 3 && wordStart(d.id, c)) return [3, 'id'];
+  if (alt.length >= 3 ? wordStart(d.sum, alt) : ` ${d.sum} `.includes(` ${alt} `)) return [2, 'summary'];
+  if (alt.length >= 3 && wordStart(d.sig, alt)) return [1, 'signature'];
   return [0, null];
 }
 function scoreTerm(d, t) {
@@ -169,7 +173,7 @@ export function search(assets, query, syn, o = {}) {
     for (const t of ts) { const [s, f] = scoreTerm(d, t); if (s) { hit++; score += s; fields.add(f); } }
     if (hit) scored.push({ a, score, hit, fields: [...fields].sort() });
   }
-  const rank = (l) => l.sort((x, y) => y.score - x.score || y.a.used_by.length - x.a.used_by.length || cmp(x.a.id, y.a.id)).slice(0, limit);
+  const rank = (l) => l.sort((x, y) => y.hit - x.hit || y.score - x.score || y.a.used_by.length - x.a.used_by.length || cmp(x.a.id, y.a.id)).slice(0, limit);
   const all = scored.filter((x) => x.hit === ts.length);
   if (all.length) return rank(all).map((x) => ({ id: x.a.id, score: x.score, match: 'all', fields: x.fields }));
   if (ts.length < 2) return [];
@@ -177,7 +181,7 @@ export function search(assets, query, syn, o = {}) {
 }
 
 // ── đánh giá tra cứu ───────────────────────────────────────────────────────────────────────────
-/** Mỗi ca: q + expect (mã chấp nhận được; rỗng = không được có kết quả 'all'). Chấm bol_search@1 và đường cũ find (symbol-inventory) cùng bộ ca. */
+/** Mỗi ca: q + expect (mã chấp nhận được; rỗng = không được có kết quả 'all'). Chấm bol_search@2 và đường cũ find (symbol-inventory) cùng bộ ca. */
 export function evaluate(cases, view, inv, syn) {
   const rows = []; const m = { new: { hit1: 0, hit5: 0, rr: 0 }, old: { hit1: 0, hit5: 0, rr: 0 } }; let pos = 0; let negOk = 0; let neg = 0;
   for (const c of cases.cases) {
@@ -274,6 +278,7 @@ export function buildAll(root = LIB) {
     const v = views.find((x) => x.library === cases.library && x.release === cases.release);
     if (!v) throw new Error(`eval/cases.json: không có góc nhìn ${cases.library}@${cases.release}`);
     const e = evaluate(cases, v, invs.get(`${cases.library}@${cases.release}`), syn); evals.push(e);
+    if (cases.holdout) { const x = evaluate({ cases: cases.holdout.cases }, v, invs.get(`${cases.library}@${cases.release}`), syn); e.holdout = { counts: x.counts, cases_sha256: x.cases_sha256, bol_search: x.bol_search, baseline_find: x.baseline_find, misses: x.misses }; } // bộ kiểm độc lập: chỉ báo cáo, không chỉnh theo, không có ngưỡng
     files.set('_agent/eval/report.json', e);
   }
   files.set('_agent/candidates.json', buildCandidates({ views, evals, changes }));
@@ -337,7 +342,7 @@ export function main(argv = process.argv.slice(2)) {
   if (cmd === 'check') {
     const { errors, evals, files } = checkAll();
     for (const e of errors) console.error(`  ✘ ${e}`);
-    for (const e of evals) console.log(`  · đánh giá ${e.library}@${e.release}: ${e.counts.positive} ca dương + ${e.counts.negative} ca âm — bol_search hit@1 ${e.bol_search.hit_at_1}% · hit@5 ${e.bol_search.hit_at_5}% · MRR ${e.bol_search.mrr} · âm sạch ${e.bol_search.negatives_clean}% (find cũ: hit@1 ${e.baseline_find.hit_at_1}% · hit@5 ${e.baseline_find.hit_at_5}%)`);
+    for (const e of evals) console.log(`  · đánh giá ${e.library}@${e.release}: ${e.counts.positive} ca dương + ${e.counts.negative} ca âm — bol_search hit@1 ${e.bol_search.hit_at_1}% · hit@5 ${e.bol_search.hit_at_5}% · MRR ${e.bol_search.mrr}${e.holdout ? ` · bộ độc lập ${e.holdout.counts.positive} câu hit@5 ${e.holdout.bol_search.hit_at_5}%` : ''} · âm sạch ${e.bol_search.negatives_clean}% (find cũ: hit@1 ${e.baseline_find.hit_at_1}% · hit@5 ${e.baseline_find.hit_at_5}%)`);
     const c = files.get('_agent/candidates.json');
     console.log(`SC-LAG-1/2 library/_agent/ (${files.size} tệp sinh, ${c.counts.candidates} ứng viên) — ${errors.length ? 'KHÔNG ĐẠT' : 'ĐẠT'}`);
     return errors.length ? 1 : 0;

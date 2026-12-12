@@ -72,6 +72,14 @@ node tools/library-impact.mjs check          # SC-LIM-1, SC-LIM-2 (npm test); --
 Hai việc lộ ra khi đo:
 
 1. **Tìm kiếm kém đi khi thư viện lớn lên.** Bộ 40 câu đang ghim beta.18 (608 tài sản): Hit@5 92,5 %. Chạy thử trên beta.21 (3.486 tài sản): Hit@5 **87,5 %**, Hit@1 67,5 %, dưới ngưỡng 90 %. Kết quả khớp mờ chen lên trước. Bảng để `STALE`; việc sửa là xếp hạng tra cứu, không phải hạ ngưỡng hay sửa câu hỏi.
+   **Đã sửa 2026-12-12 (`bol_search@2`)** <!-- [2026-12-12 02:54 PM Johnny Chu - Chu Hoàng Anh] LCL-ASSET — xếp hạng tra cứu ở 3.486 tài sản -->: chữ phải khớp từ đầu từ ("han" không còn khớp "c*han*ge"), và kết quả khớp nhiều vế hơn đứng trước. Đo trên beta.21:
+
+   | Bộ câu | n | Hit@1 trước ⇒ sau | Hit@5 trước ⇒ sau | MRR trước ⇒ sau |
+   |---|---|---|---|---|
+   | Bộ cũ (dùng để chỉnh) | 40 | 67,5 % ⇒ 67,5 % | 87,5 % ⇒ 90 % | 0,780 ⇒ 0,781 |
+   | Bộ mới, độc lập | 24 | 37,5 % ⇒ 50 % | 70,8 % ⇒ **75 %** | 0,530 ⇒ 0,624 |
+
+   Bộ mới viết trước khi so các cách, cho ba gói mà bộ cũ chưa có. Con số gần thực tế hơn là 75 %, không phải 90 %. Đã thử bốn cách (giữ nguyên; chỉ khớp đầu từ; thêm "nhiều vế trước"; nhân điểm với số vế): hai cách cuối ngang nhau, chọn cách dễ giải thích hơn. Chênh lệch trên bộ cũ chỉ là một câu.
 2. **Chạy test ở open-silk làm bẩn cây mã** vì ba tệp `data/nhat-ky/…` bị commit nhầm. Lượt đầu (`…771b2f738cac122a`, 120 / 121) vì thế không dùng được. Sửa ở open-silk.
 
 ## 6. Đo từng lớp tri thức: LI-0 … LI-5
@@ -104,6 +112,6 @@ Công cụ từ chối chạy một nhóm rỗng, vì kết quả sẽ bị đ�
 |---|---|---|
 | Trang impact và tab Verification trên trang tài sản | tracking-open-library | — |
 | Nhập lượt kiểm của nhân kế toán (năm chiều đang trống) | open-ketoan | bản thư viện công khai của open-ketoan |
-| Xếp hạng tra cứu ở quy mô 3.486 tài sản | bizcity-platform, tracking-open-library | — |
+| Tra cứu: sáu câu còn trượt ở bộ độc lập (đồng nghĩa, mô tả tiếng Anh) | bizcity-platform, open-silk | META-2 |
 | Test cho năm khoảng trống `no_test` | open-silk | — |
 | Trích "khi nào dùng" và ví dụ (ASSET-2) | bizcity-platform, open-silk | chốt khuôn ADR-0003 |
