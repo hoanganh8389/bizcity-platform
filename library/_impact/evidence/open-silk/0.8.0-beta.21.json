@@ -1,0 +1,1297 @@
+{
+ "schema_version": "bizcity_capability_evidence@1",
+ "repo": "open-silk",
+ "release": "0.8.0-beta.21",
+ "head_sha": "5c086dc9a058bb8135b78fcf7d1be8e822579694",
+ "runs": [
+  {
+   "run_id": "20261212T070820559Z-771b2f738cac122a",
+   "status": "PASS",
+   "commit": "5c086dc9a058bb8135b78fcf7d1be8e822579694",
+   "dirty": true,
+   "scope": {
+    "mode": "partial",
+    "name": "capability-verification"
+   },
+   "kind": "test",
+   "runner": "node:test v24.15.0",
+   "environment": {
+    "type": "local",
+    "os": "win32",
+    "arch": "x64",
+    "runtime": "node v24.15.0",
+    "db_engine": "postgres"
+   },
+   "started_at": "2026-12-12T07:08:20.559Z",
+   "duration_ms": 307779,
+   "counts": {
+    "level": "case",
+    "total": 121,
+    "passed": 120,
+    "failed": 0,
+    "skipped": 1,
+    "todo": 0,
+    "cancelled": 0
+   },
+   "manifest_sha256": "sha256:979c905504df28f422f6843f54a2e1e6442bf3a924eb7a962d6e34e1215bf1ff",
+   "report": {
+    "path": "artifacts/junit.xml",
+    "sha256": "sha256:b90aa1d5ce26f72865e4f9f3eeef64173c37de8ac47be319818c15ceef70d606",
+    "visibility": "private"
+   },
+   "cases_sha256": "sha256:99fb2f04149d9792a547fa541f09fc853495ceb68c2129eb1e86230a0fb96477",
+   "cases": [
+    [
+     "packages/platform/test/action-negative.test.mjs",
+     "chuyển trạng thái đồng thời: hai lệnh \"gửi\" cùng lúc ⇒ đúng một thắng, một dòng hoạt động",
+     "passed"
+    ],
+    [
+     "packages/platform/test/action-negative.test.mjs",
+     "chèn SQL qua danh sách: cột sắp / lọc lạ bị chặn bằng khuôn; giá trị lạ chỉ là dữ liệu; bảng còn nguyên",
+     "passed"
+    ],
+    [
+     "packages/platform/test/action-negative.test.mjs",
+     "gọi qua MCP để lách: cùng quyền, cùng khuôn; quyền rủi ro cao trợ lý không làm thay; bằng chứng ghi là AI thay người",
+     "passed"
+    ],
+    [
+     "packages/platform/test/action-negative.test.mjs",
+     "khoá idempotency theo người gọi: người khác cùng đơn vị dùng trùng khoá ⇒ không nhận phản hồi của người kia",
+     "passed"
+    ],
+    [
+     "packages/platform/test/action-negative.test.mjs",
+     "khoá idempotency theo đơn vị: cùng khoá ở đơn vị khác chạy riêng, không nhận kết quả của đơn vị kia",
+     "passed"
+    ],
+    [
+     "packages/platform/test/action-negative.test.mjs",
+     "thu quyền rồi gửi lại khoá cũ ⇒ FORBIDDEN, không trả lại kết quả đã lưu",
+     "passed"
+    ],
+    [
+     "packages/platform/test/action-negative.test.mjs",
+     "vượt đơn vị qua input: tenantId trong thân bị bỏ; thao tác trên chứng từ của đơn vị khác ⇒ NOT_FOUND",
+     "passed"
+    ],
+    [
+     "packages/platform/test/at20-drill-restore.test.mjs",
+     "AT-20 compareFingerprints: khớp ⇒ rỗng; lược đồ / số dòng / nội dung / bảng thiếu / bảng lạ ⇒ nêu đúng chỗ",
+     "passed"
+    ],
+    [
+     "packages/platform/test/at20-drill-restore.test.mjs",
+     "AT-20 sao lưu (vân trong cùng ảnh chụp) → diễn tập khôi phục cách ly → đối soát khớp, đo RPO / RTO; site đang chạy không bị chạm; ca hỏng bị bắt",
+     "passed"
+    ],
+    [
+     "packages/platform/test/at28-restore-guard.test.mjs",
+     "AT-28 restoreSite: không có gì mới ⇒ khôi phục; giao dịch mới / lược đồ đổi ⇒ từ chối, site nguyên vẹn; discardNewer ⇒ khôi phục, nêu phần bỏ",
+     "passed"
+    ],
+    [
+     "packages/platform/test/authz-manifest.test.mjs",
+     "authzManifest qua bộ kiểm chung users-check; phạm vi khoá mang quyền rủi ro cao ⇒ bộ kiểm chặn",
+     "passed"
+    ],
+    [
+     "packages/platform/test/authz-manifest.test.mjs",
+     "authzManifest: đủ phần, sắp xếp ổn định, không có owner",
+     "passed"
+    ],
+    [
+     "packages/platform/test/dien-tap-khoi-phuc.test.mjs",
+     "TE0-5: sao lưu → đổi dữ liệu và lược đồ → khôi phục ⇒ dữ liệu + lược đồ trùng bản trước, database cũ giữ để lùi; tệp hỏng ⇒ từ chối, site nguyên vẹn",
+     "passed"
+    ],
+    [
+     "packages/platform/test/document-screen.test.mjs",
+     "chi tiết: nút workflow đúng người gọi + tách nhiệm; lý do bắt buộc; chuyển + ghi chú; chuỗi chứng từ",
+     "passed"
+    ],
+    [
+     "packages/platform/test/document-screen.test.mjs",
+     "defineDocumentScreen: loại phản chiếu / cột lạ / create không phải ghi bị chặn",
+     "passed"
+    ],
+    [
+     "packages/platform/test/document-screen.test.mjs",
+     "metadata màn chứng từ: lọc sẵn loại, cột chứng từ, trạng thái từ workflow, nút lập theo quyền; menu gộp hai loại màn",
+     "passed"
+    ],
+    [
+     "packages/platform/test/document-search.test.mjs",
+     "URL ⇄ ListQuery: vector dùng chung với bizcity-platform (hai chiều, thứ tự khoá chuẩn); URL sai bị chặn nêu đúng tham số",
+     "passed"
+    ],
+    [
+     "packages/platform/test/document-search.test.mjs",
+     "con trỏ keyset: duyệt hết không trùng không sót, đúng với sort tăng / giảm, nhiều khoá, khoá rỗng cuối",
+     "passed"
+    ],
+    [
+     "packages/platform/test/document-search.test.mjs",
+     "cột / phép lạ bị chặn nêu đúng chỗ; chuỗi có % _ không phá câu lệnh",
+     "passed"
+    ],
+    [
+     "packages/platform/test/document-search.test.mjs",
+     "cột chuẩn: mỗi cột khai kiểu + phép lọc; thứ tự cột cố định",
+     "passed"
+    ],
+    [
+     "packages/platform/test/document-search.test.mjs",
+     "phạm vi theo vai giao với bộ lọc; action core.document.list: quyền, tham số URL, phạm vi từ branchScope",
+     "passed"
+    ],
+    [
+     "packages/platform/test/document-search.test.mjs",
+     "tìm chứng từ: hai app cùng một danh sách; q, lọc theo loại / nhóm / ngày / tiền; mặc định ẩn lưu trữ",
+     "passed"
+    ],
+    [
+     "packages/platform/test/document-spine.test.mjs",
+     "ctx.documents trong action: chỉ tạo / chuyển chứng từ của module mình; quyền chuyển lấy từ người gọi",
+     "passed"
+    ],
+    [
+     "packages/platform/test/document-spine.test.mjs",
+     "không xoá: huỷ nháp cần lý do; lưu trữ chỉ khi đã kết thúc; lưu trữ thì không chuyển; khôi phục; hoạt động chỉ thêm",
+     "passed"
+    ],
+    [
+     "packages/platform/test/document-spine.test.mjs",
+     "ngoại tệ: sửa được khi nháp; rời nháp thì tiền + tỷ giá đóng băng; duyệt ghi người duyệt; hoạt động đủ bước",
+     "passed"
+    ],
+    [
+     "packages/platform/test/document-spine.test.mjs",
+     "phản chiếu: khai đúng một cách ghi; trạng thái lạ bị từ chối; thêm → cập nhật → đổi trạng thái ghi hoạt động; gọi lặp không ghi thêm",
+     "passed"
+    ],
+    [
+     "packages/platform/test/document-spine.test.mjs",
+     "resolveMoney: cùng tiền ⇒ tỷ giá 1; ngoại tệ cần tỷ giá + nguyên tệ, máy chủ tự tính tổng (R-FX-1..3)",
+     "passed"
+    ],
+    [
+     "packages/platform/test/document-spine.test.mjs",
+     "tiền tệ (contracts): chữ số lẻ, làm tròn nửa xa số 0, quy về tiền hạch toán",
+     "passed"
+    ],
+    [
+     "packages/platform/test/document-spine.test.mjs",
+     "tạo: số theo dãy của loại, nháp đầu tiên, meta đúng khoá; sai khoá / sai kiểu bị từ chối",
+     "passed"
+    ],
+    [
+     "packages/platform/test/documents-events.test.mjs",
+     "cô lập đơn vị (RLS): vai ứng dụng chỉ thấy dòng của đơn vị đang đặt",
+     "passed"
+    ],
+    [
+     "packages/platform/test/documents-events.test.mjs",
+     "cấp số: bộ đếm mặc định của lõi, tăng dần theo (đơn vị, dãy, năm), mỗi đơn vị một dãy",
+     "passed"
+    ],
+    [
+     "packages/platform/test/documents-events.test.mjs",
+     "liên kết DocLink: vai hợp lệ, gắn lặp giữ một dòng, đọc hai chiều",
+     "passed"
+    ],
+    [
+     "packages/platform/test/documents-events.test.mjs",
+     "phiên bản: chỉ thêm; nội dung trùng bản mới nhất ⇒ không thêm; đọc lại đúng ảnh chụp",
+     "passed"
+    ],
+    [
+     "packages/platform/test/documents-events.test.mjs",
+     "sự kiện: outbox → subscriber nhận đúng một lần; lỗi thì thử lại, quá số lần ⇒ dead",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-journey.test.mjs",
+     "Q-UIF-12 = C: KHÔNG có cổng ⇒ coverage \"docs-only\" + ghi chú, entries rỗng — không giả vờ đầy đủ",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-journey.test.mjs",
+     "Q-UIF-15/16: actor + stateVerified đi qua nguyên vẹn; partial chỉ có khi cổng báo (lõi không tự đoán); actor/stateVerified sai khuôn ⇒ cổng hỏng",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-journey.test.mjs",
+     "cô lập và phạm vi: đơn vị khác không thấy; branchScope của người gọi được CHUYỂN cho cổng; thiếu quyền ⇒ FORBIDDEN; item_id sai ⇒ ZOD",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-journey.test.mjs",
+     "khai báo: GET /api/v1/item-journey, quyền documents:read, chỉ đọc, MCP + trợ lý chỉ đọc; ITEM_JOURNEY_ACTIONS",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-journey.test.mjs",
+     "khuôn: app trả khoá tiền / giá ⇒ cổng bị coi là hỏng; known = false khi chuyển không thuộc loại + phiên bản; null khi không nêu loại",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-journey.test.mjs",
+     "phân trang: mặc định 50, trần 200, cursor chuyển nguyên; cổng trả quá limit ⇒ lỗi",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-journey.test.mjs",
+     "thứ tự do LÕI bảo đảm: cổng trả lộn xộn ⇒ cũ → mới theo `at` (so theo thời điểm thật, không theo chuỗi), hoà thì theo doc_ref",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-journey.test.mjs",
+     "đầu-cuối với cổng ghi 4b: app ghi dòng SAU cổng, cổng journey đọc lại — cũ → mới, known:true, doc_ref dẫn sang core.trace.lookup",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-record.test.mjs",
+     "AT04 + AT15: chuỗi TSCĐ bảy bước — liên kết đúng vai, phiên bản chụp loại + khoá, sự kiện một / chứng từ; trace.lookup truy ngược thanh lý → mua",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-record.test.mjs",
+     "AT05: ITEM_STATE TUỲ CHỌN — có cổng thì đối chiếu từng ô (cộng dồn các dòng cùng ô); ô app không theo dõi (null) không chặn; thiếu số ⇒ STATE_INSUFFICIENT, không ghi gì",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-record.test.mjs",
+     "AT06: một chứng từ nhiều đơn vị (3 serial) ⇒ một liên kết, một phiên bản, MỘT sự kiện 3 mục",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-record.test.mjs",
+     "AT07: dịch vụ — chuỗi mua → nghiệm thu → sử dụng, không có vị trí kho; khoá vật lý bị chặn",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-record.test.mjs",
+     "AT08: CCDC — cấp phát một serial chỉ một lần (ô received/serial hết sau khi cấp); thu hồi vượt số đang giữ bị chặn",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-record.test.mjs",
+     "AT10: loại nâng phiên bản giữa chuỗi — bước ghim v1 vẫn kiểm theo v1, bước v2 theo v2; phiên bản chụp đúng loại cũ",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-record.test.mjs",
+     "AT11: năng lực tắt, prev không có / ở đơn vị khác, doc ngoài module ⇒ chặn và KHÔNG ghi gì",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-record.test.mjs",
+     "AT12 + AT06: gửi lại cả action không ghi lần hai; gọi lại cổng cùng nội dung không nhân đôi liên kết / sự kiện / phiên bản",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-record.test.mjs",
+     "Q-UIF-11: 450 dòng ⇒ 3 sự kiện 200 / 200 / 50 (dedupeKey theo lô), MỘT liên kết, MỘT phiên bản; ĐO kích thước sự kiện thật",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-record.test.mjs",
+     "Q-UIF-9: requireState do lớp nghiệp vụ bật — thiếu cổng ⇒ STATE_PORT_MISSING; không bật ⇒ chạy, stateVerified:false; bước đầu không đòi",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-record.test.mjs",
+     "dry-run không ghi gì; lỗi SAU cổng (app ghi hỏng) huỷ cả liên kết / phiên bản / sự kiện cùng giao dịch (Q-UIF-13)",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-record.test.mjs",
+     "nguyên tử: một bước sai trong lô ⇒ KHÔNG bước nào được ghi",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-serials.test.mjs",
+     "I5.5-1: một mặt hàng 100 đơn vị = 100 seri_item_id riêng, một item_id; gửi lại cùng nguồn trả lại, không sinh đôi",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-serials.test.mjs",
+     "I5.5-2: theo số lượng / theo lô không kèm mã từng chiếc; từng chiếc đòi đủ đúng số mã, không lặp, số lượng nguyên",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-serials.test.mjs",
+     "I5.5-3: trùng số hãng trong vùng bị chặn (sau chuẩn hoá); vùng khác / mặt hàng khác không chặn nhầm; mã tem duy nhất",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-serials.test.mjs",
+     "I5.5-4: lô có một đơn vị sai ⇒ từ chối cả lô, không ghi gì; cổng ITEM_MASTER chặn mặt hàng lạ; ID cũ chỉ qua adoptExisting",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-serials.test.mjs",
+     "I5.5-4b: sai mặt hàng, sai đơn vị, đơn vị chưa gắn mặt hàng, số lượng ≠ 1, thiếu serial ⇒ từ chối, không ghi",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-serials.test.mjs",
+     "I5.5-5/8: một đơn vị TSCĐ đi bảy bước — truy hai chiều; đổi mục đích giữ ID; dòng truy vết chỉ thêm",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-serials.test.mjs",
+     "I5.5-6: gửi lại không ghi đôi; bán hai lần bị chặn; hai phiên đồng thời chỉ một qua; huỷ giao dịch không để lại gì",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-serials.test.mjs",
+     "I5b: gắn mặt hàng cho đơn vị cách ly; cùng mặt hàng không ghi; đổi / bỏ chỉ với reassign; cờ không lọt ra ngoài; cổng, đơn vị khác, trùng số hãng",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-step.test.mjs",
+     "assertItemStep ném theo Errors.* của lõi, kèm details.reason",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-step.test.mjs",
+     "chuyển: không có / sai trạng thái đầu / chưa hiện thực / năng lực tắt",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-step.test.mjs",
+     "kiểu: số lượng > 0, ≤ 4 chữ số lẻ; ULID; doc_ref",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-step.test.mjs",
+     "liên kết: chuyển có link cần prev; bước đầu không có; không tự nối",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-step.test.mjs",
+     "loại / phiên bản: không có ⇒ NOT_FOUND; dùng ĐÚNG phiên bản đã ghim, không bản mới nhất (R-STD-UIF-8)",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-step.test.mjs",
+     "lô sự kiện và dedupeKey (Q-UIF-11)",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-step.test.mjs",
+     "mọi chuyển BẮT BUỘC của sáu hồ sơ vàng (40 chuyển) đều qua khi khai đúng",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-step.test.mjs",
+     "requireState (Q-UIF-9): lõi chỉ chuyển tiếp cờ — độ chặt do lớp nghiệp vụ quyết",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-step.test.mjs",
+     "số thập phân chính xác + bảo toàn số lượng (UIF-AT06)",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-step.test.mjs",
+     "định danh: thiếu / thừa / lạc bản chất; theo dõi lô-serial; KHÔNG có tiền / tài khoản",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-types.test.mjs",
+     "R-STD-UIF-4: khai báo không chứa SQL / bảng / mã chạy",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-types.test.mjs",
+     "R-STD-UIF-8: phiên bản — tăng mới đăng ký lại, bản cũ vẫn đọc được",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-types.test.mjs",
+     "UIF-AT01: loại thứ N từ cấu hình, 0 mã, kế thừa hồ sơ tool",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-types.test.mjs",
+     "UIF-AT03: dịch vụ bật stock, năng lực lạ, xung đột bị chặn",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-types.test.mjs",
+     "cổng năng lực và chuyển ở server (R-STD-UIF-12, R-STD-UIF-6)",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-types.test.mjs",
+     "hồ sơ vàng trong mã khớp bản chủ của open-platform (sha256)",
+     "skipped"
+    ],
+    [
+     "packages/platform/test/item-types.test.mjs",
+     "kế thừa loại: ≤ 3 tầng, không bỏ bớt của cha, không vòng",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-types.test.mjs",
+     "sáu hồ sơ vàng: loại chuẩn khai đúng đều đăng ký được",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-types.test.mjs",
+     "trace được + bóc tách được: chuyển thêm cần link; keys đủ theo năng lực",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-types.test.mjs",
+     "uifTraceKeys suy định danh theo năng lực (§2b)",
+     "passed"
+    ],
+    [
+     "packages/platform/test/money-invariants.test.mjs",
+     "Nợ = Có: lệch ⇒ UNBALANCED_ENTRY có hai tổng + độ lệch; dòng hai bên / âm ⇒ báo theo dòng",
+     "passed"
+    ],
+    [
+     "packages/platform/test/money-invariants.test.mjs",
+     "số lớn tính chính xác (vượt độ chính xác của số thực vẫn đúng tới xu)",
+     "passed"
+    ],
+    [
+     "packages/platform/test/money-invariants.test.mjs",
+     "số tiền sai ở dòng ⇒ báo TỪNG dòng (khoá, thứ tự, trường, giá trị, lý do), không gộp",
+     "passed"
+    ],
+    [
+     "packages/platform/test/money-invariants.test.mjs",
+     "trục chứng từ: tạo / sửa có dòng lệch ⇒ chặn, lỗi nêu số chứng từ vừa cấp + link; số không bị tiêu",
+     "passed"
+    ],
+    [
+     "packages/platform/test/money-invariants.test.mjs",
+     "Σ dòng = tổng: đúng thì qua; lệch ⇒ lỗi nêu chứng từ, link, hai số tiền, độ lệch, từng dòng, cách sửa",
+     "passed"
+    ],
+    [
+     "packages/platform/test/money-invariants.test.mjs",
+     "Σ phân bổ = tổng gốc; số lẻ đúng tới xu (tiền 2 chữ số lẻ)",
+     "passed"
+    ],
+    [
+     "packages/platform/test/role-actions.test.mjs",
+     "bộ action: đủ 9 id chuẩn §16.2 + ma trận + dùng lại, gác users:write (thời kỳ chuyển), không mở cho trợ lý, gắn HTTP được (input.omit — L-138)",
+     "passed"
+    ],
+    [
+     "packages/platform/test/role-actions.test.mjs",
+     "có hiệu lực ngay: CÙNG vé cũ của người được gán đổi quyền ở yêu cầu kế (gán ⇒ 200, thu hồi ⇒ 403); authz_version tăng",
+     "passed"
+    ],
+    [
+     "packages/platform/test/role-actions.test.mjs",
+     "cô lập đơn vị: không gán cho người của đơn vị khác, không thấy vai / lịch sử của đơn vị khác",
+     "passed"
+    ],
+    [
+     "packages/platform/test/role-actions.test.mjs",
+     "danh sách / xem / sổ quyền: vai hệ thống kèm app, số người giữ; ma trận từ vai; vai không có ⇒ 404",
+     "passed"
+    ],
+    [
+     "packages/platform/test/role-actions.test.mjs",
+     "dùng lại vai đã ngừng: lý do bắt buộc, quyền về ngay, gọi lại không đổi, vai hệ thống / không có ⇒ từ chối; lịch sử ghi role_updated",
+     "passed"
+    ],
+    [
+     "packages/platform/test/role-actions.test.mjs",
+     "gán / thu hồi lặp: gán lại dòng đang mở trả dòng cũ (created false, không thêm); cùng khoá ⇒ phát lại; thu hồi lại ⇒ alreadyRevoked, không đổi",
+     "passed"
+    ],
+    [
+     "packages/platform/test/role-actions.test.mjs",
+     "không leo thang: Cho quyền mình không có, vai gốc vượt quyền, gán vai vượt quyền, đụng người giữ quyền mình không có, gỡ Cấm mở quyền mình không có ⇒ AUTHZ_ROLE_EXCEEDS_GRANTOR",
+     "passed"
+    ],
+    [
+     "packages/platform/test/role-actions.test.mjs",
+     "không tự gán / thu hồi của mình ⇒ AUTHZ_SELF_ASSIGN; khoá API không gọi được action ghi ⇒ AUTHZ_USER_ONLY",
+     "passed"
+    ],
+    [
+     "packages/platform/test/role-actions.test.mjs",
+     "lịch sử: đủ mọi loại cho vai, khớp RoleHistoryItem, biên nhận cho dòng do action ghi; lọc theo người / vai / loại / thời gian; con trỏ không sót không trùng",
+     "passed"
+    ],
+    [
+     "packages/platform/test/role-actions.test.mjs",
+     "ma trận quyền × vai: mọi vai hệ thống + vai riêng đang dùng, ô khớp core.roles.get; includeArchived kèm vai đã ngừng; không có users:write ⇒ 403",
+     "passed"
+    ],
+    [
+     "packages/platform/test/role-actions.test.mjs",
+     "người quản trị cuối: thu hồi lần gán owner của quản trị duy nhất ⇒ CONFLICT AUTHZ_LAST_OWNER; có quản trị khác thì được",
+     "passed"
+    ],
+    [
+     "packages/platform/test/role-actions.test.mjs",
+     "phạm vi chi nhánh: lưu và hiện đúng, KHÔNG cấp quyền cả đơn vị (Q-U-11)",
+     "passed"
+    ],
+    [
+     "packages/platform/test/role-actions.test.mjs",
+     "tạo vai riêng: r-<slug>, luật Cho / Cấm, version 1; mã sai / trùng vai hệ thống / restriction có gốc / Cho * / quyền lạ / gốc quản trị ⇒ từ chối",
+     "passed"
+    ],
+    [
+     "packages/platform/test/role-actions.test.mjs",
+     "vai hệ thống bất biến; sửa vai riêng: tên + thêm / gỡ luật (lý do) + version, bản cũ ⇒ VERSION_STALE; ngừng dùng ⇒ không gán mới, không cấp quyền nữa",
+     "passed"
+    ],
+    [
+     "packages/platform/test/role-actions.test.mjs",
+     "vector RoleHistoryItem (schema/users/auth.schema.json): bản hợp lệ qua, bản sai bị chặn",
+     "passed"
+    ],
+    [
+     "packages/platform/test/role-actions.test.mjs",
+     "xác thực lại (R-USER-29): vai có quyền rủi ro cao ⇒ AUTH_STEP_UP_REQUIRED; sai mật khẩu ⇒ vẫn từ chối; đúng ⇒ ghi step_up_at của phiên, 10 phút sau không hỏi lại",
+     "passed"
+    ],
+    [
+     "packages/platform/test/role-cache-site.test.mjs",
+     "cùng user_id, cùng authz_version, khác site ⇒ không dùng chung đệm",
+     "passed"
+    ],
+    [
+     "packages/platform/test/role-cache-site.test.mjs",
+     "không authz_version: trong hạn dùng lại, khác site không dùng chung, forgetRoles đọc lại",
+     "passed"
+    ],
+    [
+     "packages/platform/test/roles.test.mjs",
+     "app khai vai: được; trùng app khác / sai dạng / quyền module cộng theo roles",
+     "passed"
+    ],
+    [
+     "packages/platform/test/roles.test.mjs",
+     "migration 0002: vai của app vào được, owner không làm vai nền",
+     "passed"
+    ],
+    [
+     "packages/platform/test/roles.test.mjs",
+     "nền: chỉ owner, 12 quyền nền, phạm vi khoá nền",
+     "passed"
+    ],
+    [
+     "packages/server/test/backup-3c1.test.mjs",
+     "kiểm khôi phục: CSDL tạm mới, móc verify chạy trên đúng CSDL tạm, mã thoát báo lại, CSDL tạm bị xoá; CSDL nguồn không bị chạm",
+     "passed"
+    ],
+    [
+     "packages/server/test/backup-3c1.test.mjs",
+     "kiểm không cần CSDL: đúng ⇒ số bảng / dòng; tệp bị cắt ⇒ UAR_BACKUP_INVALID",
+     "passed"
+    ],
+    [
+     "packages/server/test/backup-3c1.test.mjs",
+     "tạo bản sao lưu: tên theo giờ UTC, giữ N bản mới nhất (bản cũ xoá cả manifest)",
+     "passed"
+    ],
+    [
+     "packages/server/test/backup-3c1.test.mjs",
+     "đối soát hỏng (manifest nói 99 dòng) ⇒ UAR_BACKUP_INVALID, CSDL tạm vẫn bị xoá",
+     "passed"
+    ],
+    [
+     "packages/web-shell/test/bang-luoi-mo-hinh.test.mjs",
+     "cột: nhớ độ rộng / ẩn qua kho lưu (tiền tố cũ của app giữ được), bật lại cột ẩn sẵn, ghim trái / phải",
+     "passed"
+    ],
+    [
+     "packages/web-shell/test/bang-luoi-mo-hinh.test.mjs",
+     "lọc nhanh + sắp xếp + cộng tổng theo dòng ĐANG HIỆN (cộng theo xu, không sai số)",
+     "passed"
+    ],
+    [
+     "packages/web-shell/test/bang-luoi-mo-hinh.test.mjs",
+     "lọc theo ô: chữ không dấu; số > < = khoảng; ô tích \"x\" / \"không\"; ngày gõ dd/mm",
+     "passed"
+    ],
+    [
+     "packages/web-shell/test/bang-luoi-mo-hinh.test.mjs",
+     "ngày theo giờ Việt Nam (NT-BH-098): ngày giữ nguyên; thời điểm có múi đổi sang giờ VN; không múi giữ chữ số; không phải ngày giữ chữ",
+     "passed"
+    ],
+    [
+     "packages/web-shell/test/bang-luoi-mo-hinh.test.mjs",
+     "nhóm nhiều cấp: dòng tiêu đề nhóm có số dòng; nhóm thu lại ẩn con",
+     "passed"
+    ],
+    [
+     "packages/web-shell/test/bang-luoi-mo-hinh.test.mjs",
+     "xuất (chỗ cắm onExport): đúng cột đang hiện, dòng đã lọc, tiêu đề hai tầng gộp ô, dòng tổng, ô ngày là Date",
+     "passed"
+    ],
+    [
+     "packages/web-shell/test/bang-luoi-mo-hinh.test.mjs",
+     "định dạng: tiền tròn đồng, đơn giá 4 số lẻ, số lượng 3 số lẻ, 0 để trống khi blankZero",
+     "passed"
+    ],
+    [
+     "packages/web-shell/test/bang-luoi-mo-hinh.test.mjs",
+     "đọc số gõ kiểu Việt: chấm hàng nghìn, phẩy thập phân; \"506018.52\" dán từ Excel là thập phân",
+     "passed"
+    ]
+   ]
+  },
+  {
+   "run_id": "20261212T071553626Z-6454fc94fe26cacb",
+   "status": "PASS",
+   "commit": "5c086dc9a058bb8135b78fcf7d1be8e822579694",
+   "dirty": false,
+   "scope": {
+    "mode": "partial",
+    "name": "capability-verification"
+   },
+   "kind": "test",
+   "runner": "node:test v24.15.0",
+   "environment": {
+    "type": "local",
+    "os": "win32",
+    "arch": "x64",
+    "runtime": "node v24.15.0",
+    "db_engine": "postgres"
+   },
+   "started_at": "2026-12-12T07:15:53.626Z",
+   "duration_ms": 307093,
+   "retry_of": "20261212T070820559Z-771b2f738cac122a",
+   "counts": {
+    "level": "case",
+    "total": 121,
+    "passed": 121,
+    "failed": 0,
+    "skipped": 0,
+    "todo": 0,
+    "cancelled": 0
+   },
+   "manifest_sha256": "sha256:f2f4cdcdfe8a336f4e6f2129a8fdfac87b2d7ca353a78e726814a2a92305fc5f",
+   "report": {
+    "path": "artifacts/junit.xml",
+    "sha256": "sha256:6b628ac451692ca92d974cc0bbddf5941ec550322415c827af97ba9489d07cba",
+    "visibility": "private"
+   },
+   "cases_sha256": "sha256:b180aee39329b4e24272577114f4e6b27f5a7adaadd703feaaf65aa4de8f89d2",
+   "cases": [
+    [
+     "packages/platform/test/action-negative.test.mjs",
+     "chuyển trạng thái đồng thời: hai lệnh \"gửi\" cùng lúc ⇒ đúng một thắng, một dòng hoạt động",
+     "passed"
+    ],
+    [
+     "packages/platform/test/action-negative.test.mjs",
+     "chèn SQL qua danh sách: cột sắp / lọc lạ bị chặn bằng khuôn; giá trị lạ chỉ là dữ liệu; bảng còn nguyên",
+     "passed"
+    ],
+    [
+     "packages/platform/test/action-negative.test.mjs",
+     "gọi qua MCP để lách: cùng quyền, cùng khuôn; quyền rủi ro cao trợ lý không làm thay; bằng chứng ghi là AI thay người",
+     "passed"
+    ],
+    [
+     "packages/platform/test/action-negative.test.mjs",
+     "khoá idempotency theo người gọi: người khác cùng đơn vị dùng trùng khoá ⇒ không nhận phản hồi của người kia",
+     "passed"
+    ],
+    [
+     "packages/platform/test/action-negative.test.mjs",
+     "khoá idempotency theo đơn vị: cùng khoá ở đơn vị khác chạy riêng, không nhận kết quả của đơn vị kia",
+     "passed"
+    ],
+    [
+     "packages/platform/test/action-negative.test.mjs",
+     "thu quyền rồi gửi lại khoá cũ ⇒ FORBIDDEN, không trả lại kết quả đã lưu",
+     "passed"
+    ],
+    [
+     "packages/platform/test/action-negative.test.mjs",
+     "vượt đơn vị qua input: tenantId trong thân bị bỏ; thao tác trên chứng từ của đơn vị khác ⇒ NOT_FOUND",
+     "passed"
+    ],
+    [
+     "packages/platform/test/at20-drill-restore.test.mjs",
+     "AT-20 compareFingerprints: khớp ⇒ rỗng; lược đồ / số dòng / nội dung / bảng thiếu / bảng lạ ⇒ nêu đúng chỗ",
+     "passed"
+    ],
+    [
+     "packages/platform/test/at20-drill-restore.test.mjs",
+     "AT-20 sao lưu (vân trong cùng ảnh chụp) → diễn tập khôi phục cách ly → đối soát khớp, đo RPO / RTO; site đang chạy không bị chạm; ca hỏng bị bắt",
+     "passed"
+    ],
+    [
+     "packages/platform/test/at28-restore-guard.test.mjs",
+     "AT-28 restoreSite: không có gì mới ⇒ khôi phục; giao dịch mới / lược đồ đổi ⇒ từ chối, site nguyên vẹn; discardNewer ⇒ khôi phục, nêu phần bỏ",
+     "passed"
+    ],
+    [
+     "packages/platform/test/authz-manifest.test.mjs",
+     "authzManifest qua bộ kiểm chung users-check; phạm vi khoá mang quyền rủi ro cao ⇒ bộ kiểm chặn",
+     "passed"
+    ],
+    [
+     "packages/platform/test/authz-manifest.test.mjs",
+     "authzManifest: đủ phần, sắp xếp ổn định, không có owner",
+     "passed"
+    ],
+    [
+     "packages/platform/test/dien-tap-khoi-phuc.test.mjs",
+     "TE0-5: sao lưu → đổi dữ liệu và lược đồ → khôi phục ⇒ dữ liệu + lược đồ trùng bản trước, database cũ giữ để lùi; tệp hỏng ⇒ từ chối, site nguyên vẹn",
+     "passed"
+    ],
+    [
+     "packages/platform/test/document-screen.test.mjs",
+     "chi tiết: nút workflow đúng người gọi + tách nhiệm; lý do bắt buộc; chuyển + ghi chú; chuỗi chứng từ",
+     "passed"
+    ],
+    [
+     "packages/platform/test/document-screen.test.mjs",
+     "defineDocumentScreen: loại phản chiếu / cột lạ / create không phải ghi bị chặn",
+     "passed"
+    ],
+    [
+     "packages/platform/test/document-screen.test.mjs",
+     "metadata màn chứng từ: lọc sẵn loại, cột chứng từ, trạng thái từ workflow, nút lập theo quyền; menu gộp hai loại màn",
+     "passed"
+    ],
+    [
+     "packages/platform/test/document-search.test.mjs",
+     "URL ⇄ ListQuery: vector dùng chung với bizcity-platform (hai chiều, thứ tự khoá chuẩn); URL sai bị chặn nêu đúng tham số",
+     "passed"
+    ],
+    [
+     "packages/platform/test/document-search.test.mjs",
+     "con trỏ keyset: duyệt hết không trùng không sót, đúng với sort tăng / giảm, nhiều khoá, khoá rỗng cuối",
+     "passed"
+    ],
+    [
+     "packages/platform/test/document-search.test.mjs",
+     "cột / phép lạ bị chặn nêu đúng chỗ; chuỗi có % _ không phá câu lệnh",
+     "passed"
+    ],
+    [
+     "packages/platform/test/document-search.test.mjs",
+     "cột chuẩn: mỗi cột khai kiểu + phép lọc; thứ tự cột cố định",
+     "passed"
+    ],
+    [
+     "packages/platform/test/document-search.test.mjs",
+     "phạm vi theo vai giao với bộ lọc; action core.document.list: quyền, tham số URL, phạm vi từ branchScope",
+     "passed"
+    ],
+    [
+     "packages/platform/test/document-search.test.mjs",
+     "tìm chứng từ: hai app cùng một danh sách; q, lọc theo loại / nhóm / ngày / tiền; mặc định ẩn lưu trữ",
+     "passed"
+    ],
+    [
+     "packages/platform/test/document-spine.test.mjs",
+     "ctx.documents trong action: chỉ tạo / chuyển chứng từ của module mình; quyền chuyển lấy từ người gọi",
+     "passed"
+    ],
+    [
+     "packages/platform/test/document-spine.test.mjs",
+     "không xoá: huỷ nháp cần lý do; lưu trữ chỉ khi đã kết thúc; lưu trữ thì không chuyển; khôi phục; hoạt động chỉ thêm",
+     "passed"
+    ],
+    [
+     "packages/platform/test/document-spine.test.mjs",
+     "ngoại tệ: sửa được khi nháp; rời nháp thì tiền + tỷ giá đóng băng; duyệt ghi người duyệt; hoạt động đủ bước",
+     "passed"
+    ],
+    [
+     "packages/platform/test/document-spine.test.mjs",
+     "phản chiếu: khai đúng một cách ghi; trạng thái lạ bị từ chối; thêm → cập nhật → đổi trạng thái ghi hoạt động; gọi lặp không ghi thêm",
+     "passed"
+    ],
+    [
+     "packages/platform/test/document-spine.test.mjs",
+     "resolveMoney: cùng tiền ⇒ tỷ giá 1; ngoại tệ cần tỷ giá + nguyên tệ, máy chủ tự tính tổng (R-FX-1..3)",
+     "passed"
+    ],
+    [
+     "packages/platform/test/document-spine.test.mjs",
+     "tiền tệ (contracts): chữ số lẻ, làm tròn nửa xa số 0, quy về tiền hạch toán",
+     "passed"
+    ],
+    [
+     "packages/platform/test/document-spine.test.mjs",
+     "tạo: số theo dãy của loại, nháp đầu tiên, meta đúng khoá; sai khoá / sai kiểu bị từ chối",
+     "passed"
+    ],
+    [
+     "packages/platform/test/documents-events.test.mjs",
+     "cô lập đơn vị (RLS): vai ứng dụng chỉ thấy dòng của đơn vị đang đặt",
+     "passed"
+    ],
+    [
+     "packages/platform/test/documents-events.test.mjs",
+     "cấp số: bộ đếm mặc định của lõi, tăng dần theo (đơn vị, dãy, năm), mỗi đơn vị một dãy",
+     "passed"
+    ],
+    [
+     "packages/platform/test/documents-events.test.mjs",
+     "liên kết DocLink: vai hợp lệ, gắn lặp giữ một dòng, đọc hai chiều",
+     "passed"
+    ],
+    [
+     "packages/platform/test/documents-events.test.mjs",
+     "phiên bản: chỉ thêm; nội dung trùng bản mới nhất ⇒ không thêm; đọc lại đúng ảnh chụp",
+     "passed"
+    ],
+    [
+     "packages/platform/test/documents-events.test.mjs",
+     "sự kiện: outbox → subscriber nhận đúng một lần; lỗi thì thử lại, quá số lần ⇒ dead",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-journey.test.mjs",
+     "Q-UIF-12 = C: KHÔNG có cổng ⇒ coverage \"docs-only\" + ghi chú, entries rỗng — không giả vờ đầy đủ",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-journey.test.mjs",
+     "Q-UIF-15/16: actor + stateVerified đi qua nguyên vẹn; partial chỉ có khi cổng báo (lõi không tự đoán); actor/stateVerified sai khuôn ⇒ cổng hỏng",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-journey.test.mjs",
+     "cô lập và phạm vi: đơn vị khác không thấy; branchScope của người gọi được CHUYỂN cho cổng; thiếu quyền ⇒ FORBIDDEN; item_id sai ⇒ ZOD",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-journey.test.mjs",
+     "khai báo: GET /api/v1/item-journey, quyền documents:read, chỉ đọc, MCP + trợ lý chỉ đọc; ITEM_JOURNEY_ACTIONS",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-journey.test.mjs",
+     "khuôn: app trả khoá tiền / giá ⇒ cổng bị coi là hỏng; known = false khi chuyển không thuộc loại + phiên bản; null khi không nêu loại",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-journey.test.mjs",
+     "phân trang: mặc định 50, trần 200, cursor chuyển nguyên; cổng trả quá limit ⇒ lỗi",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-journey.test.mjs",
+     "thứ tự do LÕI bảo đảm: cổng trả lộn xộn ⇒ cũ → mới theo `at` (so theo thời điểm thật, không theo chuỗi), hoà thì theo doc_ref",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-journey.test.mjs",
+     "đầu-cuối với cổng ghi 4b: app ghi dòng SAU cổng, cổng journey đọc lại — cũ → mới, known:true, doc_ref dẫn sang core.trace.lookup",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-record.test.mjs",
+     "AT04 + AT15: chuỗi TSCĐ bảy bước — liên kết đúng vai, phiên bản chụp loại + khoá, sự kiện một / chứng từ; trace.lookup truy ngược thanh lý → mua",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-record.test.mjs",
+     "AT05: ITEM_STATE TUỲ CHỌN — có cổng thì đối chiếu từng ô (cộng dồn các dòng cùng ô); ô app không theo dõi (null) không chặn; thiếu số ⇒ STATE_INSUFFICIENT, không ghi gì",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-record.test.mjs",
+     "AT06: một chứng từ nhiều đơn vị (3 serial) ⇒ một liên kết, một phiên bản, MỘT sự kiện 3 mục",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-record.test.mjs",
+     "AT07: dịch vụ — chuỗi mua → nghiệm thu → sử dụng, không có vị trí kho; khoá vật lý bị chặn",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-record.test.mjs",
+     "AT08: CCDC — cấp phát một serial chỉ một lần (ô received/serial hết sau khi cấp); thu hồi vượt số đang giữ bị chặn",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-record.test.mjs",
+     "AT10: loại nâng phiên bản giữa chuỗi — bước ghim v1 vẫn kiểm theo v1, bước v2 theo v2; phiên bản chụp đúng loại cũ",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-record.test.mjs",
+     "AT11: năng lực tắt, prev không có / ở đơn vị khác, doc ngoài module ⇒ chặn và KHÔNG ghi gì",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-record.test.mjs",
+     "AT12 + AT06: gửi lại cả action không ghi lần hai; gọi lại cổng cùng nội dung không nhân đôi liên kết / sự kiện / phiên bản",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-record.test.mjs",
+     "Q-UIF-11: 450 dòng ⇒ 3 sự kiện 200 / 200 / 50 (dedupeKey theo lô), MỘT liên kết, MỘT phiên bản; ĐO kích thước sự kiện thật",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-record.test.mjs",
+     "Q-UIF-9: requireState do lớp nghiệp vụ bật — thiếu cổng ⇒ STATE_PORT_MISSING; không bật ⇒ chạy, stateVerified:false; bước đầu không đòi",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-record.test.mjs",
+     "dry-run không ghi gì; lỗi SAU cổng (app ghi hỏng) huỷ cả liên kết / phiên bản / sự kiện cùng giao dịch (Q-UIF-13)",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-record.test.mjs",
+     "nguyên tử: một bước sai trong lô ⇒ KHÔNG bước nào được ghi",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-serials.test.mjs",
+     "I5.5-1: một mặt hàng 100 đơn vị = 100 seri_item_id riêng, một item_id; gửi lại cùng nguồn trả lại, không sinh đôi",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-serials.test.mjs",
+     "I5.5-2: theo số lượng / theo lô không kèm mã từng chiếc; từng chiếc đòi đủ đúng số mã, không lặp, số lượng nguyên",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-serials.test.mjs",
+     "I5.5-3: trùng số hãng trong vùng bị chặn (sau chuẩn hoá); vùng khác / mặt hàng khác không chặn nhầm; mã tem duy nhất",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-serials.test.mjs",
+     "I5.5-4: lô có một đơn vị sai ⇒ từ chối cả lô, không ghi gì; cổng ITEM_MASTER chặn mặt hàng lạ; ID cũ chỉ qua adoptExisting",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-serials.test.mjs",
+     "I5.5-4b: sai mặt hàng, sai đơn vị, đơn vị chưa gắn mặt hàng, số lượng ≠ 1, thiếu serial ⇒ từ chối, không ghi",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-serials.test.mjs",
+     "I5.5-5/8: một đơn vị TSCĐ đi bảy bước — truy hai chiều; đổi mục đích giữ ID; dòng truy vết chỉ thêm",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-serials.test.mjs",
+     "I5.5-6: gửi lại không ghi đôi; bán hai lần bị chặn; hai phiên đồng thời chỉ một qua; huỷ giao dịch không để lại gì",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-serials.test.mjs",
+     "I5b: gắn mặt hàng cho đơn vị cách ly; cùng mặt hàng không ghi; đổi / bỏ chỉ với reassign; cờ không lọt ra ngoài; cổng, đơn vị khác, trùng số hãng",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-step.test.mjs",
+     "assertItemStep ném theo Errors.* của lõi, kèm details.reason",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-step.test.mjs",
+     "chuyển: không có / sai trạng thái đầu / chưa hiện thực / năng lực tắt",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-step.test.mjs",
+     "kiểu: số lượng > 0, ≤ 4 chữ số lẻ; ULID; doc_ref",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-step.test.mjs",
+     "liên kết: chuyển có link cần prev; bước đầu không có; không tự nối",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-step.test.mjs",
+     "loại / phiên bản: không có ⇒ NOT_FOUND; dùng ĐÚNG phiên bản đã ghim, không bản mới nhất (R-STD-UIF-8)",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-step.test.mjs",
+     "lô sự kiện và dedupeKey (Q-UIF-11)",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-step.test.mjs",
+     "mọi chuyển BẮT BUỘC của sáu hồ sơ vàng (40 chuyển) đều qua khi khai đúng",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-step.test.mjs",
+     "requireState (Q-UIF-9): lõi chỉ chuyển tiếp cờ — độ chặt do lớp nghiệp vụ quyết",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-step.test.mjs",
+     "số thập phân chính xác + bảo toàn số lượng (UIF-AT06)",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-step.test.mjs",
+     "định danh: thiếu / thừa / lạc bản chất; theo dõi lô-serial; KHÔNG có tiền / tài khoản",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-types.test.mjs",
+     "R-STD-UIF-4: khai báo không chứa SQL / bảng / mã chạy",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-types.test.mjs",
+     "R-STD-UIF-8: phiên bản — tăng mới đăng ký lại, bản cũ vẫn đọc được",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-types.test.mjs",
+     "UIF-AT01: loại thứ N từ cấu hình, 0 mã, kế thừa hồ sơ tool",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-types.test.mjs",
+     "UIF-AT03: dịch vụ bật stock, năng lực lạ, xung đột bị chặn",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-types.test.mjs",
+     "cổng năng lực và chuyển ở server (R-STD-UIF-12, R-STD-UIF-6)",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-types.test.mjs",
+     "hồ sơ vàng trong mã khớp bản chủ của open-platform (sha256)",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-types.test.mjs",
+     "kế thừa loại: ≤ 3 tầng, không bỏ bớt của cha, không vòng",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-types.test.mjs",
+     "sáu hồ sơ vàng: loại chuẩn khai đúng đều đăng ký được",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-types.test.mjs",
+     "trace được + bóc tách được: chuyển thêm cần link; keys đủ theo năng lực",
+     "passed"
+    ],
+    [
+     "packages/platform/test/item-types.test.mjs",
+     "uifTraceKeys suy định danh theo năng lực (§2b)",
+     "passed"
+    ],
+    [
+     "packages/platform/test/money-invariants.test.mjs",
+     "Nợ = Có: lệch ⇒ UNBALANCED_ENTRY có hai tổng + độ lệch; dòng hai bên / âm ⇒ báo theo dòng",
+     "passed"
+    ],
+    [
+     "packages/platform/test/money-invariants.test.mjs",
+     "số lớn tính chính xác (vượt độ chính xác của số thực vẫn đúng tới xu)",
+     "passed"
+    ],
+    [
+     "packages/platform/test/money-invariants.test.mjs",
+     "số tiền sai ở dòng ⇒ báo TỪNG dòng (khoá, thứ tự, trường, giá trị, lý do), không gộp",
+     "passed"
+    ],
+    [
+     "packages/platform/test/money-invariants.test.mjs",
+     "trục chứng từ: tạo / sửa có dòng lệch ⇒ chặn, lỗi nêu số chứng từ vừa cấp + link; số không bị tiêu",
+     "passed"
+    ],
+    [
+     "packages/platform/test/money-invariants.test.mjs",
+     "Σ dòng = tổng: đúng thì qua; lệch ⇒ lỗi nêu chứng từ, link, hai số tiền, độ lệch, từng dòng, cách sửa",
+     "passed"
+    ],
+    [
+     "packages/platform/test/money-invariants.test.mjs",
+     "Σ phân bổ = tổng gốc; số lẻ đúng tới xu (tiền 2 chữ số lẻ)",
+     "passed"
+    ],
+    [
+     "packages/platform/test/role-actions.test.mjs",
+     "bộ action: đủ 9 id chuẩn §16.2 + ma trận + dùng lại, gác users:write (thời kỳ chuyển), không mở cho trợ lý, gắn HTTP được (input.omit — L-138)",
+     "passed"
+    ],
+    [
+     "packages/platform/test/role-actions.test.mjs",
+     "có hiệu lực ngay: CÙNG vé cũ của người được gán đổi quyền ở yêu cầu kế (gán ⇒ 200, thu hồi ⇒ 403); authz_version tăng",
+     "passed"
+    ],
+    [
+     "packages/platform/test/role-actions.test.mjs",
+     "cô lập đơn vị: không gán cho người của đơn vị khác, không thấy vai / lịch sử của đơn vị khác",
+     "passed"
+    ],
+    [
+     "packages/platform/test/role-actions.test.mjs",
+     "danh sách / xem / sổ quyền: vai hệ thống kèm app, số người giữ; ma trận từ vai; vai không có ⇒ 404",
+     "passed"
+    ],
+    [
+     "packages/platform/test/role-actions.test.mjs",
+     "dùng lại vai đã ngừng: lý do bắt buộc, quyền về ngay, gọi lại không đổi, vai hệ thống / không có ⇒ từ chối; lịch sử ghi role_updated",
+     "passed"
+    ],
+    [
+     "packages/platform/test/role-actions.test.mjs",
+     "gán / thu hồi lặp: gán lại dòng đang mở trả dòng cũ (created false, không thêm); cùng khoá ⇒ phát lại; thu hồi lại ⇒ alreadyRevoked, không đổi",
+     "passed"
+    ],
+    [
+     "packages/platform/test/role-actions.test.mjs",
+     "không leo thang: Cho quyền mình không có, vai gốc vượt quyền, gán vai vượt quyền, đụng người giữ quyền mình không có, gỡ Cấm mở quyền mình không có ⇒ AUTHZ_ROLE_EXCEEDS_GRANTOR",
+     "passed"
+    ],
+    [
+     "packages/platform/test/role-actions.test.mjs",
+     "không tự gán / thu hồi của mình ⇒ AUTHZ_SELF_ASSIGN; khoá API không gọi được action ghi ⇒ AUTHZ_USER_ONLY",
+     "passed"
+    ],
+    [
+     "packages/platform/test/role-actions.test.mjs",
+     "lịch sử: đủ mọi loại cho vai, khớp RoleHistoryItem, biên nhận cho dòng do action ghi; lọc theo người / vai / loại / thời gian; con trỏ không sót không trùng",
+     "passed"
+    ],
+    [
+     "packages/platform/test/role-actions.test.mjs",
+     "ma trận quyền × vai: mọi vai hệ thống + vai riêng đang dùng, ô khớp core.roles.get; includeArchived kèm vai đã ngừng; không có users:write ⇒ 403",
+     "passed"
+    ],
+    [
+     "packages/platform/test/role-actions.test.mjs",
+     "người quản trị cuối: thu hồi lần gán owner của quản trị duy nhất ⇒ CONFLICT AUTHZ_LAST_OWNER; có quản trị khác thì được",
+     "passed"
+    ],
+    [
+     "packages/platform/test/role-actions.test.mjs",
+     "phạm vi chi nhánh: lưu và hiện đúng, KHÔNG cấp quyền cả đơn vị (Q-U-11)",
+     "passed"
+    ],
+    [
+     "packages/platform/test/role-actions.test.mjs",
+     "tạo vai riêng: r-<slug>, luật Cho / Cấm, version 1; mã sai / trùng vai hệ thống / restriction có gốc / Cho * / quyền lạ / gốc quản trị ⇒ từ chối",
+     "passed"
+    ],
+    [
+     "packages/platform/test/role-actions.test.mjs",
+     "vai hệ thống bất biến; sửa vai riêng: tên + thêm / gỡ luật (lý do) + version, bản cũ ⇒ VERSION_STALE; ngừng dùng ⇒ không gán mới, không cấp quyền nữa",
+     "passed"
+    ],
+    [
+     "packages/platform/test/role-actions.test.mjs",
+     "vector RoleHistoryItem (schema/users/auth.schema.json): bản hợp lệ qua, bản sai bị chặn",
+     "passed"
+    ],
+    [
+     "packages/platform/test/role-actions.test.mjs",
+     "xác thực lại (R-USER-29): vai có quyền rủi ro cao ⇒ AUTH_STEP_UP_REQUIRED; sai mật khẩu ⇒ vẫn từ chối; đúng ⇒ ghi step_up_at của phiên, 10 phút sau không hỏi lại",
+     "passed"
+    ],
+    [
+     "packages/platform/test/role-cache-site.test.mjs",
+     "cùng user_id, cùng authz_version, khác site ⇒ không dùng chung đệm",
+     "passed"
+    ],
+    [
+     "packages/platform/test/role-cache-site.test.mjs",
+     "không authz_version: trong hạn dùng lại, khác site không dùng chung, forgetRoles đọc lại",
+     "passed"
+    ],
+    [
+     "packages/platform/test/roles.test.mjs",
+     "app khai vai: được; trùng app khác / sai dạng / quyền module cộng theo roles",
+     "passed"
+    ],
+    [
+     "packages/platform/test/roles.test.mjs",
+     "migration 0002: vai của app vào được, owner không làm vai nền",
+     "passed"
+    ],
+    [
+     "packages/platform/test/roles.test.mjs",
+     "nền: chỉ owner, 12 quyền nền, phạm vi khoá nền",
+     "passed"
+    ],
+    [
+     "packages/server/test/backup-3c1.test.mjs",
+     "kiểm khôi phục: CSDL tạm mới, móc verify chạy trên đúng CSDL tạm, mã thoát báo lại, CSDL tạm bị xoá; CSDL nguồn không bị chạm",
+     "passed"
+    ],
+    [
+     "packages/server/test/backup-3c1.test.mjs",
+     "kiểm không cần CSDL: đúng ⇒ số bảng / dòng; tệp bị cắt ⇒ UAR_BACKUP_INVALID",
+     "passed"
+    ],
+    [
+     "packages/server/test/backup-3c1.test.mjs",
+     "tạo bản sao lưu: tên theo giờ UTC, giữ N bản mới nhất (bản cũ xoá cả manifest)",
+     "passed"
+    ],
+    [
+     "packages/server/test/backup-3c1.test.mjs",
+     "đối soát hỏng (manifest nói 99 dòng) ⇒ UAR_BACKUP_INVALID, CSDL tạm vẫn bị xoá",
+     "passed"
+    ],
+    [
+     "packages/web-shell/test/bang-luoi-mo-hinh.test.mjs",
+     "cột: nhớ độ rộng / ẩn qua kho lưu (tiền tố cũ của app giữ được), bật lại cột ẩn sẵn, ghim trái / phải",
+     "passed"
+    ],
+    [
+     "packages/web-shell/test/bang-luoi-mo-hinh.test.mjs",
+     "lọc nhanh + sắp xếp + cộng tổng theo dòng ĐANG HIỆN (cộng theo xu, không sai số)",
+     "passed"
+    ],
+    [
+     "packages/web-shell/test/bang-luoi-mo-hinh.test.mjs",
+     "lọc theo ô: chữ không dấu; số > < = khoảng; ô tích \"x\" / \"không\"; ngày gõ dd/mm",
+     "passed"
+    ],
+    [
+     "packages/web-shell/test/bang-luoi-mo-hinh.test.mjs",
+     "ngày theo giờ Việt Nam (NT-BH-098): ngày giữ nguyên; thời điểm có múi đổi sang giờ VN; không múi giữ chữ số; không phải ngày giữ chữ",
+     "passed"
+    ],
+    [
+     "packages/web-shell/test/bang-luoi-mo-hinh.test.mjs",
+     "nhóm nhiều cấp: dòng tiêu đề nhóm có số dòng; nhóm thu lại ẩn con",
+     "passed"
+    ],
+    [
+     "packages/web-shell/test/bang-luoi-mo-hinh.test.mjs",
+     "xuất (chỗ cắm onExport): đúng cột đang hiện, dòng đã lọc, tiêu đề hai tầng gộp ô, dòng tổng, ô ngày là Date",
+     "passed"
+    ],
+    [
+     "packages/web-shell/test/bang-luoi-mo-hinh.test.mjs",
+     "định dạng: tiền tròn đồng, đơn giá 4 số lẻ, số lượng 3 số lẻ, 0 để trống khi blankZero",
+     "passed"
+    ],
+    [
+     "packages/web-shell/test/bang-luoi-mo-hinh.test.mjs",
+     "đọc số gõ kiểu Việt: chấm hàng nghìn, phẩy thập phân; \"506018.52\" dán từ Excel là thập phân",
+     "passed"
+    ]
+   ]
+  }
+ ]
+}

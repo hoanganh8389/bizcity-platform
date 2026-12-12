@@ -1,0 +1,64 @@
+{
+  "base": {
+    "profiles": {
+      "schema_version": "bizcity_capability_profile@1",
+      "status": "proposed",
+      "decision": "Q-TEST",
+      "dimensions": {
+        "unit": { "en": "x", "vi": "x" }, "db": { "en": "x", "vi": "x" }, "security": { "en": "x", "vi": "x" },
+        "idempotency": { "en": "x", "vi": "x" }, "oracle": { "en": "x", "vi": "x" }, "recovery": { "en": "x", "vi": "x" }
+      },
+      "capabilities": [
+        {
+          "id": "cap", "name": { "en": "Cap", "vi": "Cap" }, "library": "lib", "assets": [],
+          "cells": {
+            "unit": { "need": "not_applicable", "reason": { "en": "x", "vi": "x" } },
+            "db": { "need": "not_applicable", "reason": { "en": "x", "vi": "x" } },
+            "security": { "need": "required", "critical": true },
+            "idempotency": { "need": "not_applicable", "reason": { "en": "x", "vi": "x" } },
+            "oracle": { "need": "not_applicable", "reason": { "en": "x", "vi": "x" } },
+            "recovery": { "need": "not_applicable", "reason": { "en": "x", "vi": "x" } }
+          },
+          "claims": [
+            { "id": "cap.security.a", "cell": "security", "en": "a", "vi": "a", "tests": [["a.test.mjs", "deny"]] },
+            { "id": "cap.security.b", "cell": "security", "en": "b", "vi": "b", "tests": [["b.test.mjs", "tenant"]] }
+          ]
+        }
+      ]
+    },
+    "evidence": { "schema_version": "bizcity_capability_evidence@1", "repo": "lib", "release": "1.0.0", "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" },
+    "run": {
+      "run_id": "r1", "status": "PASS", "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "dirty": false, "started_at": "2026-12-12T01:00:00.000Z",
+      "cases": [["a.test.mjs", "deny: x", "passed"], ["b.test.mjs", "tenant: y", "passed"]]
+    },
+    "runs": [{}]
+  },
+  "cases": [
+    { "name": "đủ test, lượt sạch", "expect": "PASS/open" },
+    { "name": "một ca hỏng", "runs": [{ "status": "FAIL", "cases": [["a.test.mjs", "deny: x", "passed"], ["b.test.mjs", "tenant: y", "failed"]] }], "expect": "FAIL/closed" },
+    { "name": "ca bị bỏ qua không phải đạt", "runs": [{ "cases": [["a.test.mjs", "deny: x", "passed"], ["b.test.mjs", "tenant: y", "skipped"]] }], "expect": "PARTIAL/closed" },
+    { "name": "mọi ca bị bỏ qua", "runs": [{ "cases": [["a.test.mjs", "deny: x", "skipped"], ["b.test.mjs", "tenant: y", "skipped"]] }], "expect": "BLOCKED/closed" },
+    { "name": "test không chạy", "runs": [{ "cases": [["c.test.mjs", "other", "passed"]] }], "expect": "UNKNOWN/closed" },
+    { "name": "tên test khớp hai ca: không đoán", "runs": [{ "cases": [["a.test.mjs", "deny: x", "passed"], ["a.test.mjs", "deny: z", "passed"], ["b.test.mjs", "tenant: y", "passed"]] }], "expect": "PARTIAL/closed" },
+    { "name": "cây mã không sạch", "runs": [{ "dirty": true }], "expect": "UNKNOWN/closed" },
+    { "name": "lượt quá giờ", "runs": [{ "status": "TIMEOUT" }], "expect": "UNKNOWN/closed" },
+    { "name": "lượt sau hỏng thắng lượt trước đạt", "runs": [{}, { "run_id": "r2", "status": "FAIL", "started_at": "2026-12-12T02:00:00.000Z", "cases": [["a.test.mjs", "deny: x", "failed"], ["b.test.mjs", "tenant: y", "passed"]] }], "expect": "FAIL/closed" },
+    { "name": "lượt sạch chạy lại sau lượt không sạch", "runs": [{ "dirty": true }, { "run_id": "r2", "started_at": "2026-12-12T02:00:00.000Z" }], "expect": "PASS/open" },
+    { "name": "bản mới chưa có lượt: bằng chứng cũ chỉ là STALE", "release": "1.1.0", "expect": "STALE/closed" },
+    { "name": "bản cũ hơn bằng chứng: không suy ngược", "release": "0.9.0", "expect": "UNKNOWN/closed" },
+    {
+      "name": "một tuyên bố chưa có test chặn PASS",
+      "claims": { "claims": [{ "id": "cap.security.a", "cell": "security", "en": "a", "vi": "a", "tests": [["a.test.mjs", "deny"]] }, { "id": "cap.security.c", "cell": "security", "en": "c", "vi": "c", "tests": [], "gap": "no_test" }] },
+      "expect": "PARTIAL/closed"
+    },
+    { "name": "bằng chứng đúng hợp đồng", "check": "evidence", "expect": "VALID" },
+    { "name": "bằng chứng của commit khác bản phát hành", "check": "evidence", "release_head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "expect": "INVALID" },
+    { "name": "một lượt đo commit khác", "check": "evidence", "runs": [{ "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb" }], "expect": "INVALID" },
+    { "name": "danh sách ca đổi sau khi ghi", "check": "evidence", "tamper": true, "expect": "INVALID" },
+    { "name": "không có lượt", "check": "evidence", "runs": [], "expect": "INVALID" },
+    { "name": "hồ sơ đúng hợp đồng", "check": "profiles", "expect": "VALID" },
+    { "name": "bắt buộc mà không có tuyên bố", "check": "profiles", "claims": { "claims": [] }, "expect": "INVALID" },
+    { "name": "tuyên bố không test, không nêu khoảng trống", "check": "profiles", "claims": { "claims": [{ "id": "cap.security.a", "cell": "security", "en": "a", "vi": "a", "tests": [] }] }, "expect": "INVALID" },
+    { "name": "tuyên bố gắn sai chiều", "check": "profiles", "claims": { "claims": [{ "id": "cap.unit.a", "cell": "security", "en": "a", "vi": "a", "tests": [["a.test.mjs", "deny"]] }] }, "expect": "INVALID" }
+  ]
+}

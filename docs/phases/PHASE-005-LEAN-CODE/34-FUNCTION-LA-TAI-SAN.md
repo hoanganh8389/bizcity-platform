@@ -99,7 +99,7 @@ Mỗi mức liệt kê đúng bằng chứng làm nên nó. Mất bằng chứng
 | ASSET-2 | Bộ trích: tham số / trả về / lỗi / `@example` / use-when, tham chiếu test, đồ thị gọi tĩnh (sửa ADR-0003, nâng phiên bản khuôn) | PR chốt thiết kế khuôn |
 | ASSET-3 | Trang tài sản đủ mười nhóm, Used By tách tĩnh / runtime, Contributors theo symbol, JSON-LD, `.md`, bản ghi agent v2 | ASSET-2 |
 | ASSET-4 | Why Changed: mục "Why" trong mẫu PR các repo thư viện, trích vào biên nhận thay đổi | — |
-| ASSET-5 | Evidence & Tests: nối bản ghi bằng chứng ↔ symbol; mức tin cậy | Q-LCL-24 |
+| ASSET-5 | Evidence & Tests: nối bản ghi bằng chứng ↔ symbol; mức tin cậy. <!-- [2026-12-12 02:23 PM Johnny Chu - Chu Hoàng Anh] LCL-ASSET --> Phần dữ liệu đã có: ma trận năng lực yêu cầu / thực tế, xem [35](35-TAC-DONG-VA-MA-TRAN-KIEM-CHUNG.md); còn mức tin cậy | Q-LCL-24 |
 | ASSET-6 | Agent đóng góp | Q-LCL-22 |
 | ASSET-7 | Ý định nghiệp vụ và ngành nghề; thẻ Business Specs, AI Skills | Q-LCL-25 |
 
