@@ -17,7 +17,7 @@ Phase này không tạo sổ, chuẩn, registry, bộ kiểm hay điểm Trust m
 | Gói | Repo chủ trì | Việc | Cổng thoát | Trạng thái |
 |---|---|---|---|---|
 | MAT-01 | bizcity-platform | kiểm lại mốc đầu; nối chỉ số đề xuất vào danh mục 59 chỉ số; chỉ ra chỗ trùng, chỗ thiếu, chỗ lệch | mọi chỉ số có chỗ đo hoặc ghi thiếu; số kiểm lại được từ dữ liệu gốc | ✔ [10-KIEM-KE](10-KIEM-KE-CHI-SO.md) |
-| MAT-02 | opensilk-benchmarks | chạy thử thí nghiệm Library Impact (LI-0…LI-2) | có lượt thật, gồm cả lượt hỏng | ⛔ chờ Q-LCL-28: khoá API của chủ và lệnh "chạy" |
+| MAT-02 | opensilk-benchmarks | chạy thử thí nghiệm Library Impact (LI-0…LI-2) | có lượt thật, gồm cả lượt hỏng | ◐ đợt 1 xong: 3 phiên, 0,59 USD, đều đạt 12 / 12 ([ORDER-1](https://github.com/hoanganh8389/opensilk-benchmarks/blob/main/experiments/ORDER-1.md)). **Không app nào dùng API của lõi** ⇒ bài này không đo được thư viện; chờ bài bản 2 <!-- [2026-12-12 05:43 PM Johnny Chu - Chu Hoàng Anh] MAT-02 — đợt 1 --> |
 | MAT-03 | bizcity-platform · open-silk | khi nào dùng, khi nào không, ví dụ chạy được, vai; sửa câu tra trượt | độ phủ có mẫu số; bộ câu độc lập mới | ☐ nối với ASSET-2, META-2 ở [PHASE-005 · 34](../PHASE-005-LEAN-CODE/34-FUNCTION-LA-TAI-SAN.md) |
 | MAT-04 | open-silk · các kit | đóng pilot Starter | theo [PHASE-006](../PHASE-006-BUSINESS-APP-STARTER/README.md) | ➡ làm ở PHASE-006 (BAS-05, BAS-06), không đếm lại ở đây |
 | MAT-05 | bizcity-platform · tracking-open-library | nối CLL, Failure Ledger, bằng chứng, hoạt động thư viện thành phễu; cảnh báo số cũ | dựng lại tất định, không đếm hai lần | ☐ sau MAT-07b |
@@ -66,6 +66,13 @@ Cấp là điều kiện tích luỹ, xét riêng từng repo và từng bản. 
 | M6 | người dùng tự làm được việc | ≥ 80 % việc được chấp nhận, giảm ≥ 30 % thời gian trung vị so với đối chứng |
 
 Hiện chưa repo nào được xét cấp. Với open-silk beta.21: M3 chưa đạt (Hit@5 75 %, Hit@1 50 %), M4 chưa đạt (5 / 12 cổng).
+
+### 3c. Đợt 1 của MAT-02 dạy gì <!-- [2026-12-12 05:43 PM Johnny Chu - Chu Hoàng Anh] MAT-02 — đợt 1 -->
+
+- Bài điều chuyển hàng bỏ qua đăng nhập, quyền, duyệt và kế toán, tức là bỏ đúng phần lõi lo. Phần còn lại agent tự viết khoảng 200 dòng trong một đến hai phút.
+- Vì vậy chênh lệch token giữa ba nhóm **không có ý nghĩa**, và **không chạy nốt 12 phiên** trên bài này.
+- Bài đo được phải **không thể đạt nếu thiếu thứ lõi cung cấp**: đăng nhập và vai, tách đơn vị, duyệt trước khi xuất, nhật ký, nâng cấp khi đã có dữ liệu. Mọi nhóm làm cùng một bài, cùng phép nghiệm thu.
+- Đây cũng là giới hạn thật của lời chào "bắt đầu với 90 %": app nhỏ, một đơn vị, không quyền thì dùng lõi chưa chắc lợi hơn viết mới.
 
 ## 4. Ràng buộc
 

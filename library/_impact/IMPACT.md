@@ -86,6 +86,6 @@ What is measured today, what is not, and which run proves it. `UNKNOWN` means no
 
 | Experiment | Status | Reason |
 |---|---|---|
-| library-impact LI-0 … LI-5 | BLOCKED | Design only. Needs the owner's order to run, an API key and a disposable container; no run exists yet. |
+| library-impact LI-0 … LI-5 | BLOCKED | Three trial runs (0.59 USD) were accepted, but no app used the core, so that task cannot measure the library. A task that needs the core comes next. |
 
 A `PASS` covers only the claim it stands next to, on that release. It is not a certificate for the whole system.
