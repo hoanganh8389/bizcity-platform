@@ -5,7 +5,7 @@
 <!-- [2026-12-06 08:05 PM Johnny Chu - Chu Hoàng Anh] CLL-01 — 1.1.0, chủ chốt Q-CLL-4 (2026-12-06): đường A theo LDT §16.2.1 (năng lực ≥ 2 app, bất biến được nhận qua ADR bảy câu); ghi rõ công cụ bước ① ② chưa có; mỗi bước để lại bản ghi theo bizcity_capability_learning@1; open-core = open-silk. -->
 <!-- [2026-12-06 09:10 PM Johnny Chu - Chu Hoàng Anh] CLL-03 — 1.2.0, chủ chốt giữ dấu @1 (2026-12-06): khối AGENTS + mẫu PR thêm phần sổ học năng lực; SC-STD-4 thêm hai cảnh báo "bản cũ", không đổi cách tính mức S. -->
 
-> **Phiên bản:** 1.3.0 · 2026-12-06 · **Trạng thái:** Chấp nhận — chủ chốt 2026-11-29; 1.1 chủ chốt Q-CLL-4 2026-12-06; 1.2 chủ chốt giữ dấu `@1` 2026-12-06; 1.3 công cụ bước ① ② đã có (open-silk #428), khối AGENTS trỏ công cụ thật <!-- [2026-12-06 09:19 PM Johnny Chu - Chu Hoàng Anh] CLL-06 -->
+> **Phiên bản:** 1.3.1 · 2026-12-12 (thêm §0b làm rõ phạm vi, không đổi luật) <!-- [2026-12-12 10:19 PM Johnny Chu - Chu Hoàng Anh] CORE-FIRST-PHAM-VI --> · **Trạng thái:** Chấp nhận — chủ chốt 2026-11-29; 1.1 chủ chốt Q-CLL-4 2026-12-06; 1.2 chủ chốt giữ dấu `@1` 2026-12-06; 1.3 công cụ bước ① ② đã có (open-silk #428), khối AGENTS trỏ công cụ thật <!-- [2026-12-06 09:19 PM Johnny Chu - Chu Hoàng Anh] CLL-06 -->
 > **Bộ kiểm:** `tools/standard-check.mjs --repo <thư mục>` — **SC-STD-4**
 > **Ghi bản ghi:** [`bizcity_capability_learning@1`](BIZCITY-CAPABILITY-LEARNING-v1.md) (1.0.0 <!-- [2026-12-06 10:05 PM Johnny Chu - Chu Hoàng Anh] CLL-01c -->) · **Tên repo:** "open-core" trong chuẩn này = repo **open-silk** (cùng remote, đổi tên)
 > **Mẫu:** [khối AGENTS](../../templates/loi-truoc/AGENTS-khoi.md) · [mẫu PR](../../templates/loi-truoc/pull_request_template.md)
@@ -14,6 +14,19 @@
 ## 0. Một câu
 
 **Thứ phổ thông viết ở app phải được hỏi "lõi có chưa?" trước khi viết, được dò ra nếu lỡ viết, được rút lên lõi bằng đường ngắn, rồi app xoá bản riêng — để open-core ngày càng hoàn thiện và app sau viết ít hơn.**
+
+## 0b. Phạm vi: sau khi đã chọn xây trên OpenSilk <!-- [2026-12-12 10:19 PM Johnny Chu - Chu Hoàng Anh] CORE-FIRST-PHAM-VI -->
+
+Hai quyết định khác nhau, theo thứ tự:
+
+| Quyết định | Câu hỏi | Ai trả lời |
+|---|---|---|
+| **Chọn giải pháp** (Value First) | Việc này cần gì là đủ: không viết mã, công cụ sẵn có, cấu hình ứng dụng sẵn có, dùng lại một hàm, framework, hay viết mới? | skill [AgentLess](https://github.com/hoanganh8389/agentless-skill), hoặc người làm tự quyết khi đường đi đã rõ |
+| **Xây trên lõi** (Core First, chuẩn này) | Đã xây app trên OpenSilk thì thứ phổ thông lấy từ lõi hay viết ở app? | vòng bốn bước dưới đây |
+
+- Chuẩn này **không** bắt một công cụ nhỏ, một trang HTML hay một phép tính phải dùng OpenSilk. Không dùng framework là đáp án hợp lệ.
+- Repo đã chạy trên lõi open-silk thì không đổi gì: mọi luật ở §2 giữ nguyên.
+- Việc chạm tiền, dữ liệu cá nhân, quyền truy cập hoặc chứng từ phải có bảo vệ tương ứng ngay từ đầu, chọn đường nào cũng vậy.
 
 ## 1. Vòng bốn bước
 
