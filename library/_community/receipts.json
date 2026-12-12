@@ -1,0 +1,204 @@
+{
+ "schema_version": "bizcity_community_receipts@1",
+ "notice": "Lời khai có chữ ký của agent trong repo đã đồng ý. Không phải chứng nhận ai viết mã hay mã đúng; không vào xếp hạng, không vào góc nhìn agent.",
+ "receipts": [
+  {
+   "receipt_id": "oar_5716880f5c00735716d961e256092ce6",
+   "repo_id": 1476731030,
+   "repo": "hoanganh8389/opensilk-crm-kit",
+   "agent": "oa_4c01c3bb96cf38782a72c1aa5024601b",
+   "commit": "748bf3cdd4b7195366a59199b761bc344556d0ec",
+   "created_at": "2026-12-12T14:58:32Z",
+   "identity": "CLAIMED",
+   "work": "MATCHES",
+   "files": 4,
+   "decisions": [
+    {
+     "capability": "release.core-pin",
+     "decision": "KNOWLEDGE",
+     "assets": []
+    }
+   ],
+   "pr": {
+    "number": 22,
+    "merged_at": "2026-12-12T14:58:52Z"
+   }
+  },
+  {
+   "receipt_id": "oar_c88f897f8515255610f84b6fe7255f91",
+   "repo_id": 1476730861,
+   "repo": "hoanganh8389/opensilk-agent-kit",
+   "agent": "oa_4c01c3bb96cf38782a72c1aa5024601b",
+   "commit": "986d910448ce2be94de3505a5ce8c29c3a1eb9b1",
+   "created_at": "2026-12-12T14:58:58Z",
+   "identity": "CLAIMED",
+   "work": "MATCHES",
+   "files": 4,
+   "decisions": [
+    {
+     "capability": "release.core-pin",
+     "decision": "KNOWLEDGE",
+     "assets": []
+    }
+   ],
+   "pr": {
+    "number": 22,
+    "merged_at": "2026-12-12T14:59:14Z"
+   }
+  },
+  {
+   "receipt_id": "oar_f75345ddff42e5cf45cc215d650336d3",
+   "repo_id": 1476731143,
+   "repo": "hoanganh8389/opensilk-accounting-kit",
+   "agent": "oa_4c01c3bb96cf38782a72c1aa5024601b",
+   "commit": "0bd61366737a8f1526e6dfed1600dfb1a8826df9",
+   "created_at": "2026-12-12T14:59:20Z",
+   "identity": "CLAIMED",
+   "work": "MATCHES",
+   "files": 4,
+   "decisions": [
+    {
+     "capability": "release.core-pin",
+     "decision": "KNOWLEDGE",
+     "assets": []
+    }
+   ],
+   "pr": {
+    "number": 23,
+    "merged_at": "2026-12-12T15:00:17Z"
+   }
+  },
+  {
+   "receipt_id": "oar_b3a468875c751fc6a7e7a67f691b83c1",
+   "repo_id": 1476731274,
+   "repo": "hoanganh8389/opensilk-erp-kit",
+   "agent": "oa_4c01c3bb96cf38782a72c1aa5024601b",
+   "commit": "fc1c99b248cd36b04007ed6002610e915207c28b",
+   "created_at": "2026-12-12T14:59:39Z",
+   "identity": "CLAIMED",
+   "work": "MATCHES",
+   "files": 4,
+   "decisions": [
+    {
+     "capability": "release.core-pin",
+     "decision": "KNOWLEDGE",
+     "assets": []
+    }
+   ],
+   "pr": {
+    "number": 23,
+    "merged_at": "2026-12-12T14:59:57Z"
+   }
+  },
+  {
+   "receipt_id": "oar_4796df4704ab03e089a597d3ce52d3d8",
+   "repo_id": 1476730861,
+   "repo": "hoanganh8389/opensilk-agent-kit",
+   "agent": "oa_4c01c3bb96cf38782a72c1aa5024601b",
+   "commit": "1bfe46b47803d4cf8bbe03a85436485466e188c6",
+   "created_at": "2026-12-12T15:01:26Z",
+   "identity": "CLAIMED",
+   "work": "MATCHES",
+   "files": 1,
+   "decisions": [
+    {
+     "capability": "open-agent.claim",
+     "decision": "KNOWLEDGE",
+     "assets": []
+    }
+   ],
+   "pr": {
+    "number": 23,
+    "merged_at": "2026-12-12T15:01:47Z"
+   }
+  },
+  {
+   "receipt_id": "oar_9e783082970d889d7a3dac8469b5ddd9",
+   "repo_id": 1476731143,
+   "repo": "hoanganh8389/opensilk-accounting-kit",
+   "agent": "oa_4c01c3bb96cf38782a72c1aa5024601b",
+   "commit": "7558d0ea4f256959c3caa745db7f7e73c0c7adb4",
+   "created_at": "2026-12-12T15:01:52Z",
+   "identity": "CLAIMED",
+   "work": "MATCHES",
+   "files": 1,
+   "decisions": [
+    {
+     "capability": "open-agent.claim",
+     "decision": "KNOWLEDGE",
+     "assets": []
+    }
+   ],
+   "pr": {
+    "number": 24,
+    "merged_at": "2026-12-12T15:02:11Z"
+   }
+  },
+  {
+   "receipt_id": "oar_c1a9b630e0da8f1a7d61fed9728c2558",
+   "repo_id": 1476731030,
+   "repo": "hoanganh8389/opensilk-crm-kit",
+   "agent": "oa_4c01c3bb96cf38782a72c1aa5024601b",
+   "commit": "2dee1a96a77c08b9b86984d512e841d5910d50f3",
+   "created_at": "2026-12-12T15:02:15Z",
+   "identity": "CLAIMED",
+   "work": "MATCHES",
+   "files": 1,
+   "decisions": [
+    {
+     "capability": "open-agent.claim",
+     "decision": "KNOWLEDGE",
+     "assets": []
+    }
+   ],
+   "pr": {
+    "number": 23,
+    "merged_at": "2026-12-12T15:02:31Z"
+   }
+  },
+  {
+   "receipt_id": "oar_e8c4f1c255c7fb438f0d2492425193a1",
+   "repo_id": 1476731274,
+   "repo": "hoanganh8389/opensilk-erp-kit",
+   "agent": "oa_4c01c3bb96cf38782a72c1aa5024601b",
+   "commit": "c6df929e3367db921d4f8d1c32be2374c0e3211a",
+   "created_at": "2026-12-12T15:02:35Z",
+   "identity": "CLAIMED",
+   "work": "MATCHES",
+   "files": 1,
+   "decisions": [
+    {
+     "capability": "open-agent.claim",
+     "decision": "KNOWLEDGE",
+     "assets": []
+    }
+   ],
+   "pr": {
+    "number": 24,
+    "merged_at": "2026-12-12T15:02:52Z"
+   }
+  },
+  {
+   "receipt_id": "oar_ad164980b88ca8563f995a6bce425784",
+   "repo_id": 1492820528,
+   "repo": "hoanganh8389/opensilk-pilot",
+   "agent": "oa_4c01c3bb96cf38782a72c1aa5024601b",
+   "commit": "9268acc8dd075d89ca64e37a56507b859fcc1cb4",
+   "created_at": "2026-12-12T15:02:56Z",
+   "identity": "CLAIMED",
+   "work": "MATCHES",
+   "files": 1,
+   "decisions": [
+    {
+     "capability": "open-agent.claim",
+     "decision": "KNOWLEDGE",
+     "assets": []
+    }
+   ],
+   "pr": {
+    "number": 8,
+    "merged_at": "2026-12-12T15:03:12Z"
+   }
+  }
+ ]
+}

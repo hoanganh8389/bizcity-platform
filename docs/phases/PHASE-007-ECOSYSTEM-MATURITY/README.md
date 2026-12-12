@@ -103,3 +103,4 @@ Hiện chưa repo nào được xét cấp. Với open-silk beta.21: M3 chưa đ
 - 2026-12-12 06:29 PM — Chủ giao Open Agent Network (đề xuất v1.6), dặn chưa vội chạy benchmark. Kiểm kê, kiến trúc, hợp đồng, ADR-0005 (đề xuất) và công cụ `open-agent` 0.1.0 xong. Sáu câu Q-OA chờ chủ.
 - 2026-12-12 06:39 PM — Chủ duyệt Q-OA-1…6 ("đồng ý theo đề xuất"). `open-agent` công khai; bốn kit cài sẵn cầu nối (agent #20, accounting #21, crm #20, erp #21); `community-repos` chạy thật: 14 repo có chủ đề `opensilk` ngoài danh sách, 0 repo có tệp đồng ý ⇒ 0 repo được liệt kê.
 - 2026-12-12 06:50 PM — Chủ đồng ý liệt kê bốn kit và `opensilk-pilot`: năm repo có tệp đồng ý trên nhánh chính, `library/_community/repos.json` có năm dòng đầu tiên.
+- 2026-12-12 10:05 PM — Chủ cho agent tự claim, tự mở và gộp PR. Năm repo đã nhận khoá; chín biên nhận đầu tiên, cả chín khớp nội dung; `library/_community/receipts.json` vào thư viện.
