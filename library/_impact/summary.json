@@ -15,9 +15,10 @@
  ],
  "libraries": {
   "open-silk": {
-   "latest": "0.8.0-beta.21",
+   "latest": "0.8.0-beta.22",
    "releases": [
-    "0.8.0-beta.21"
+    "0.8.0-beta.21",
+    "0.8.0-beta.22"
    ],
    "totals": {
     "required_claims_verified": {
@@ -96,7 +97,7 @@
      "gap": "catalog has Recall@5 only",
      "source": "search_eval",
      "status": "MEASURED",
-     "release": "0.8.0-beta.21",
+     "release": "0.8.0-beta.22",
      "n": 40,
      "percent": 67.5,
      "baseline": 32.5
@@ -110,7 +111,7 @@
      ],
      "source": "search_eval",
      "status": "MEASURED",
-     "release": "0.8.0-beta.21",
+     "release": "0.8.0-beta.22",
      "n": 40,
      "percent": 90,
      "baseline": 35
@@ -124,7 +125,7 @@
      ],
      "source": "search_holdout",
      "status": "MEASURED",
-     "release": "0.8.0-beta.21",
+     "release": "0.8.0-beta.22",
      "n": 24,
      "percent": 75,
      "baseline": 16.7
@@ -137,9 +138,9 @@
      "gap": "not in catalog",
      "source": "search_eval",
      "status": "MEASURED",
-     "release": "0.8.0-beta.21",
+     "release": "0.8.0-beta.22",
      "n": 40,
-     "value": 0.781,
+     "value": 0.776,
      "baseline": 0.331
     },
     {
@@ -150,7 +151,7 @@
      "gap": "catalog has Precision@5 only",
      "source": "search_eval",
      "status": "MEASURED",
-     "release": "0.8.0-beta.21",
+     "release": "0.8.0-beta.22",
      "n": 6,
      "percent": 100,
      "baseline": null
@@ -176,10 +177,10 @@
      ],
      "source": "inventory",
      "status": "MEASURED",
-     "release": "0.8.0-beta.21",
-     "numerator": 2052,
-     "denominator": 3486,
-     "percent": 58.9
+     "release": "0.8.0-beta.22",
+     "numerator": 3488,
+     "denominator": 3488,
+     "percent": 100
     },
     {
      "id": "metadata.role",
@@ -190,10 +191,10 @@
      ],
      "source": "inventory",
      "status": "MEASURED",
-     "release": "0.8.0-beta.21",
-     "numerator": 512,
-     "denominator": 3486,
-     "percent": 14.7
+     "release": "0.8.0-beta.22",
+     "numerator": 3488,
+     "denominator": 3488,
+     "percent": 100
     },
     {
      "id": "metadata.layer",
@@ -204,10 +205,10 @@
      ],
      "source": "inventory",
      "status": "MEASURED",
-     "release": "0.8.0-beta.21",
-     "numerator": 2455,
-     "denominator": 3486,
-     "percent": 70.4
+     "release": "0.8.0-beta.22",
+     "numerator": 3488,
+     "denominator": 3488,
+     "percent": 100
     },
     {
      "id": "metadata.usage",
@@ -423,7 +424,7 @@
      ],
      "source": "matrix",
      "status": "MEASURED",
-     "release": "0.8.0-beta.21",
+     "release": "0.8.0-beta.22",
      "numerator": 47,
      "denominator": 55,
      "percent": 85.5
@@ -437,7 +438,7 @@
      ],
      "source": "matrix",
      "status": "MEASURED",
-     "release": "0.8.0-beta.21",
+     "release": "0.8.0-beta.22",
      "numerator": 5,
      "denominator": 12,
      "percent": 41.7

@@ -1,0 +1,1343 @@
+{
+ "schema_version": "bizcity_capability_matrix@1",
+ "repo": "open-silk",
+ "release": "0.8.0-beta.22",
+ "head_sha": "c309670c5ce9c883a5c0c7c38252344cc9c019a2",
+ "profile_status": "approved",
+ "profile_decision": "Q-LCL-26",
+ "runs": [
+  {
+   "run_id": "20261212T163627888Z-34e7fdb0f0f36b1b",
+   "status": "PASS",
+   "commit": "c309670c5ce9c883a5c0c7c38252344cc9c019a2",
+   "dirty": false,
+   "scope": {
+    "mode": "partial",
+    "name": "capability-verification"
+   },
+   "kind": "test",
+   "runner": "node:test v24.15.0",
+   "environment": {
+    "type": "local",
+    "os": "win32",
+    "arch": "x64",
+    "runtime": "node v24.15.0",
+    "db_engine": "postgres"
+   },
+   "started_at": "2026-12-12T16:36:27.888Z",
+   "duration_ms": 124092,
+   "counts": {
+    "level": "case",
+    "total": 118,
+    "passed": 118,
+    "failed": 0,
+    "skipped": 0,
+    "todo": 0,
+    "cancelled": 0
+   },
+   "manifest_sha256": "sha256:3b757e1257195b488c27a8b8f7f01f8c7e5e6c1ad66c60714896d9c65773a478",
+   "report": {
+    "path": "artifacts/junit.xml",
+    "sha256": "sha256:59b85c912c518e4751c628e836d980729346615e65298d177deab171d64eb87d",
+    "visibility": "private"
+   },
+   "cases_sha256": "sha256:3d8b5b097ef34c3caf94f3107dc6432eb87bdbe34c469ef70228fda6fa0d97ad"
+  }
+ ],
+ "totals": {
+  "required_claims_verified": {
+   "numerator": 47,
+   "denominator": 55,
+   "percent": 85.5
+  },
+  "required_cells_verified": {
+   "numerator": 18,
+   "denominator": 26,
+   "percent": 69.2
+  },
+  "critical_gates_met": {
+   "numerator": 5,
+   "denominator": 12,
+   "percent": 41.7
+  },
+  "required_cells_by_state": {
+   "PASS": 18,
+   "FAIL": 0,
+   "PARTIAL": 3,
+   "BLOCKED": 0,
+   "UNKNOWN": 5,
+   "STALE": 0
+  }
+ },
+ "capabilities": [
+  {
+   "id": "formatting",
+   "name": {
+    "en": "Formatting",
+    "vi": "Định dạng"
+   },
+   "assets": [
+    "@bizcity/web-shell/format#money",
+    "@bizcity/web-shell/format#price",
+    "@bizcity/web-shell/format#qty",
+    "@bizcity/web-shell/format#parseNum",
+    "@bizcity/web-shell/format#excelDate",
+    "@bizcity/contracts#roundCurrency",
+    "@bizcity/contracts#roundMoney"
+   ],
+   "gate": {
+    "total": 0,
+    "closed": []
+   },
+   "cells": {
+    "unit": {
+     "need": "required",
+     "state": "PASS",
+     "claims": 4,
+     "verified": 4
+    },
+    "db": {
+     "need": "not_applicable",
+     "reason": {
+      "en": "pure functions, no database access",
+      "vi": "hàm thuần, không chạm CSDL"
+     },
+     "state": "NA",
+     "claims": 0,
+     "verified": 0
+    },
+    "security": {
+     "need": "not_applicable",
+     "reason": {
+      "en": "no permission decision and no data access",
+      "vi": "không quyết định quyền, không đọc dữ liệu"
+     },
+     "state": "NA",
+     "claims": 0,
+     "verified": 0
+    },
+    "idempotency": {
+     "need": "not_applicable",
+     "reason": {
+      "en": "nothing is written",
+      "vi": "không ghi gì"
+     },
+     "state": "NA",
+     "claims": 0,
+     "verified": 0
+    },
+    "oracle": {
+     "need": "conditional",
+     "reason": {
+      "en": "needed where the formatted value is money: rounding and precision",
+      "vi": "cần khi giá trị là tiền: làm tròn và độ chính xác"
+     },
+     "state": "UNKNOWN",
+     "claims": 1,
+     "verified": 0
+    },
+    "recovery": {
+     "need": "not_applicable",
+     "reason": {
+      "en": "keeps no state",
+      "vi": "không giữ trạng thái"
+     },
+     "state": "NA",
+     "claims": 0,
+     "verified": 0
+    }
+   },
+   "claims": [
+    {
+     "id": "formatting.unit.display",
+     "cell": "unit",
+     "en": "Money, unit price and quantity are shown with the Vietnamese separators and the declared decimals; empty and invalid values show nothing.",
+     "vi": "Tiền, đơn giá, số lượng hiện đúng dấu phân cách Việt Nam và số lẻ đã khai; giá trị rỗng hoặc sai thì để trống.",
+     "state": "PASS",
+     "tests": [
+      {
+       "file": "packages/web-shell/test/bang-luoi-mo-hinh.test.mjs",
+       "name": "định dạng: tiền tròn đồng",
+       "state": "PASS",
+       "run_id": "20261212T163627888Z-34e7fdb0f0f36b1b"
+      }
+     ]
+    },
+    {
+     "id": "formatting.unit.parse",
+     "cell": "unit",
+     "en": "Numbers typed or pasted from Excel are read back to the right value.",
+     "vi": "Số gõ tay hoặc dán từ Excel được đọc lại đúng giá trị.",
+     "state": "PASS",
+     "tests": [
+      {
+       "file": "packages/web-shell/test/bang-luoi-mo-hinh.test.mjs",
+       "name": "đọc số gõ kiểu Việt",
+       "state": "PASS",
+       "run_id": "20261212T163627888Z-34e7fdb0f0f36b1b"
+      }
+     ]
+    },
+    {
+     "id": "formatting.unit.date",
+     "cell": "unit",
+     "en": "Dates keep their day; instants with a zone move to Vietnam time.",
+     "vi": "Ngày giữ nguyên ngày; thời điểm có múi giờ đổi sang giờ Việt Nam.",
+     "state": "PASS",
+     "tests": [
+      {
+       "file": "packages/web-shell/test/bang-luoi-mo-hinh.test.mjs",
+       "name": "ngày theo giờ Việt Nam",
+       "state": "PASS",
+       "run_id": "20261212T163627888Z-34e7fdb0f0f36b1b"
+      }
+     ]
+    },
+    {
+     "id": "formatting.unit.currency",
+     "cell": "unit",
+     "en": "Currency digits and half-away-from-zero rounding are applied per currency.",
+     "vi": "Số chữ số lẻ và làm tròn nửa xa số 0 theo từng loại tiền.",
+     "state": "PASS",
+     "tests": [
+      {
+       "file": "packages/platform/test/document-spine.test.mjs",
+       "name": "tiền tệ (contracts)",
+       "state": "PASS",
+       "run_id": "20261212T163627888Z-34e7fdb0f0f36b1b"
+      }
+     ]
+    },
+    {
+     "id": "formatting.oracle.rounding",
+     "cell": "oracle",
+     "en": "Rounding agrees with an oracle written independently of the implementation.",
+     "vi": "Làm tròn khớp với một phép đối chiếu viết độc lập với phần hiện thực.",
+     "state": "UNKNOWN",
+     "reason": "no_test",
+     "tests": []
+    }
+   ]
+  },
+  {
+   "id": "user-role",
+   "name": {
+    "en": "User roles",
+    "vi": "Vai trò người dùng"
+   },
+   "assets": [
+    "@bizcity/platform/core/role-actions#rolesCreateAction",
+    "@bizcity/platform/core/role-actions#rolesUpdateAction",
+    "@bizcity/platform/core/role-actions#rolesAssignAction",
+    "@bizcity/platform/core/role-actions#rolesRevokeAction",
+    "@bizcity/platform/core/role-actions#rolesMatrixAction",
+    "@bizcity/platform/core/auth#rolePermissions",
+    "@bizcity/platform/core/auth#effectivePermissionsWithTenantRoles"
+   ],
+   "gate": {
+    "total": 1,
+    "closed": []
+   },
+   "cells": {
+    "unit": {
+     "need": "required",
+     "state": "PASS",
+     "claims": 2,
+     "verified": 2
+    },
+    "db": {
+     "need": "required",
+     "state": "PASS",
+     "claims": 2,
+     "verified": 2
+    },
+    "security": {
+     "need": "required",
+     "critical": true,
+     "state": "PASS",
+     "claims": 7,
+     "verified": 7
+    },
+    "idempotency": {
+     "need": "required",
+     "reason": {
+      "en": "for the write actions that promise replay",
+      "vi": "với các action ghi có hứa gửi lại an toàn"
+     },
+     "state": "PASS",
+     "claims": 1,
+     "verified": 1
+    },
+    "oracle": {
+     "need": "not_applicable",
+     "reason": {
+      "en": "no quantity or money to reconcile",
+      "vi": "không có số lượng hay tiền để đối chiếu"
+     },
+     "state": "NA",
+     "claims": 0,
+     "verified": 0
+    },
+    "recovery": {
+     "need": "not_applicable",
+     "reason": {
+      "en": "role data is restored with the whole database: see Backup",
+      "vi": "dữ liệu vai trò khôi phục cùng cả CSDL: xem Sao lưu"
+     },
+     "state": "NA",
+     "claims": 0,
+     "verified": 0
+    }
+   },
+   "claims": [
+    {
+     "id": "user-role.unit.declare",
+     "cell": "unit",
+     "en": "An app can declare roles; a clash or a malformed role is rejected.",
+     "vi": "App khai được vai trò; trùng hoặc sai dạng thì bị từ chối.",
+     "state": "PASS",
+     "tests": [
+      {
+       "file": "packages/platform/test/roles.test.mjs",
+       "name": "app khai vai",
+       "state": "PASS",
+       "run_id": "20261212T163627888Z-34e7fdb0f0f36b1b"
+      }
+     ]
+    },
+    {
+     "id": "user-role.unit.manifest",
+     "cell": "unit",
+     "en": "The permission manifest is complete and in a stable order.",
+     "vi": "Bản khai quyền đủ phần và có thứ tự ổn định.",
+     "state": "PASS",
+     "tests": [
+      {
+       "file": "packages/platform/test/authz-manifest.test.mjs",
+       "name": "authzManifest: đủ phần",
+       "state": "PASS",
+       "run_id": "20261212T163627888Z-34e7fdb0f0f36b1b"
+      }
+     ]
+    },
+    {
+     "id": "user-role.db.create",
+     "cell": "db",
+     "en": "Custom roles are stored with allow / deny rules and a version; invalid ones are refused.",
+     "vi": "Vai riêng lưu được luật Cho / Cấm và phiên bản; khai sai thì bị từ chối.",
+     "state": "PASS",
+     "tests": [
+      {
+       "file": "packages/platform/test/role-actions.test.mjs",
+       "name": "tạo vai riêng",
+       "state": "PASS",
+       "run_id": "20261212T163627888Z-34e7fdb0f0f36b1b"
+      }
+     ]
+    },
+    {
+     "id": "user-role.db.history",
+     "cell": "db",
+     "en": "Every role change leaves a history row with its receipt.",
+     "vi": "Mọi thay đổi vai trò để lại dòng lịch sử kèm biên nhận.",
+     "state": "PASS",
+     "tests": [
+      {
+       "file": "packages/platform/test/role-actions.test.mjs",
+       "name": "lịch sử: đủ mọi loại",
+       "state": "PASS",
+       "run_id": "20261212T163627888Z-34e7fdb0f0f36b1b"
+      }
+     ]
+    },
+    {
+     "id": "user-role.security.escalation",
+     "cell": "security",
+     "en": "Nobody can grant a permission they do not hold.",
+     "vi": "Không ai cấp được quyền mà mình không có.",
+     "state": "PASS",
+     "tests": [
+      {
+       "file": "packages/platform/test/role-actions.test.mjs",
+       "name": "không leo thang",
+       "state": "PASS",
+       "run_id": "20261212T163627888Z-34e7fdb0f0f36b1b"
+      }
+     ]
+    },
+    {
+     "id": "user-role.security.self",
+     "cell": "security",
+     "en": "Nobody can change their own roles, and an API key cannot call the write actions.",
+     "vi": "Không ai tự đổi vai của mình, khoá API không gọi được action ghi.",
+     "state": "PASS",
+     "tests": [
+      {
+       "file": "packages/platform/test/role-actions.test.mjs",
+       "name": "không tự gán",
+       "state": "PASS",
+       "run_id": "20261212T163627888Z-34e7fdb0f0f36b1b"
+      }
+     ]
+    },
+    {
+     "id": "user-role.security.step-up",
+     "cell": "security",
+     "en": "High-risk roles need a fresh password check.",
+     "vi": "Vai có quyền rủi ro cao phải xác thực lại mật khẩu.",
+     "state": "PASS",
+     "tests": [
+      {
+       "file": "packages/platform/test/role-actions.test.mjs",
+       "name": "xác thực lại",
+       "state": "PASS",
+       "run_id": "20261212T163627888Z-34e7fdb0f0f36b1b"
+      }
+     ]
+    },
+    {
+     "id": "user-role.security.immediate",
+     "cell": "security",
+     "en": "Assigning and revoking take effect on the next request of an existing session.",
+     "vi": "Gán và thu hồi có hiệu lực ngay ở yêu cầu kế tiếp của phiên đang mở.",
+     "state": "PASS",
+     "tests": [
+      {
+       "file": "packages/platform/test/role-actions.test.mjs",
+       "name": "có hiệu lực ngay",
+       "state": "PASS",
+       "run_id": "20261212T163627888Z-34e7fdb0f0f36b1b"
+      }
+     ]
+    },
+    {
+     "id": "user-role.security.tenant",
+     "cell": "security",
+     "en": "Roles, people and history of another tenant are neither visible nor assignable.",
+     "vi": "Không thấy và không gán được vai, người, lịch sử của đơn vị khác.",
+     "state": "PASS",
+     "tests": [
+      {
+       "file": "packages/platform/test/role-actions.test.mjs",
+       "name": "cô lập đơn vị",
+       "state": "PASS",
+       "run_id": "20261212T163627888Z-34e7fdb0f0f36b1b"
+      },
+      {
+       "file": "packages/platform/test/role-cache-site.test.mjs",
+       "name": "cùng user_id, cùng authz_version",
+       "state": "PASS",
+       "run_id": "20261212T163627888Z-34e7fdb0f0f36b1b"
+      }
+     ]
+    },
+    {
+     "id": "user-role.security.last-owner",
+     "cell": "security",
+     "en": "The last administrator cannot be removed.",
+     "vi": "Không gỡ được người quản trị cuối cùng.",
+     "state": "PASS",
+     "tests": [
+      {
+       "file": "packages/platform/test/role-actions.test.mjs",
+       "name": "người quản trị cuối",
+       "state": "PASS",
+       "run_id": "20261212T163627888Z-34e7fdb0f0f36b1b"
+      }
+     ]
+    },
+    {
+     "id": "user-role.security.branch",
+     "cell": "security",
+     "en": "A branch-scoped assignment never grants the permission for the whole tenant.",
+     "vi": "Vai gán theo chi nhánh không bao giờ thành quyền cả đơn vị.",
+     "state": "PASS",
+     "tests": [
+      {
+       "file": "packages/platform/test/role-actions.test.mjs",
+       "name": "phạm vi chi nhánh",
+       "state": "PASS",
+       "run_id": "20261212T163627888Z-34e7fdb0f0f36b1b"
+      }
+     ]
+    },
+    {
+     "id": "user-role.idempotency.assign",
+     "cell": "idempotency",
+     "en": "Repeating an assign or a revoke returns the same row and changes nothing.",
+     "vi": "Gán hoặc thu hồi lặp lại trả về dòng cũ, không đổi gì.",
+     "state": "PASS",
+     "tests": [
+      {
+       "file": "packages/platform/test/role-actions.test.mjs",
+       "name": "gán / thu hồi lặp",
+       "state": "PASS",
+       "run_id": "20261212T163627888Z-34e7fdb0f0f36b1b"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "document",
+   "name": {
+    "en": "Documents",
+    "vi": "Chứng từ"
+   },
+   "assets": [
+    "@bizcity/platform/core/documents#documents",
+    "@bizcity/platform/core/documents#contentHash",
+    "@bizcity/platform/core/documents#defaultNumberer",
+    "@bizcity/platform/core/auth#registerDocumentType",
+    "@bizcity/module-sdk#registerDocumentLines"
+   ],
+   "gate": {
+    "total": 2,
+    "closed": [
+     "oracle"
+    ]
+   },
+   "cells": {
+    "unit": {
+     "need": "required",
+     "state": "PASS",
+     "claims": 1,
+     "verified": 1
+    },
+    "db": {
+     "need": "required",
+     "state": "PASS",
+     "claims": 4,
+     "verified": 4
+    },
+    "security": {
+     "need": "required",
+     "critical": true,
+     "state": "PASS",
+     "claims": 3,
+     "verified": 3
+    },
+    "idempotency": {
+     "need": "required",
+     "state": "PASS",
+     "claims": 2,
+     "verified": 2
+    },
+    "oracle": {
+     "need": "required",
+     "critical": true,
+     "state": "PARTIAL",
+     "claims": 2,
+     "verified": 1
+    },
+    "recovery": {
+     "need": "conditional",
+     "reason": {
+      "en": "needed for documents with a lasting data effect",
+      "vi": "cần với chứng từ có tác động dữ liệu lâu dài"
+     },
+     "state": "UNKNOWN",
+     "claims": 1,
+     "verified": 0
+    }
+   },
+   "claims": [
+    {
+     "id": "document.unit.money",
+     "cell": "unit",
+     "en": "The server computes the base amount itself; a foreign currency needs a rate.",
+     "vi": "Máy chủ tự tính tiền hạch toán; ngoại tệ phải có tỷ giá.",
+     "state": "PASS",
+     "tests": [
+      {
+       "file": "packages/platform/test/document-spine.test.mjs",
+       "name": "resolveMoney",
+       "state": "PASS",
+       "run_id": "20261212T163627888Z-34e7fdb0f0f36b1b"
+      }
+     ]
+    },
+    {
+     "id": "document.db.number",
+     "cell": "db",
+     "en": "Numbers rise per tenant, series and year; each tenant has its own series.",
+     "vi": "Số chứng từ tăng dần theo đơn vị, dãy, năm; mỗi đơn vị một dãy.",
+     "state": "PASS",
+     "tests": [
+      {
+       "file": "packages/platform/test/documents-events.test.mjs",
+       "name": "cấp số",
+       "state": "PASS",
+       "run_id": "20261212T163627888Z-34e7fdb0f0f36b1b"
+      }
+     ]
+    },
+    {
+     "id": "document.db.version",
+     "cell": "db",
+     "en": "Versions are append-only and read back as the exact snapshot.",
+     "vi": "Phiên bản chỉ thêm, đọc lại đúng ảnh chụp.",
+     "state": "PASS",
+     "tests": [
+      {
+       "file": "packages/platform/test/documents-events.test.mjs",
+       "name": "phiên bản: chỉ thêm",
+       "state": "PASS",
+       "run_id": "20261212T163627888Z-34e7fdb0f0f36b1b"
+      }
+     ]
+    },
+    {
+     "id": "document.db.link",
+     "cell": "db",
+     "en": "Links between documents can be followed in both directions.",
+     "vi": "Liên kết chứng từ đọc được hai chiều.",
+     "state": "PASS",
+     "tests": [
+      {
+       "file": "packages/platform/test/documents-events.test.mjs",
+       "name": "liên kết DocLink",
+       "state": "PASS",
+       "run_id": "20261212T163627888Z-34e7fdb0f0f36b1b"
+      }
+     ]
+    },
+    {
+     "id": "document.db.no-delete",
+     "cell": "db",
+     "en": "Documents are cancelled or archived, never deleted.",
+     "vi": "Chứng từ chỉ huỷ hoặc lưu trữ, không xoá.",
+     "state": "PASS",
+     "tests": [
+      {
+       "file": "packages/platform/test/document-spine.test.mjs",
+       "name": "không xoá",
+       "state": "PASS",
+       "run_id": "20261212T163627888Z-34e7fdb0f0f36b1b"
+      }
+     ]
+    },
+    {
+     "id": "document.security.tenant",
+     "cell": "security",
+     "en": "Row-level security and the actions hide another tenant's documents.",
+     "vi": "RLS và action không cho thấy chứng từ của đơn vị khác.",
+     "state": "PASS",
+     "tests": [
+      {
+       "file": "packages/platform/test/documents-events.test.mjs",
+       "name": "cô lập đơn vị (RLS)",
+       "state": "PASS",
+       "run_id": "20261212T163627888Z-34e7fdb0f0f36b1b"
+      },
+      {
+       "file": "packages/platform/test/action-negative.test.mjs",
+       "name": "vượt đơn vị qua input",
+       "state": "PASS",
+       "run_id": "20261212T163627888Z-34e7fdb0f0f36b1b"
+      }
+     ]
+    },
+    {
+     "id": "document.security.scope",
+     "cell": "security",
+     "en": "The list is narrowed to the caller's branch scope.",
+     "vi": "Danh sách thu hẹp theo phạm vi chi nhánh của người gọi.",
+     "state": "PASS",
+     "tests": [
+      {
+       "file": "packages/platform/test/document-search.test.mjs",
+       "name": "phạm vi theo vai",
+       "state": "PASS",
+       "run_id": "20261212T163627888Z-34e7fdb0f0f36b1b"
+      }
+     ]
+    },
+    {
+     "id": "document.security.module",
+     "cell": "security",
+     "en": "A module can create and move only its own documents, with the caller's permission.",
+     "vi": "Module chỉ tạo và chuyển được chứng từ của mình, theo quyền của người gọi.",
+     "state": "PASS",
+     "tests": [
+      {
+       "file": "packages/platform/test/document-spine.test.mjs",
+       "name": "ctx.documents trong action",
+       "state": "PASS",
+       "run_id": "20261212T163627888Z-34e7fdb0f0f36b1b"
+      }
+     ]
+    },
+    {
+     "id": "document.idempotency.key",
+     "cell": "idempotency",
+     "en": "A replay key is bound to its tenant and its caller.",
+     "vi": "Khoá gửi lại gắn với đơn vị và người gọi.",
+     "state": "PASS",
+     "tests": [
+      {
+       "file": "packages/platform/test/action-negative.test.mjs",
+       "name": "khoá idempotency theo đơn vị",
+       "state": "PASS",
+       "run_id": "20261212T163627888Z-34e7fdb0f0f36b1b"
+      },
+      {
+       "file": "packages/platform/test/action-negative.test.mjs",
+       "name": "khoá idempotency theo người gọi",
+       "state": "PASS",
+       "run_id": "20261212T163627888Z-34e7fdb0f0f36b1b"
+      }
+     ]
+    },
+    {
+     "id": "document.idempotency.mirror",
+     "cell": "idempotency",
+     "en": "Mirroring the same document twice writes nothing more.",
+     "vi": "Phản chiếu cùng chứng từ hai lần không ghi thêm.",
+     "state": "PASS",
+     "tests": [
+      {
+       "file": "packages/platform/test/document-spine.test.mjs",
+       "name": "phản chiếu",
+       "state": "PASS",
+       "run_id": "20261212T163627888Z-34e7fdb0f0f36b1b"
+      }
+     ]
+    },
+    {
+     "id": "document.oracle.total",
+     "cell": "oracle",
+     "en": "A document whose lines do not add up to its total is refused.",
+     "vi": "Chứng từ có tổng dòng lệch tổng phiếu bị từ chối.",
+     "state": "PASS",
+     "tests": [
+      {
+       "file": "packages/platform/test/money-invariants.test.mjs",
+       "name": "trục chứng từ",
+       "state": "PASS",
+       "run_id": "20261212T163627888Z-34e7fdb0f0f36b1b"
+      },
+      {
+       "file": "packages/platform/test/money-invariants.test.mjs",
+       "name": "Σ dòng = tổng",
+       "state": "PASS",
+       "run_id": "20261212T163627888Z-34e7fdb0f0f36b1b"
+      }
+     ]
+    },
+    {
+     "id": "document.oracle.trace",
+     "cell": "oracle",
+     "en": "Source document, versions, links and ledger entry reconcile end to end against an independent oracle.",
+     "vi": "Chứng từ gốc, phiên bản, liên kết và bút toán khớp trọn chuỗi theo phép đối chiếu độc lập.",
+     "state": "UNKNOWN",
+     "reason": "no_test",
+     "tests": []
+    },
+    {
+     "id": "document.recovery.restore",
+     "cell": "recovery",
+     "en": "Documents, versions and links are identical after a restore.",
+     "vi": "Chứng từ, phiên bản, liên kết y nguyên sau khôi phục.",
+     "state": "UNKNOWN",
+     "reason": "no_test",
+     "tests": []
+    }
+   ]
+  },
+  {
+   "id": "uif",
+   "name": {
+    "en": "Universal Item Framework",
+    "vi": "Khung vật phẩm (UIF)"
+   },
+   "assets": [
+    "@bizcity/platform/core/item-record#recordItemStep",
+    "@bizcity/platform/core/item-step#validateItemStep",
+    "@bizcity/platform/core/item-step#assertItemStep",
+    "@bizcity/platform/core/item-types#listItemProfiles"
+   ],
+   "gate": {
+    "total": 2,
+    "closed": [
+     "oracle"
+    ]
+   },
+   "cells": {
+    "unit": {
+     "need": "required",
+     "state": "PASS",
+     "claims": 2,
+     "verified": 2
+    },
+    "db": {
+     "need": "required",
+     "state": "PASS",
+     "claims": 3,
+     "verified": 3
+    },
+    "security": {
+     "need": "required",
+     "critical": true,
+     "state": "PASS",
+     "claims": 2,
+     "verified": 2
+    },
+    "idempotency": {
+     "need": "required",
+     "state": "PASS",
+     "claims": 2,
+     "verified": 2
+    },
+    "oracle": {
+     "need": "required",
+     "critical": true,
+     "state": "PARTIAL",
+     "claims": 3,
+     "verified": 2
+    },
+    "recovery": {
+     "need": "conditional",
+     "reason": {
+      "en": "needed for steps with a lasting data effect",
+      "vi": "cần với bước có tác động dữ liệu lâu dài"
+     },
+     "state": "PASS",
+     "claims": 1,
+     "verified": 1
+    }
+   },
+   "claims": [
+    {
+     "id": "uif.unit.transitions",
+     "cell": "unit",
+     "en": "Every mandatory transition of the six golden profiles is accepted when declared correctly.",
+     "vi": "Mọi bước chuyển bắt buộc của sáu hồ sơ vàng đều qua khi khai đúng.",
+     "state": "PASS",
+     "tests": [
+      {
+       "file": "packages/platform/test/item-step.test.mjs",
+       "name": "mọi chuyển BẮT BUỘC",
+       "state": "PASS",
+       "run_id": "20261212T163627888Z-34e7fdb0f0f36b1b"
+      }
+     ]
+    },
+    {
+     "id": "uif.unit.identity",
+     "cell": "unit",
+     "en": "Missing or surplus identity keys are refused; money and account keys are never accepted.",
+     "vi": "Thiếu hoặc thừa khoá định danh thì từ chối; không nhận khoá tiền hay tài khoản.",
+     "state": "PASS",
+     "tests": [
+      {
+       "file": "packages/platform/test/item-step.test.mjs",
+       "name": "định danh",
+       "state": "PASS",
+       "run_id": "20261212T163627888Z-34e7fdb0f0f36b1b"
+      }
+     ]
+    },
+    {
+     "id": "uif.db.chain",
+     "cell": "db",
+     "en": "A seven-step fixed-asset chain is stored with links, versions and events and can be traced back.",
+     "vi": "Chuỗi tài sản bảy bước lưu đủ liên kết, phiên bản, sự kiện và truy ngược được.",
+     "state": "PASS",
+     "tests": [
+      {
+       "file": "packages/platform/test/item-record.test.mjs",
+       "name": "AT04 + AT15",
+       "state": "PASS",
+       "run_id": "20261212T163627888Z-34e7fdb0f0f36b1b"
+      }
+     ]
+    },
+    {
+     "id": "uif.db.atomic",
+     "cell": "db",
+     "en": "One bad step in a batch means nothing is written.",
+     "vi": "Một bước sai trong lô thì không bước nào được ghi.",
+     "state": "PASS",
+     "tests": [
+      {
+       "file": "packages/platform/test/item-record.test.mjs",
+       "name": "nguyên tử",
+       "state": "PASS",
+       "run_id": "20261212T163627888Z-34e7fdb0f0f36b1b"
+      }
+     ]
+    },
+    {
+     "id": "uif.db.serial",
+     "cell": "db",
+     "en": "One hundred units of an item get one hundred distinct serial identities.",
+     "vi": "Một trăm đơn vị của một mặt hàng có một trăm định danh riêng.",
+     "state": "PASS",
+     "tests": [
+      {
+       "file": "packages/platform/test/item-serials.test.mjs",
+       "name": "I5.5-1",
+       "state": "PASS",
+       "run_id": "20261212T163627888Z-34e7fdb0f0f36b1b"
+      }
+     ]
+    },
+    {
+     "id": "uif.security.scope",
+     "cell": "security",
+     "en": "Another tenant sees nothing; the caller's branch scope is passed to the app port.",
+     "vi": "Đơn vị khác không thấy gì; phạm vi chi nhánh của người gọi được chuyển cho cổng.",
+     "state": "PASS",
+     "tests": [
+      {
+       "file": "packages/platform/test/item-journey.test.mjs",
+       "name": "cô lập và phạm vi",
+       "state": "PASS",
+       "run_id": "20261212T163627888Z-34e7fdb0f0f36b1b"
+      }
+     ]
+    },
+    {
+     "id": "uif.security.gate",
+     "cell": "security",
+     "en": "Disabled capabilities, foreign documents and other tenants' steps are blocked with no write.",
+     "vi": "Năng lực tắt, chứng từ ngoài module, bước của đơn vị khác bị chặn và không ghi gì.",
+     "state": "PASS",
+     "tests": [
+      {
+       "file": "packages/platform/test/item-record.test.mjs",
+       "name": "AT11",
+       "state": "PASS",
+       "run_id": "20261212T163627888Z-34e7fdb0f0f36b1b"
+      }
+     ]
+    },
+    {
+     "id": "uif.idempotency.replay",
+     "cell": "idempotency",
+     "en": "Replaying an action or a port call does not duplicate links, events or versions.",
+     "vi": "Gửi lại action hay gọi lại cổng không nhân đôi liên kết, sự kiện, phiên bản.",
+     "state": "PASS",
+     "tests": [
+      {
+       "file": "packages/platform/test/item-record.test.mjs",
+       "name": "AT12 + AT06",
+       "state": "PASS",
+       "run_id": "20261212T163627888Z-34e7fdb0f0f36b1b"
+      }
+     ]
+    },
+    {
+     "id": "uif.idempotency.concurrent",
+     "cell": "idempotency",
+     "en": "Two sessions selling the same serial: only one succeeds.",
+     "vi": "Hai phiên cùng bán một serial: chỉ một phiên qua.",
+     "state": "PASS",
+     "tests": [
+      {
+       "file": "packages/platform/test/item-serials.test.mjs",
+       "name": "I5.5-6",
+       "state": "PASS",
+       "run_id": "20261212T163627888Z-34e7fdb0f0f36b1b"
+      }
+     ]
+    },
+    {
+     "id": "uif.oracle.quantity",
+     "cell": "oracle",
+     "en": "Quantities are exact decimals and are conserved when a line is split.",
+     "vi": "Số lượng là số thập phân chính xác và được bảo toàn khi tách dòng.",
+     "state": "PASS",
+     "tests": [
+      {
+       "file": "packages/platform/test/item-step.test.mjs",
+       "name": "số thập phân chính xác",
+       "state": "PASS",
+       "run_id": "20261212T163627888Z-34e7fdb0f0f36b1b"
+      }
+     ]
+    },
+    {
+     "id": "uif.oracle.profiles",
+     "cell": "oracle",
+     "en": "The golden profiles in code are byte-identical to the ones owned by the platform standard.",
+     "vi": "Hồ sơ vàng trong mã trùng từng byte với bản chủ ở chuẩn nền.",
+     "state": "PASS",
+     "tests": [
+      {
+       "file": "packages/platform/test/item-types.test.mjs",
+       "name": "hồ sơ vàng trong mã khớp",
+       "state": "PASS",
+       "run_id": "20261212T163627888Z-34e7fdb0f0f36b1b"
+      }
+     ]
+    },
+    {
+     "id": "uif.oracle.stock",
+     "cell": "oracle",
+     "en": "On-hand and in-transit stock reconcile with an independent oracle across branches (workload B05).",
+     "vi": "Tồn tại chỗ và hàng đang đi khớp phép đối chiếu độc lập giữa các chi nhánh (bài B05).",
+     "state": "UNKNOWN",
+     "reason": "no_benchmark_run",
+     "tests": []
+    },
+    {
+     "id": "uif.recovery.rollback",
+     "cell": "recovery",
+     "en": "A failure after the port rolls back links, versions and events in the same transaction.",
+     "vi": "Lỗi sau cổng huỷ cả liên kết, phiên bản, sự kiện trong cùng giao dịch.",
+     "state": "PASS",
+     "tests": [
+      {
+       "file": "packages/platform/test/item-record.test.mjs",
+       "name": "dry-run không ghi gì",
+       "state": "PASS",
+       "run_id": "20261212T163627888Z-34e7fdb0f0f36b1b"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "accounting",
+   "name": {
+    "en": "Accounting",
+    "vi": "Kế toán"
+   },
+   "assets": [
+    "@bizcity/module-sdk#assertBalanced",
+    "@bizcity/contracts#allocate",
+    "@bizcity/contracts#sumMoney"
+   ],
+   "note": {
+    "en": "open-silk holds only the money invariants. The accounting kernel lives in open-ketoan, which has no public library release and no imported run yet.",
+    "vi": "open-silk chỉ có các bất biến tiền. Nhân kế toán ở open-ketoan, chưa có bản thư viện công khai và chưa có lượt kiểm được nhập."
+   },
+   "gate": {
+    "total": 4,
+    "closed": [
+     "security",
+     "idempotency",
+     "oracle",
+     "recovery"
+    ]
+   },
+   "cells": {
+    "unit": {
+     "need": "required",
+     "state": "PASS",
+     "claims": 2,
+     "verified": 2
+    },
+    "db": {
+     "need": "required",
+     "state": "UNKNOWN",
+     "claims": 1,
+     "verified": 0
+    },
+    "security": {
+     "need": "required",
+     "critical": true,
+     "state": "UNKNOWN",
+     "claims": 1,
+     "verified": 0
+    },
+    "idempotency": {
+     "need": "required",
+     "critical": true,
+     "state": "UNKNOWN",
+     "claims": 1,
+     "verified": 0
+    },
+    "oracle": {
+     "need": "required",
+     "critical": true,
+     "state": "UNKNOWN",
+     "claims": 1,
+     "verified": 0
+    },
+    "recovery": {
+     "need": "required",
+     "critical": true,
+     "state": "UNKNOWN",
+     "claims": 1,
+     "verified": 0
+    }
+   },
+   "claims": [
+    {
+     "id": "accounting.unit.balanced",
+     "cell": "unit",
+     "en": "An entry whose debit and credit differ is refused, with both totals in the error.",
+     "vi": "Bút toán lệch Nợ / Có bị từ chối, lỗi nêu cả hai tổng.",
+     "state": "PASS",
+     "tests": [
+      {
+       "file": "packages/platform/test/money-invariants.test.mjs",
+       "name": "Nợ = Có",
+       "state": "PASS",
+       "run_id": "20261212T163627888Z-34e7fdb0f0f36b1b"
+      }
+     ]
+    },
+    {
+     "id": "accounting.unit.allocate",
+     "cell": "unit",
+     "en": "An allocated amount adds back to the original to the last cent.",
+     "vi": "Số tiền phân bổ cộng lại đúng bằng số gốc tới xu.",
+     "state": "PASS",
+     "tests": [
+      {
+       "file": "packages/platform/test/money-invariants.test.mjs",
+       "name": "Σ phân bổ",
+       "state": "PASS",
+       "run_id": "20261212T163627888Z-34e7fdb0f0f36b1b"
+      }
+     ]
+    },
+    {
+     "id": "accounting.db.append-only",
+     "cell": "db",
+     "en": "The ledger is append-only in the database.",
+     "vi": "Sổ cái chỉ thêm, chặn ở CSDL.",
+     "state": "UNKNOWN",
+     "reason": "no_imported_run",
+     "tests": []
+    },
+    {
+     "id": "accounting.security.tenant",
+     "cell": "security",
+     "en": "No ledger row of another tenant can be read or written.",
+     "vi": "Không đọc, không ghi được dòng sổ của đơn vị khác.",
+     "state": "UNKNOWN",
+     "reason": "no_imported_run",
+     "tests": []
+    },
+    {
+     "id": "accounting.idempotency.post-once",
+     "cell": "idempotency",
+     "en": "Submitting the same event twice posts it once.",
+     "vi": "Nộp cùng một sự việc hai lần chỉ ghi sổ một lần.",
+     "state": "UNKNOWN",
+     "reason": "no_imported_run",
+     "tests": []
+    },
+    {
+     "id": "accounting.oracle.reconcile",
+     "cell": "oracle",
+     "en": "Ledger, stock, receivables, payables and cost of goods reconcile with an independent oracle.",
+     "vi": "Sổ cái, kho, phải thu, phải trả, giá vốn khớp phép đối chiếu độc lập.",
+     "state": "UNKNOWN",
+     "reason": "no_imported_run",
+     "tests": []
+    },
+    {
+     "id": "accounting.recovery.restore",
+     "cell": "recovery",
+     "en": "The trial balance is identical after a restore.",
+     "vi": "Bảng cân đối phát sinh y nguyên sau khôi phục.",
+     "state": "UNKNOWN",
+     "reason": "no_imported_run",
+     "tests": []
+    }
+   ]
+  },
+  {
+   "id": "backup",
+   "name": {
+    "en": "Backup and restore",
+    "vi": "Sao lưu và khôi phục"
+   },
+   "assets": [
+    "@bizcity/platform/db/site-backup#backupSite",
+    "@bizcity/platform/db/site-backup#inspectBackup",
+    "@bizcity/platform/db/site-backup#drillRestore",
+    "@bizcity/platform/db/site-backup#restoreSite",
+    "@bizcity/platform/db/site-backup#compareFingerprints"
+   ],
+   "gate": {
+    "total": 3,
+    "closed": [
+     "security"
+    ]
+   },
+   "cells": {
+    "unit": {
+     "need": "required",
+     "state": "PASS",
+     "claims": 1,
+     "verified": 1
+    },
+    "db": {
+     "need": "required",
+     "state": "PASS",
+     "claims": 1,
+     "verified": 1
+    },
+    "security": {
+     "need": "required",
+     "critical": true,
+     "state": "PARTIAL",
+     "claims": 2,
+     "verified": 1
+    },
+    "idempotency": {
+     "need": "conditional",
+     "reason": {
+      "en": "backup and retry have their own contract",
+      "vi": "sao lưu và chạy lại có hợp đồng riêng"
+     },
+     "state": "UNKNOWN",
+     "claims": 1,
+     "verified": 0
+    },
+    "oracle": {
+     "need": "required",
+     "critical": true,
+     "state": "PASS",
+     "claims": 2,
+     "verified": 2
+    },
+    "recovery": {
+     "need": "required",
+     "critical": true,
+     "state": "PASS",
+     "claims": 2,
+     "verified": 2
+    }
+   },
+   "claims": [
+    {
+     "id": "backup.unit.compare",
+     "cell": "unit",
+     "en": "Comparing two fingerprints names the exact table that differs.",
+     "vi": "So hai dấu vân nêu đúng bảng bị lệch.",
+     "state": "PASS",
+     "tests": [
+      {
+       "file": "packages/platform/test/at20-drill-restore.test.mjs",
+       "name": "AT-20 compareFingerprints",
+       "state": "PASS",
+       "run_id": "20261212T163627888Z-34e7fdb0f0f36b1b"
+      }
+     ]
+    },
+    {
+     "id": "backup.db.create",
+     "cell": "db",
+     "en": "Backups are named by UTC time and the newest N are kept.",
+     "vi": "Bản sao lưu đặt tên theo giờ UTC, giữ N bản mới nhất.",
+     "state": "PASS",
+     "tests": [
+      {
+       "file": "packages/server/test/backup-3c1.test.mjs",
+       "name": "tạo bản sao lưu",
+       "state": "PASS",
+       "run_id": "20261212T163627888Z-34e7fdb0f0f36b1b"
+      }
+     ]
+    },
+    {
+     "id": "backup.security.tamper",
+     "cell": "security",
+     "en": "A truncated or altered file is refused before anything is restored.",
+     "vi": "Tệp bị cắt hoặc bị sửa bị từ chối trước khi khôi phục.",
+     "state": "PASS",
+     "tests": [
+      {
+       "file": "packages/server/test/backup-3c1.test.mjs",
+       "name": "kiểm không cần CSDL",
+       "state": "PASS",
+       "run_id": "20261212T163627888Z-34e7fdb0f0f36b1b"
+      },
+      {
+       "file": "packages/platform/test/dien-tap-khoi-phuc.test.mjs",
+       "name": "TE0-5",
+       "state": "PASS",
+       "run_id": "20261212T163627888Z-34e7fdb0f0f36b1b"
+      }
+     ]
+    },
+    {
+     "id": "backup.security.access",
+     "cell": "security",
+     "en": "Backup files are encrypted or readable only by the service account.",
+     "vi": "Tệp sao lưu được mã hoá hoặc chỉ tài khoản dịch vụ đọc được.",
+     "state": "UNKNOWN",
+     "reason": "no_test",
+     "tests": []
+    },
+    {
+     "id": "backup.oracle.mismatch",
+     "cell": "oracle",
+     "en": "A manifest that disagrees with the restored rows is detected.",
+     "vi": "Bản kê lệch với số dòng khôi phục bị phát hiện.",
+     "state": "PASS",
+     "tests": [
+      {
+       "file": "packages/server/test/backup-3c1.test.mjs",
+       "name": "đối soát hỏng",
+       "state": "PASS",
+       "run_id": "20261212T163627888Z-34e7fdb0f0f36b1b"
+      }
+     ]
+    },
+    {
+     "id": "backup.oracle.fingerprint",
+     "cell": "oracle",
+     "en": "Restored schema and rows match the fingerprint taken in the same snapshot as the dump.",
+     "vi": "Lược đồ và dữ liệu khôi phục khớp dấu vân lấy cùng ảnh chụp với bản sao.",
+     "state": "PASS",
+     "tests": [
+      {
+       "file": "packages/platform/test/at20-drill-restore.test.mjs",
+       "name": "AT-20 sao lưu",
+       "state": "PASS",
+       "run_id": "20261212T163627888Z-34e7fdb0f0f36b1b"
+      }
+     ]
+    },
+    {
+     "id": "backup.recovery.drill",
+     "cell": "recovery",
+     "en": "A restore drill runs in an isolated database, measures recovery time and recovery point, and leaves the live site untouched.",
+     "vi": "Diễn tập khôi phục chạy ở CSDL cách ly, đo thời gian và điểm khôi phục, không chạm site đang chạy.",
+     "state": "PASS",
+     "tests": [
+      {
+       "file": "packages/platform/test/at20-drill-restore.test.mjs",
+       "name": "AT-20 sao lưu",
+       "state": "PASS",
+       "run_id": "20261212T163627888Z-34e7fdb0f0f36b1b"
+      }
+     ]
+    },
+    {
+     "id": "backup.recovery.newer-data",
+     "cell": "recovery",
+     "en": "A restore that would drop newer data is refused unless the operator says so.",
+     "vi": "Khôi phục làm mất dữ liệu mới hơn bị từ chối, trừ khi người vận hành nói rõ.",
+     "state": "PASS",
+     "tests": [
+      {
+       "file": "packages/platform/test/at28-restore-guard.test.mjs",
+       "name": "AT-28 restoreSite",
+       "state": "PASS",
+       "run_id": "20261212T163627888Z-34e7fdb0f0f36b1b"
+      }
+     ]
+    },
+    {
+     "id": "backup.idempotency.retry",
+     "cell": "idempotency",
+     "en": "Retrying an interrupted backup or restore leaves one consistent result.",
+     "vi": "Chạy lại bản sao lưu hoặc khôi phục dở dang chỉ để lại một kết quả nhất quán.",
+     "state": "UNKNOWN",
+     "reason": "no_test",
+     "tests": []
+    }
+   ]
+  }
+ ]
+}
