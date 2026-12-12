@@ -27,6 +27,7 @@ if (git('status', '--porcelain')) { console.error('cây mã không sạch: dừn
 if (!existsSync(process.env.BIZCITY_LIBRARY_KEY ?? join(homedir(), '.bizcity-keys/library-signing-2026.pem'))) { console.error('máy này không có khoá ký: dừng'); process.exit(1); }
 git('fetch', '-q', 'origin'); const branch = `library/refresh-${new Date().toISOString().slice(0, 16).replace(/[-:T]/g, '')}`; git('checkout', '-q', '-b', branch, 'origin/main');
 node('tools/library-use.mjs', 'collect', '--repo', silk, '--write');
+if (val('benchmarks')) { run('git', ['-C', val('benchmarks'), 'fetch', '-q', 'origin']); node('tools/library-silkbench.mjs', '--repo', val('benchmarks'), '--write'); }
 node('tools/community-repos.mjs', 'refresh', '--write'); node('tools/community-receipts.mjs', 'refresh', '--write');
 node('tools/library-agent.mjs', 'build', '--write'); node('tools/library-impact.mjs', 'build', '--write');
 // chỉ đổi giờ quan sát / giờ đẩy mã thì không đáng một thế hệ mới

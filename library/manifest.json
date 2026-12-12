@@ -16,15 +16,15 @@
   "repo_slug": "hoanganh8389/bizcity-platform",
   "snapshot": "merged",
   "release": null,
-  "source_sha": "0906920ed7d3724620ffbb5a25cf504f53031bbe",
+  "source_sha": "97bee8a9f2798fabc50f042d528d5609f7cba154",
   "publisher": {
     "repo_slug": "hoanganh8389/bizcity-platform",
-    "sha": "0906920ed7d3724620ffbb5a25cf504f53031bbe",
+    "sha": "97bee8a9f2798fabc50f042d528d5609f7cba154",
     "tool": "bizcity-platform/library-activity",
     "tool_version": "1.0.0"
   },
-  "generation": 21,
-  "scope_hash": "sha256:ee7148083e4e6b12a7845497e7d8038e694e867ca0352e03bc8a0e99dbd0dee3",
+  "generation": 22,
+  "scope_hash": "sha256:6a571f0036b57f407ca705e92c5da60cf80aa18c6a464326e0bd50bf211e21ed",
   "files": [
     {
       "path": "library/_activity/open-ketoan.jsonl",
@@ -117,6 +117,11 @@
       "sha256": "36cbd911b28982074c502add271d5b5eb80db91dbe875299c8ffa476e65499f6"
     },
     {
+      "path": "library/_impact/silkbench.json",
+      "size": 488,
+      "sha256": "471a9e6ca1f3c8da638ab2426cd187b80ad6d8d232e9806808d4658896c44485"
+    },
+    {
       "path": "library/_impact/summary.json",
       "size": 11045,
       "sha256": "3d07017b51095824adf05653d1b84405ddb86220c4c1631a67c810d901d22620"
@@ -173,10 +178,10 @@
     }
   ],
   "evidence_refs": [],
-  "generated_at": "2026-12-12T17:18:29Z",
+  "generated_at": "2026-12-12T17:46:52Z",
   "signature": {
     "alg": "ed25519",
     "key_id": "bizcity-library-2026",
-    "value": "ZD3gKcr0FpX+Rl4/kWIpMc2jFT1F4weEzFxMlvSwlIxX6yWKfv7dwOv62pEw3G2KD6Tmy4rxVMr2bMHdbJdLCQ=="
+    "value": "57t9cR3pKyGy2htIpiIKbXeOpIY9aqLujDtSA8RDplvoRg6dUw5OaicuZsaBlEx51TLNchroe8XFGsoWdvKlBg=="
   }
 }
