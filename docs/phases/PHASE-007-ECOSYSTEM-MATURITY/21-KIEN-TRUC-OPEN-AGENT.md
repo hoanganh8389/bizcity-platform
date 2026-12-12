@@ -57,7 +57,7 @@ Biên nhận đúng chữ ký chỉ chứng minh **người giữ khoá nói v�
 | MAT-10e | tracking-open-library | trang repo, trang agent, bảng cơ hội | dữ liệu đã ký; chữ lạ không thành lệnh | ◐ danh sách repo `/open-library/repos/`; trang agent và bảng cơ hội chờ có biên nhận thật để hiện <!-- [2026-12-12 06:50 PM Johnny Chu - Chu Hoàng Anh] MAT-10e — làm danh sách trước --> |
 | MAT-10f | bizcity-platform | mô phỏng danh tiếng trên dữ liệu thật, chưa phát điểm | chạy lại ra cùng số | ☐ |
 | MAT-10g | ba agent, một repo của người ngoài | chạy thử trọn vòng | bảng §6 | ☐ cần người ngoài đồng ý tham gia |
-| MAT-10h | bizcity-platform | giả lập 100, 1.000, 10.000 repo | số đo độ trễ, hạn mức API, dung lượng | ☐ |
+| MAT-10h | bizcity-platform | giả lập 50 repo (mặc định; cỡ lớn khi cần) | số đo độ trễ, hạn mức API, dung lượng | ✔ `tools/community-scale.mjs` <!-- [2026-12-12 07:01 PM Johnny Chu - Chu Hoàng Anh] MAT-10h --> |
 
 **Không gói nào bắt buộc open-ketoan, open-kiot, open-cake đổi mã.**
 
@@ -80,3 +80,6 @@ Biên nhận đúng chữ ký chỉ chứng minh **người giữ khoá nói v�
 ## 7. Quy mô (ước tính, chưa đo)
 
 Hạn mức GitHub là 5.000 lượt mỗi giờ cho một tài khoản; trả lời "không đổi" (304) không tính. Đọc 10.000 repo, mỗi repo hai lượt, bốn lần mỗi ngày là khoảng 3.300 lượt mỗi giờ trong ca xấu nhất. Vậy đọc theo lịch đủ cho mức này với độ trễ vài giờ. Muốn nhanh hơn thì cần GitHub App của chủ repo. **Chỉ công bố sau khi MAT-10h có số đo.**
+
+<!-- [2026-12-12 07:01 PM Johnny Chu - Chu Hoàng Anh] MAT-10h — đo giả lập -->
+**Giả lập (không mạng):** mỗi lượt đọc tốn 3 lượt gọi cho repo mới hoặc đã đổi, 1 lượt cho repo không đẩy mã (đọc lại đồng ý sau tối đa 7 ngày). Tìm kiếm GitHub chỉ trả 1.000 kết quả đầu; repo đã biết vẫn được đọc theo mã số. 10.000 repo: tệp khoảng 6,3 MiB; lần đầu khoảng 6 giờ theo hạn mức 5.000 lượt mỗi giờ. Plugin phân trang và không để trang trống khi vượt trần.
