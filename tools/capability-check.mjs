@@ -22,7 +22,9 @@ const STD = readFileSync(join(ROOT, 'docs/standard/BIZCITY-CAPABILITY-LEARNING-v
 export const check = (def, v) => validate(SCHEMA, { $ref: `#/$defs/${def}` }, v);
 
 /** Tên repo chuẩn hoá: open-silk khai id cũ "open-core". */
-const REPO_ALIAS = { 'open-core': 'open-silk' };
+// [2026-12-12 06:43 PM Johnny Chu - Chu Hoàng Anh] BAS-05 — repo pilot đổi tên gọn (chủ 2026-12-12): opensilk-pilot-dieu-chuyen ⇒ opensilk-pilot. Mã quan sát đã cấp KHÔNG viết lại; tên cũ được nhận là cùng repo.
+const REPO_ALIAS = { 'open-core': 'open-silk', 'opensilk-pilot-dieu-chuyen': 'opensilk-pilot' };
+const repoNow = (n) => REPO_ALIAS[n] ?? n;
 const RANK = { triaged: 1, decided: 2, verified: 3, published: 4, reused: 5, institutionalized: 6 };
 const rank = (s) => RANK[s] ?? 0;
 const CLOSED = new Set(['closed_no_action', 'merged', 'superseded']);
@@ -135,8 +137,8 @@ export function analyze(repos, platformCases) {
       if (o.error) { add('SC-CLL-1', 'fail', where, 'không đọc được JSON: ' + o.error); continue; }
       const e = check('Observation', o.data); if (e.length) { add('SC-CLL-1', 'fail', where, e.join('; ')); continue; }
       const num = /obs-([0-9]+)\.json$/.exec(o.file)[1];
-      if (o.data.id !== `${r.name}:obs-${num}`) add('SC-CLL-1', 'fail', where, `id ${o.data.id} ≠ tên tệp / repo (cần ${r.name}:obs-${num})`);
-      if (o.data.source.repo !== r.name) add('SC-CLL-1', 'fail', where, `source.repo ${o.data.source.repo} ≠ repo ${r.name}`);
+      if (!String(o.data.id).endsWith(`:obs-${num}`) || repoNow(prefixOf(String(o.data.id))) !== r.name) add('SC-CLL-1', 'fail', where, `id ${o.data.id} ≠ tên tệp / repo (cần ${r.name}:obs-${num})`);
+      if (repoNow(o.data.source.repo) !== r.name) add('SC-CLL-1', 'fail', where, `source.repo ${o.data.source.repo} ≠ repo ${r.name}`);
       if (obs.has(o.data.id)) add('SC-CLL-2', 'fail', where, `trùng id ${o.data.id} (cũng ở ${obs.get(o.data.id).where})`);
       else obs.set(o.data.id, { ...o.data, where });
     }
