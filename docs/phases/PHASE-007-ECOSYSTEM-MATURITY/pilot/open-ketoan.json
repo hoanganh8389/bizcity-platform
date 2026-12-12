@@ -1,0 +1,138 @@
+{
+ "schema_version": "bizcity_pr_cohort@1",
+ "repo": "hoanganh8389/open-ketoan",
+ "since": "2026-12-12T09:46:42Z",
+ "until": "2026-12-12T18:26:07Z",
+ "requested": 100,
+ "rules": "PHASE-007 · 10 §3",
+ "summary": {
+  "all": {
+   "total": 56,
+   "by_class": {
+    "eligible": 4,
+    "unknown": 7,
+    "not_applicable": 45
+   },
+   "eligible_receipts": {
+    "missing": 2,
+    "blank": 2,
+    "na": 0,
+    "declared": 0,
+    "replayed": 0
+   },
+   "discovery_coverage": {
+    "numerator": 0,
+    "denominator": 4
+   }
+  },
+  "owner": {
+   "total": 42,
+   "by_class": {
+    "eligible": 0,
+    "unknown": 6,
+    "not_applicable": 36
+   },
+   "eligible_receipts": {
+    "missing": 0,
+    "blank": 0,
+    "na": 0,
+    "declared": 0,
+    "replayed": 0
+   },
+   "discovery_coverage": null
+  },
+  "contributor": {
+   "total": 14,
+   "by_class": {
+    "eligible": 4,
+    "unknown": 1,
+    "not_applicable": 9
+   },
+   "eligible_receipts": {
+    "missing": 2,
+    "blank": 2,
+    "na": 0,
+    "declared": 0,
+    "replayed": 0
+   },
+   "discovery_coverage": {
+    "numerator": 0,
+    "denominator": 4
+   }
+  },
+  "bot": {
+   "total": 0,
+   "by_class": {
+    "eligible": 0,
+    "unknown": 0,
+    "not_applicable": 0
+   },
+   "eligible_receipts": {
+    "missing": 0,
+    "blank": 0,
+    "na": 0,
+    "declared": 0,
+    "replayed": 0
+   },
+   "discovery_coverage": null
+  }
+ },
+ "rows": [
+  {"pr":1560,"merged_at":"2026-12-12T18:18:25Z","merge_sha":"c5fafa69232b9303a6e7a99e282f91f4b0b89d15","base":"main","role":"owner","files":3,"class":"not_applicable","reason":"docs_only","receipt":"missing","body_sha256":"sha256:5885f0de3d5e9911eea67994336d3d8638eb684b45681ec5758e6d1c4c491372"},
+  {"pr":1559,"merged_at":"2026-12-12T18:15:46Z","merge_sha":"32cc21732dbb3c5ad55b66e8a37e5a210c337fb5","base":"main","role":"owner","files":2,"class":"not_applicable","reason":"docs_only","receipt":"missing","body_sha256":"sha256:14db84b49dd7ffa471bc15f74b387f2a173f27e3c2c6517fed3dbb4009aa5e08"},
+  {"pr":1558,"merged_at":"2026-12-12T18:14:48Z","merge_sha":"be5d2f6e7ded561e29b6db8f05c7d8e9638f7bf5","base":"dev","role":"owner","files":14,"class":"unknown","reason":"existing_code","receipt":"missing","body_sha256":"sha256:b4dd0f7c0fdeeb25c97e15bc5b8eaf4999b932560fc64b7399884d1791a7a12d"},
+  {"pr":1557,"merged_at":"2026-12-12T18:13:27Z","merge_sha":"3dc891c31002e5e38eae5abf30f7e9a6198bcc30","base":"main","role":"owner","files":1,"class":"not_applicable","reason":"docs_only","receipt":"missing","body_sha256":"sha256:a3c838df6ff907f86dd3f26e961422d8518d4ece5a3f735a7020f6fae7e61ba3"},
+  {"pr":1556,"merged_at":"2026-12-12T18:11:00Z","merge_sha":"dccb22f75ef60223efe6ebc02b7e1e9048132462","base":"main","role":"owner","files":1,"class":"not_applicable","reason":"docs_only","receipt":"missing","body_sha256":"sha256:8278478e52e0deb2a22627c96e235c6b2248e7bc114c475ca03d5819d77a8e10"},
+  {"pr":1555,"merged_at":"2026-12-12T18:08:45Z","merge_sha":"fc3eb2aaf6fcecae7fca971f104c5d4590551cc1","base":"main","role":"owner","files":1,"class":"not_applicable","reason":"docs_only","receipt":"missing","body_sha256":"sha256:2fccd8b030a5ea88fa263c26c5229f2bcf5036afc00a6d833c4bbcd684e77a76"},
+  {"pr":1554,"merged_at":"2026-12-12T18:08:21Z","merge_sha":"5b05ecf27b5fe52360e33d44b2b978bb5662cb71","base":"main","role":"owner","files":1,"class":"not_applicable","reason":"docs_only","receipt":"missing","body_sha256":"sha256:bebc70eb41dcd0c3dc72a9ae086bde51fb3b6dd5a1c608fef0fb2b12d886b748"},
+  {"pr":1553,"merged_at":"2026-12-12T18:07:10Z","merge_sha":"8e637afb93b01d164d4d299f742bacb10e92cde6","base":"main","role":"owner","files":8,"class":"unknown","reason":"existing_code","receipt":"missing","body_sha256":"sha256:96c94cd2047036e56b1e8eacabc5e72435a715299d8e77935575360e90ca5ee6"},
+  {"pr":1552,"merged_at":"2026-12-12T17:52:17Z","merge_sha":"788e04772e85a2b4ca2c017949075fe6436d386a","base":"main","role":"owner","files":1,"class":"not_applicable","reason":"docs_only","receipt":"missing","body_sha256":"sha256:9838422e59f98adf59e8cf37316da4e6f98353dbe34625e55cca7d440ad93a7a"},
+  {"pr":1551,"merged_at":"2026-12-12T17:46:15Z","merge_sha":"f9f8f609d2f06a7dd592c275af74c28e00ce509a","base":"main","role":"owner","files":2,"class":"not_applicable","reason":"docs_only","receipt":"missing","body_sha256":"sha256:b3e36755d81d8c89cba782cf29d655de1f5dfb77b0156cd999494697b9a678ec"},
+  {"pr":1550,"merged_at":"2026-12-12T17:45:12Z","merge_sha":"d528345e1f916ebac81548c72555f3faab72a85f","base":"main","role":"owner","files":1,"class":"not_applicable","reason":"docs_only","receipt":"missing","body_sha256":"sha256:458082e339f91b06d32b304dd682080d186ae94ece2534091458422e29658368"},
+  {"pr":1549,"merged_at":"2026-12-12T17:44:23Z","merge_sha":"901eb853efb9d024a820c2a4beabc171a705ecda","base":"dev","role":"owner","files":4,"class":"unknown","reason":"test_only","receipt":"missing","body_sha256":"sha256:7161e0d1db556234fbbcc91321f25c92852f09dcd0d0b3558fd8029b3377c49d"},
+  {"pr":1548,"merged_at":"2026-12-12T17:42:04Z","merge_sha":"498b15d98d7bf7868ac36d3f1b3d3ec9dee3e4bd","base":"main","role":"owner","files":1,"class":"not_applicable","reason":"docs_only","receipt":"missing","body_sha256":"sha256:ad54d24c7337c7bdb35ce138cffe11d3bb82acb3ac9c6b3c39b7945212dfb77e"},
+  {"pr":1547,"merged_at":"2026-12-12T17:36:28Z","merge_sha":"cdf67ed2bafd074bf2f8bd3a21d070501f7fb48b","base":"main","role":"contributor","files":1,"class":"not_applicable","reason":"docs_only","receipt":"blank","body_sha256":"sha256:207c04f5f6e35a0404ccf93f1d03ea32dc018bb967fc3ae16f9b2c3e8905df16"},
+  {"pr":1546,"merged_at":"2026-12-12T17:34:52Z","merge_sha":"e07a479511d98571403041b00727fc7f27aff3e0","base":"main","role":"contributor","files":103,"class":"eligible","reason":"new_code_file","receipt":"blank","body_sha256":"sha256:207c04f5f6e35a0404ccf93f1d03ea32dc018bb967fc3ae16f9b2c3e8905df16"},
+  {"pr":1545,"merged_at":"2026-12-12T17:31:49Z","merge_sha":"4b4fd7cfdc50424b61c5bc2d64960c8b064ff437","base":"main","role":"contributor","files":1,"class":"not_applicable","reason":"docs_only","receipt":"blank","body_sha256":"sha256:207c04f5f6e35a0404ccf93f1d03ea32dc018bb967fc3ae16f9b2c3e8905df16"},
+  {"pr":1544,"merged_at":"2026-12-12T17:31:12Z","merge_sha":"94f7df46eb180bc049c65090fa2e656d90b612f1","base":"main","role":"owner","files":2,"class":"not_applicable","reason":"docs_only","receipt":"missing","body_sha256":"sha256:c2dc530af6e998aa4f8bca9dec3be9a0d789dd234c1daae659b68bcc22ed668a"},
+  {"pr":1543,"merged_at":"2026-12-12T17:28:16Z","merge_sha":"63f0b0361f916a095da7a05cb8a91b157b116b75","base":"main","role":"owner","files":2,"class":"not_applicable","reason":"docs_only","receipt":"missing","body_sha256":"sha256:301503b1a333d137848fc73fec5621092e41ba40c2a3616ef8e2bda23bcfe4be"},
+  {"pr":1542,"merged_at":"2026-12-12T17:27:32Z","merge_sha":"cb773f75cdf19f2d7dd6e2f9b913bfa52b45ada0","base":"main","role":"owner","files":1,"class":"not_applicable","reason":"docs_only","receipt":"missing","body_sha256":"sha256:d6b57634bb671cae115f6fafc62790872c1cd8dc63ddd1b2c0024a38db595b94"},
+  {"pr":1541,"merged_at":"2026-12-12T17:03:36Z","merge_sha":"c62d57542b0f02c3b99f3a5c6b1c258c8e1b2ff8","base":"main","role":"owner","files":1,"class":"not_applicable","reason":"docs_only","receipt":"missing","body_sha256":"sha256:52995699e249bd8e62bfd2e9e21d5a712446691e77c6a466817e0f6320f9412c"},
+  {"pr":1540,"merged_at":"2026-12-12T16:55:26Z","merge_sha":"bda2f815d3f2e483167b09de1bb38e13b0c375ae","base":"main","role":"owner","files":1,"class":"not_applicable","reason":"docs_only","receipt":"missing","body_sha256":"sha256:f82bd19b7f4cf87b268a8546c934855b74a804cc20ea752139afd33f128ddcb6"},
+  {"pr":1539,"merged_at":"2026-12-12T16:44:09Z","merge_sha":"c447d758c8ae6daa5350a006671d7974cfc91b3e","base":"main","role":"owner","files":1,"class":"not_applicable","reason":"docs_only","receipt":"missing","body_sha256":"sha256:7f5053c224e6dff84126bf99f33858fed55ad4cd9097d0853bd57af255020f28"},
+  {"pr":1538,"merged_at":"2026-12-12T16:32:43Z","merge_sha":"57444cef28e308ee748c00818781260f0e90b94b","base":"main","role":"owner","files":1,"class":"not_applicable","reason":"docs_only","receipt":"missing","body_sha256":"sha256:f926fa78f5b6465cfd02c3aa90b857fc7566e7c8fbb6eaad4b6856fdbc93b3ff"},
+  {"pr":1537,"merged_at":"2026-12-12T16:23:08Z","merge_sha":"cdec04242b431a9406c1290f49cdc7ee62bcb891","base":"main","role":"owner","files":1,"class":"not_applicable","reason":"docs_only","receipt":"missing","body_sha256":"sha256:68ad1ab17a4677e7cd0ecc545266b37843b7cf893fa0842a3a11a0bd13a74890"},
+  {"pr":1536,"merged_at":"2026-12-12T16:11:43Z","merge_sha":"3d8835552b131896c5d6f773928fc480e312a069","base":"main","role":"owner","files":1,"class":"not_applicable","reason":"docs_only","receipt":"missing","body_sha256":"sha256:cbd0dbd3f5f7e8580be5686cab9f42e70ceba8bf35fa843956b7ccd3f7d4177b"},
+  {"pr":1535,"merged_at":"2026-12-12T16:00:20Z","merge_sha":"03fe09a13612d838db32c160a71cc89c5910ebe1","base":"main","role":"owner","files":1,"class":"not_applicable","reason":"docs_only","receipt":"missing","body_sha256":"sha256:a7d12bd43f77c66416804def913b4bb38352fe23fa8d21ede91f4bd8b652c9d4"},
+  {"pr":1534,"merged_at":"2026-12-12T15:50:57Z","merge_sha":"1b6d678c4f0d0bdb178c379492329b985bb3a010","base":"main","role":"owner","files":1,"class":"not_applicable","reason":"docs_only","receipt":"missing","body_sha256":"sha256:6ad6fdef135daa3969d4da844856dbd3f8c2701e362790dc45f60f3b3357c601"},
+  {"pr":1533,"merged_at":"2026-12-12T15:42:29Z","merge_sha":"98d115a01fbb1232c6bc47e9866789b9b92bd885","base":"main","role":"owner","files":1,"class":"not_applicable","reason":"docs_only","receipt":"missing","body_sha256":"sha256:5b9ce42d6bd3bf1564696f9fc665036ae5bb56bac76fa5b2aff4183459624498"},
+  {"pr":1532,"merged_at":"2026-12-12T15:37:17Z","merge_sha":"90b2faf1947e913a17c617e933d87d77d47c0391","base":"main","role":"owner","files":1,"class":"not_applicable","reason":"docs_only","receipt":"missing","body_sha256":"sha256:c5207e71cb290ed9fca4f44ed585ab2c7f6c639d886e1fb94d32a9ccf8b767de"},
+  {"pr":1531,"merged_at":"2026-12-12T15:33:07Z","merge_sha":"e735075f5d2032aed9ca233cd61fca92caac7ef1","base":"main","role":"owner","files":1,"class":"not_applicable","reason":"docs_only","receipt":"missing","body_sha256":"sha256:f6990cdda035f70676860a05822460df52bc0d2b6c8725336e9ba8ecc9c063a6"},
+  {"pr":1530,"merged_at":"2026-12-12T15:28:20Z","merge_sha":"44c489c418306068d1ab29829fc4d0611ebb006a","base":"main","role":"owner","files":1,"class":"not_applicable","reason":"docs_only","receipt":"missing","body_sha256":"sha256:384db81c36175ab6b27076791932eb158e58f3f49d4624061bef710fe22039d9"},
+  {"pr":1529,"merged_at":"2026-12-12T15:28:11Z","merge_sha":"6832a5e8aaecde677c3d04fe6051e3a90f11e744","base":"main","role":"owner","files":1,"class":"not_applicable","reason":"docs_only","receipt":"missing","body_sha256":"sha256:7103a9d6ced9c51deb483f514971820d4db8b7f3ec40494875b0a7bbfdee4f78"},
+  {"pr":1528,"merged_at":"2026-12-12T15:13:24Z","merge_sha":"ec417c5743cce5cb9226acb655a5d8e064d9b190","base":"main","role":"owner","files":1,"class":"not_applicable","reason":"docs_only","receipt":"missing","body_sha256":"sha256:bd6347d5770da52ad5f0edfd0374166c113908fbcce1d0a9271f48892e84fc37"},
+  {"pr":1527,"merged_at":"2026-12-12T15:06:29Z","merge_sha":"d56ad17a6c31afdd49e65d64b47adaa878e2305c","base":"main","role":"owner","files":1,"class":"not_applicable","reason":"docs_only","receipt":"missing","body_sha256":"sha256:0be25df25d7dacce52d55023e8c4ece776561b285e0d7c1c38f763eef5e9659e"},
+  {"pr":1526,"merged_at":"2026-12-12T15:02:24Z","merge_sha":"ad40cdba68d1e95d81acd6e17e58d0aed42d3c81","base":"main","role":"owner","files":1,"class":"not_applicable","reason":"docs_only","receipt":"missing","body_sha256":"sha256:f73ee16191b251d85a0b9f975e0d39e45bb962ec3f2428e257f10cb0da299e80"},
+  {"pr":1525,"merged_at":"2026-12-12T14:31:47Z","merge_sha":"2b312784f8396482f3d4094d2b9ce8971b04b64a","base":"main","role":"contributor","files":1,"class":"not_applicable","reason":"docs_only","receipt":"blank","body_sha256":"sha256:e15ab61ccc4b7ce9b910a4ad736b6101d553d2d940cb5c1d2219921c71cdd469"},
+  {"pr":1524,"merged_at":"2026-12-12T14:30:14Z","merge_sha":"c4bfaab3eb02b2423dcf56360d4152b7e3af05ae","base":"main","role":"contributor","files":1,"class":"not_applicable","reason":"docs_only","receipt":"missing","body_sha256":"sha256:8616523a9abefec63d429ba76920c963a4b0a87921ac8846d4b3292daa188913"},
+  {"pr":1523,"merged_at":"2026-12-12T14:25:51Z","merge_sha":"d3c1c4a162b1b0c6e302f4a64e68fa02cca0f2c7","base":"main","role":"contributor","files":3,"class":"unknown","reason":"existing_code","receipt":"blank","body_sha256":"sha256:207c04f5f6e35a0404ccf93f1d03ea32dc018bb967fc3ae16f9b2c3e8905df16"},
+  {"pr":1522,"merged_at":"2026-12-12T14:17:03Z","merge_sha":"056462bbf842e8b04a23ac4a49db9cfaa2883913","base":"main","role":"contributor","files":1,"class":"not_applicable","reason":"docs_only","receipt":"blank","body_sha256":"sha256:1c8d5209fd8f458a7a8ceac43aab88b1f35525213a184859a19842caa5953609"},
+  {"pr":1521,"merged_at":"2026-12-12T14:15:11Z","merge_sha":"ea87613827efdc62d18e634503aa31a1f45f7085","base":"dev","role":"contributor","files":33,"class":"eligible","reason":"new_code_file","receipt":"missing","body_sha256":"sha256:d774870e266693bef79525594ca18debca48d22d237d4b2fb5d8b9ad9ff3f12d"},
+  {"pr":1520,"merged_at":"2026-12-12T14:02:31Z","merge_sha":"61063aa8a20842638815ac750f0badd5060bf942","base":"main","role":"contributor","files":1,"class":"not_applicable","reason":"docs_only","receipt":"blank","body_sha256":"sha256:dac435c1491fdc5c868ecfe0d9ba84324c6d3b6e1b0bc440833bd2408fcf518a"},
+  {"pr":1519,"merged_at":"2026-12-12T14:01:16Z","merge_sha":"c7825ef8a3a0b1ac6f085970d1796c2d5f7e933e","base":"main","role":"contributor","files":22,"class":"eligible","reason":"new_code_file","receipt":"blank","body_sha256":"sha256:84e419957c0ae15b06c1df6221b89fe5c75e2d8f0d12dfa77d040150fb6a4be3"},
+  {"pr":1518,"merged_at":"2026-12-12T13:59:45Z","merge_sha":"98b7a2feb42f9efe7c622bc3601ee1cbed4be608","base":"main","role":"contributor","files":1,"class":"not_applicable","reason":"docs_only","receipt":"blank","body_sha256":"sha256:7c12c02433a3bcf0a4c8dbeb111189019723165cda624697b011b650b422fd32"},
+  {"pr":1517,"merged_at":"2026-12-12T11:29:06Z","merge_sha":"81e2d552082e2a7e99aad211b5f3c954e315e620","base":"main","role":"owner","files":1,"class":"not_applicable","reason":"docs_only","receipt":"missing","body_sha256":"sha256:ecf13ef6ba80f1d05184a9b8ba4fa62d39e3f96a28fb48fd06b19904820742b8"},
+  {"pr":1516,"merged_at":"2026-12-12T11:28:06Z","merge_sha":"88ce7013630450b16274567cd51ea896b8fa476d","base":"main","role":"owner","files":3,"class":"unknown","reason":"existing_code","receipt":"missing","body_sha256":"sha256:7ac2664c5580e76804f400f956bbf75e4f3e93cbe084048a62f48b1376c3f90f"},
+  {"pr":1515,"merged_at":"2026-12-12T11:26:44Z","merge_sha":"63210ccb2f6719d510337661d76bd43d38f9c76c","base":"main","role":"owner","files":1,"class":"not_applicable","reason":"docs_only","receipt":"missing","body_sha256":"sha256:0f9b2f197d6ed4d9ed8e7a39baedd890633187be78cb923f7b6c0c48d056898e"},
+  {"pr":1514,"merged_at":"2026-12-12T11:10:44Z","merge_sha":"ae40bceab59066abf91f8e16cbb6e7d1a1b2a66a","base":"main","role":"owner","files":1,"class":"not_applicable","reason":"docs_only","receipt":"missing","body_sha256":"sha256:3375a58408c6975187ef5fbf02e294392ad42891168fb4fbdb0f3e4e1301ffdb"},
+  {"pr":1513,"merged_at":"2026-12-12T11:07:15Z","merge_sha":"4c1b775fce71f1a895e4fa53b553033f3c20c75e","base":"main","role":"owner","files":1,"class":"unknown","reason":"test_only","receipt":"missing","body_sha256":"sha256:cb706c0e3a5c82e4e14669b04fe98d160afd54505d7a568effaed6058b776579"},
+  {"pr":1512,"merged_at":"2026-12-12T11:02:04Z","merge_sha":"5bcb5e19f28efb5e4f5bd6bfcfe73c01602be299","base":"main","role":"owner","files":1,"class":"not_applicable","reason":"docs_only","receipt":"missing","body_sha256":"sha256:dd22ec515e70a5cc3b787e499672cd475dfa702ebc23e36143738a863469e66d"},
+  {"pr":1511,"merged_at":"2026-12-12T10:24:56Z","merge_sha":"6b9841ae447163ab45a88ef3843cc488fbbd8df3","base":"main","role":"contributor","files":1,"class":"not_applicable","reason":"docs_only","receipt":"missing","body_sha256":"sha256:f1be7e93d13f4cc14c5650a9c6805d8d53d804831753a147d406f687b992a966"},
+  {"pr":1510,"merged_at":"2026-12-12T10:13:23Z","merge_sha":"99e71ee7e37b77a6ace5b5996037afc0b971d395","base":"main","role":"contributor","files":1,"class":"not_applicable","reason":"docs_only","receipt":"missing","body_sha256":"sha256:032e61ebb14d07892e026a585b8be860edded6c74232a1556fcb6f093881a32d"},
+  {"pr":1139,"merged_at":"2026-12-12T10:10:36Z","merge_sha":"1d6184ee206cec46f8e2add27389db2e3310b338","base":"main","role":"contributor","files":29,"class":"eligible","reason":"new_code_file","receipt":"missing","body_sha256":"sha256:7a5ed0dad1d180bcb858a5dd98311623c46912981810b8c2c8c983d516dbd515"},
+  {"pr":1509,"merged_at":"2026-12-12T10:04:04Z","merge_sha":"be6d160c3c9f6b7373fae5d4d4492550da2a66ec","base":"main","role":"owner","files":1,"class":"not_applicable","reason":"docs_only","receipt":"missing","body_sha256":"sha256:e766f7efea730ba3ae0ef297ba7794abfe15f5e828766493ece83a925aacdbad"},
+  {"pr":1508,"merged_at":"2026-12-12T10:02:51Z","merge_sha":"645bae118b96613c2c72a68df4616f0864f222f7","base":"dev","role":"owner","files":5,"class":"unknown","reason":"test_only","receipt":"missing","body_sha256":"sha256:0181f12afd0abf2d3aae7cfdebf904e187d4a74f800aa379abfffc4e930fe2f2"},
+  {"pr":1507,"merged_at":"2026-12-12T10:00:32Z","merge_sha":"a01ecae05ac25c3037f0131dd0642e12f3196ff5","base":"main","role":"owner","files":1,"class":"not_applicable","reason":"docs_only","receipt":"missing","body_sha256":"sha256:3a630fc55cd0938ffcb7161241eace10b5c451d89064735a1032ec491b51f3b1"},
+  {"pr":1506,"merged_at":"2026-12-12T09:50:50Z","merge_sha":"d8dd1eecda15395238bcc30287c85e54b8cbd159","base":"main","role":"owner","files":2,"class":"not_applicable","reason":"docs_only","receipt":"na","body_sha256":"sha256:1f52e51c5d2331fae956f3bccf83438821f0ff123d6c43a80aa55d4374f5a962"}
+ ]
+}
