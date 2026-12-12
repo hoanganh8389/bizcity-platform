@@ -21,7 +21,8 @@ import { canon } from './code-quality-check.mjs';
 import { findSymbols, verCmp } from './symbol-inventory.mjs';
 
 export const VIEW = 'bizcity_library_agent@1';
-export const SEARCH = 'bol_search@4'; // [2026-12-12 11:59 PM Johnny Chu - Chu Hoàng Anh] LCL — @4: còn chỗ thì nối kết quả khớp một phần sau các kết quả khớp đủ
+export const SEARCH = 'bol_search@5'; // [2026-12-13 12:02 AM Johnny Chu - Chu Hoàng Anh] LCL — @5: tra cả dòng "dùng khi nào" tiếng Việt (khoá use của synonyms.json), điểm như mô tả
+// // [2026-12-12 11:59 PM Johnny Chu - Chu Hoàng Anh] LCL — @4: còn chỗ thì nối kết quả khớp một phần sau các kết quả khớp đủ
 // // [2026-12-12 11:52 PM Johnny Chu - Chu Hoàng Anh] LCL — @3: hoà điểm thì tên ít chữ không được hỏi đứng trước (đo: đúng đầu 50 → 62,5 % ở bộ độc lập)
 // // [2026-12-12 02:54 PM Johnny Chu - Chu Hoàng Anh] LCL-ASSET — @2: chữ phải bắt đầu ở đầu từ; nhiều vế khớp hơn đứng trước, rồi mới tới điểm (thư viện lớn lên 608 ⇒ 3.486 tài sản)
 export const CANDIDATES = 'bizcity_library_candidates@1';
@@ -139,8 +140,8 @@ export function terms(query, syn) {
   }
   return out.slice(0, MAX.terms);
 }
-function docOf(a) {
-  return { compact: fold(a.name), words: ` ${words(a.name)} `, id: fold(a.id), sum: a.summary.value === null ? '' : fold(a.summary.value), sig: a.signature.value === null ? '' : fold(a.signature.value) };
+function docOf(a, use) {
+  return { compact: fold(a.name), words: ` ${words(a.name)} `, id: fold(a.id), sum: fold([a.summary.value, use?.[a.id]].filter(Boolean).join(' ')), sig: a.signature.value === null ? '' : fold(a.signature.value) };
 }
 /** Chữ bắt đầu ở đầu một từ ("money" trong "round money": có; "han" trong "change": không). */
 const wordStart = (s, x) => { for (let i = s.indexOf(x); i >= 0; i = s.indexOf(x, i + 1)) if (i === 0 || !/[a-z0-9]/.test(s[i - 1])) return true; return false; };
@@ -178,7 +179,7 @@ export function search(assets, query, syn, o = {}) {
   const pool = assets.filter((a) => (!o.kind || a.kind === o.kind) && (!o.package || a.package === o.package) && (!o.role || a.role.value === o.role || (a.role.secondary ?? []).includes(o.role)));
   const scored = [];
   for (const a of pool) {
-    const d = docOf(a); let score = 0; let hit = 0; const fields = new Set(); const used = [];
+    const d = docOf(a, syn.use); let score = 0; let hit = 0; const fields = new Set(); const used = [];
     for (const t of ts) { const [s, f, alt] = scoreTerm(d, t); if (s) { hit++; score += s; fields.add(f); used.push(alt); } }
     if (hit) scored.push({ a, score, hit, fields: [...fields].sort(), extra: extraWords(d, used) });
   }
@@ -312,6 +313,8 @@ export function buildAll(root = LIB) {
     if (!v) throw new Error(`eval/cases.json: không có góc nhìn ${cases.library}@${cases.release}`);
     const e = evaluate(cases, v, invs.get(`${cases.library}@${cases.release}`), syn); evals.push(e);
     if (cases.holdout) { const x = evaluate({ cases: cases.holdout.cases }, v, invs.get(`${cases.library}@${cases.release}`), syn); e.holdout = { counts: x.counts, cases_sha256: x.cases_sha256, bol_search: x.bol_search, baseline_find: x.baseline_find, misses: x.misses }; } // bộ kiểm độc lập: chỉ báo cáo, không chỉnh theo, không có ngưỡng
+    // [2026-12-13 12:05 AM Johnny Chu - Chu Hoàng Anh] LCL — bộ 100 câu độc lập (chỉ số tổng, không liệt kê câu trượt để khỏi chỉnh theo)
+    if (cases.independent) { const x = evaluate({ cases: cases.independent.cases }, v, invs.get(`${cases.library}@${cases.release}`), syn); e.independent = { counts: x.counts, cases_sha256: x.cases_sha256, bol_search: x.bol_search }; }
     files.set('_agent/eval/report.json', e);
   }
   files.set('_agent/candidates.json', buildCandidates({ views, evals, changes }));
@@ -388,6 +391,7 @@ export function main(argv = process.argv.slice(2)) {
   if (cmd === 'check') {
     const { errors, evals, files } = checkAll();
     for (const e of errors) console.error(`  ✘ ${e}`);
+    for (const e of evals) if (e.independent) console.log(`  · bộ độc lập ${e.independent.counts.positive} câu: hit@1 ${e.independent.bol_search.hit_at_1}% · hit@5 ${e.independent.bol_search.hit_at_5}%`);
     for (const e of evals) console.log(`  · đánh giá ${e.library}@${e.release}: ${e.counts.positive} ca dương + ${e.counts.negative} ca âm — bol_search hit@1 ${e.bol_search.hit_at_1}% · hit@5 ${e.bol_search.hit_at_5}% · MRR ${e.bol_search.mrr}${e.holdout ? ` · bộ độc lập ${e.holdout.counts.positive} câu hit@5 ${e.holdout.bol_search.hit_at_5}%` : ''} · âm sạch ${e.bol_search.negatives_clean}% (find cũ: hit@1 ${e.baseline_find.hit_at_1}% · hit@5 ${e.baseline_find.hit_at_5}%)`);
     const c = files.get('_agent/candidates.json');
     console.log(`SC-LAG-1/2 library/_agent/ (${files.size} tệp sinh, ${c.counts.candidates} ứng viên) — ${errors.length ? 'KHÔNG ĐẠT' : 'ĐẠT'}`);

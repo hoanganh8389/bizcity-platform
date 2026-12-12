@@ -45,7 +45,7 @@
   { "id": "@bizcity/contracts#Remedy", "kind": "interface", "out": "import type { Remedy } from '@bizcity/contracts';" },
   { "id": "@bizcity/testing/evidence#verifyRun", "kind": "function", "out": "import { verifyRun } from '@bizcity/testing/evidence';" }
  ],
- "synonyms": { "stopwords": ["cho", "the"], "groups": [["lam tron", "round"], ["tien", "money", "so tien"], ["dong", "vnd"], ["a.b", "dot"]] },
+ "synonyms": { "use": { "p#Money": "khi cần wombat" }, "stopwords": ["cho", "the"], "groups": [["lam tron", "round"], ["tien", "money", "so tien"], ["dong", "vnd"], ["a.b", "dot"]] },
  "terms": [
   { "q": "Làm tròn số tiền cho VND", "out": ["lam tron", "so tien", "vnd"] },
   { "q": "the  ", "out": [] },
@@ -64,6 +64,7 @@
   { "id": "p#lotPick", "name": "lotPick", "kind": "type", "summary": null, "used": 0 }
  ],
  "search": [
+  { "name": "tra cả dòng dùng khi nào", "q": "wombat", "out": ["p#Money"] },
   { "name": "hoà điểm: tên ít chữ không được hỏi đứng trước", "q": "quagga zebu", "out": ["p#quaggaZebu", "p#aaaQuaggaZebuExtra"] },
   { "name": "chữ ở giữa một từ không khớp (han trong change)", "q": "han", "out": ["p#stockLine"] },
   { "name": "nhiều vế khớp hơn đứng trước điểm cao hơn", "q": "lot pick han dung", "out": ["p#stockLine", "p#lotPick"], "match": "partial" },

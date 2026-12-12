@@ -3,9 +3,9 @@
  "notice": "Ứng viên, không phải việc đã duyệt: người phụ trách chuyển thành issue; agent chỉ nhận việc đã duyệt, viết test đỏ trước, sửa ở repo chủ, mở PR. Không sửa mã trực tiếp từ danh sách này.",
  "priority_rule": "số repo dùng giảm dần → loại việc (tương thích, chữ bị giữ, metadata, cùng chữ ký, tra trượt) → mã tài sản → mã ứng viên; không trọng số",
  "counts": {
-  "candidates": 12,
+  "candidates": 13,
   "by_action": {
-   "Bổ sung từ khoá / đồng nghĩa hoặc mô tả": 3,
+   "Bổ sung từ khoá / đồng nghĩa hoặc mô tả": 4,
    "Kiểm tra tương thích": 9
   }
  },
@@ -53,6 +53,7 @@
 {"id":"cand_2f533f5dc74b926c","signal":"Function có nhiều phiên bản đang được dùng","action":"Kiểm tra tương thích","asset_id":"@bizcity/module-sdk#parseWorkflow","library":"open-silk","release":"0.8.0-beta.22","repos":1,"reason":"repo dùng ghim 0.8.0-beta.16; chữ ký đổi tới 0.8.0-beta.22","evidence":[{"kind":"uses","ref":"open-ketoan → open-silk@0.8.0-beta.16"},{"kind":"changes","ref":"library/open-silk/changes/0.8.0-beta.21..0.8.0-beta.22.json"}],"status":"proposed"},
 {"id":"cand_390db0e1c27c8193","signal":"Ca đánh giá tra cứu trượt","action":"Bổ sung từ khoá / đồng nghĩa hoặc mô tả","asset_id":null,"library":"open-silk","release":"0.8.0-beta.22","repos":0,"reason":"\"lô hạn dùng trên dòng hàng\" không về đúng tài sản trong 5 kết quả đầu","evidence":[{"kind":"search_eval","ref":"library/_agent/eval/report.json"}],"status":"proposed"},
 {"id":"cand_761586fc3fa1034d","signal":"Ca đánh giá tra cứu trượt","action":"Bổ sung từ khoá / đồng nghĩa hoặc mô tả","asset_id":null,"library":"open-silk","release":"0.8.0-beta.22","repos":0,"reason":"\"tạo csdl test mới\" không về đúng tài sản trong 5 kết quả đầu","evidence":[{"kind":"search_eval","ref":"library/_agent/eval/report.json"}],"status":"proposed"},
-{"id":"cand_d639282aa4d9e1a5","signal":"Ca đánh giá tra cứu trượt","action":"Bổ sung từ khoá / đồng nghĩa hoặc mô tả","asset_id":null,"library":"open-silk","release":"0.8.0-beta.22","repos":0,"reason":"\"convert cents back to amount\" không về đúng tài sản trong 5 kết quả đầu","evidence":[{"kind":"search_eval","ref":"library/_agent/eval/report.json"}],"status":"proposed"}
+{"id":"cand_d639282aa4d9e1a5","signal":"Ca đánh giá tra cứu trượt","action":"Bổ sung từ khoá / đồng nghĩa hoặc mô tả","asset_id":null,"library":"open-silk","release":"0.8.0-beta.22","repos":0,"reason":"\"convert cents back to amount\" không về đúng tài sản trong 5 kết quả đầu","evidence":[{"kind":"search_eval","ref":"library/_agent/eval/report.json"}],"status":"proposed"},
+{"id":"cand_f63bdb702e9476d7","signal":"Ca đánh giá tra cứu trượt","action":"Bổ sung từ khoá / đồng nghĩa hoặc mô tả","asset_id":null,"library":"open-silk","release":"0.8.0-beta.22","repos":0,"reason":"\"tra mã tại ngày hiệu lực\" không về đúng tài sản trong 5 kết quả đầu","evidence":[{"kind":"search_eval","ref":"library/_agent/eval/report.json"}],"status":"proposed"}
 ]
 }
