@@ -50,7 +50,7 @@
     ["thong bao", "notify", "notification"],
     ["bi mat", "secret", "khoa bi mat"],
     ["gui lap", "chong gui lap", "khoa gui lap", "idempotency", "idempotent"],
-    ["quy trinh", "workflow", "duyet"],
+    ["quy trinh", "workflow", "duyet", "approve", "approves", "approval"],
     ["truc", "axis"],
     ["danh muc", "catalog", "master"],
     ["anh xa", "mapping", "map"],
@@ -64,6 +64,7 @@
   ],
  "use_note": "Dòng dùng khi nào (tiếng Việt) cho hàm mà app đang import; agent viết từ mã, không xem câu kiểm; người duyệt sửa qua PR. [2026-12-13 12:05 AM Johnny Chu - Chu Hoàng Anh] LCL",
  "use": {
+  "@bizcity/module-sdk#Workflow": "Khi chứng từ phải được quản lý (manager) duyệt (approve) trước khi có hiệu lực: trạng thái, cấp duyệt, quyền duyệt, chặn người lập tự duyệt.",
   "@bizcity/module-sdk/dev-loader#createDropInLoader": "Khi dev cần nạp thử module thả vào thư mục (drop-in / plugin): khám, cài vào tệp lock, kiểm băm mã; không chạy ở production.",
   "@bizcity/platform/config/env#checkEnv": "Khi muốn kiểm tra / validate bộ biến môi trường của bản cài theo lược đồ zod mà không làm app dừng, ví dụ trong test.",
   "@bizcity/platform/config/env#decodeSecretsKey": "Khi cần giải mã khoá bí mật BIZCITY_SECRETS_KEY dạng hex hoặc base64 thành Buffer, kiểm độ dài tối thiểu 32 byte.",

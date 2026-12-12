@@ -107,7 +107,7 @@
   "bol_search": {
    "hit_at_1": 42,
    "hit_at_5": 65,
-   "mrr": 0.518,
+   "mrr": 0.517,
    "negatives_clean": null
   }
  }
