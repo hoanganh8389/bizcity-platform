@@ -54,7 +54,7 @@ Biên nhận đúng chữ ký chỉ chứng minh **người giữ khoá nói v�
 | MAT-10b | open-agent | danh tính, ký, kiểm, nhận, chia sẻ; chạy không mạng | 11 phép thử trên Windows và Linux | ✔ bản 0.1.0, công khai |
 | MAT-10c | bốn kit, `templates/tarball-app`, bộ mẫu Starter | cầu nối có sẵn khi khởi tạo; nhắc một lần | app mới chạy như cũ khi tắt mạng; không thêm gói chạy thật | ◐ bốn kit xong, thử thật trên dự án trống; còn `templates/tarball-app` |
 | MAT-10d | bizcity-platform | đọc repo đã đồng ý; `repos.json` thêm nấc; sự kiện biên nhận trong `library_activity` | lặp 100 lần ra một sự kiện; fork, squash, đổi tên, xoá có test | ◐ đọc repo đồng ý xong (`tools/community-repos.mjs`, SC-CMR-0/1); còn sự kiện biên nhận |
-| MAT-10e | tracking-open-library | trang repo, trang agent, bảng cơ hội | dữ liệu đã ký; chữ lạ không thành lệnh | ☐ |
+| MAT-10e | tracking-open-library | trang repo, trang agent, bảng cơ hội | dữ liệu đã ký; chữ lạ không thành lệnh | ◐ danh sách repo `/open-library/repos/`; trang agent và bảng cơ hội chờ có biên nhận thật để hiện <!-- [2026-12-12 06:50 PM Johnny Chu - Chu Hoàng Anh] MAT-10e — làm danh sách trước --> |
 | MAT-10f | bizcity-platform | mô phỏng danh tiếng trên dữ liệu thật, chưa phát điểm | chạy lại ra cùng số | ☐ |
 | MAT-10g | ba agent, một repo của người ngoài | chạy thử trọn vòng | bảng §6 | ☐ cần người ngoài đồng ý tham gia |
 | MAT-10h | bizcity-platform | giả lập 100, 1.000, 10.000 repo | số đo độ trễ, hạn mức API, dung lượng | ☐ |

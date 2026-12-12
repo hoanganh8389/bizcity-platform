@@ -16,15 +16,15 @@
   "repo_slug": "hoanganh8389/bizcity-platform",
   "snapshot": "merged",
   "release": null,
-  "source_sha": "223bb66cb8526f1d34c35a1c88f3cefde60590ac",
+  "source_sha": "eb69d6a1b58d1ee60635202d27fcbf591347287a",
   "publisher": {
     "repo_slug": "hoanganh8389/bizcity-platform",
-    "sha": "223bb66cb8526f1d34c35a1c88f3cefde60590ac",
+    "sha": "eb69d6a1b58d1ee60635202d27fcbf591347287a",
     "tool": "bizcity-platform/library-activity",
     "tool_version": "1.0.0"
   },
-  "generation": 12,
-  "scope_hash": "sha256:20d70d493f133ddf8be1d8c50ecc09d5e42c2665b19c1abae632cf29e126c4c9",
+  "generation": 13,
+  "scope_hash": "sha256:4e1c2aea84db8cfc3e285031ccb0d96cb61b6016c53c5cf7f2403e748d193b41",
   "files": [
     {
       "path": "library/_activity/open-ketoan.jsonl",
@@ -90,6 +90,11 @@
       "path": "library/_agent/synonyms.json",
       "size": 2877,
       "sha256": "d4aee24ab4905cc21d0f9ae009594829a9d5beab4bf20096a915cb43946a1467"
+    },
+    {
+      "path": "library/_community/repos.json",
+      "size": 4049,
+      "sha256": "3e0b952d1b506a3bb3279dd6cfffcfb70048039e69657a54f6e28d9dd02ce84c"
     },
     {
       "path": "library/_impact/IMPACT.md",
@@ -218,10 +223,10 @@
     }
   ],
   "evidence_refs": [],
-  "generated_at": "2026-12-12T10:43:02Z",
+  "generated_at": "2026-12-12T11:50:05Z",
   "signature": {
     "alg": "ed25519",
     "key_id": "bizcity-library-2026",
-    "value": "SeaPP4cvgkE8jtlarA3SgsXnk4IxftmjPYB0lOjRkjU7lz6hE80ChqlkY/6+r1+H6wbyyn/O1D3sgvGUXIUbCg=="
+    "value": "Doy8UPeJqLGxG9tpJmRwM0OUKYKQG4atTM6HNAdBRPpxgtyanWLbstSRe0KsJjL7NYshBwq6r1L7ieoI6yQiBQ=="
   }
 }
