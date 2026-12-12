@@ -29,8 +29,8 @@ git('fetch', '-q', 'origin'); const branch = `library/refresh-${new Date().toISO
 node('tools/library-use.mjs', 'collect', '--repo', silk, '--write');
 node('tools/community-repos.mjs', 'refresh', '--write'); node('tools/community-receipts.mjs', 'refresh', '--write');
 node('tools/library-agent.mjs', 'build', '--write'); node('tools/library-impact.mjs', 'build', '--write');
-// chỉ đổi giờ quan sát thì không đáng một thế hệ mới
-const real = git('diff', '-U0', '--', 'library').split('\n').filter((l) => /^[+-](?![+-])/.test(l) && !/"observed_at"/.test(l));
+// chỉ đổi giờ quan sát / giờ đẩy mã thì không đáng một thế hệ mới
+const real = git('diff', '-U0', '--', 'library').split('\n').filter((l) => /^[+-](?![+-])/.test(l) && !/"(observed_at|pushed_at)"/.test(l));
 if (!real.length) { git('checkout', '-q', '--', 'library'); git('checkout', '-q', '--detach', 'origin/main'); git('branch', '-q', '-D', branch); console.log('\nkhông có gì mới'); process.exit(0); }
 git('add', '-A', 'library'); git('commit', '-q', '-m', 'library: làm mới từ việc đã merge');
 node('tools/library-activity.mjs', 'publish-library', '--write'); git('add', '-A', 'library'); git('commit', '-q', '-m', 'library: thế hệ mới');
