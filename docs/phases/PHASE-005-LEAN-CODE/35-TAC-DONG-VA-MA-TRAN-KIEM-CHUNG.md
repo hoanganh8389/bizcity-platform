@@ -52,7 +52,7 @@ Hai bảng yêu cầu và thực tế luôn tách nhau. Đánh dấu "bắt bu�
 | R-LIM-6 | Cổng trọng yếu đóng cho tới khi ô đó `PASS`. Không gộp điểm: ô đạt không bù ô thiếu. |
 | R-LIM-7 | Chưa đo thì `UNKNOWN` kèm lý do, không ghi 0. Tỷ lệ luôn có tử số, mẫu số. |
 | R-LIM-8 | `PASS` chỉ nói về tuyên bố đứng cạnh nó, ở bản đó. Không phải chứng nhận cho cả hệ thống. |
-| R-LIM-9 | Thư viện không được mang tên trùng đường dẫn của trang: `impact`, `capability`, `intent`, `industry`, hoặc một mã ngôn ngữ (`en`, `vi`, `pt-br`…). Kiểm ở SC-LIM-1. |
+| R-LIM-9 | Thư viện không được mang tên trùng đường dẫn của trang: `impact`, `capability`, `intent`, `industry`, `repos`, `agents`, hoặc một mã ngôn ngữ (`en`, `vi`, `pt-br`…). Kiểm ở SC-LIM-1. <!-- [2026-12-12 06:50 PM Johnny Chu - Chu Hoàng Anh] MAT-10e — thêm repos, agents --> |
 
 Ô bị `FAIL` ở chiều bảo mật chỉ hiện tuyên bố và mã lý do. Chi tiết khai thác đi đường báo lỗi bảo mật, không lên `library/`.
 

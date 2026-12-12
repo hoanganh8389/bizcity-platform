@@ -119,7 +119,7 @@ export function checkProfiles(p, ctx = {}) {
 }
 
 /** R-LIM-9: từ là đường dẫn của trang /open-library/<từ>/ hoặc mã ngôn ngữ không được làm tên thư viện. */
-const RESERVED = /^(impact|capability|intent|industry|[a-z]{2}(-[a-z]{2})?)$/;
+const RESERVED = /^(impact|capability|intent|industry|repos|agents|[a-z]{2}(-[a-z]{2})?)$/; // [2026-12-12 06:50 PM Johnny Chu - Chu Hoàng Anh] MAT-10e — giữ chỗ cho /open-library/repos/ và /agents/
 export const checkLibraryNames = (names) => names.filter((n) => RESERVED.test(n)).map((n) => `tên thư viện "${n}" trùng đường dẫn của trang (R-LIM-9)`);
 
 /** Tệp bằng chứng của một bản. releaseHead: head_sha của bản trong library/index.json (undefined = bản chưa có). */
