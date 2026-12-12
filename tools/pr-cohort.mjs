@@ -6,8 +6,11 @@
 //   Loại PR:  eligible = thêm tệp mã hoặc thêm symbol xuất / action; unknown = sửa mã cũ, SQL, test, cấu hình (người phân loại);  not_applicable = chỉ tài liệu / tệp sinh / PR rỗng.
 //   Biên nhận: missing (không có trường) · blank · na (không áp dụng) · declared (tự khai chữ) · replayed (có dòng máy sinh, chạy lại ra đúng kết quả) — chỉ replayed là kiểm được.
 //   node tools/pr-cohort.mjs fetch --repo <owner/tên> [--n 50] [--until <ISO>] --out <tệp.json>   # gọi GitHub REST chỉ đọc (GITHUB_TOKEN tuỳ chọn)
+//   … fetch --since <ISO>                                                                        # chỉ PR merge SAU mốc (đợt thử MAT-07b)
+//   node tools/pr-cohort.mjs branch [--repo <thư mục>] [--base origin/main] [--body <tệp>]          # nhắc trước khi mở PR; luôn thoát 0
 //   node tools/pr-cohort.mjs report <tệp.json …>                                                  # bảng Markdown, tất định
 //   node tools/pr-cohort.mjs check <tệp.json …> · --self-test                                     # SC-MAT-1 tổng khớp từng dòng · SC-MAT-0 vector
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { parseReceipts, replayReceipt } from './library-agent.mjs';
@@ -78,15 +81,16 @@ export function checkCohort(d) {
   return e;
 }
 
-async function fetchCohort({ repo, n, until }) {
+async function fetchCohort({ repo, n, until, since = null }) {
+  const early = since && new Date(Date.parse(since) - 60 * 864e5).toISOString(); // PR mở trước mốc vẫn có thể merge sau mốc: xem lùi 60 ngày
   const headers = { Accept: 'application/vnd.github+json', 'User-Agent': 'pr-cohort', ...(process.env.GITHUB_TOKEN ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}) };
   const api = async (p) => { const r = await fetch(`https://api.github.com/repos/${repo}${p}`, { headers }); if (!r.ok) throw new Error(`GET ${p} → ${r.status}`); return r.json(); };
   // Sắp theo số PR (bất biến). KHÔNG theo `updated`: một bình luận mới làm đổi trang ⇒ chạy lại ra tập khác. Lấy dư một trang rồi cắt theo merged_at.
   const merged = []; let done = false;
   for (let page = 1; !done && page <= 30; page++) {
     const list = await api(`/pulls?state=closed&sort=created&direction=desc&per_page=100&page=${page}`);
-    merged.push(...list.filter((p) => p.merged_at && p.merged_at <= until));
-    done = list.length < 100 || merged.length >= n + 100;
+    merged.push(...list.filter((p) => p.merged_at && p.merged_at <= until && (!since || p.merged_at > since)));
+    done = list.length < 100 || (since ? list.at(-1).created_at < early : merged.length >= n + 100);
   }
   merged.sort((a, b) => (a.merged_at < b.merged_at ? 1 : a.merged_at > b.merged_at ? -1 : b.number - a.number));
   const rows = [];
@@ -100,7 +104,20 @@ async function fetchCohort({ repo, n, until }) {
       files: files.length, class: c.class, reason: c.reason, receipt: receiptState(p.body), body_sha256: sha(p.body ?? ''),
     });
   }
-  return { schema_version: SCHEMA, repo, until, requested: n, rules: 'PHASE-007 · 10 §2 (đề xuất)', summary: summarize(rows), rows };
+  return { schema_version: SCHEMA, repo, ...(since ? { since } : {}), until, requested: n, rules: 'PHASE-007 · 10 §3', summary: summarize(rows), rows };
+}
+
+/** Diff của nhánh ⇒ danh sách tệp cùng khuôn GitHub (filename, status, patch). */
+export function diffFiles(text) {
+  return text.split(/^diff --git /m).slice(1).map((c) => ({
+    filename: /^\+\+\+ b\/(.+?)\r?$/m.exec(c)?.[1] ?? /^a\/(.+?) b\//.exec(c)[1],
+    status: /^new file mode/m.test(c) ? 'added' : /^deleted file mode/m.test(c) ? 'removed' : 'modified', patch: c.slice(Math.max(0, c.indexOf('\n@@'))),
+  }));
+}
+/** Câu nhắc cho người mở PR, '' khi không cần. Không bao giờ chặn (Q-MAT-3). */
+export function reminder(cls, receipt) {
+  if (cls.class !== 'eligible' || receipt === 'replayed') return '';
+  return `NHẮC (không chặn): nhánh này thêm mã dùng lại được nhưng PR chưa có biên nhận tra thư viện chạy lại được (${receipt}).\n  node ../bizcity-platform/tools/library-agent.mjs search "<ý định>" --release <bản ghim> --receipt\n  Dán dòng in ra vào mục "Tra thư viện". Không thấy cũng dán.`;
 }
 
 const frac = (x) => (x ? `${x.numerator} / ${x.denominator}` : 'UNKNOWN (không có PR đủ điều kiện)');
@@ -138,6 +155,11 @@ const VEC = [
   ['máy sinh, chạy lại đúng', receiptState(`- Tra thư viện:\n${LINE}`, yes), 'replayed'],
   ['máy sinh nhưng chạy lại khác', receiptState(`- Tra thư viện: ${LINE}`, no), 'declared'],
   ['biên nhận trong chú thích không tính', receiptState(`<!-- ${LINE} -->`, yes), 'missing'],
+  ['diff: tệp mới', classify(diffFiles('diff --git a/x.ts b/x.ts\nnew file mode 100644\n--- /dev/null\n+++ b/x.ts\n@@ -0,0 +1 @@\n+a')).reason, 'new_code_file'],
+  ['diff: hai tệp, chỉ tài liệu', classify(diffFiles('diff --git a/a.md b/a.md\n--- a/a.md\n+++ b/a.md\n@@ -1 +1 @@\n-a\n+b\ndiff --git a/b.md b/b.md\n--- a/b.md\n+++ b/b.md\n@@ -1 +1 @@\n-a\n+b')).reason, 'docs_only'],
+  ['có biên nhận thì không nhắc', reminder({ class: 'eligible' }, 'replayed'), ''],
+  ['chưa rõ thì không nhắc', reminder({ class: 'unknown' }, 'missing'), ''],
+  ['đủ điều kiện, thiếu thì nhắc', /^NHẮC \(không chặn\)/.test(reminder({ class: 'eligible' }, 'blank')), true],
   ['mẫu số 0 ⇒ null', summarize([]).all.discovery_coverage, null],
 ];
 function selfTest() {
@@ -157,9 +179,15 @@ async function main(argv) {
   const files = argv.slice(1).filter((x) => x.endsWith('.json')); const load = () => files.map((f) => JSON.parse(readFileSync(f, 'utf8')));
   if (argv[0] === '--self-test') return selfTest();
   if (argv[0] === 'fetch' && opt('repo') && opt('out')) {
-    const d = await fetchCohort({ repo: opt('repo'), n: Number(opt('n') ?? 50), until: opt('until') ?? new Date().toISOString().replace(/\.\d+Z$/, 'Z') });
+    const d = await fetchCohort({ repo: opt('repo'), n: Number(opt('n') ?? 50), since: opt('since'), until: opt('until') ?? new Date().toISOString().replace(/\.\d+Z$/, 'Z') });
     const { rows, ...head } = d; writeFileSync(opt('out'), `${JSON.stringify(head, null, 1).slice(0, -2)},\n "rows": [\n${rows.map((r) => `  ${JSON.stringify(r)}`).join(',\n')}\n ]\n}\n`);
     console.log(report([d])); return 0;
+  }
+  if (argv[0] === 'branch') {
+    const cwd = opt('repo') ?? '.'; const base = opt('base') ?? 'origin/main';
+    let diff; try { diff = execFileSync('git', ['diff', '--no-ext-diff', '--no-renames', `${base}...HEAD`], { cwd, encoding: 'utf8', maxBuffer: 256 << 20 }); } catch { console.log(`BỎ QUA: không đọc được diff với ${base}`); return 0; }
+    const c = classify(diffFiles(diff)); const r = receiptState(opt('body') ? readFileSync(opt('body'), 'utf8') : '');
+    console.log(reminder(c, r) || `Không cần nhắc: ${c.class} (${c.reason}), biên nhận ${r}`); return 0;
   }
   if (argv[0] === 'report' && files.length) { console.log(report(load())); return 0; }
   if (argv[0] === 'check' && files.length) {
