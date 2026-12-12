@@ -21,7 +21,8 @@ import { canon } from './code-quality-check.mjs';
 import { findSymbols, verCmp } from './symbol-inventory.mjs';
 
 export const VIEW = 'bizcity_library_agent@1';
-export const SEARCH = 'bol_search@2'; // [2026-12-12 02:54 PM Johnny Chu - Chu Hoàng Anh] LCL-ASSET — @2: chữ phải bắt đầu ở đầu từ; nhiều vế khớp hơn đứng trước, rồi mới tới điểm (thư viện lớn lên 608 ⇒ 3.486 tài sản)
+export const SEARCH = 'bol_search@3'; // [2026-12-12 11:52 PM Johnny Chu - Chu Hoàng Anh] LCL — @3: hoà điểm thì tên ít chữ không được hỏi đứng trước (đo: đúng đầu 50 → 62,5 % ở bộ độc lập)
+// // [2026-12-12 02:54 PM Johnny Chu - Chu Hoàng Anh] LCL-ASSET — @2: chữ phải bắt đầu ở đầu từ; nhiều vế khớp hơn đứng trước, rồi mới tới điểm (thư viện lớn lên 608 ⇒ 3.486 tài sản)
 export const CANDIDATES = 'bizcity_library_candidates@1';
 export const EVAL = 'bizcity_library_search_eval@1';
 const LIB = join(ROOT, 'library');
@@ -155,13 +156,18 @@ function scoreAlt(d, alt) {
   return [0, null];
 }
 function scoreTerm(d, t) {
-  let best = [0, null];
+  let best = [0, null, null];
   for (const alt of t.alts) {
     let [s, f] = scoreAlt(d, alt);
     if (s && alt !== t.label) s = Math.max(1, s - 1); // đồng nghĩa kém chữ gốc một bậc
-    if (s > best[0]) best = [s, f];
+    if (s > best[0]) best = [s, f, alt];
   }
   return best;
+}
+/** Số chữ trong tên tài sản mà không chữ nào của câu tra (chữ hoặc đồng nghĩa đã khớp) nói tới: ít hơn = đúng thứ được hỏi hơn. */
+function extraWords(d, used) {
+  const asked = used.flatMap((a) => a.split(' '));
+  return d.words.trim().split(' ').filter((w) => !asked.some((u) => u === w || (u.length >= 3 && w.startsWith(u)))).length;
 }
 /** Tra trong góc nhìn agent. Trả [{id, score, match: all|partial, fields}] — mọi vế khớp ⇒ all; không có ⇒ partial (≥ nửa số vế). */
 export function search(assets, query, syn, o = {}) {
@@ -171,11 +177,11 @@ export function search(assets, query, syn, o = {}) {
   const pool = assets.filter((a) => (!o.kind || a.kind === o.kind) && (!o.package || a.package === o.package) && (!o.role || a.role.value === o.role || (a.role.secondary ?? []).includes(o.role)));
   const scored = [];
   for (const a of pool) {
-    const d = docOf(a); let score = 0; let hit = 0; const fields = new Set();
-    for (const t of ts) { const [s, f] = scoreTerm(d, t); if (s) { hit++; score += s; fields.add(f); } }
-    if (hit) scored.push({ a, score, hit, fields: [...fields].sort() });
+    const d = docOf(a); let score = 0; let hit = 0; const fields = new Set(); const used = [];
+    for (const t of ts) { const [s, f, alt] = scoreTerm(d, t); if (s) { hit++; score += s; fields.add(f); used.push(alt); } }
+    if (hit) scored.push({ a, score, hit, fields: [...fields].sort(), extra: extraWords(d, used) });
   }
-  const rank = (l) => l.sort((x, y) => y.hit - x.hit || y.score - x.score || y.a.used_by.length - x.a.used_by.length || cmp(x.a.id, y.a.id)).slice(0, limit);
+  const rank = (l) => l.sort((x, y) => y.hit - x.hit || y.score - x.score || x.extra - y.extra || y.a.used_by.length - x.a.used_by.length || cmp(x.a.id, y.a.id)).slice(0, limit);
   const all = scored.filter((x) => x.hit === ts.length);
   if (all.length) return rank(all).map((x) => ({ id: x.a.id, score: x.score, match: 'all', fields: x.fields }));
   if (ts.length < 2) return [];

@@ -52,6 +52,8 @@
   { "q": "<b>round</b> https://x.y money", "out": ["round", "money"] }
  ],
  "pool": [
+  { "id": "p#aaaQuaggaZebuExtra", "name": "aaaQuaggaZebuExtra", "kind": "function", "summary": null, "used": 0 },
+  { "id": "p#quaggaZebu", "name": "quaggaZebu", "kind": "function", "summary": null, "used": 0 },
   { "id": "p#roundMoney", "name": "roundMoney", "kind": "function", "summary": "Làm tròn tiền", "used": 0 },
   { "id": "p#roundDong", "name": "roundDong", "kind": "function", "summary": "Làm tròn về đồng.", "used": 0 },
   { "id": "p#toCents", "name": "toCents", "kind": "function", "summary": "Đổi đồng → xu", "used": 3 },
@@ -62,6 +64,7 @@
   { "id": "p#lotPick", "name": "lotPick", "kind": "type", "summary": null, "used": 0 }
  ],
  "search": [
+  { "name": "hoà điểm: tên ít chữ không được hỏi đứng trước", "q": "quagga zebu", "out": ["p#quaggaZebu", "p#aaaQuaggaZebuExtra"] },
   { "name": "chữ ở giữa một từ không khớp (han trong change)", "q": "han", "out": ["p#stockLine"] },
   { "name": "nhiều vế khớp hơn đứng trước điểm cao hơn", "q": "lot pick han dung", "out": ["p#stockLine", "p#lotPick"], "match": "partial" },
   { "name": "ghép hai từ liền của tên", "q": "lotpick", "out": ["p#lotPick"] },
