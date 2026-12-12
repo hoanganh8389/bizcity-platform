@@ -16,15 +16,15 @@
   "repo_slug": "hoanganh8389/bizcity-platform",
   "snapshot": "merged",
   "release": null,
-  "source_sha": "a2b758dc80750d89e23b927574ee3727014f99bb",
+  "source_sha": "86a3472150afd53342998253eb780109cd8b749e",
   "publisher": {
     "repo_slug": "hoanganh8389/bizcity-platform",
-    "sha": "a2b758dc80750d89e23b927574ee3727014f99bb",
+    "sha": "86a3472150afd53342998253eb780109cd8b749e",
     "tool": "bizcity-platform/library-activity",
     "tool_version": "1.0.0"
   },
-  "generation": 18,
-  "scope_hash": "sha256:5e14e90eb20cf68015e8966205f2972526f0303165b7f8fcf1f09b37a209e352",
+  "generation": 19,
+  "scope_hash": "sha256:cc95cea6eb20ed587ee027477874f4bbaaf3bf9ac5b3030db393cf8647214cf7",
   "files": [
     {
       "path": "library/_activity/open-ketoan.jsonl",
@@ -43,8 +43,8 @@
     },
     {
       "path": "library/_agent/candidates.json",
-      "size": 8172,
-      "sha256": "e551c2bf98ed9abf6d3913dedef3ba18029eb27ca84dae6867580df472997255"
+      "size": 7755,
+      "sha256": "4a97d1c98ab357cd6e9d6361854678e64253ec1c25f3f189843105dc6f1fd3cb"
     },
     {
       "path": "library/_agent/eval/cases.json",
@@ -53,18 +53,18 @@
     },
     {
       "path": "library/_agent/eval/report.json",
-      "size": 9346,
-      "sha256": "ceae933a22afba862788a01f4e884c7003d7caa51426a51499a62d011d2a3a8a"
+      "size": 10132,
+      "sha256": "92365263779e1ea6ee3fd7ad9f56b51e4519f86060b44237f2f9f8c02b278534"
     },
     {
       "path": "library/_agent/open-silk/0.8.0-beta.21.json",
       "size": 2546928,
-      "sha256": "b2d50eb9ccaca2e3111239d45ad177892bdd9453c891797465f55a39b09518d2"
+      "sha256": "cf0834ecb4b72d21563d8c03b3aea4eed40466173110af729d2c0151af1a6026"
     },
     {
       "path": "library/_agent/open-silk/0.8.0-beta.22.json",
       "size": 2636657,
-      "sha256": "b444f8ce5c18289c043cb689bd531f3340fc57dfd7c1c99e2aa6ef228ffb8657"
+      "sha256": "9c989d0955904f145fd45dc095c6a915d20f24b975727334ec0a62ac171b6046"
     },
     {
       "path": "library/_agent/synonyms.json",
@@ -83,8 +83,8 @@
     },
     {
       "path": "library/_impact/IMPACT.md",
-      "size": 6895,
-      "sha256": "abef07025db34eafcaa3d881dc5ab6097f6d0fb3b86ef60d2825bc417492ec9c"
+      "size": 6899,
+      "sha256": "3b6366c6d4145cc4b68ff147192b9f3afd019aece29d99e4472e989d204dd3ba"
     },
     {
       "path": "library/_impact/evidence/open-silk/0.8.0-beta.21.json",
@@ -118,8 +118,8 @@
     },
     {
       "path": "library/_impact/summary.json",
-      "size": 11043,
-      "sha256": "3df7f23d4e58e0a7c944c6ac8dcd2a3f6ab969e6cef9b59b761c3b65df2777b1"
+      "size": 11047,
+      "sha256": "21f7fb7586a12232048ad83563bc60d4d4840abd1917b449c003afb5222d22f5"
     },
     {
       "path": "library/_runtime/summary.json",
@@ -173,10 +173,10 @@
     }
   ],
   "evidence_refs": [],
-  "generated_at": "2026-12-12T16:53:01Z",
+  "generated_at": "2026-12-12T17:00:14Z",
   "signature": {
     "alg": "ed25519",
     "key_id": "bizcity-library-2026",
-    "value": "JBkQdgKGzAOdxY3dmmZpa62PkXv40g/kg+VNWieQ0oy1PrPGetYkndqTIcZpXroynh0uxACFGol0YYTrUHCMDw=="
+    "value": "09DfR+w8DhOjCwbMfjvbl/GDRcj+uUPXCC5MpWlVWUR5EYOTtvjihg8vUKWUHKo/fvzED7to8HsWk02ha6b2Ag=="
   }
 }

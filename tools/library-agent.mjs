@@ -21,7 +21,8 @@ import { canon } from './code-quality-check.mjs';
 import { findSymbols, verCmp } from './symbol-inventory.mjs';
 
 export const VIEW = 'bizcity_library_agent@1';
-export const SEARCH = 'bol_search@3'; // [2026-12-12 11:52 PM Johnny Chu - Chu Hoàng Anh] LCL — @3: hoà điểm thì tên ít chữ không được hỏi đứng trước (đo: đúng đầu 50 → 62,5 % ở bộ độc lập)
+export const SEARCH = 'bol_search@4'; // [2026-12-12 11:59 PM Johnny Chu - Chu Hoàng Anh] LCL — @4: còn chỗ thì nối kết quả khớp một phần sau các kết quả khớp đủ
+// // [2026-12-12 11:52 PM Johnny Chu - Chu Hoàng Anh] LCL — @3: hoà điểm thì tên ít chữ không được hỏi đứng trước (đo: đúng đầu 50 → 62,5 % ở bộ độc lập)
 // // [2026-12-12 02:54 PM Johnny Chu - Chu Hoàng Anh] LCL-ASSET — @2: chữ phải bắt đầu ở đầu từ; nhiều vế khớp hơn đứng trước, rồi mới tới điểm (thư viện lớn lên 608 ⇒ 3.486 tài sản)
 export const CANDIDATES = 'bizcity_library_candidates@1';
 export const EVAL = 'bizcity_library_search_eval@1';
@@ -183,9 +184,11 @@ export function search(assets, query, syn, o = {}) {
   }
   const rank = (l) => l.sort((x, y) => y.hit - x.hit || y.score - x.score || x.extra - y.extra || y.a.used_by.length - x.a.used_by.length || cmp(x.a.id, y.a.id)).slice(0, limit);
   const all = scored.filter((x) => x.hit === ts.length);
-  if (all.length) return rank(all).map((x) => ({ id: x.a.id, score: x.score, match: 'all', fields: x.fields }));
-  if (ts.length < 2) return [];
-  return rank(scored.filter((x) => x.hit * 2 >= ts.length)).map((x) => ({ id: x.a.id, score: x.score, match: 'partial', fields: x.fields }));
+  const out = (l, match) => l.map((x) => ({ id: x.a.id, score: x.score, match, fields: x.fields }));
+  const head = all.length ? out(rank(all), 'all') : [];
+  if (ts.length < 2 || head.length >= limit) return head;
+  // một kết quả khớp đủ không được che hết các kết quả khớp một phần (hàm đúng hay thiếu đúng một chữ)
+  return [...head, ...out(rank(scored.filter((x) => x.hit < ts.length && x.hit * 2 >= ts.length)).slice(0, limit - head.length), 'partial')];
 }
 
 // ── biên nhận tra cứu ── [2026-12-12 03:45 PM Johnny Chu - Chu Hoàng Anh] MAT-07b — một dòng chữ do máy sinh, chạy lại được trên chỉ mục ghim; dùng chỗ có sẵn (dòng "Tra thư viện" của mẫu PR, mảng searched của CLL), không thêm sổ hay khuôn mới

@@ -113,7 +113,7 @@
      "status": "MEASURED",
      "release": "0.8.0-beta.22",
      "n": 40,
-     "percent": 90,
+     "percent": 92.5,
      "baseline": 35
     },
     {
@@ -127,7 +127,7 @@
      "status": "MEASURED",
      "release": "0.8.0-beta.22",
      "n": 24,
-     "percent": 75,
+     "percent": 83.3,
      "baseline": 16.7
     },
     {
@@ -140,7 +140,7 @@
      "status": "MEASURED",
      "release": "0.8.0-beta.22",
      "n": 40,
-     "value": 0.799,
+     "value": 0.804,
      "baseline": 0.331
     },
     {
