@@ -1,0 +1,434 @@
+{
+ "schema_version": "bizcity_library_impact@1",
+ "profile_status": "proposed",
+ "profile_decision": "Q-LCL-26",
+ "experiments": [
+  {
+   "id": "library-impact LI-0 … LI-5",
+   "status": "BLOCKED",
+   "home": "opensilk-benchmarks",
+   "reason": {
+    "en": "Design only. Needs the owner's order to run, an API key and a disposable container; no run exists yet.",
+    "vi": "Mới có thiết kế. Cần chủ ra lệnh chạy, khoá API và container dùng một lần; chưa có lượt nào."
+   }
+  }
+ ],
+ "libraries": {
+  "open-silk": {
+   "latest": "0.8.0-beta.21",
+   "releases": [
+    "0.8.0-beta.21"
+   ],
+   "totals": {
+    "required_claims_verified": {
+     "numerator": 47,
+     "denominator": 55,
+     "percent": 85.5
+    },
+    "required_cells_verified": {
+     "numerator": 18,
+     "denominator": 26,
+     "percent": 69.2
+    },
+    "critical_gates_met": {
+     "numerator": 5,
+     "denominator": 12,
+     "percent": 41.7
+    },
+    "required_cells_by_state": {
+     "PASS": 18,
+     "FAIL": 0,
+     "PARTIAL": 3,
+     "BLOCKED": 0,
+     "UNKNOWN": 5,
+     "STALE": 0
+    }
+   },
+   "gates": [
+    {
+     "id": "formatting",
+     "total": 0,
+     "closed": []
+    },
+    {
+     "id": "user-role",
+     "total": 1,
+     "closed": []
+    },
+    {
+     "id": "document",
+     "total": 2,
+     "closed": [
+      "oracle"
+     ]
+    },
+    {
+     "id": "uif",
+     "total": 2,
+     "closed": [
+      "oracle"
+     ]
+    },
+    {
+     "id": "accounting",
+     "total": 4,
+     "closed": [
+      "security",
+      "idempotency",
+      "oracle",
+      "recovery"
+     ]
+    },
+    {
+     "id": "backup",
+     "total": 3,
+     "closed": [
+      "security"
+     ]
+    }
+   ],
+   "kpis": [
+    {
+     "id": "discovery.hit-at-1",
+     "en": "Correct function is the first search result",
+     "vi": "Hàm đúng đứng đầu kết quả tìm",
+     "metrics": [],
+     "gap": "catalog has Recall@5 only",
+     "source": "search_eval",
+     "status": "STALE",
+     "release": "0.8.0-beta.18",
+     "n": 40,
+     "percent": 72.5,
+     "baseline": 32.5
+    },
+    {
+     "id": "discovery.hit-at-5",
+     "en": "Correct function is in the first five results",
+     "vi": "Hàm đúng nằm trong năm kết quả đầu",
+     "metrics": [
+      "AD06"
+     ],
+     "source": "search_eval",
+     "status": "STALE",
+     "release": "0.8.0-beta.18",
+     "n": 40,
+     "percent": 92.5,
+     "baseline": 35
+    },
+    {
+     "id": "discovery.mrr",
+     "en": "Mean reciprocal rank of search",
+     "vi": "Thứ hạng nghịch đảo trung bình của tìm kiếm",
+     "metrics": [],
+     "gap": "not in catalog",
+     "source": "search_eval",
+     "status": "STALE",
+     "release": "0.8.0-beta.18",
+     "n": 40,
+     "value": 0.82,
+     "baseline": 0.331
+    },
+    {
+     "id": "discovery.no-match",
+     "en": "Queries with no answer return nothing wrong",
+     "vi": "Câu hỏi không có đáp án không trả kết quả sai",
+     "metrics": [],
+     "gap": "catalog has Precision@5 only",
+     "source": "search_eval",
+     "status": "STALE",
+     "release": "0.8.0-beta.18",
+     "n": 6,
+     "percent": 100,
+     "baseline": null
+    },
+    {
+     "id": "discovery.time-to-api",
+     "en": "Time to find and use the right function",
+     "vi": "Thời gian tìm và dùng đúng hàm",
+     "metrics": [
+      "ZF01",
+      "ZF02"
+     ],
+     "source": "benchmark",
+     "status": "UNKNOWN",
+     "reason": "no_published_run"
+    },
+    {
+     "id": "metadata.description",
+     "en": "Functions with a description",
+     "vi": "Hàm có mô tả",
+     "metrics": [
+      "AD01"
+     ],
+     "source": "inventory",
+     "status": "MEASURED",
+     "release": "0.8.0-beta.21",
+     "numerator": 2052,
+     "denominator": 3486,
+     "percent": 58.9
+    },
+    {
+     "id": "metadata.role",
+     "en": "Functions with a declared role",
+     "vi": "Hàm có khai vai",
+     "metrics": [
+      "AD01"
+     ],
+     "source": "inventory",
+     "status": "MEASURED",
+     "release": "0.8.0-beta.21",
+     "numerator": 512,
+     "denominator": 3486,
+     "percent": 14.7
+    },
+    {
+     "id": "metadata.layer",
+     "en": "Functions with a declared layer",
+     "vi": "Hàm có khai lớp",
+     "metrics": [
+      "AD01"
+     ],
+     "source": "inventory",
+     "status": "MEASURED",
+     "release": "0.8.0-beta.21",
+     "numerator": 2455,
+     "denominator": 3486,
+     "percent": 70.4
+    },
+    {
+     "id": "metadata.usage",
+     "en": "Functions that say when to use and when to avoid them",
+     "vi": "Hàm nói rõ khi nào dùng, khi nào không",
+     "metrics": [
+      "AD08"
+     ],
+     "source": "owner_repo",
+     "status": "UNKNOWN",
+     "reason": "not_collected"
+    },
+    {
+     "id": "examples.executable",
+     "en": "Capabilities with an example that runs",
+     "vi": "Năng lực có ví dụ chạy được",
+     "metrics": [
+      "BR05"
+     ],
+     "source": "owner_repo",
+     "status": "UNKNOWN",
+     "reason": "not_collected"
+    },
+    {
+     "id": "productivity.tokens",
+     "en": "Tokens per accepted task compared with the baseline",
+     "vi": "Token cho mỗi bài đạt so với đối chứng",
+     "metrics": [
+      "PE01"
+     ],
+     "source": "benchmark",
+     "status": "UNKNOWN",
+     "reason": "no_published_run"
+    },
+    {
+     "id": "productivity.time",
+     "en": "Time to an accepted task compared with the baseline",
+     "vi": "Thời gian tới khi bài đạt so với đối chứng",
+     "metrics": [
+      "PE04"
+     ],
+     "source": "benchmark",
+     "status": "UNKNOWN",
+     "reason": "no_published_run"
+    },
+    {
+     "id": "productivity.accepted",
+     "en": "Tasks accepted, failures and timeouts included",
+     "vi": "Tỷ lệ bài đạt, tính cả lượt hỏng và quá giờ",
+     "metrics": [
+      "PE05",
+      "ZF04"
+     ],
+     "source": "benchmark",
+     "status": "UNKNOWN",
+     "reason": "no_published_run"
+    },
+    {
+     "id": "productivity.interventions",
+     "en": "Human interventions per task",
+     "vi": "Số lần người phải can thiệp mỗi bài",
+     "metrics": [
+      "ZF05"
+     ],
+     "source": "benchmark",
+     "status": "UNKNOWN",
+     "reason": "no_published_run"
+    },
+    {
+     "id": "cost.per-accepted",
+     "en": "Cost per accepted task, failed runs included",
+     "vi": "Chi phí mỗi bài đạt, tính cả lượt hỏng",
+     "metrics": [
+      "PE03"
+     ],
+     "source": "benchmark",
+     "status": "UNKNOWN",
+     "reason": "no_published_run"
+    },
+    {
+     "id": "lean.avoided",
+     "en": "Foundation code not written again",
+     "vi": "Mã nền không phải viết lại",
+     "metrics": [
+      "PE02"
+     ],
+     "source": "benchmark",
+     "status": "UNKNOWN",
+     "reason": "no_published_run"
+    },
+    {
+     "id": "lean.duplication",
+     "en": "Core code duplicated in apps",
+     "vi": "Mã lõi bị chép lại trong app",
+     "metrics": [
+      "PE08"
+     ],
+     "source": "owner_repo",
+     "status": "UNKNOWN",
+     "reason": "not_collected"
+    },
+    {
+     "id": "lean.reuse",
+     "en": "Reusable capabilities that were really reused",
+     "vi": "Năng lực dùng lại được và đã dùng lại thật",
+     "metrics": [
+      "BR03",
+      "BR04"
+     ],
+     "source": "benchmark",
+     "status": "UNKNOWN",
+     "reason": "no_published_run"
+    },
+    {
+     "id": "architecture.unauthorized-writes",
+     "en": "Writes outside the allowed path",
+     "vi": "Số lần ghi ngoài đường cho phép",
+     "metrics": [
+      "TR10"
+     ],
+     "source": "owner_repo",
+     "status": "UNKNOWN",
+     "reason": "not_collected"
+    },
+    {
+     "id": "security.isolation",
+     "en": "Cross-tenant isolation",
+     "vi": "Cô lập giữa các đơn vị",
+     "metrics": [
+      "TR03"
+     ],
+     "source": "owner_repo",
+     "status": "UNKNOWN",
+     "reason": "not_collected"
+    },
+    {
+     "id": "security.findings",
+     "en": "Critical security findings still open",
+     "vi": "Phát hiện bảo mật nghiêm trọng còn mở",
+     "metrics": [
+      "TR02"
+     ],
+     "source": "owner_repo",
+     "status": "UNKNOWN",
+     "reason": "not_collected"
+    },
+    {
+     "id": "security.approval",
+     "en": "Privileged actions that went through approval",
+     "vi": "Thao tác đặc quyền có qua duyệt",
+     "metrics": [
+      "TR07"
+     ],
+     "source": "owner_repo",
+     "status": "UNKNOWN",
+     "reason": "not_collected"
+    },
+    {
+     "id": "continuity.trace",
+     "en": "Documents traceable to their items and ledger entries",
+     "vi": "Chứng từ truy được tới hàng và bút toán",
+     "metrics": [
+      "TR04",
+      "TR08"
+     ],
+     "source": "owner_repo",
+     "status": "UNKNOWN",
+     "reason": "not_collected"
+    },
+    {
+     "id": "correctness.invariants",
+     "en": "Stock, cash, receivables, payables and ledger reconcile",
+     "vi": "Kho, quỹ, phải thu, phải trả, sổ cái khớp nhau",
+     "metrics": [
+      "TR01"
+     ],
+     "source": "owner_repo",
+     "status": "UNKNOWN",
+     "reason": "not_collected"
+    },
+    {
+     "id": "evolvability.upgrade",
+     "en": "Upgrades that succeed",
+     "vi": "Lượt nâng cấp thành công",
+     "metrics": [
+      "TR05",
+      "TR06",
+      "ZF09"
+     ],
+     "source": "owner_repo",
+     "status": "UNKNOWN",
+     "reason": "not_collected"
+    },
+    {
+     "id": "evolvability.recovery",
+     "en": "Measured recovery time and recovery point",
+     "vi": "Thời gian và điểm khôi phục đo được",
+     "metrics": [
+      "OP02",
+      "OP03",
+      "OP05"
+     ],
+     "source": "owner_repo",
+     "status": "UNKNOWN",
+     "reason": "not_collected"
+    },
+    {
+     "id": "evidence.claims",
+     "en": "Required claims with proof on this release",
+     "vi": "Tuyên bố bắt buộc có bằng chứng ở bản này",
+     "metrics": [
+      "BR02"
+     ],
+     "source": "matrix",
+     "status": "MEASURED",
+     "release": "0.8.0-beta.21",
+     "numerator": 47,
+     "denominator": 55,
+     "percent": 85.5
+    },
+    {
+     "id": "evidence.gates",
+     "en": "Critical gates met on this release",
+     "vi": "Cổng trọng yếu đạt ở bản này",
+     "metrics": [
+      "TR09"
+     ],
+     "source": "matrix",
+     "status": "MEASURED",
+     "release": "0.8.0-beta.21",
+     "numerator": 5,
+     "denominator": 12,
+     "percent": 41.7
+    }
+   ]
+  }
+ }
+}

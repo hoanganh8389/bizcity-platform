@@ -118,6 +118,7 @@ node tools/library-agent.mjs check                                 # SC-LAG-1 + 
 node tools/library-agent.mjs search "<câu>" [--repo r] [--release v] [--kind k] [--role R] [--json]
 node tools/library-runtime.mjs check [<tệp>…]                     # SC-LR-1 (npm test): mọi tệp + summary khớp nguồn; --self-test: SC-LR-0 (29 vector, 7 đột biến)
 node tools/library-runtime.mjs build [--write]                     # library/_runtime/summary.json
+node tools/library-impact.mjs build [--write]                      # library/_impact/: ma trận năng lực + KPI (PHASE-005 · 35, R-LIM-1…8); check: SC-LIM-1/2, --self-test: SC-LIM-0
 ```
 
 ## 5. Chưa có (không ghi "đạt")
