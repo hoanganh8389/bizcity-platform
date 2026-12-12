@@ -1,0 +1,26 @@
+{
+ "schema_version": "bizcity_silkbench_status@1",
+ "repo": "hoanganh8389/opensilk-benchmarks",
+ "source_sha": "759ccb9365ba4b7352e62133a011178b9fb8661c",
+ "needed_passing_runs": 5,
+ "results": [
+  {
+   "task": "stock-transfer-in-transit",
+   "arm": "LI-0",
+   "runs": 1,
+   "passed": 1
+  },
+  {
+   "task": "stock-transfer-in-transit",
+   "arm": "LI-1",
+   "runs": 1,
+   "passed": 1
+  },
+  {
+   "task": "stock-transfer-in-transit",
+   "arm": "LI-2",
+   "runs": 1,
+   "passed": 1
+  }
+ ]
+}
