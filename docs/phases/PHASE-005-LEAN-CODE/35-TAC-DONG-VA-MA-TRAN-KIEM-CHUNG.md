@@ -2,7 +2,7 @@
 
 <!-- [2026-12-12 02:23 PM Johnny Chu - Chu Hoàng Anh] LCL-ASSET — theo yêu cầu "Public Impact & Capability Verification" của chủ 2026-12-12: nối vào LCL-ASSET, Adoption Scoreboard, Verification Run, SilkBench -->
 
-> **Trạng thái:** lát dữ liệu đã chạy với lượt kiểm thật trên open-silk `0.8.0-beta.21`. Trang web, thí nghiệm LI và thước đo tin cậy T0–T4 chờ chủ (§7).
+> **Trạng thái:** lát dữ liệu đã chạy với lượt kiểm thật trên open-silk `0.8.0-beta.21`. Bảng yêu cầu, trang `/open-library/impact/` và việc tách ba chiều tin cậy đã được chủ duyệt 2026-12-12; chỉ còn lượt thử LI chờ chủ (§7). <!-- [2026-12-12 02:37 PM Johnny Chu - Chu Hoàng Anh] LCL-ASSET — chủ duyệt Q-LCL-24, Q-LCL-26, Q-LCL-27; Q-LCL-28 vẫn chờ -->
 > **Đây là một lát của LCL-ASSET** ([34](34-FUNCTION-LA-TAI-SAN.md), phần dữ liệu của ASSET-5). Không có phase, sổ bằng chứng, engine đo, registry hay dịch vụ mới.
 
 ## 1. Câu hỏi phải trả lời
@@ -52,13 +52,14 @@ Hai bảng yêu cầu và thực tế luôn tách nhau. Đánh dấu "bắt bu�
 | R-LIM-6 | Cổng trọng yếu đóng cho tới khi ô đó `PASS`. Không gộp điểm: ô đạt không bù ô thiếu. |
 | R-LIM-7 | Chưa đo thì `UNKNOWN` kèm lý do, không ghi 0. Tỷ lệ luôn có tử số, mẫu số. |
 | R-LIM-8 | `PASS` chỉ nói về tuyên bố đứng cạnh nó, ở bản đó. Không phải chứng nhận cho cả hệ thống. |
+| R-LIM-9 | Thư viện không được mang tên trùng đường dẫn của trang: `impact`, `capability`, `intent`, `industry`, hoặc một mã ngôn ngữ (`en`, `vi`, `pt-br`…). Kiểm ở SC-LIM-1. |
 
 Ô bị `FAIL` ở chiều bảo mật chỉ hiện tuyên bố và mã lý do. Chi tiết khai thác đi đường báo lỗi bảo mật, không lên `library/`.
 
 ```bash
 node tools/library-impact.mjs import --run <thư mục lượt> --repo open-silk --release <bản> --write
 node tools/library-impact.mjs build --write
-node tools/library-impact.mjs check          # SC-LIM-1, SC-LIM-2 (npm test); --self-test: SC-LIM-0 (22 vector, 8 đột biến)
+node tools/library-impact.mjs check          # SC-LIM-1, SC-LIM-2 (npm test); --self-test: SC-LIM-0 (26 vector, 9 đột biến)
 ```
 
 ## 5. Số đo đầu tiên (open-silk 0.8.0-beta.21)
@@ -88,20 +89,20 @@ Thiết kế nằm ở opensilk-benchmarks (`experiments/library-impact.json`, M
 
 Công cụ từ chối chạy một nhóm rỗng, vì kết quả sẽ bị đọc nhầm thành "tri thức này vô ích". Chưa có lượt nào.
 
-## 7. Chờ chủ
+## 7. Quyết định của chủ
 
-| Mã | Câu | Đề xuất |
+| Mã | Câu | Kết quả |
 |---|---|---|
-| Q-LCL-24 | Mức tin cậy T0–T4: giữ một thang, hay tách ba chiều (cách dùng, kiểm chứng, mức được dùng)? | tách ba chiều: được dùng nhiều không có nghĩa là đúng |
-| Q-LCL-26 | Duyệt bảng yêu cầu sáu năng lực × sáu chiều và các cổng trọng yếu trong `profiles.json` | duyệt như đang có; tệp ghi `proposed` tới lúc đó |
-| Q-LCL-27 | Trang công khai ở `/open-library/impact/`? | đồng ý; `impact` thành từ cấm đặt tên thư viện |
-| Q-LCL-28 | Chạy thử LI-0, LI-1, LI-2 trên bài B05, mỗi nhóm 5 lượt (15 phiên, mỗi phiên tối đa 90 phút)? | chạy sau khi có khoá API và container dùng một lần |
+| Q-LCL-24 | Mức tin cậy T0–T4: giữ một thang, hay tách ba chiều (cách dùng, kiểm chứng, mức được dùng)? | **Chốt 2026-12-12: tách ba chiều.** Được dùng nhiều không có nghĩa là đúng. Định nghĩa: [34 §3](34-FUNCTION-LA-TAI-SAN.md) |
+| Q-LCL-26 | Duyệt bảng yêu cầu sáu năng lực × sáu chiều và các cổng trọng yếu trong `profiles.json` | **Chốt 2026-12-12: duyệt như đang có.** Đổi bảng hoặc cổng về sau phải hỏi lại chủ |
+| Q-LCL-27 | Trang công khai ở `/open-library/impact/`? | **Chốt 2026-12-12: đồng ý.** `impact` là từ cấm đặt tên thư viện (R-LIM-9) |
+| Q-LCL-28 | Chạy thử LI-0, LI-1, LI-2 trên bài B05, mỗi nhóm 5 lượt (15 phiên, mỗi phiên tối đa 90 phút)? | **còn chờ**: cần khoá API của chủ, container dùng một lần và lệnh "chạy" |
 
 ## 8. Việc kế tiếp
 
 | Việc | Repo | Chờ |
 |---|---|---|
-| Trang impact và tab Verification trên trang tài sản | tracking-open-library | Q-LCL-27 |
+| Trang impact và tab Verification trên trang tài sản | tracking-open-library | — |
 | Nhập lượt kiểm của nhân kế toán (năm chiều đang trống) | open-ketoan | bản thư viện công khai của open-ketoan |
 | Xếp hạng tra cứu ở quy mô 3.486 tài sản | bizcity-platform, tracking-open-library | — |
 | Test cho năm khoảng trống `no_test` | open-silk | — |

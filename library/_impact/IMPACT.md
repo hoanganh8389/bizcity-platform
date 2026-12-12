@@ -8,7 +8,7 @@ What is measured today, what is not, and which run proves it. `UNKNOWN` means no
 
 - Required claims verified: **47 / 55**
 - Critical gates met: **5 / 12**
-- Required profile: proposed (Q-LCL-26)
+- Required profile: approved (Q-LCL-26)
 - Run `20261212T070820559Z-771b2f738cac122a` PASS 120/121, dirty tree: kept in history, not used as proof
 - Run `20261212T071553626Z-6454fc94fe26cacb` PASS 121/121
 

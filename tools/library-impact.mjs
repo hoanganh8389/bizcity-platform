@@ -2,6 +2,7 @@
 // Copyright (c) 2026 Johnny Chu (Chu Hoàng Anh) / BizCity. GPL-2.0-or-later. See LICENSE.
 // @bizcity-layer platform
 // [2026-12-12 02:23 PM Johnny Chu - Chu Hoàng Anh] LCL-ASSET — ma trận năng lực yêu cầu / thực tế và bảng tác động của Open Library (PHASE-005 · 35, luật R-LIM-1…8).
+// [2026-12-12 02:37 PM Johnny Chu - Chu Hoàng Anh] LCL-ASSET — R-LIM-9: tên thư viện không trùng đường dẫn của trang (Q-LCL-27)
 //   KHÔNG sổ, engine, registry hay điểm số mới: hồ sơ yêu cầu (profiles.json, người viết) + lượt bizcity_verification_run@1 nhập từ bộ ghi của repo chủ
 //   ⇒ ma trận yêu cầu / thực tế bizcity_capability_matrix@1, và bảng KPI trỏ về 59 chỉ số của BIZCITY-ADOPTION-SCOREBOARD-v1.
 //   node tools/library-impact.mjs import --run <thư mục lượt> --repo open-silk --release <bản> [--write]   # library/_impact/evidence/<repo>/<bản>.json (chỉ thêm)
@@ -116,6 +117,10 @@ export function checkProfiles(p, ctx = {}) {
   }
   return e;
 }
+
+/** R-LIM-9: từ là đường dẫn của trang /open-library/<từ>/ hoặc mã ngôn ngữ không được làm tên thư viện. */
+const RESERVED = /^(impact|capability|intent|industry|[a-z]{2}(-[a-z]{2})?)$/;
+export const checkLibraryNames = (names) => names.filter((n) => RESERVED.test(n)).map((n) => `tên thư viện "${n}" trùng đường dẫn của trang (R-LIM-9)`);
 
 /** Tệp bằng chứng của một bản. releaseHead: head_sha của bản trong library/index.json (undefined = bản chưa có). */
 export function checkEvidence(ev, releaseHead) {
@@ -296,7 +301,7 @@ function markdown(L, libraries, matrices) {
 }
 
 function checkAll(L) {
-  const errs = [];
+  const errs = checkLibraryNames(Object.keys(L.index.repos));
   for (const repo of L.repos) {
     const rel = releaseOf(L.index, repo, L.index.repos[repo]?.latest);
     if (!rel) { errs.push(`thư viện ${repo} không có trong library/index.json`); continue; }
@@ -310,6 +315,7 @@ function checkAll(L) {
 // ───────────────────────── tự kiểm
 
 function runVector(impl, V, v) {
+  if (v.check === 'names') return impl.checkLibraryNames(v.names).length ? 'INVALID' : 'VALID';
   const p = mergePatch(V.base.profiles, v.claims ? { capabilities: [{ ...V.base.profiles.capabilities[0], ...v.claims }] } : {});
   const runs = (v.runs ?? V.base.runs).map((r) => {
     const x = { ...V.base.run, ...r };
@@ -323,7 +329,7 @@ function runVector(impl, V, v) {
 }
 export const runVectors = (impl, V) => V.cases.map((v) => ({ v, got: runVector(impl, V, v) })).filter(({ v, got }) => got !== v.expect).map(({ v, got }) => `${v.name}: cần ${v.expect}, ra ${got}`);
 
-const REAL = { checkProfiles, checkEvidence, buildMatrix };
+const REAL = { checkLibraryNames, checkProfiles, checkEvidence, buildMatrix };
 const onRuns = (f) => ({ ...REAL, buildMatrix: (p, x) => buildMatrix(p, { ...x, evidences: x.evidences.map((e) => ({ ...e, runs: e.runs.map(f) })) }) });
 const asPassed = (from) => onRuns((r) => ({ ...r, cases: r.cases.map(([f, n, s]) => [f, n, s === from ? 'passed' : s]) }));
 const MUTANTS = {
@@ -334,6 +340,7 @@ const MUTANTS = {
   'dùng bằng chứng của bản khác': { ...REAL, buildMatrix: (p, x) => buildMatrix(p, { ...x, evidences: x.evidences.map((e) => ({ ...e, release: x.release })) }) },
   'bỏ tuyên bố chưa có test': { ...REAL, buildMatrix: (p, x) => buildMatrix({ ...p, capabilities: p.capabilities.map((c) => ({ ...c, claims: c.claims.filter((q) => q.tests.length) })) }, x) },
   'không kiểm bằng chứng': { ...REAL, checkEvidence: () => [] },
+  'không kiểm tên thư viện': { ...REAL, checkLibraryNames: () => [] },
   'không kiểm hồ sơ': { ...REAL, checkProfiles: () => [] },
 };
 

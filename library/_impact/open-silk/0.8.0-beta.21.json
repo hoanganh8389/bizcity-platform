@@ -3,7 +3,7 @@
  "repo": "open-silk",
  "release": "0.8.0-beta.21",
  "head_sha": "5c086dc9a058bb8135b78fcf7d1be8e822579694",
- "profile_status": "proposed",
+ "profile_status": "approved",
  "profile_decision": "Q-LCL-26",
  "runs": [
   {

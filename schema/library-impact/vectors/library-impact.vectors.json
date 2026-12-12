@@ -59,6 +59,10 @@
     { "name": "hồ sơ đúng hợp đồng", "check": "profiles", "expect": "VALID" },
     { "name": "bắt buộc mà không có tuyên bố", "check": "profiles", "claims": { "claims": [] }, "expect": "INVALID" },
     { "name": "tuyên bố không test, không nêu khoảng trống", "check": "profiles", "claims": { "claims": [{ "id": "cap.security.a", "cell": "security", "en": "a", "vi": "a", "tests": [] }] }, "expect": "INVALID" },
-    { "name": "tuyên bố gắn sai chiều", "check": "profiles", "claims": { "claims": [{ "id": "cap.unit.a", "cell": "security", "en": "a", "vi": "a", "tests": [["a.test.mjs", "deny"]] }] }, "expect": "INVALID" }
+    { "name": "tuyên bố gắn sai chiều", "check": "profiles", "claims": { "claims": [{ "id": "cap.unit.a", "cell": "security", "en": "a", "vi": "a", "tests": [["a.test.mjs", "deny"]] }] }, "expect": "INVALID" },
+    { "name": "tên thư viện thường", "check": "names", "names": ["open-silk", "open-ketoan"], "expect": "VALID" },
+    { "name": "tên thư viện trùng trang tác động", "check": "names", "names": ["open-silk", "impact"], "expect": "INVALID" },
+    { "name": "tên thư viện trùng mã ngôn ngữ", "check": "names", "names": ["vi"], "expect": "INVALID" },
+    { "name": "tên thư viện trùng mã ngôn ngữ có vùng", "check": "names", "names": ["pt-br"], "expect": "INVALID" }
   ]
 }
