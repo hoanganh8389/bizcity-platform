@@ -12,7 +12,7 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
-import { basename, join, resolve } from 'node:path';
+import { basename, join, relative, resolve } from 'node:path';
 import { ROOT, print, validate } from './lib/json-schema.mjs';
 
 const DIR = join(ROOT, 'schema/capability-learning');
@@ -82,7 +82,7 @@ export function scopeOf(dir) {
   const cands = [p('package.json'), p('opensilk.lock.json')];
   for (const sub of ['apps', 'modules', 'packages']) if (isDir(p(sub))) for (const d of readdirSync(p(sub))) cands.push(p(sub, d, 'package.json'));
   const pinned = cands.find((f) => isFile(f) && PIN_RE.test(readFileSync(f, 'utf8')));
-  if (pinned) return { kind: 'app', name, why: `ghim lõi open-silk ở ${pinned.slice(resolve(dir).length + 1).replace(/\\/g, '/')}` };
+  if (pinned) return { kind: 'app', name, why: `ghim lõi open-silk ở ${relative(resolve(dir), resolve(pinned)).replace(/\\/g, '/')}` };
   return { kind: 'out', name, why: 'không ghim gói @bizcity/* từ bản phát hành open-silk — ngoài phạm vi CLL' };
 }
 
@@ -394,6 +394,10 @@ function selfTest() {
   const FX = join(ROOT, 'tools/fixtures/capability');
   const sc = (d) => scopeOf(join(FX, d));
   if (sc('app-ok').kind !== 'app' || sc('app-ok').name !== 'open-demo') bad('SC-CLL-SELF', 'fixture app-ok', `phạm vi ${JSON.stringify(sc('app-ok'))}`);
+  // [2026-12-12 02:08 PM Johnny Chu - Chu Hoàng Anh] BAS-05 — capability-check: đường --repo tương đối không cắt sai chỗ ghim lõi
+  // đường dẫn tương đối phải cho cùng lý do như đường tuyệt đối (PHASE-006 phát hiện 6)
+  const tuongDoi = scopeOf(relative(process.cwd(), join(FX, 'app-ok')) || '.');
+  if (tuongDoi.why !== sc('app-ok').why) bad('SC-CLL-SELF', 'đường tương đối', `lý do lệch: ${tuongDoi.why}`);
   if (sc('php-out').kind !== 'out') bad('SC-CLL-SELF', 'fixture php-out', 'repo PHP phải ngoài phạm vi');
   if (sc('core-alias').kind !== 'core' || sc('core-alias').name !== 'open-silk') bad('SC-CLL-SELF', 'fixture core-alias', `cần core / open-silk, được ${JSON.stringify(sc('core-alias'))}`);
   if (scopeOf(ROOT).kind !== 'platform') bad('SC-CLL-SELF', 'repo này', 'phải nhận là platform');
