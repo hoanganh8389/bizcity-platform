@@ -29,6 +29,17 @@ export function admit(meta, config, sha, at) {
     topics: (meta.topics ?? []).filter((x) => /^[a-z0-9][a-z0-9-]{0,49}$/.test(x)).slice(0, 20), stars: count(meta.stargazers_count), forks: count(meta.forks_count), pushed_at: meta.pushed_at ?? null, observed_at: at,
   };
 }
+// [2026-12-12 07:01 PM Johnny Chu - Chu Hoàng Anh] MAT-10h — giả lập 10.000 repo: 3 lượt gọi mỗi repo vượt hạn mức; repo không đổi chỉ còn 1 lượt.
+const RECHECK_DAYS = 7;
+/**
+ * Repo không có lượt đẩy mã nào từ lần đọc trước, vẫn công khai và cùng tên ⇒ tệp đồng ý không đổi được, khỏi đọc lại: trả dòng mới từ `meta`.
+ * `observed_at` giữ nguyên (lúc đọc đồng ý); quá ${RECHECK_DAYS} ngày thì đọc lại. Không chắc ⇒ null.
+ */
+export function reuse(was, meta, at) {
+  if (was?.state !== 'listed' || !meta || meta.full_name !== was.slug || !was.pushed_at || meta.pushed_at !== was.pushed_at) return null;
+  if (!(Date.parse(at) - Date.parse(was.observed_at) < RECHECK_DAYS * 86_400_000)) return null;
+  return admit(meta, { schema_version: 'bizcity_open_agent@1', repo: meta.full_name, agents: [], share: { public: true, since: was.since } }, was.consent_sha, was.observed_at);
+}
 /**
  * Gộp lượt đọc mới vào danh sách cũ, theo MÃ SỐ repo (đổi tên, chuyển chủ không sinh bản thứ hai).
  * seen: [{ repo_id, row | null, reached }] — reached = đọc được repo. Không đọc được ⇒ giữ dòng cũ, đánh dấu unavailable.
@@ -60,9 +71,10 @@ async function refresh({ topic, write }) {
   const at = new Date().toISOString().replace(/\.\d+Z$/, 'Z'); const old = existsSync(FILE) ? JSON.parse(readFileSync(FILE, 'utf8')).repos : [];
   const own = new Set(Object.values(JSON.parse(readFileSync(join(ROOT, 'library/repos.json'), 'utf8')).repos).map((r) => r.repo_id)); const ids = new Set(old.map((r) => r.repo_id));
   let found = 0; for (let page = 1; page <= 10; page++) { const r = await api(`/search/repositories?q=${encodeURIComponent(`topic:${topic}`)}&sort=updated&per_page=100&page=${page}`); if (!r.body) { console.error(`tìm kiếm GitHub: HTTP ${r.status}`); break; } found += r.body.items.length; for (const x of r.body.items) if (!own.has(x.id)) ids.add(x.id); if (r.body.items.length < 100) break; }
-  const seen = [];
+  const seen = []; const byId = new Map(old.map((r) => [r.repo_id, r]));
   for (const id of [...ids].sort((a, b) => a - b)) {
     const m = await api(`/repositories/${id}`); if (!m.body) { seen.push({ repo_id: id, row: null, reached: false }); continue; }
+    const kept = reuse(byId.get(id), m.body, at); if (kept) { seen.push({ repo_id: id, row: kept, reached: true }); continue; }
     const head = await api(`/repositories/${id}/commits/${encodeURIComponent(m.body.default_branch)}`); const sha = head.body?.sha ?? null; let config = null;
     const f = sha && await api(`/repositories/${id}/contents/.bizcity/open-agent.json?ref=${sha}`);
     if (f && !f.body && f.status !== 404) { seen.push({ repo_id: id, row: null, reached: false }); continue; } // lỗi mạng / hạn mức: chưa biết, không phải đã rút
@@ -89,6 +101,9 @@ function selfTest() {
   const gone = merge(one, [{ repo_id: 7, row: null, reached: true }], at); eq('rút đồng ý ⇒ chỉ còn mã số', Object.keys(gone[0]).sort(), ['observed_at', 'repo_id', 'state']); eq('đồng ý lại được', merge(gone, [{ repo_id: 7, row, reached: true }], at)[0].state, 'listed');
   eq('mất mạng không hồi sinh repo đã rút', merge(gone, [{ repo_id: 7, row: null, reached: false }], at)[0].state, 'withdrawn');
   const f = (repos) => checkFile({ schema_version: SCHEMA, repos }).length; eq('tệp đúng', f(one), 0); for (const [n, r] of [['trùng', [...one, ...one]], ['rút mà còn chữ', [{ ...row, state: 'withdrawn' }]], ['thẻ HTML', [{ ...row, description: '<img>' }]], ['thiếu commit đồng ý', [{ ...row, consent_sha: null }]]]) eq(`bộ kiểm bắt: ${n}`, f(r) > 0, true);
+  eq('không đẩy mã ⇒ dùng lại, giữ giờ đọc đồng ý', reuse(row, meta, '2026-12-13T10:00:00Z'), row);
+  for (const [n, m, t] of [['đã đẩy mã', { ...meta, pushed_at: '2026-12-13T00:00:00Z' }, at], ['đổi tên', { ...meta, full_name: 'ngoai/khac' }, at], ['chuyển riêng tư', { ...meta, private: true }, at], ['quá hạn đọc lại', meta, '2026-12-20T10:00:00Z']]) eq(`${n} ⇒ không dùng lại`, reuse(row, m, t), null);
+  eq('dòng không đọc được không được dùng lại', reuse({ ...row, state: 'unavailable' }, meta, at), null);
   for (const x of bad) console.error(`  ✘ ${x}`); console.log(`SC-CMR-0 community-repos --self-test — ${bad.length ? 'KHÔNG ĐẠT' : 'ĐẠT'}`); return bad.length ? 1 : 0;
 }
 
