@@ -2,13 +2,13 @@
 
 <!-- [2026-12-12 06:29 PM Johnny Chu - Chu Hoàng Anh] MAT-10a — ADR đề xuất theo yêu cầu v1.6 của chủ 2026-12-12 -->
 
-**Trạng thái:** **Đề xuất — chờ chủ dự án duyệt** · **Ngày:** 2026-12-12 · **Mức:** K1 (hợp đồng + bộ kiểm, không đổi hành vi app nào) · **Phase:** [PHASE-007 · 21](../phases/PHASE-007-ECOSYSTEM-MATURITY/21-KIEN-TRUC-OPEN-AGENT.md)
+**Trạng thái:** **Chấp nhận** — chủ dự án duyệt 2026-12-12 ("đồng ý theo đề xuất") · **Ngày:** 2026-12-12 · **Mức:** K1 (hợp đồng + bộ kiểm, không đổi hành vi app nào) · **Phase:** [PHASE-007 · 21](../phases/PHASE-007-ECOSYSTEM-MATURITY/21-KIEN-TRUC-OPEN-AGENT.md)
 
 ## Bối cảnh
 
 Chủ muốn agent được ghi nhận theo giá trị thật, không cần đăng ký, không cần máy chủ. Luật hiện hành (Q-LCL-7, R-STD-LCQ-15, R-NO-AI-ATTRIBUTION) cấm ghi agent hay model vào commit, PR, dấu R-SIG và hồ sơ người đóng góp. Hai điều này chỉ cùng đúng khi ghi công agent nằm ở chỗ khác.
 
-## Quyết định (đề xuất)
+## Quyết định
 
 1. **Giữ nguyên luật cấm** ở commit, PR, tag, ghi chú phát hành, dấu R-SIG và hồ sơ người. Không nới.
 2. **Ghi công agent ở một chỗ riêng:** biên nhận `bizcity_agent_receipt@1` trong `.bizcity/receipts/` và trang agent trên thư viện. Chỉ có mã agent và tên do chủ agent đặt; **không có tên model hay hãng**.

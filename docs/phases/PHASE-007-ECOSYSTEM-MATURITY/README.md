@@ -26,7 +26,7 @@ Phase này không tạo sổ, chuẩn, registry, bộ kiểm hay điểm Trust m
 | MAT-07b | bizcity-platform · open-ketoan | biên nhận tra cứu do máy sinh, chạy lại được; thử ở open-ketoan, chỉ nhắc, không chặn | có số: độ phủ, báo nhầm, thời gian mất thêm | ◐ đang thử từ `2026-12-12T09:46:42Z`: open-silk và open-ketoan, 30 PR đủ điều kiện đầu tiên ([§2](#2-đợt-thử-biên-nhận-mat-07b)) |
 | MAT-07c | tracking-open-library | hiện phễu trên trang cộng đồng | dữ liệu đã ký; không đếm hai lần | ☐ sau khi MAT-07b có dữ liệu thật |
 | MAT-07d | bizcity-platform · repo chủ | khép ít nhất một vòng: quan sát → sửa → phát hành → app khác dùng → kiểm lại | chuỗi liên kết đủ, không tính issue đóng suông | ☐ ứng viên: phát hiện 7 của pilot (open-silk #676), chờ bản phát hành |
-| MAT-10 | open-agent (mới) · bizcity-platform · tracking-open-library | Open Agent Network: danh tính, biên nhận ký, chia sẻ repo, trang agent | [21 §6](21-KIEN-TRUC-OPEN-AGENT.md#6-nghiệm-thu) | ◐ kiểm kê, hợp đồng, công cụ 0.1.0 xong; phần nối và hiển thị chờ Q-OA <!-- [2026-12-12 06:29 PM Johnny Chu - Chu Hoàng Anh] MAT-10a — mở MAT-10 --> |
+| MAT-10 | open-agent (mới) · bizcity-platform · tracking-open-library | Open Agent Network: danh tính, biên nhận ký, chia sẻ repo, trang agent | [21 §6](21-KIEN-TRUC-OPEN-AGENT.md#6-nghiệm-thu) | ◐ Q-OA duyệt; công cụ công khai, bốn kit cài sẵn, đọc repo đồng ý xong; còn trang hiển thị và chạy thử <!-- [2026-12-12 06:29 PM Johnny Chu - Chu Hoàng Anh] MAT-10a — mở MAT-10 --> |
 | MAT-07e | — | nâng cổng thành bắt buộc | chủ duyệt sau khi có số của MAT-07b | ☐ |
 
 ## 2. Đợt thử biên nhận (MAT-07b)
@@ -53,16 +53,16 @@ Phase này không tạo sổ, chuẩn, registry, bộ kiểm hay điểm Trust m
 | Q-MAT-5 | Thêm ba chỉ số thiếu vào danh mục: độ phủ tra cứu, độ phủ gắn PR / vai, số câu trượt được ghi lại | **Duyệt 2026-12-12:** thêm sau khi đợt thử có số, cùng một lần nâng `metric_schema_version` |
 | Q-MAT-6 | Thí nghiệm: bản đề xuất muốn 3 cấu hình × 5 bài; thiết kế LI hiện có là 3 nhóm × 5 lượt trên một bài | **Duyệt 2026-12-12:** chạy thiết kế hiện có trước (đo được nhiễu giữa các lượt), rồi mới mở sang 5 bài |
 
-### 3a. Chờ chủ: Open Agent Network <!-- [2026-12-12 06:29 PM Johnny Chu - Chu Hoàng Anh] MAT-10a — Q-OA-1…6 -->
+### 3a. Open Agent Network: chủ duyệt 2026-12-12 <!-- [2026-12-12 06:29 PM Johnny Chu - Chu Hoàng Anh] MAT-10a — Q-OA-1…6 -->
 
-| Mã | Câu | Đề xuất |
+| Mã | Câu | Kết quả |
 |---|---|---|
-| Q-OA-1 | Cho ghi công agent trong biên nhận và trang thư viện, **vẫn cấm** ở commit, PR, ghi chú phát hành ([ADR-0005](../../adr/ADR-0005-danh-tinh-va-ghi-cong-agent.md))? | đồng ý |
-| Q-OA-2 | Mở công khai repo `open-agent`? Hiện riêng tư | mở sau khi duyệt Q-OA-1 |
-| Q-OA-3 | Repo của người ngoài vào thư viện khi có tệp đồng ý, hiện nhãn "cộng đồng, chưa kiểm"? | đồng ý; chữ của họ không vào góc nhìn agent |
-| Q-OA-4 | Đưa cầu nối vào bốn kit và `templates/tarball-app` làm mặc định? | đồng ý, sau Q-OA-2; chỉ là công cụ lúc phát triển |
-| Q-OA-5 | Danh tiếng: hiện số đếm trước, mô phỏng điểm sau, giữ `bol_rank@1`? | đồng ý |
-| Q-OA-6 | Người đóng góp từ ngoài nhận agent ở đâu? | tệp cùng khuôn trong repo hồ sơ của họ (`<tên>/<tên>`) |
+| Q-OA-1 | Cho ghi công agent trong biên nhận và trang thư viện, **vẫn cấm** ở commit, PR, ghi chú phát hành ([ADR-0005](../../adr/ADR-0005-danh-tinh-va-ghi-cong-agent.md))? | **Duyệt 2026-12-12:** đồng ý |
+| Q-OA-2 | Mở công khai repo `open-agent`? Hiện riêng tư | **Duyệt 2026-12-12:** đã mở: [open-agent](https://github.com/hoanganh8389/open-agent) |
+| Q-OA-3 | Repo của người ngoài vào thư viện khi có tệp đồng ý, hiện nhãn "cộng đồng, chưa kiểm"? | **Duyệt 2026-12-12:** đồng ý; chữ của họ không vào góc nhìn agent |
+| Q-OA-4 | Đưa cầu nối vào bốn kit và `templates/tarball-app` làm mặc định? | **Duyệt 2026-12-12:** đồng ý; chỉ là công cụ lúc phát triển, không bao giờ chặn |
+| Q-OA-5 | Danh tiếng: hiện số đếm trước, mô phỏng điểm sau, giữ `bol_rank@1`? | **Duyệt 2026-12-12:** đồng ý |
+| Q-OA-6 | Người đóng góp từ ngoài nhận agent ở đâu? | **Duyệt 2026-12-12:** tệp cùng khuôn trong repo hồ sơ của họ (`<tên>/<tên>`) |
 
 **Bản đồ tài liệu chủ yêu cầu:** kiến trúc, an toàn, lộ trình, nghiệm thu: [21](21-KIEN-TRUC-OPEN-AGENT.md) · danh tính, khởi tạo, biên nhận, nghe hoạt động, chia sẻ repo, luật agent: [22](22-HOP-DONG-OPEN-AGENT.md) · danh tiếng, thước đo: [23](23-DANH-TIENG-VA-THUOC-DO.md) · ma trận tích hợp: [20](20-KIEM-KE-OPEN-AGENT.md).
 
@@ -101,3 +101,4 @@ Hiện chưa repo nào được xét cấp. Với open-silk beta.21: M3 chưa đ
 - 2026-12-12 03:48 PM — Mở phase; MAT-01, MAT-07a xong; công cụ của MAT-07b xong. Còn sáu câu chờ chủ.
 - 2026-12-12 04:46 PM — Chủ duyệt Q-MAT-1…6. Mở đợt thử biên nhận ở open-silk và open-ketoan. MAT-02 **chưa chạy**: vẫn cần khoá API (Q-LCL-28).
 - 2026-12-12 06:29 PM — Chủ giao Open Agent Network (đề xuất v1.6), dặn chưa vội chạy benchmark. Kiểm kê, kiến trúc, hợp đồng, ADR-0005 (đề xuất) và công cụ `open-agent` 0.1.0 xong. Sáu câu Q-OA chờ chủ.
+- 2026-12-12 06:39 PM — Chủ duyệt Q-OA-1…6 ("đồng ý theo đề xuất"). `open-agent` công khai; bốn kit cài sẵn cầu nối (agent #20, accounting #21, crm #20, erp #21); `community-repos` chạy thật: 14 repo có chủ đề `opensilk` ngoài danh sách, 0 repo có tệp đồng ý ⇒ 0 repo được liệt kê.
