@@ -104,6 +104,8 @@ Agent tìm tài sản qua **một** sổ cái chuẩn và các chỉ mục dẫn
 
 **Thứ tự tra của agent** (trước khi nghiên cứu hay viết mới): (1) repo hiện tại `silk.mjs find` · (2) Open Library `library-agent.mjs search` / `GET /agent/search`, `/agent/silks` · (3) chiếu đúng mức cần (`project … --budget`) · (4) không thấy mới nghiên cứu, và ghi điều học được thành tài sản ở repo nguồn.
 
+**Website không trả lời** <!-- [2026-12-16 12:14 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-C12 -->: đọc cùng phép chiếu từ thư viện đã ký trong bản sao bizcity-platform: `silk.mjs library <owner/repo:id> [--keys <trusted.json>]`. Tệp phải khớp sha256 trong `library/manifest.json` (lệch ⇒ `LIBRARY_MISMATCH`, không trả nội dung); có khoá thì kiểm chữ ký (không đạt ⇒ `UNTRUSTED`); không khoá ⇒ `signature_state: NOT_CHECKED`. `trust` giữ nguyên như lúc phát, kèm `library.generation`, `generated_at`, `age_days` để biết bản đang đọc cũ tới đâu. Mức và ngân sách như website (cùng `selectLevel`).
+
 ## 4. Envelope (`schema/open-neuralese/open-neuralese.schema.json`)
 
 | Nhóm | Trường | Ghi chú |

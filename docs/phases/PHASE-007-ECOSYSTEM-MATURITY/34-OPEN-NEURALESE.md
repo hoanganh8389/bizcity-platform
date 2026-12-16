@@ -48,14 +48,14 @@ Số 11 sợi khác số 8 của đợt công bố đầu ([30 §6g](30-SILK-THR
 | C02 | tất định, digest, schema | ca ON-C02 (5 ca) | ĐẠT |
 | C03 | không mất quy tắc, ngoại lệ, mâu thuẫn, câu mở | ca ON-C03 + bench: 64 / 64 quy tắc, 0 mất | ĐẠT |
 | C04 | ngân sách | ca ON-C04 (3 ca) | ĐẠT |
-| C05 | stale, không tự nâng | ca ON-C05 (2 ca); cache Library chưa có | PARTIAL |
+| C05 | stale, không tự nâng | ca ON-C05 (2 ca); đọc offline giữ nguyên `trust` như lúc phát, kèm thế hệ và tuổi thư viện (ca ON-C05 ở `silk-offline`) <!-- [2026-12-16 12:14 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-C12 --> | ĐẠT |
 | C06 | đồng ý, quyền, cache | dùng `publish` cũ; chiếu chưa đi qua Library | chưa |
 | C07 | đầu vào hỏng, chèn chỉ thị | ca ON-C07, ON-D0…D4 | ĐẠT (phần tệp); URL độc, payload lớn: chưa |
 | C08 | CLI cũ, ghim, rollback | 50 lệnh test cũ đạt; rollback = ghim commit cũ; chạy thật qua bốn kit (fetch · verify · find · project · verify) 6/6 mỗi kit | ĐẠT <!-- [2026-12-15 04:32 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-03 --> |
 | C09 | 7 loại | schema có enum 7 loại; adapter mới có `business-silk`; adapter `function`, `contract` (ON-08a + `schema/**` ở ON-08c), `evidence`, `failure-knowledge` (ON-08b); `framework`, `workflow` (ON-08d) — đủ 7 loại | ĐẠT |
 | C10 | tra vi/en, không khớp, mơ hồ | — | chưa (chưa có bộ câu có nhãn cho Silk) |
 | C11 | ca vàng open-ketoan | §5 | ĐẠT cho giá bán cố định; bốn ca còn lại chỉ có kiểm máy, chưa người chấm |
-| C12 | offline, Library lỗi | phép chiếu chạy cục bộ không mạng | PARTIAL |
+| C12 | offline, Library lỗi | phép chiếu chạy cục bộ không mạng; website không trả lời ⇒ `silk.mjs library <owner/repo:id>` đọc thư viện đã ký trên đĩa (sha256 theo manifest, chữ ký khi có khoá; tệp bị sửa ⇒ LIBRARY_MISMATCH; khoá lạ ⇒ UNTRUSTED). 8 ca, 4/4 đột biến bị bắt; chạy thật: open-kiot `retail.line-money` thế hệ 38 VERIFIED <!-- [2026-12-16 12:14 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-C12 --> | ĐẠT |
 | C13 | REUSE / NO-OP không sinh tệp | phép chiếu không ghi tệp | ĐẠT |
 | C14 | biên nhận dùng lại | chưa đụng | chưa |
 | C15 | kích thước, phụ thuộc | +2 tệp mã, 0 phụ thuộc mới | ĐẠT |
