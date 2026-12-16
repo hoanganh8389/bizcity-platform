@@ -16,15 +16,15 @@
   "repo_slug": "hoanganh8389/bizcity-platform",
   "snapshot": "merged",
   "release": null,
-  "source_sha": "83c8299378da62e2e68ed690140ac7e5633bd055",
+  "source_sha": "7d08a7431c6effc900fbebf705056d830c501186",
   "publisher": {
     "repo_slug": "hoanganh8389/bizcity-platform",
-    "sha": "83c8299378da62e2e68ed690140ac7e5633bd055",
+    "sha": "7d08a7431c6effc900fbebf705056d830c501186",
     "tool": "bizcity-platform/library-activity",
     "tool_version": "1.0.0"
   },
-  "generation": 40,
-  "scope_hash": "sha256:34616385110b093c8ce6287fa61513dd57853dda2695fd2ad1b0eb69413f2cbd",
+  "generation": 41,
+  "scope_hash": "sha256:8f06bc39ac8bec4ad24dd72fbb111e53fe4000220d2ca9050a9ef98488bab317",
   "files": [
     {
       "path": "library/_activity/open-ketoan.jsonl",
@@ -142,6 +142,11 @@
       "sha256": "f209ec989300cc51b124903fc1e170852e52838dd49555b056de38111d47231d"
     },
     {
+      "path": "library/_neuralese/failure-open-ketoan.json",
+      "size": 39225,
+      "sha256": "ea18b4be1b1b96f2fdebcc5699118fd77192626ba4ceafff63788f532c06fdc9"
+    },
+    {
       "path": "library/_neuralese/frameworks-open-silk.json",
       "size": 13179,
       "sha256": "0f58c51b0b5c83209b927c94a8a2bf59784afd16f4cecd4a9b01cb508e3db073"
@@ -233,10 +238,10 @@
     }
   ],
   "evidence_refs": [],
-  "generated_at": "2026-12-16T08:07:52Z",
+  "generated_at": "2026-12-16T13:19:22Z",
   "signature": {
     "alg": "ed25519",
     "key_id": "bizcity-library-2026",
-    "value": "GbGdkvGKOdeQ1R5lM9CtDrRWJ10zQaPE8gATfL7fUgE9eC+OAqsCTw+ggSzlnmjiv+BMKjuC1u1U8NtYkgZBDA=="
+    "value": "AiY47ZwAdJll/ckFNlWvuF1nA+deUMIDbFTe02H34DTUg19hjaQNtdmWH1NAsObYtNryYe0iplB1/9IYanJsAg=="
   }
 }
