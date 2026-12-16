@@ -15,6 +15,7 @@
 //   node tools/silk.mjs library <owner/repo:id> [--library <bizcity-platform>] [--keys <trusted.json>] [--level …] [--budget N]   # [2026-12-16 12:14 PM Johnny Chu - Chu Hoàng Anh] ON-C12: đọc offline từ thư viện đã ký khi website không trả lời
 //   node tools/silk.mjs eval-queries [--set <tệp>] [--library <bizcity-platform>]   # [2026-12-16 12:27 PM Johnny Chu - Chu Hoàng Anh] ON-C10: chấm tra trên bộ câu có nhãn, thoát 1 khi dưới ngưỡng
 //   node tools/silk.mjs receipts [--library <bizcity-platform>] [--json]   # 2026-12-16 12:32 PM Johnny Chu - Chu Hoàng Anh] ON-C14: biên nhận dùng lại tính từ thư viện đã ký
+//   node tools/silk.mjs intake-gate --cohort <cohort.json> --evidence <sổ>   # 2026-12-16 01:06 PM Johnny Chu - Chu Hoàng Anh] UIU-05b: chấm cohort Native Contributor Intake, thoát 0 chỉ khi PASS
 //   node tools/silk.mjs project <id> --repo <dir> [--level card|essence|context] [--budget N] [--stale]   # Open Neuralese: phép chiếu JSON (open_neuralese@1)
 //   node tools/silk.mjs --self-test
 //
@@ -29,7 +30,8 @@ import { daily, diffSnapshots, impact, readmeBlock, reportSelfTest, show, syncRe
 import { foreignResolver, publishIndex, publishSelfTest } from './lib/silk-publish.mjs';
 import { kpi, kpiSelfTest } from './lib/silk-kpi.mjs';
 import { findLibrary, libraryCard, librarySelfTest, ownRepo, queryEval } from './lib/silk-library.mjs';
-import { reuseReceipts, receiptSelfTest } from './lib/silk-receipt.mjs'; // [2026-12-16 12:32 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-C14
+import { reuseReceipts, receiptSelfTest } from './lib/silk-receipt.mjs';
+import { collectReports, intakeGate, intakeGateSelfTest } from './lib/silk-intake-gate.mjs'; // [2026-12-16 01:06 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05b // [2026-12-16 12:32 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-C14
 import { fileURLToPath } from 'node:url';
 // [2026-12-14 05:05 PM Johnny Chu - Chu Hoàng Anh] MAT-12 — cổng Silk mức nhắc và bảng đo tiếp nhận nghiệp vụ
 import { gate, gateReport, gateSelfTest, intake, quality } from './lib/silk-gate.mjs';
@@ -253,6 +255,7 @@ function selfTest() {
   gateSelfTest(want);
   neuraleseSelfTest(want);
   ledgerSelfTest(want); // [2026-12-15 09:29 PM Johnny Chu - Chu Hoàng Anh] MAT-16 SL
+  intakeGateSelfTest(want); // [2026-12-16 01:06 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05b
   receiptSelfTest(want); // [2026-12-16 12:32 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-C14
   offlineSelfTest(want); // [2026-12-16 12:08 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-C12
   reconcileSelfTest(want); // [2026-12-15 11:01 PM Johnny Chu - Chu Hoàng Anh] MAT-16d
@@ -291,6 +294,15 @@ function main(argv) {
       return;
     }
     for (const h of hits) console.log(`${h.id} — ${h.title}\n  ${h.intent}\n  mã: ${h.implementation} · kiểm: ${h.verification} · nghiệm thu: ${h.acceptance} · ghim ${h.commit.slice(0, 9)}\n  đọc: ${h.path}`);
+  } else if (cmd === 'intake-gate') {
+    // [2026-12-16 01:06 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05b — chấm cohort Native Contributor Intake từ sổ bằng chứng; chỉ đọc; thoát 0 chỉ khi PASS (cổng đóng PHASE-009 ở OpenSilk đọc JSON này)
+    const cohortFile = opt('--cohort', null), ledger = opt('--evidence', null);
+    if (!cohortFile || !ledger) { console.error('dùng: silk.mjs intake-gate --cohort <cohort.json> --evidence <thư mục sổ có runs/>'); process.exit(2); }
+    let cohort; try { cohort = JSON.parse(readFileSync(resolve(cohortFile), 'utf8')); } catch { cohort = null; }
+    const { reports, bad } = collectReports(resolve(ledger));
+    const r = intakeGate(cohort, reports, { ledger: resolve(ledger), bad });
+    console.log(JSON.stringify(r, null, 2));
+    process.exitCode = r.status === 'PASS' ? 0 : 1;
   } else if (cmd === 'receipts') {
     // [2026-12-16 12:32 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-C14 — biên nhận dùng lại tính từ thư viện đã ký; --json in nguyên bản
     const r = reuseReceipts(resolve(opt('--library', join(fileURLToPath(import.meta.url), '..', '..'))));
