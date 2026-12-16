@@ -1,12 +1,12 @@
 {
   "schema_version": "open_neuralese_library@2",
-  "source_sha": "0be3a49dbf5680061fd5b1c95348dab2aa831150",
+  "source_sha": "a4fa8c7927bcfb70274addc9accf22639d05f5cf",
   "repo": "hoanganh8389/open-kiot",
   "items": [
     {
       "ref": "hoanganh8389/open-kiot:retail.line-money",
       "id": "retail.line-money",
-      "url": "https://github.com/hoanganh8389/open-kiot/blob/0be3a49dbf5680061fd5b1c95348dab2aa831150/docs/silk/retail.line-money.silk.md",
+      "url": "https://github.com/hoanganh8389/open-kiot/blob/a4fa8c7927bcfb70274addc9accf22639d05f5cf/docs/silk/retail.line-money.silk.md",
       "scope": "content",
       "version": "0.1.0",
       "language": "vi",

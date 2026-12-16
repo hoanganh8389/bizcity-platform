@@ -1,12 +1,12 @@
 {
   "schema_version": "open_neuralese_library@2",
-  "source_sha": "403fec2cbdfb9683a848fcbbec11954c07a03e55",
+  "source_sha": "d96af48d6fad9faf03b8b53bd424754756a4cd69",
   "repo": "hoanganh8389/open-ketoan",
   "items": [
     {
       "ref": "hoanganh8389/open-ketoan:accounting.debt-reconciliation",
       "id": "accounting.debt-reconciliation",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/403fec2cbdfb9683a848fcbbec11954c07a03e55/docs/silk/accounting.debt-reconciliation.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/d96af48d6fad9faf03b8b53bd424754756a4cd69/docs/silk/accounting.debt-reconciliation.silk.md",
       "scope": "content",
       "version": "0.1.0",
       "language": "vi",
@@ -48,7 +48,7 @@
     {
       "ref": "hoanganh8389/open-ketoan:accounting.posting-traceability",
       "id": "accounting.posting-traceability",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/403fec2cbdfb9683a848fcbbec11954c07a03e55/docs/silk/accounting.posting-traceability.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/d96af48d6fad9faf03b8b53bd424754756a4cd69/docs/silk/accounting.posting-traceability.silk.md",
       "scope": "content",
       "version": "0.1.1",
       "language": "vi",
@@ -90,7 +90,7 @@
     {
       "ref": "hoanganh8389/open-ketoan:catalog.combo-identity",
       "id": "catalog.combo-identity",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/403fec2cbdfb9683a848fcbbec11954c07a03e55/docs/silk/catalog.combo-identity.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/d96af48d6fad9faf03b8b53bd424754756a4cd69/docs/silk/catalog.combo-identity.silk.md",
       "scope": "content",
       "version": "0.1.0",
       "language": "vi",
@@ -131,7 +131,7 @@
     {
       "ref": "hoanganh8389/open-ketoan:catalog.item-identity",
       "id": "catalog.item-identity",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/403fec2cbdfb9683a848fcbbec11954c07a03e55/docs/silk/catalog.item-identity.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/d96af48d6fad9faf03b8b53bd424754756a4cd69/docs/silk/catalog.item-identity.silk.md",
       "scope": "content",
       "version": "0.1.2",
       "language": "vi",
@@ -176,14 +176,14 @@
     {
       "ref": "hoanganh8389/open-ketoan:inventory.fefo-picking",
       "id": "inventory.fefo-picking",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/403fec2cbdfb9683a848fcbbec11954c07a03e55/docs/silk/inventory.fefo-picking.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/d96af48d6fad9faf03b8b53bd424754756a4cd69/docs/silk/inventory.fefo-picking.silk.md",
       "scope": "content",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "language": "vi",
       "intent": "Ưu tiên xuất lô hết hạn sớm trước.",
       "concepts": [],
       "aliases": [],
-      "source_digest": "sha256:1cf593f51ae39cb4a6d5dd4ae39176f9f30c02df17734ee78acb9e14393cf9bb",
+      "source_digest": "sha256:9f9341ee49afd353a8a6de26a540e4dc41abcf8b6f580d9000a0315ff903515a",
       "sources_pinned_at": "6c989f417ec7cd7d7e6929bb2c55b0606d96b2fb",
       "trust": {
         "declared_by": "source-repo",
@@ -209,7 +209,7 @@
       "tokens": {
         "card": 53,
         "essence": 545,
-        "context": 1534
+        "context": 1624
       },
       "card": "# inventory.fefo-picking — Chọn lô hết hạn trước (FEFO)\nƯu tiên xuất lô hết hạn sớm trước.\nspec: mixed · mã: partial · kiểm: none · nghiệm thu: not-recorded · ghim 6c989f417\n",
       "essence": "# inventory.fefo-picking — Chọn lô hết hạn trước (FEFO)\nƯu tiên xuất lô hết hạn sớm trước.\nspec: mixed · mã: partial · kiểm: none · nghiệm thu: not-recorded · ghim 6c989f417\n## Ý định\n- Thứ tự FEFO đã chạy. Từ 15/12/2026 hàng bán không còn tự chọn lô đã quá hạn dùng tại ngày chứng từ (NT-BH-125). Cảnh báo: chuyển kho, điều chỉnh, huỷ vẫn lấy được lô quá hạn (chủ ý); chưa chặn bán khi thiếu tồn lô, chưa kiểm lô ghi sẵn trên dòng, chưa có ngưỡng cận hạn và cách ly.\n## Quy tắc hiện hành\nR01 Tự chọn: hạn sớm nhất trước, cùng hạn thì nhập trước ⟨docs/nghiep-vu/16-lo-hang.md; packages/kernel/src/modules/inventory/lot.service.ts#availableLots⟩\nR02 Lô ghi trên dòng được ưu tiên hơn thứ tự tự chọn ⟨packages/kernel/src/modules/inventory/lot.service.ts#allocateLots⟩\nR03 Cảnh báo khi trả nhà cung cấp / xuất quà chọn lô hạn muộn hơn ⟨modules/mua-hang/domain/src/engine.ts#fefoCheck⟩\nR04 Khuyến mại hàng cận hạn chỉ giảm phần lấy từ lô cận hạn (đợt trích này chưa mở mã) ⟨docs/nghiem-thu/ban-hang/NT-BH-064-khuyen-mai-theo-lo-han-dung.md⟩\nR05 Hàng bán bỏ lô có hạn dùng trước ngày chứng từ; lô hết hạn đúng ngày bán vẫn lấy. Chuyển kho, điều chỉnh, huỷ vẫn lấy lô quá hạn ⟨packages/kernel/src/modules/inventory/lot.service.ts#availableLots; docs/nghiem-thu/ban-hang/NT-BH-125-phieu-z-doanh-thu-lam-tron-lo-het-han.md⟩\nR06 Chặn bán khi thiếu tồn lô, kiểm lô ghi sẵn trên dòng, loại lô cách ly, ngưỡng cận hạn 30 ngày — chưa có mã ⟨docs/nghiem-thu/ban-hang/NT-BH-125-phieu-z-doanh-thu-lam-tron-lo-het-han.md; docs/phases/PHASE-032-INVENTORY-ENGINE-GIA-VON-KHO/30-FIFO-FEFO-VAN-HANH-KHO.md⟩\n## Dùng lại\n- Với ngành hạn dùng (dược, thực phẩm) đã có lớp đầu: bán không tự lấy lô quá hạn. Trước khi coi là đạt còn phải có R06 (chặn bán khi thiếu lô, kiểm lô ghi sẵn trên dòng, cách ly, cận hạn).\n",
@@ -220,7 +220,7 @@
         "tokens": {
           "card": 23,
           "essence": 341,
-          "context": 1534
+          "context": 1624
         },
         "rule_ids": [
           "R01",
@@ -232,7 +232,7 @@
     {
       "ref": "hoanganh8389/open-ketoan:inventory.fifo-costing",
       "id": "inventory.fifo-costing",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/403fec2cbdfb9683a848fcbbec11954c07a03e55/docs/silk/inventory.fifo-costing.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/d96af48d6fad9faf03b8b53bd424754756a4cd69/docs/silk/inventory.fifo-costing.silk.md",
       "scope": "content",
       "version": "0.1.1",
       "language": "vi",
@@ -272,7 +272,7 @@
     {
       "ref": "hoanganh8389/open-ketoan:inventory.fifo-picking",
       "id": "inventory.fifo-picking",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/403fec2cbdfb9683a848fcbbec11954c07a03e55/docs/silk/inventory.fifo-picking.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/d96af48d6fad9faf03b8b53bd424754756a4cd69/docs/silk/inventory.fifo-picking.silk.md",
       "scope": "content",
       "version": "0.2.0",
       "language": "vi",
@@ -319,7 +319,7 @@
     {
       "ref": "hoanganh8389/open-ketoan:inventory.short-receipt-return",
       "id": "inventory.short-receipt-return",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/403fec2cbdfb9683a848fcbbec11954c07a03e55/docs/silk/inventory.short-receipt-return.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/d96af48d6fad9faf03b8b53bd424754756a4cd69/docs/silk/inventory.short-receipt-return.silk.md",
       "scope": "content",
       "version": "0.1.0",
       "language": "vi",
@@ -360,7 +360,7 @@
     {
       "ref": "hoanganh8389/open-ketoan:inventory.stock-transfer",
       "id": "inventory.stock-transfer",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/403fec2cbdfb9683a848fcbbec11954c07a03e55/docs/silk/inventory.stock-transfer.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/d96af48d6fad9faf03b8b53bd424754756a4cd69/docs/silk/inventory.stock-transfer.silk.md",
       "scope": "content",
       "version": "0.2.0",
       "language": "vi",
@@ -416,7 +416,7 @@
     {
       "ref": "hoanganh8389/open-ketoan:inventory.transfer-request",
       "id": "inventory.transfer-request",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/403fec2cbdfb9683a848fcbbec11954c07a03e55/docs/silk/inventory.transfer-request.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/d96af48d6fad9faf03b8b53bd424754756a4cd69/docs/silk/inventory.transfer-request.silk.md",
       "scope": "content",
       "version": "0.1.1",
       "language": "vi",
@@ -471,7 +471,7 @@
     {
       "ref": "hoanganh8389/open-ketoan:pricing.fixed-selling-price",
       "id": "pricing.fixed-selling-price",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/403fec2cbdfb9683a848fcbbec11954c07a03e55/docs/silk/pricing.fixed-selling-price.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/d96af48d6fad9faf03b8b53bd424754756a4cd69/docs/silk/pricing.fixed-selling-price.silk.md",
       "scope": "content",
       "version": "0.2.1",
       "language": "vi",
@@ -529,7 +529,7 @@
     {
       "ref": "hoanganh8389/open-ketoan:sales.pos-line-money",
       "id": "sales.pos-line-money",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/403fec2cbdfb9683a848fcbbec11954c07a03e55/docs/silk/sales.pos-line-money.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/d96af48d6fad9faf03b8b53bd424754756a4cd69/docs/silk/sales.pos-line-money.silk.md",
       "scope": "content",
       "version": "0.1.0",
       "language": "vi",
