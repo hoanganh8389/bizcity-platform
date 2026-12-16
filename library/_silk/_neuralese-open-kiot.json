@@ -1,0 +1,53 @@
+{
+  "schema_version": "open_neuralese_library@2",
+  "source_sha": "0be3a49dbf5680061fd5b1c95348dab2aa831150",
+  "repo": "hoanganh8389/open-kiot",
+  "items": [
+    {
+      "ref": "hoanganh8389/open-kiot:retail.line-money",
+      "id": "retail.line-money",
+      "url": "https://github.com/hoanganh8389/open-kiot/blob/0be3a49dbf5680061fd5b1c95348dab2aa831150/docs/silk/retail.line-money.silk.md",
+      "scope": "content",
+      "version": "0.1.0",
+      "language": "vi",
+      "intent": "Giá niêm yết gồm VAT tách thành chưa thuế / thuế theo đồng cho từng dòng, tổng đơn cộng các dòng, hoàn tiền làm tròn luỹ kế để tổng hoàn bằng tiền dòng.",
+      "concepts": [],
+      "aliases": [],
+      "source_digest": "sha256:622e017c784a013ea43f2e733bd4e2d5b0b86b3fc7a19e21b4554578167d4011",
+      "sources_pinned_at": "790f56ed911a886d798e26d745c17d96dbb396a8",
+      "trust": {
+        "declared_by": "source-repo",
+        "spec": "decided",
+        "implementation": "implemented",
+        "verification": "none",
+        "acceptance": "not-recorded",
+        "open_decisions": [],
+        "unresolved_conflicts": 2
+      },
+      "constraints": {
+        "rule_ids": [
+          "R01",
+          "R02",
+          "R03",
+          "R04",
+          "R05"
+        ],
+        "invariants": [
+          "R01",
+          "R02",
+          "R03",
+          "R04"
+        ],
+        "exceptions": []
+      },
+      "tokens": {
+        "card": 94,
+        "essence": 960,
+        "context": 1120
+      },
+      "card": "# retail.line-money — Tiền dòng bán lẻ và hoàn tiền luỹ kế\nGiá niêm yết gồm VAT tách thành chưa thuế / thuế theo đồng cho từng dòng, tổng đơn cộng các dòng, hoàn tiền làm tròn luỹ kế để tổng hoàn bằng tiền dòng.\nspec: decided · mã: implemented · kiểm: none · nghiệm thu: not-recorded · ghim 790f56ed9\n",
+      "essence": "# retail.line-money — Tiền dòng bán lẻ và hoàn tiền luỹ kế\nGiá niêm yết gồm VAT tách thành chưa thuế / thuế theo đồng cho từng dòng, tổng đơn cộng các dòng, hoàn tiền làm tròn luỹ kế để tổng hoàn bằng tiền dòng.\nspec: decided · mã: implemented · kiểm: none · nghiệm thu: not-recorded · ghim 790f56ed9\n## Ý định\n- Động cơ tiền bán lẻ chạy độc lập (không cần sổ kế toán) nhưng phải ra cùng số với module pos của open-ketoan khi nối sổ. Sợi này mở rộng hoanganh8389/open-ketoan:sales.pos-line-money.\n## Quy tắc hiện hành\nR01 [invariant] Một dòng: gồm thuế = làm tròn (giá gồm thuế × SL − chiết khấu); chưa thuế = làm tròn (gồm thuế đã làm tròn ÷ (1 + thuế suất)); thuế = gồm thuế − chưa thuế. KCT và 0% có thuế 0 nhưng mã khác nhau (KCT, R00) ⟨packages/retail-kernel/src/money.ts#priceLine⟩\nR02 [invariant] Tổng đơn = cộng các dòng đã làm tròn; không làm tròn lại tổng ⟨packages/retail-kernel/src/money.ts#sumLines⟩\nR03 [invariant] Hoàn tiền một dòng nhiều lần: lần k hoàn làm tròn (tiền dòng × đã trả đến lần k ÷ đã bán) − làm tròn (tiền dòng × đã trả đến lần k−1 ÷ đã bán); trả hết thì tổng hoàn bằng tiền dòng; trả vượt số đã bán ⇒ lỗi ⟨packages/retail-kernel/src/money.ts#cumulativeRefunds⟩\nR04 [invariant] Số ở biên là chuỗi thập phân, bên trong là bigint; làm tròn nửa xa số 0; không nhận số mũ, hex, quá số lẻ ⟨packages/retail-kernel/src/decimal.ts#divRound⟩\nR05 [policy] Thuế suất chỉ là số nguyên % hoặc KCT; thuế suất lẻ (3,5%) không có mã kế toán ⇒ lỗi ⟨packages/retail-kernel/src/money.ts#taxCodeOf⟩\n## Mâu thuẫn chưa giải\n- Hoàn từng phần khác open-ketoan: open-ketoan làm tròn riêng từng lần, lần trả nốt nhận phần còn lại; open-kiot làm tròn luỹ kế. Tổng bằng nhau khi trả hết, từng lần có thể lệch 1 đồng (dòng 100đ bán 3, trả từng cái: open-ketoan 33 · 33 · 34, open-kiot 33 · 34 · 33). Chú thích đầu money.ts ghi \"cùng thuật toán module pos của open-ketoan\", phần hoàn tiền thì không đúng.\n- Chưa thuế khác open-ketoan khi gồm thuế có phần lẻ dưới đồng: open-ketoan chia số chưa làm tròn, open-kiot chia số đã làm tròn (1.104,6đ thuế 10%: open-ketoan 1.004, open-kiot 1.005). Với giá và số lượng nguyên thì hai bên bằng nhau.\n## Dùng lại\n- Cần chọn một cách làm tròn tiền hoàn cho cả hai repo trước khi máy bán open-kiot ghi sổ open-ketoan.\n## Bất biến kế thừa (tự nạp từ sợi được dẫn)\n- hoanganh8389/open-ketoan:sales.pos-line-money R01: Giá bán đã gồm VAT. Tiền dòng gồm thuế = làm tròn (giá × SL − giảm); chưa thuế = làm tròn (số chưa làm tròn đó ÷ (1 + thuế suất)); thuế = gồm thuế − chưa thuế, không làm tròn riêng\n- hoanganh8389/open-ketoan:sales.pos-line-money R02: Tổng đơn = cộng chưa thuế và thuế của các dòng đã làm tròn; không làm tròn lại tổng\n- hoanganh8389/open-ketoan:sales.pos-line-money R03: Hoàn một phần dòng = làm tròn (tiền dòng × SL trả ÷ SL bán), tính riêng từng lần; lần trả nốt hoàn đúng phần còn lại (tiền dòng − đã hoàn), nên tổng các lần hoàn bằng tiền dòng\n- hoanganh8389/open-ketoan:sales.pos-line-money R04: Tách tiền hoàn: lần trả nốt lấy phần chưa thuế còn lại của dòng; lần khác chưa thuế = làm tròn (tiền hoàn ÷ (1 + thuế suất)); thuế = tiền hoàn − chưa thuế\n",
+      "workflow": null
+    }
+  ]
+}

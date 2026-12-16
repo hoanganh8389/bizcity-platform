@@ -1,12 +1,12 @@
 {
   "schema_version": "open_neuralese_library@2",
-  "source_sha": "5e95e71ef022c1863bb01696449b91762f2f28d5",
+  "source_sha": "403fec2cbdfb9683a848fcbbec11954c07a03e55",
   "repo": "hoanganh8389/open-ketoan",
   "items": [
     {
       "ref": "hoanganh8389/open-ketoan:accounting.debt-reconciliation",
       "id": "accounting.debt-reconciliation",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/5e95e71ef022c1863bb01696449b91762f2f28d5/docs/silk/accounting.debt-reconciliation.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/403fec2cbdfb9683a848fcbbec11954c07a03e55/docs/silk/accounting.debt-reconciliation.silk.md",
       "scope": "content",
       "version": "0.1.0",
       "language": "vi",
@@ -48,7 +48,7 @@
     {
       "ref": "hoanganh8389/open-ketoan:accounting.posting-traceability",
       "id": "accounting.posting-traceability",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/5e95e71ef022c1863bb01696449b91762f2f28d5/docs/silk/accounting.posting-traceability.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/403fec2cbdfb9683a848fcbbec11954c07a03e55/docs/silk/accounting.posting-traceability.silk.md",
       "scope": "content",
       "version": "0.1.1",
       "language": "vi",
@@ -90,7 +90,7 @@
     {
       "ref": "hoanganh8389/open-ketoan:catalog.combo-identity",
       "id": "catalog.combo-identity",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/5e95e71ef022c1863bb01696449b91762f2f28d5/docs/silk/catalog.combo-identity.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/403fec2cbdfb9683a848fcbbec11954c07a03e55/docs/silk/catalog.combo-identity.silk.md",
       "scope": "content",
       "version": "0.1.0",
       "language": "vi",
@@ -131,7 +131,7 @@
     {
       "ref": "hoanganh8389/open-ketoan:catalog.item-identity",
       "id": "catalog.item-identity",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/5e95e71ef022c1863bb01696449b91762f2f28d5/docs/silk/catalog.item-identity.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/403fec2cbdfb9683a848fcbbec11954c07a03e55/docs/silk/catalog.item-identity.silk.md",
       "scope": "content",
       "version": "0.1.2",
       "language": "vi",
@@ -176,7 +176,7 @@
     {
       "ref": "hoanganh8389/open-ketoan:inventory.fefo-picking",
       "id": "inventory.fefo-picking",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/5e95e71ef022c1863bb01696449b91762f2f28d5/docs/silk/inventory.fefo-picking.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/403fec2cbdfb9683a848fcbbec11954c07a03e55/docs/silk/inventory.fefo-picking.silk.md",
       "scope": "content",
       "version": "0.3.0",
       "language": "vi",
@@ -232,7 +232,7 @@
     {
       "ref": "hoanganh8389/open-ketoan:inventory.fifo-costing",
       "id": "inventory.fifo-costing",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/5e95e71ef022c1863bb01696449b91762f2f28d5/docs/silk/inventory.fifo-costing.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/403fec2cbdfb9683a848fcbbec11954c07a03e55/docs/silk/inventory.fifo-costing.silk.md",
       "scope": "content",
       "version": "0.1.1",
       "language": "vi",
@@ -272,7 +272,7 @@
     {
       "ref": "hoanganh8389/open-ketoan:inventory.fifo-picking",
       "id": "inventory.fifo-picking",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/5e95e71ef022c1863bb01696449b91762f2f28d5/docs/silk/inventory.fifo-picking.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/403fec2cbdfb9683a848fcbbec11954c07a03e55/docs/silk/inventory.fifo-picking.silk.md",
       "scope": "content",
       "version": "0.2.0",
       "language": "vi",
@@ -319,7 +319,7 @@
     {
       "ref": "hoanganh8389/open-ketoan:inventory.short-receipt-return",
       "id": "inventory.short-receipt-return",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/5e95e71ef022c1863bb01696449b91762f2f28d5/docs/silk/inventory.short-receipt-return.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/403fec2cbdfb9683a848fcbbec11954c07a03e55/docs/silk/inventory.short-receipt-return.silk.md",
       "scope": "content",
       "version": "0.1.0",
       "language": "vi",
@@ -360,7 +360,7 @@
     {
       "ref": "hoanganh8389/open-ketoan:inventory.stock-transfer",
       "id": "inventory.stock-transfer",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/5e95e71ef022c1863bb01696449b91762f2f28d5/docs/silk/inventory.stock-transfer.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/403fec2cbdfb9683a848fcbbec11954c07a03e55/docs/silk/inventory.stock-transfer.silk.md",
       "scope": "content",
       "version": "0.2.0",
       "language": "vi",
@@ -416,7 +416,7 @@
     {
       "ref": "hoanganh8389/open-ketoan:inventory.transfer-request",
       "id": "inventory.transfer-request",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/5e95e71ef022c1863bb01696449b91762f2f28d5/docs/silk/inventory.transfer-request.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/403fec2cbdfb9683a848fcbbec11954c07a03e55/docs/silk/inventory.transfer-request.silk.md",
       "scope": "content",
       "version": "0.1.1",
       "language": "vi",
@@ -471,7 +471,7 @@
     {
       "ref": "hoanganh8389/open-ketoan:pricing.fixed-selling-price",
       "id": "pricing.fixed-selling-price",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/5e95e71ef022c1863bb01696449b91762f2f28d5/docs/silk/pricing.fixed-selling-price.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/403fec2cbdfb9683a848fcbbec11954c07a03e55/docs/silk/pricing.fixed-selling-price.silk.md",
       "scope": "content",
       "version": "0.2.1",
       "language": "vi",
@@ -524,6 +524,51 @@
       },
       "card": "# pricing.fixed-selling-price — Giá bán cố định theo giá mua NCC hoặc giá vốn và tỷ lệ lãi (TU-DONG)\nKhai tỷ lệ lãi ở mặt hàng, phần mềm tự tính giá bán cố định gồm thuế cho từng đơn vị tính từ giá mua NCC cao nhất (chưa có thì giá vốn) và ghi vào bảng giá tự động.\nspec: decided · mã: partial · kiểm: none · nghiệm thu: pending · ghim 6c989f417\n",
       "essence": "# pricing.fixed-selling-price — Giá bán cố định theo giá mua NCC hoặc giá vốn và tỷ lệ lãi (TU-DONG)\nKhai tỷ lệ lãi ở mặt hàng, phần mềm tự tính giá bán cố định gồm thuế cho từng đơn vị tính từ giá mua NCC cao nhất (chưa có thì giá vốn) và ghi vào bảng giá tự động.\nspec: decided · mã: partial · kiểm: none · nghiệm thu: pending · ghim 6c989f417\n## Ý định\n- Biết ngay giá bán đạt tỷ lệ lãi yêu cầu cho từng đơn vị tính mà không tính tay, không đụng bảng giá công ty và chứng từ đã lập. Ngoài phạm vi: sổ cái, định khoản, cách tính giá vốn. Cảnh báo: giá làm gốc là giá mua NCC cao nhất, không phải giá vốn; mã có giá mua sẽ đổi giá bán khi cập nhật (giá mua cao hơn giá vốn thì giá bán tăng).\n## Quy tắc hiện hành\nR01 [policy] Giá = làm tròn (giá làm gốc × hệ số quy đổi × (1 + tỷ lệ lãi / 100) × (1 + thuế bán ra / 100)) đến 500 đ gần nhất, điểm giữa làm tròn lên. Giá làm gốc theo R11 ⟨apps/api/src/modules/catalog/gia-ty-le-lai.ts#giaCoDinh; docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md⟩\nR02 [decision] Bỏ (chốt Q1 ngày 14/12): giá có nhân thuế bán ra, vì bảng giá bán là giá đã gồm thuế; xem R01 ⟨docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md⟩\nR03 [policy] Mỗi đơn vị tính tính và làm tròn riêng, nên giá thùng có thể khác số lon × giá lon ⟨apps/api/src/modules/catalog/gia-ty-le-lai.ts#giaCoDinh⟩\nR04 [invariant] Không ghi đè bảng giá khác (công ty, chi nhánh), không hồi tố chứng từ đã lập; chỉ ghi bảng tự động ⟨apps/api/src/modules/catalog/gia-ty-le-lai.ts#capNhatGiaTuDong; docs/nghiem-thu/danh-muc/NT-DM-027-gia-ban-theo-gia-mua-ncc.md⟩\nR05 [invariant] Một ô giá cho mỗi bảng giá × mã hàng × đơn vị tính; ghi lại cùng dữ liệu không tạo dòng trùng ⟨apps/api/src/modules/catalog/gia-ty-le-lai.ts#capNhatGiaTuDong⟩\nR06 [exception] Thiếu cả giá mua NCC lẫn giá vốn, giá làm gốc bằng 0, thiếu tỷ lệ lãi, tỷ lệ âm hoặc hệ số sai: cảnh báo, giữ giá cũ ⟨apps/api/src/modules/catalog/gia-ty-le-lai.ts#capNhatGiaTuDong; docs/nghiem-thu/danh-muc/NT-DM-027-gia-ban-theo-gia-mua-ncc.md⟩\nR07 [policy] Tỷ lệ 0% được phép, tỷ lệ âm không. Mặt hàng ngừng theo dõi hoặc không bán bị gỡ khỏi bảng tự động ⟨apps/api/src/modules/catalog/gia-ty-le-lai.ts#capNhatGiaTuDong⟩\nR08 [policy] Tự tính lại khi lưu mặt hàng, khi sửa hay xoá giá mua (MH38, thẻ Giá mua ở DM10, nhập Excel giá mua) cùng giao dịch, khi tính giá vốn, và khi bấm Cập nhật giá tự động ⟨docs/nghiem-thu/danh-muc/NT-DM-027-gia-ban-theo-gia-mua-ncc.md⟩\nR09 [policy] Mỗi lần đổi ghi giá cũ, giá mới và trạng thái vào nhật ký thao tác. Xuất Excel lịch sử để đợt sau (Q8) ⟨apps/api/src/modules/catalog/gia-ty-le-lai.ts#capNhatGiaTuDong; docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md⟩\nR10 [invariant] Chạy lại bao nhiêu lần cũng ra cùng kết quả. Chưa thấy chặn lượt tính cũ ghi đè giá mới (FR13 cũ) ⟨apps/api/src/modules/catalog/gia-ty-le-lai.ts#capNhatGiaTuDong⟩\nR11 [policy] Giá làm gốc = giá mua NCC cao nhất còn hiệu lực hôm nay, trên mọi NCC, mọi chi nhánh và cả dòng giá chung; quy về chưa thuế và về ĐVT gốc. Mã chưa khai giá mua thì lấy giá vốn bình quân kỳ đã tính gần nhất ⟨apps/api/src/modules/catalog/gia-ty-le-lai.ts#giaMuaNccCaoNhat; apps/api/src/modules/catalog/gia-ty-le-lai.ts#giaVonApGia; docs/nghiem-thu/danh-muc/NT-DM-027-gia-ban-theo-gia-mua-ncc.md⟩\nR12 [decision] Một bảng tự động duy nhất, giữ mã TU-DONG (không thêm CO-DINH), chung toàn công ty; thứ tự lấy giá ở máy bán theo NT-DM-024 ⟨apps/api/src/modules/catalog/gia-ty-le-lai.ts#bangGiaTuDong; db/migrations/0242_gia_ban_tu_dong.sql; docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md⟩\nR13 [policy] Tỷ lệ lãi kế thừa theo thứ tự mặt hàng → nhóm → nhãn → ngành ⟨docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md; docs/nghiem-thu/danh-muc/NT-DM-027-gia-ban-theo-gia-mua-ncc.md⟩\nR14 [policy] Màn gợi ý giá ghi nguồn giá làm gốc (NCC, chi nhánh, giá, số giá mua đã so) và nút mở MH38 lọc sẵn dòng cao nhất; nguồn là giá vốn thì mở ACC49 ⟨apps/api/src/modules/catalog/gia-ty-le-lai.ts#tenNguon; docs/nghiem-thu/danh-muc/NT-DM-027-gia-ban-theo-gia-mua-ncc.md⟩\n## Chưa quyết\n- Q8: xuất Excel lịch sử giá, để đợt sau.\n## Quyết định\nNgày · Câu · Chốt · Nguồn\n14/12/2026 · Q1 thuế · Nhân (1 + thuế bán ra) ngay trong giá · NT-DM-025 §4\n14/12/2026 · Q3, Q4, Q6 bảng giá · Một bảng TU-DONG chung, đổi sang công thức này · NT-DM-025 §4\n14/12/2026 · Q5, Q7, Q8 · Kế thừa tỷ lệ; giữ quyền DM10, DM14; lịch sử ở nhật ký thao tác · NT-DM-025 §4\n15/12/2026 · Q2 giá làm gốc · Giá mua NCC cao nhất, không có thì giá vốn bình quân (thay \"không lấy giá mua NCC\" của 14/12) · NT-DM-027 §2\n- Bốn mâu thuẫn của bản 0.1.x (gồm thuế hay chưa, hai công thức, thiếu giá vốn, một hay hai bảng) đã giải bằng các chốt trên.\n## Mâu thuẫn chưa giải\n- Ghi chú trong mã còn chữ cũ. Dấu thay đổi đầu apps/api/src/modules/catalog/gia-ty-le-lai.ts còn ghi \"KHÔNG nhân thuế\"; ghi chú của bảng TU-DONG (#bangGiaTuDong) còn ghi \"giá vốn ×\" dù giá làm gốc nay là giá mua NCC. Hàm và test đã đúng chốt; chỉ chữ cũ.\n- NT-DM-025 chưa trỏ sang NT-DM-027. Ai đọc riêng phiếu 025 sẽ thấy Q2 \"không lấy giá mua NCC\".\n## Màn và mockup\nMàn · Đang có\nM01 · DM10 Mặt hàng, thẻ Giá bán · giá bảng TU-DONG từng ĐVT, ô tỷ lệ lãi, câu nguồn giá làm gốc và nút Xem mở MH38 / ACC49 (R14)\nM02 · DM14 Bảng giá bán · bảng tự động chỉ đọc; xem trước theo tỷ lệ lãi với cột \"Giá làm gốc\" và nguồn (R14)\nMH38 Bảng giá mua · nhận ?sku=&ncc=&cn= để mở bảng chi tiết lọc sẵn\n- Mockup của bản đề xuất: docs/dac-ta-nghiep-vu/gia-ban-co-dinh/mockup-m01.svg, mockup-m02.svg (vẽ trước chốt, cột CO-DINH riêng không còn). Đã dùng tới R14, FR13, UAT19, Q8; lần sau đánh số tiếp.\n## Dùng lại\n- Công thức, cách chọn giá làm gốc và cách xử lý thiếu dữ liệu dùng lại được. Trước khi dùng phải trả lời: bảng giá của mình gồm thuế hay chưa, và giá làm gốc là giá mua hay giá vốn.\n",
+      "workflow": null
+    },
+    {
+      "ref": "hoanganh8389/open-ketoan:sales.pos-line-money",
+      "id": "sales.pos-line-money",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/403fec2cbdfb9683a848fcbbec11954c07a03e55/docs/silk/sales.pos-line-money.silk.md",
+      "scope": "content",
+      "version": "0.1.0",
+      "language": "vi",
+      "intent": "Giá niêm yết đã gồm VAT; mỗi dòng tách chưa thuế / thuế theo đồng, tổng đơn cộng các dòng; hoàn từng phần không bao giờ lệch tổng dòng.",
+      "concepts": [],
+      "aliases": [],
+      "source_digest": "sha256:4046a536ba99185e0ab5ffa55b62a6506749b91033a731cb352028add8a155de",
+      "sources_pinned_at": "a39d303895414355ed354bead43f9859a1d8e531",
+      "trust": {
+        "declared_by": "source-repo",
+        "spec": "decided",
+        "implementation": "implemented",
+        "verification": "none",
+        "acceptance": "not-recorded",
+        "open_decisions": [],
+        "unresolved_conflicts": 0
+      },
+      "constraints": {
+        "rule_ids": [
+          "R01",
+          "R02",
+          "R03",
+          "R04"
+        ],
+        "invariants": [
+          "R01",
+          "R02",
+          "R03",
+          "R04"
+        ],
+        "exceptions": []
+      },
+      "tokens": {
+        "card": 89,
+        "essence": 459,
+        "context": 858
+      },
+      "card": "# sales.pos-line-money — Tiền một dòng bán tại quầy và tiền hoàn\nGiá niêm yết đã gồm VAT; mỗi dòng tách chưa thuế / thuế theo đồng, tổng đơn cộng các dòng; hoàn từng phần không bao giờ lệch tổng dòng.\nspec: decided · mã: implemented · kiểm: none · nghiệm thu: not-recorded · ghim a39d30389\n",
+      "essence": "# sales.pos-line-money — Tiền một dòng bán tại quầy và tiền hoàn\nGiá niêm yết đã gồm VAT; mỗi dòng tách chưa thuế / thuế theo đồng, tổng đơn cộng các dòng; hoàn từng phần không bao giờ lệch tổng dòng.\nspec: decided · mã: implemented · kiểm: none · nghiệm thu: not-recorded · ghim a39d30389\n## Ý định\n- Máy bán và sổ phải ra cùng một số đến từng đồng: tiền dòng, thuế dòng, tổng đơn, và mọi lần hoàn tiền cộng lại đúng bằng tiền dòng khi khách trả hết.\n## Quy tắc hiện hành\nR01 [invariant] Giá bán đã gồm VAT. Tiền dòng gồm thuế = làm tròn (giá × SL − giảm); chưa thuế = làm tròn (số chưa làm tròn đó ÷ (1 + thuế suất)); thuế = gồm thuế − chưa thuế, không làm tròn riêng ⟨modules/pos/api/domain/order.ts#lineMoney⟩\nR02 [invariant] Tổng đơn = cộng chưa thuế và thuế của các dòng đã làm tròn; không làm tròn lại tổng ⟨modules/pos/api/domain/order.ts⟩\nR03 [invariant] Hoàn một phần dòng = làm tròn (tiền dòng × SL trả ÷ SL bán), tính riêng từng lần; lần trả nốt hoàn đúng phần còn lại (tiền dòng − đã hoàn), nên tổng các lần hoàn bằng tiền dòng ⟨modules/pos/api/domain/returns.ts#refundFor⟩\nR04 [invariant] Tách tiền hoàn: lần trả nốt lấy phần chưa thuế còn lại của dòng; lần khác chưa thuế = làm tròn (tiền hoàn ÷ (1 + thuế suất)); thuế = tiền hoàn − chưa thuế ⟨modules/pos/api/domain/returns.ts#splitRefund⟩\n## Dùng lại\n- open-kiot (hoanganh8389/open-kiot, gói retail-kernel, tệp money.ts) dùng cùng R01, R02; R03 khác cách làm tròn từng lần (xem sợi retail.line-money của open-kiot).\n",
       "workflow": null
     }
   ]
