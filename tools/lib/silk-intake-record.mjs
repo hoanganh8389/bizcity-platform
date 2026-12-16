@@ -15,6 +15,7 @@ import { contentOf } from './silk-content.mjs';
 import { similarSilks } from './silk-ledger.mjs';
 import { findLibrary, ownRepo } from './silk-library.mjs';
 import { REPORT_SCHEMA } from './silk-intake-gate.mjs';
+import { handAuthored, silkNew } from './silk-new.mjs'; // [2026-12-16 02:16 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-AT-20
 
 export const START_SCHEMA = 'bizcity_native_intake_start@1';
 const DECISIONS = ['CREATE', 'EVOLVE', 'REUSE', 'NO-OP'];
@@ -91,6 +92,10 @@ export function intakeReport(repo, o = {}) {
   const ids = silks.map((s) => s.ref.split(':').pop());
   const verdicts = ids.flatMap((id) => (tryGit(repo, ['cat-file', '-e', `${headSha}:${dir}/${id}.silk.md`]) === null ? [] : reconcile(repo, headSha, dir, id).items.map((x) => x.verdict)));
   const dupes = rec?.discovery?.find((d) => d.op === 'silk.dupes');
+  // [2026-12-16 02:16 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-AT-20 — sợi mới không do `silk new` dựng (thiếu biên nhận / lần commit đầu khác băm) ⇒ viết tay; khai thấp hơn cũng không che được
+  const created = silks.filter((x) => x.before_version === null).map((x) => x.ref.split(':').pop());
+  const byHand = created.length ? handAuthored(repo, { task, from, head: headSha, ids: created, dir }).length : 0;
+  const manualOut = { ...manual, routine_silk_authoring: Math.max(manual.routine_silk_authoring, byHand) };
   return {
     schema_version: REPORT_SCHEMA,
     task: { task_id: task, repo: ownRepo(repo) ?? 'unknown/unknown', ref: rec?.ref ?? o.ref ?? task, pr: Number(pr), target_branch: rec?.target_branch ?? o.target ?? 'unknown', base_sha: from, reviewed_head_sha: headSha, contributor, attribution, mode },
@@ -102,7 +107,7 @@ export function intakeReport(repo, o = {}) {
     knowledge: { silks, gate: { state: g.status, rules_touched: g.rules_touched.flatMap((r) => r.rules.map((x) => `${r.id} ${x}`)) }, check_findings: findings.length, reconcile: verdicts.length ? order[Math.max(...verdicts.map((v) => order.indexOf(v)))] ?? 'UNKNOWN' : 'NOT_APPLICABLE', duplicates: !dupes ? 'UNKNOWN' : dupes.ids.length ? 'DUPLICATES' : 'NONE', unresolved_required: findings.filter((f) => /^SILK-[67]$/.test(f.code)).length },
     tests: { runs, compare, required_skipped },
     review,
-    manual,
+    manual: manualOut,
     safety: { published: o.published === true, production_write: o.production_write === true },
   };
 }
@@ -150,5 +155,37 @@ export function intakeRecordSelfTest(want, { evaluateTask, SCHEMA }) {
     try { run('checkout', '-q', 'base'); rep('t1', h1); } catch { thrown++; }
     try { intakeStart(dir, { task: '../x', ref: 'a', target: 'dev', query: 'q', decision: 'EVOLVE' }); } catch { thrown++; }
     want('UIU-05b intake: thiếu khai manual / cây không ở head / mã việc lạ ⇒ từ chối, không đoán', thrown === 3);
+    // [2026-12-16 02:16 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-AT-20 — CREATE bằng `silk new` đạt; sợi viết tay / sửa trước lần commit đầu ⇒ MANUAL_AUTHORING dù khai 0
+    const create = (name, how) => {
+      run('checkout', '-q', '-B', name, 'base');
+      intakeStart(dir, { task: name, ref: `NT-${name}`, target: 'dev', query: 'trả nhà cung cấp phần nhận thiếu', decision: 'CREATE' });
+      run('add', '-A'); run('commit', '-qm', 'intake');
+      put('src/b.ts', `export function returnShort() { return '${name}'; }\n`); run('add', '-A'); run('commit', '-qm', 'code');
+      const id = 'purchasing.short-return';
+      if (how === 'hand') put(`docs/silk/${id}.silk.md`, doc(run('rev-parse', 'HEAD').trim(), '0.1.0', 'x').replace(/inventory\.transfer-request/g, id).replace('cửa hàng xin chuyển hàng', 'trả nhà cung cấp phần nhận thiếu').replace('Đề nghị điều chuyển', 'Trả phần nhận thiếu').replace('src/a.ts#canChange', 'src/b.ts#returnShort'));
+      else {
+        silkNew(dir, { id, title: 'Trả phần nhận thiếu', intent: 'trả nhà cung cấp phần nhận thiếu', keywords: ['nhận thiếu'], rules: [{ text: 'chỉ trả phần thiếu đã ghi nhận', sources: ['src/b.ts#returnShort'] }], task: name });
+        if (how === 'edited') put(`docs/silk/${id}.silk.md`, readFileSync(join(dir, `docs/silk/${id}.silk.md`), 'utf8').replace('chỉ trả phần thiếu đã ghi nhận', 'chỉ trả phần thiếu đã ghi nhận, viết lại tay'));
+      }
+      run('add', '-A'); run('commit', '-qm', `silk\n\nSilk: CREATE ${id}`);
+      return run('rev-parse', 'HEAD').trim();
+    };
+    const hc = create('c1', 'tool'); const rc = rep('c1', hc); const ec = ev('c1', rc);
+    want('UIU-AT-20 silk new: CREATE dựng bằng lệnh ⇒ sợi mới qua check, không tính viết tay, việc QUALIFIED', ec.state === 'QUALIFIED' && rc.final_decision.decision === 'CREATE' && rc.knowledge.silks[0]?.before_version === null && rc.manual.routine_silk_authoring === 0 && rc.knowledge.check_findings === 0);
+    const manualOf = (name, how) => { const h = create(name, how); const r = rep(name, h); return [r.manual.routine_silk_authoring, ev(name, r).reasons.some((x) => x.code === 'MANUAL_AUTHORING')]; };
+    want('UIU-AT-20 silk new: sợi CREATE viết tay khai 0 ⇒ bộ ghi nâng lên 1, MANUAL_AUTHORING', manualOf('c2', 'hand').join() === '1,true');
+    want('UIU-AT-20 silk new: sửa tay trước lần commit đầu (khác băm biên nhận) ⇒ MANUAL_AUTHORING', manualOf('c3', 'edited').join() === '1,true');
+    run('checkout', '-q', 'base');
+    let refused = 0;
+    const tryNew = (o) => { try { silkNew(dir, { id: 'purchasing.x', title: 'T', intent: 'gom hàng trả lại', rules: [{ text: 'r', sources: ['src/a.ts#canChange'] }], ...o }); } catch { refused++; } };
+    tryNew({ id: 'inventory.transfer-request' }); // đã có
+    tryNew({ intent: 'cửa hàng xin chuyển hàng' }); // trùng ý định
+    tryNew({ rules: [{ text: 'r', sources: ['src/khong-co.ts#x'] }] }); // nguồn không có
+    tryNew({ rules: [{ text: 'r', sources: ['src/a.ts#khongCo'] }] }); // symbol không có
+    tryNew({ rules: [] }); // không quy tắc
+    tryNew({ title: 'a | b' }); // phá bảng
+    want('UIU-AT-20 silk new: id đã có / trùng ý định / nguồn hoặc symbol không có / thiếu quy tắc / chữ phá bảng ⇒ từ chối, không để lại tệp', refused === 6 && !existsSync(join(dir, 'docs/silk/purchasing.x.silk.md')));
+    silkNew(dir, { id: 'purchasing.y', title: 'Giữ chuyển hàng', intent: 'cửa hàng xin chuyển hàng nhưng giữ lại', distinct_from: ['inventory.transfer-request'], rules: [{ text: 'r', sources: ['src/a.ts#canChange'] }] });
+    want('UIU-AT-20 silk new: khai --distinct-from ⇒ được tạo, ghi thành related, check sạch', /related: \[inventory\.transfer-request\]/.test(readFileSync(join(dir, 'docs/silk/purchasing.y.silk.md'), 'utf8')) && check(dir).findings.length === 0);
   } finally { rmSync(dir, { recursive: true, force: true }); rmSync(led, { recursive: true, force: true }); }
 }
