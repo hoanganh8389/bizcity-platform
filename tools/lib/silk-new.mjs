@@ -26,11 +26,13 @@ export const scaffoldPath = (task, id, dir = 'docs/silk') => `${dir}/intake/${ta
 const ESC = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 /** Dựng sợi mới. rules = [{ text, sources: ['path#symbol', …] }]. Trả { path, scaffold_path, digest }. */
-export function silkNew(repo, { id, title, intent, keywords = [], rules = [], related = [], distinct_from = [], task = null, language = 'vi', dir = 'docs/silk', today = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10) } = {}) {
+export function silkNew(repo, { id, title, intent, keywords = [], rules = [], related = [], distinct_from = [], task = null, origin = 'native', language = 'vi', dir = 'docs/silk', today = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10) } = {}) {
   if (!ID_RE.test(String(id))) throw new Error('--id phải dạng nhóm.tên (chữ thường, số, -)');
   if (task !== null && !TASK_RE.test(String(task))) throw new Error('--task phải là mã việc (chữ, số, . _ -)');
   for (const [k, v] of Object.entries({ title, intent })) if (!v || !SAFE.test(v)) throw new Error(`--${k} bắt buộc, một dòng, không chứa | hay \``);
   if (!['vi', 'en'].includes(language)) throw new Error('--language vi | en');
+  // [2026-12-16 02:53 PM Johnny Chu - Chu Hoàng Anh] DSG-LEAN — Never Waste Discovery: tri thức cũ gặp trong task được tạo bằng lệnh với origin retrospective, không giả làm native
+  if (!['native', 'retrospective'].includes(origin)) throw new Error('--origin native | retrospective');
   if (!rules.length) throw new Error('cần ít nhất một --rule "<quy tắc>|<đường/dẫn#symbol>"');
   const head = tryGit(repo, ['rev-parse', 'HEAD'])?.trim();
   if (!head) throw new Error('không đọc được HEAD — chạy trong repo app');
@@ -59,7 +61,7 @@ export function silkNew(repo, { id, title, intent, keywords = [], rules = [], re
   const H = language === 'vi' ? ['Ý định', 'Quy tắc hiện hành', 'Nguồn', 'Quy tắc', 'Nguồn'] : ['Intent', 'Current rules', 'Sources', 'Rule', 'Source'];
   const meta = [
     ['silk', SILK_SCHEMA], ['id', id], ['title', title], ['intent', intent], ['keywords', `[${keywords.join(', ')}]`], ['version', '0.1.0'], ['language', language],
-    ['repo', ownRepo(repo) ?? 'unknown/unknown'], ['commit', head], ['updated', today], ['origin', 'native'],
+    ['repo', ownRepo(repo) ?? 'unknown/unknown'], ['commit', head], ['updated', today], ['origin', origin],
     ['spec', 'proposed'], ['implementation', 'partial'], ['verification', 'none'], ['acceptance', 'not-recorded'], ['sharing', 'repo'],
     ...(rel.length ? [['related', `[${rel.join(', ')}]`]] : []),
   ];

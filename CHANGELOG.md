@@ -2,6 +2,8 @@
 
 ## [Chưa phát hành] — PHASE-009 UIU-07a báo cáo phát hành <!-- [2026-12-16 12:01 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-07a -->
 
+- Dual Silk Growth (bản gọn, Never Waste Discovery) <!-- [2026-12-16 02:53 PM Johnny Chu - Chu Hoàng Anh] DSG-LEAN -->: `silk.mjs new --origin retrospective` giữ luật cũ mà task đã phải tìm, không ghi nhầm là native; skill `business-silk-intake`, khối chung `bizcity:loi-truoc@1` và chuẩn §5c thêm nhánh hồi cứu / task vừa cũ vừa mới (một ID, giữ `origin`). Không thêm cổng, sổ, schema; UIU-05b giữ nguyên. Đo bằng `daily` / `kpi` có sẵn.
+
 - PHASE-009 UIU-AT-20: `silk.mjs new` tạo sợi mới bằng lệnh (nguồn phải có ở HEAD, chặn trùng ý định, qua `silk.check` mới giữ tệp) và ghi biên nhận `bizcity_silk_scaffold@1`; `intake report` tính sợi mới không có biên nhận khớp là viết tay, dù khai 0 — CREATE trong cohort UIU-05b không còn buộc dính `MANUAL_AUTHORING`.
 - PHASE-009 UIU-05b: `intake report` nhận `--platform-commit <sha 40>` (hoặc env `BIZCITY_PLATFORM_COMMIT`) — chạy từ bản cache không phải repo git (qua `bizcity tool run`) thì commit Platform vẫn ghi đúng; thiếu cả hai ⇒ đọc git của thư mục công cụ, không được ⇒ `unknown`, không in lỗi git. `--manual` vẫn phải đủ ba số.
 - PHASE-009 UIU-05b: `silk.mjs intake start` (tra trước mã, ghi biên nhận `docs/silk/intake/<mã>.json`) và `silk.mjs intake report` (dựng `native-intake-report.json` từ Git + gate + check + reconcile) — contributor không phải viết JSON tay; thứ tự trước / sau mã lấy theo tổ tiên Git (`ancestor_of_code`), không theo giờ.
