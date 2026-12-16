@@ -82,6 +82,7 @@ CI thử nâng cấp **từ bản phát hành trước** lên bản hiện tại
 | SC-REL-1/2/3, SC-DATA-1/2/3/4/7 | HOUSE | changelog, migration, kiểu khớp lược đồ | open-ketoan selfcheck |
 | `kiem-nang-cap.sh`, CI `migrate-upgrade` | HOUSE | checksum migration, nâng cấp từ bản trước | open-ketoan |
 | SC-STD-REL-1 | HOUSE | có `CHANGELOG.md` với mục chưa phát hành; phiên bản trong manifest khớp `package.json` / tiêu đề plugin | `tools/standard-check.mjs` (mức cảnh báo) |
+| SC-UC-1…7 <!-- [2026-12-16 12:01 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-07a --> | HOUSE | bên phát hành lõi: bảy bước trước khi phát hành (bộ phát hành, phụ thuộc, hợp đồng, migration trên bản sao, bất biến + khôi phục, migration app trên bản ứng viên, sẵn sàng); báo cáo `bizcity_conformance_report@1` với `tool: release-check`, `standard: bizcity_release@1`. SKIP không bao giờ là PASS; không gắn tag, không phát hành | open-silk `bizcity release check` |
 
 ## 7. Khoảng cách hiện tại
 
