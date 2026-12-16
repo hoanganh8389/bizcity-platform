@@ -51,7 +51,7 @@ neuralese:
 | Khoá | Bắt buộc | Luật |
 |---|---|---|
 | `schema` | có | đúng `open_neuralese@1` (ON-D1) |
-| `asset_type` | không | trong `.silk.md` chỉ được `business-silk` (ON-D2) |
+| `asset_type` | không | trong `.silk.md` phải khớp `kind` của sợi: `business-silk` (mặc định) hoặc `trust-silk` (ON-D2). Không ghi thì phép chiếu suy từ `kind` <!-- [2026-12-16 10:56 PM Johnny Chu - Chu Hoàng Anh] ONE-SILK lát A --> |
 | `concepts` | không | danh sách `a-z0-9-`, ≤ 40 ký tự, ≤ 24 mục, không trùng (ON-D4) |
 | `aliases` | không | chữ thuần ≤ 60 ký tự, ≤ 24 mục, không URL / backtick / `<>` (ON-D4) |
 | khoá khác | — | cấm, nhất là khoá trùng v1 (`intent`, `keywords`, `version`, `commit`, `sharing`, `runs`…) (ON-D3) |
@@ -65,6 +65,7 @@ neuralese:
 | `asset_type` | Nguồn gốc | Phép chiếu v1 |
 |---|---|---|
 | `business-silk` | `docs/silk/<id>.silk.md` | **có** (`projectSilk`) |
+| ↳ `trust-silk` | cùng nguồn `docs/silk/<id>.silk.md`, `kind: trust` | **có** (`projectSilk`, cùng phép chiếu). Hồ sơ con của họ Silk, **không** phải loại thứ tám: bảy loại giữ nguyên. Bên đọc dùng schema trước bản này báo không hợp lệ, không coi là `business-silk` <!-- [2026-12-16 10:56 PM Johnny Chu - Chu Hoàng Anh] ONE-SILK lát A --> |
 | `function` | symbol trong `library/<lib>/<ver>.json` (`symbol-inventory`) + view agent `library/_agent/` | **có** (`projectSymbol`, `library-agent.mjs project <id> --release`) <!-- [2026-12-15 04:48 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-08a --> |
 | `framework` | bản phát hành được ghim: `release-manifest.json` (`bizcity_release_manifest@1`) | có — `neuralese.mjs project release-manifest.json`; mã `<repo>@<bản>` <!-- [2026-12-15 06:01 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-08d --> |
 | `contract` | symbol vai `CTR`, `schema/**` | **có** cho symbol vai `CTR` (cùng `projectSymbol`) và cho `schema/**` (`neuralese.mjs project <tệp schema>`; mã = đường dẫn trong `$id`, tên trên dây là alias) <!-- [2026-12-15 05:51 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-08c --> |
@@ -159,5 +160,6 @@ Benchmark agent có đối chứng (B0–B3 của đề bài) **chưa chạy**: 
 
 ## 8. Lịch sử
 
+- **0.1.2-draft (2026-12-16, chờ chủ duyệt):** One Silk Rule — ON-D2 đổi thành "asset_type khớp kind"; `trust-silk` là hồ sơ con của họ Silk (giá trị thêm trong `assetType`, không phải loại thứ tám); `kind` lạ ⇒ phép chiếu INVALID. Bên đọc ghim schema cũ báo không hợp lệ với `trust-silk` (đúng ý: không lặng lẽ nhận). Sợi business, vector cũ không đổi. <!-- [2026-12-16 10:56 PM Johnny Chu - Chu Hoàng Anh] ONE-SILK lát A -->
 - **0.1.1-draft (2026-12-15):** §0b vị trí trong OpenSilk (chủ chốt 2026-12-15), §3b sổ cái chuẩn và chỉ mục dẫn xuất cho bảy loại, R-ON-8, R-ON-9, thứ tự tra của agent. Không đổi schema, envelope hay mã. <!-- [2026-12-15 05:43 PM Johnny Chu - Chu Hoàng Anh] MAT-15 ON-POS — vị trí trong OpenSilk; sổ cái chuẩn và chỉ mục dẫn xuất cho bảy loại -->
 - **0.1.0-draft (2026-12-15):** khối mô tả, envelope, bảy loại (một loại có phép chiếu), ba mức + ngân sách, SILK-11, lệnh `project`, đo tĩnh.

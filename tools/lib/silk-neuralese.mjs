@@ -15,6 +15,10 @@ export const SCHEMA = 'open_neuralese@1';
 export const PROJECTION_VERSION = '0.1.0';
 /** Bảy loại tài sản của Open Library. Trong .silk.md chỉ có business-silk; sáu loại kia chiếu từ nguồn gốc của chúng (adapter, ON-08). */
 export const ASSET_TYPES = ['business-silk', 'function', 'framework', 'contract', 'workflow', 'evidence', 'failure-knowledge'];
+// [2026-12-16 10:56 PM Johnny Chu - Chu Hoàng Anh] ONE-SILK lát A — họ Silk có hai hồ sơ cùng nguồn .silk.md: business-silk và trust-silk (suy từ `kind`, không nhập tay). Bảy loại tài sản của Open Library giữ nguyên;
+//   trust-silk là phân loại con của họ Silk, không phải loại thứ tám. Bên đọc không biết trust-silk phải báo không hợp lệ, không được coi là business-silk.
+export const SILK_ASSET = { business: 'business-silk', trust: 'trust-silk' };
+const silkAssetOf = (meta) => SILK_ASSET[meta?.kind || 'business'] ?? null;
 // Giữ đúng tên mức của `silk.mjs show` (card / essence / context); `core` là tên gọi khác của essence.
 export const LEVELS = { card: 'L0', essence: 'L1', context: 'L2' };
 export const TOKEN_METHOD = 'utf8_bytes/4 — ước lượng, không phải tokenizer của model nào';
@@ -25,7 +29,7 @@ export const estimateTokens = (s) => Math.ceil(Buffer.byteLength(String(s), 'utf
 
 const DESCRIPTOR_KEYS = ['schema', 'asset_type', 'concepts', 'aliases'];
 // Trường v1 đã có: khối neuralese không được lặp lại (một nguồn).
-const V1_KEYS = ['silk', 'id', 'title', 'intent', 'version', 'language', 'repo', 'commit', 'updated', 'origin', 'spec', 'implementation', 'verification', 'acceptance', 'sharing', 'keywords', 'requires', 'extends', 'related', 'supersedes', 'derived_from', 'composed_of', 'runs', 'acceptance_ref', 'consent_ref', 'contributors'];
+const V1_KEYS = ['kind', 'property_refs', 'silk', 'id', 'title', 'intent', 'version', 'language', 'repo', 'commit', 'updated', 'origin', 'spec', 'implementation', 'verification', 'acceptance', 'sharing', 'keywords', 'requires', 'extends', 'related', 'supersedes', 'derived_from', 'composed_of', 'runs', 'acceptance_ref', 'consent_ref', 'contributors'];
 const CONCEPT_RE = /^[a-z0-9][a-z0-9-]{0,39}$/;
 const RELATIONS = ['requires', 'extends', 'related', 'supersedes', 'derived_from', 'composed_of'];
 const list = (v) => (Array.isArray(v) ? v : v ? [v] : []);
@@ -60,7 +64,9 @@ export function checkDescriptor(text) {
   const bad = (code, msg) => out.push({ code, msg });
   for (const l of d._bad) bad('ON-D0', `dòng không đọc được trong khối neuralese: "${l.slice(0, 60)}"`);
   if (d.schema !== SCHEMA) bad('ON-D1', `neuralese.schema phải là ${SCHEMA}`);
-  if (d.asset_type !== undefined && d.asset_type !== 'business-silk') bad('ON-D2', 'neuralese.asset_type trong tệp .silk.md chỉ được là business-silk');
+  // [2026-12-16 10:56 PM Johnny Chu - Chu Hoàng Anh] ONE-SILK lát A — ON-D2: asset_type (nếu ghi) phải khớp kind của sợi; không ghi thì suy từ kind
+  const want = silkAssetOf(parse(lf(String(text)))?.meta);
+  if (d.asset_type !== undefined && d.asset_type !== want) bad('ON-D2', `neuralese.asset_type trong tệp .silk.md phải khớp kind (${want ?? 'kind không hợp lệ'})`);
   for (const k of Object.keys(d).filter((x) => x !== '_bad')) {
     if (V1_KEYS.includes(k)) bad('ON-D3', `neuralese.${k} trùng trường v1 — sửa ở frontmatter, không lặp`);
     else if (!DESCRIPTOR_KEYS.includes(k)) bad('ON-D3', `neuralese.${k} không có trong ${SCHEMA}`);
@@ -136,6 +142,8 @@ export function projectSilk(text, { path = null, level = 'essence', budget = nul
   const s = parse(lf(text));
   if (!s) return { status: 'INVALID', errors: ['thiếu khối frontmatter'] };
   const m = s.meta;
+  // [2026-12-16 10:56 PM Johnny Chu - Chu Hoàng Anh] ONE-SILK lát A — kind lạ ⇒ không chiếu (không đoán thành business-silk)
+  if (!silkAssetOf(m)) return { status: 'INVALID', errors: [`kind "${m.kind}" không được hỗ trợ (business | trust)`] };
   const desc = descriptorOf(text);
   const descErrors = checkDescriptor(text);
   const all = sections(s.body);
@@ -151,7 +159,7 @@ export function projectSilk(text, { path = null, level = 'essence', budget = nul
   const envelope = {
     schema_version: SCHEMA,
     projection_version: PROJECTION_VERSION,
-    identity: { asset_type: 'business-silk', asset_id: m.id ?? null, ref: repo && m.id ? `${repo}:${m.id}` : null, version: m.version ?? null, repo, path },
+    identity: { asset_type: silkAssetOf(m), asset_id: m.id ?? null, ref: repo && m.id ? `${repo}:${m.id}` : null, version: m.version ?? null, repo, path },
     provenance: {
       // Hai commit khác nhau: commit chứa tệp sợi (nếu được truyền vào) và commit nguồn mà sợi ghim.
       doc_commit: docCommit, canonical_url: pinnedUrl(docCommit), sources_pinned_at: m.commit ?? null,

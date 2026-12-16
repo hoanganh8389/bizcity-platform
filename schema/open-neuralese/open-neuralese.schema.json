@@ -5,7 +5,7 @@
   "$comment": "[2026-12-15 03:14 PM Johnny Chu - Chu Hoàng Anh] ON-01 — hình JSON đầu ra của tools/lib/silk-neuralese.mjs#projectSilk (docs/standard/OPEN-NEURALESE-v1.md §4). Chỉ dùng từ khoá mà tools/lib/json-schema.mjs hỗ trợ. Trường null = chưa biết, không bao giờ suy thành 0 / PASS. Sáu loại khác business-silk mới có hồ sơ ở §3 của chuẩn; adapter là ON-08.",
   "$ref": "#/$defs/projection",
   "$defs": {
-    "assetType": { "enum": ["business-silk", "function", "framework", "contract", "workflow", "evidence", "failure-knowledge"] },
+    "assetType": { "$comment": "[2026-12-16 10:56 PM Johnny Chu - Chu Hoàng Anh] ONE-SILK lát A — trust-silk là hồ sơ con của họ Silk (cùng nguồn .silk.md, suy từ kind), không phải loại tài sản thứ tám", "enum": ["business-silk", "trust-silk", "function", "framework", "contract", "workflow", "evidence", "failure-knowledge"] },
     "strList": { "type": "array", "items": { "type": "string" } },
     "nullStr": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
     "commitOrNull": { "anyOf": [{ "type": "string", "pattern": "^[0-9a-f]{40}$" }, { "type": "null" }] },
