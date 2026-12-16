@@ -16,15 +16,15 @@
   "repo_slug": "hoanganh8389/bizcity-platform",
   "snapshot": "merged",
   "release": null,
-  "source_sha": "46e8aaa67dd9aae06aec0915e6b74cc54e26209f",
+  "source_sha": "401227289c535105cccfda974fb5c3f056d0eeb9",
   "publisher": {
     "repo_slug": "hoanganh8389/bizcity-platform",
-    "sha": "46e8aaa67dd9aae06aec0915e6b74cc54e26209f",
+    "sha": "401227289c535105cccfda974fb5c3f056d0eeb9",
     "tool": "bizcity-platform/library-activity",
     "tool_version": "1.0.0"
   },
-  "generation": 37,
-  "scope_hash": "sha256:60aa4471dac6e7537ca7e925ccb2def1838a835128658b960fcc3e17e806af78",
+  "generation": 38,
+  "scope_hash": "sha256:68ad133cd9cee1ec5847e323862409b08a8c93c94c70bda495d90ec6e86099aa",
   "files": [
     {
       "path": "library/_activity/open-ketoan.jsonl",
@@ -153,18 +153,33 @@
     },
     {
       "path": "library/_silk/_neuralese-open-ketoan.json",
-      "size": 50403,
-      "sha256": "009eb83655b88a4e77250c6ec85b1d25b2298cb4caf39d7da2b01370d8c0032d"
+      "size": 54028,
+      "sha256": "31f4c10357da75a4485b38185ddbdf784b58ca2188f8e9d1c5dc061117127d1c"
+    },
+    {
+      "path": "library/_silk/_neuralese-open-kiot.json",
+      "size": 5852,
+      "sha256": "da2319ac20199481c8e460e4613441aaa55feabafac84a7d0f9ba03c06376d55"
     },
     {
       "path": "library/_silk/_people-open-ketoan.json",
-      "size": 965,
-      "sha256": "4ed0e771953211caeda96776e44d67442b6f01b6e40ccd9dd6167ac789dfd571"
+      "size": 997,
+      "sha256": "893f804da3dffb1b0430af58aa8d536fde7b539b6abe1a2130a9ec4009466bd1"
+    },
+    {
+      "path": "library/_silk/_people-open-kiot.json",
+      "size": 259,
+      "sha256": "faf08f078d4536f7ab1d36cf2b9e4cf6665087ab4f443eae95feb0bb51bd9c96"
     },
     {
       "path": "library/_silk/open-ketoan.json",
-      "size": 78662,
-      "sha256": "eae85f434e7d94a952c7298173c3eac911cdc8be4247a0c6f4f9a05f08f3d1be"
+      "size": 83331,
+      "sha256": "774a5656252f990b1f3665ab68bf536b4479b57b9374bf7746f87d95db808bb7"
+    },
+    {
+      "path": "library/_silk/open-kiot.json",
+      "size": 6215,
+      "sha256": "ad6098ef626bbe0e6ced4b1fe300b688e539a7b61365315f0ffb8bc90b9beaa1"
     },
     {
       "path": "library/_silk_community/1492820528.json",
@@ -218,10 +233,10 @@
     }
   ],
   "evidence_refs": [],
-  "generated_at": "2026-12-15T16:21:59Z",
+  "generated_at": "2026-12-16T03:47:31Z",
   "signature": {
     "alg": "ed25519",
     "key_id": "bizcity-library-2026",
-    "value": "1im6De/j1u7I2uKFFKFu320rc1A1CFuBhe/G6TEN7Ag0KVxgV+QYud8/YNUoOa01tdtUj935pBeRtrl0ub56Aw=="
+    "value": "PsLk6g3na9AZtvMo2bG7BvHx7PVqqGonF81TYy3UZlFfis9+14EX2JC9HGzDUVc8XtuvEW2Zai+fqacF6MdACQ=="
   }
 }
