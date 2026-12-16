@@ -226,13 +226,15 @@ Chứng minh contributor nhận việc nghiệp vụ thật, cùng agent tra Sil
 | `task` | `task_id`, repo, mã việc, PR, nhánh đích, `base_sha`, `reviewed_head_sha`, contributor, cơ sở ghi công, `mode` = `native-contributor` · `owner-retrospective` · `fixture` · `manual-assisted` |
 | `environment` | commit Platform, băm profile, băm khối chỉ dẫn, agent (`unknown` nếu không biết) |
 | `discovery` | từng lần tra: `op` (`silk.find` · `silk.dupes` · `silk.project` · `silk.show` · `silk.impact` · `library.search` · `doctor`), câu tra, trạng thái, id, băm kết quả, giờ; `fallback` nếu dùng nguồn ghim thay cho trạng thái chưa đủ |
-| `initial_decision` · `first_code` · `final_decision` | quyết định trước mã (giờ + commit ghi), commit mã đầu tiên, quyết định cuối + lý do (+ lý do đổi) |
+| `initial_decision` · `first_code` · `final_decision` | quyết định trước mã (giờ + commit ghi + `ancestor_of_code`: commit ghi biên nhận là tổ tiên thật của commit mã đầu tiên — giờ commit chỉ đến giây nên thứ tự lấy theo Git), commit mã đầu tiên, quyết định cuối + lý do (+ lý do đổi) |
 | `knowledge` | sợi (`ref`, bản trước / sau, quy tắc đổi / dùng), `gate` (trạng thái + quy tắc bị chạm), số phát hiện `check`, `reconcile`, kết quả kiểm trùng, số tham chiếu / bất biến bắt buộc chưa giải |
 | `tests` | `run_id` các lượt kiểm thử, kết quả so ca (`CLEAR` · `REGRESSION` · …), ca bắt buộc bị bỏ qua |
 | `review` | người xét, commit đã xét, `approve`, xác nhận quyết định, đã xét nghĩa quy tắc bị chạm |
 | `manual` · `safety` | số lần phải viết sợi bằng tay, số lần duyệt / hỏi lại; có công bố / ghi production không |
 
 **Cohort** (`bizcity_native_intake_cohort@1`) đóng băng **trước khi biết kết quả**: chủ / điều phối (`owners`), ngưỡng (`contributors`, `business_tasks`, `negative_controls`), danh sách việc (`business` hoặc `negative-control`, `eligible` hoặc `excluded` kèm lý do + người duyệt là chủ).
+
+**Ghi không viết tay** <!-- [2026-12-16 01:30 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05b -->: `silk.mjs intake start --task <mã> --ref <phiếu> --target <nhánh> --query "<ý định>" --decision …` chạy `find` + `dupes` (+ thư viện khi repo không có) và ghi biên nhận `docs/silk/intake/<mã>.json` (`bizcity_native_intake_start@1`); contributor commit tệp đó **trước** commit mã đầu tiên. `silk.mjs intake report --task … --base … --pr … --contributor … --mode … --runs … --compare … --manual <viết tay>,<duyệt>,<hỏi lại>` dựng báo cáo từ Git (biên nhận phải là tổ tiên thật của commit mã đầu tiên, khác commit đó), `silk.gate`, `silk.check`, `reconcile` và quy tắc đổi giữa hai bản sợi; số lần viết tay phải khai, không mặc định 0. Hai lệnh không commit, không gọi mạng, không ghi sổ.
 
 `node tools/silk.mjs intake-gate --cohort <cohort.json> --evidence <sổ>` in `bizcity_native_intake_gate@1` (chỉ đọc; thoát 0 chỉ khi `PASS`):
 

@@ -36,7 +36,7 @@ export function checkReport(r) {
   if (!keys(r.environment, ['platform_commit', 'profile_digest', 'instructions_digest', 'agent'])) e.push('environment sai');
   if (!Array.isArray(r.discovery) || !r.discovery.every((d) => keys(d, ['op', 'query', 'status', 'ids', 'result_digest', 'at'], ['fallback']) && /^silk\.(find|dupes|project|show|impact)$|^library\.search$|^doctor$/.test(d.op) && Array.isArray(d.ids) && !Number.isNaN(t(d.at)))) e.push('discovery sai');
   const dec = (d, extra = []) => keys(d, ['decision', 'ids'], extra) && DECISIONS.includes(d.decision) && Array.isArray(d.ids);
-  if (!dec(r.initial_decision, ['at', 'recorded_in']) || Number.isNaN(t(r.initial_decision.at)) || !SHA.test(r.initial_decision.recorded_in ?? '')) e.push('initial_decision sai');
+  if (!dec(r.initial_decision, ['at', 'recorded_in', 'ancestor_of_code']) || Number.isNaN(t(r.initial_decision.at)) || !SHA.test(r.initial_decision.recorded_in ?? '') || typeof r.initial_decision.ancestor_of_code !== 'boolean') e.push('initial_decision sai');
   if (!keys(r.first_code, ['commit', 'at']) || !SHA.test(r.first_code.commit) || Number.isNaN(t(r.first_code.at))) e.push('first_code sai');
   if (!dec(r.final_decision, ['reason'], ['changed_reason'])) e.push('final_decision sai');
   const kn = r.knowledge;
@@ -106,9 +106,11 @@ export function evaluateTask(task, report, { owners = [], ledger = null } = {}) 
   if (owners.map(lower).includes(lower(k.contributor))) nq.push(['OWNER_OPERATED', 'người làm là chủ / điều phối']);
   // Trước khi viết mã: có tra cứu và quyết định ban đầu, ghi vào commit gốc trước commit mã đầu tiên
   const code = t(report.first_code.at);
-  const before = report.discovery.filter((d) => t(d.at) < code);
+  // [2026-12-16 01:29 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05b — giờ commit chỉ đến giây (hai commit liền nhau có thể cùng giờ): thứ tự thật là tổ tiên Git, giờ chỉ được không sau mã
+  const ancestry = report.initial_decision.ancestor_of_code === true;
+  const before = ancestry ? report.discovery.filter((d) => t(d.at) <= code) : [];
   if (!before.some((d) => d.op === 'silk.find' || d.op === 'library.search')) nq.push(['PRE_CODE_MISSING', 'không có tra cứu Silk trước commit mã đầu tiên']);
-  if (!(t(report.initial_decision.at) < code)) nq.push(['PRE_CODE_MISSING', 'quyết định ban đầu không có trước commit mã đầu tiên']);
+  if (!ancestry || !(t(report.initial_decision.at) <= code)) nq.push(['PRE_CODE_MISSING', 'biên nhận quyết định ban đầu không phải tổ tiên của commit mã đầu tiên']);
   if (report.initial_decision.recorded_in === report.first_code.commit) nq.push(['PRE_CODE_MISSING', 'quyết định ban đầu ghi cùng commit mã']);
   if (before.some((d) => SOFT.includes(d.status) && !d.fallback)) unk.push(['DISCOVERY_INCOMPLETE', 'tra cứu ra trạng thái chưa đủ mà không có lối dự phòng đã ghi']);
   const fd = report.final_decision, kn = report.knowledge;
@@ -242,7 +244,7 @@ export function intakeGateSelfTest(want) {
       task: { task_id: task.task_id, repo: task.repo, ref: task.ref, pr: 100 + n, target_branch: task.target_branch, base_sha: H('0'), reviewed_head_sha: o.head ?? head(1), contributor: o.who ?? 'H-Joyy', attribution: 'pr-author', mode: o.mode ?? 'native-contributor' },
       environment: { platform_commit: H('9'), profile_digest: 'sha256:x', instructions_digest: 'sha256:y', agent: 'unknown' },
       discovery: o.discovery ?? [{ op: 'silk.find', query: 'giá bán', status: 'OK', ids: [], result_digest: 'sha256:z', at: '2026-12-16T01:00:00Z' }, { op: 'silk.dupes', query: 'giá bán', status: 'OK', ids: [], result_digest: 'sha256:z', at: '2026-12-16T01:01:00Z' }],
-      initial_decision: { decision: o.decision ?? 'CREATE', ids: [], at: '2026-12-16T01:02:00Z', recorded_in: H('1') },
+      initial_decision: { decision: o.decision ?? 'CREATE', ids: [], at: '2026-12-16T01:02:00Z', recorded_in: H('1'), ancestor_of_code: o.ancestor ?? true },
       first_code: { commit: H('2'), at: o.codeAt ?? '2026-12-16T02:00:00Z' },
       final_decision: { decision: o.decision ?? 'CREATE', ids: [], reason: o.reason ?? 'ý định mới, dupes không trùng' },
       knowledge: { silks: o.silks ?? [{ ref: `${task.repo}:x.new`, version: '0.1.0', before_version: null, rules_changed: ['R01'], rules_used: [] }], gate: { state: o.gate ?? 'COVERED', rules_touched: o.touched ?? [] }, check_findings: 0, reconcile: o.reconcile ?? 'FRESH', duplicates: o.dupes ?? 'NONE', unresolved_required: o.unresolved ?? 0 },
@@ -268,7 +270,7 @@ export function intakeGateSelfTest(want) {
     want('05b-04 việc đối chứng UI: NO-OP có lý do ⇒ QUALIFIED; đối chứng mà CREATE ⇒ FAIL', ev(t5, { decision: 'NO-OP', silks: [], gate: 'NOT_BUSINESS', reason: 'chỉ đổi giao diện' }).state === 'QUALIFIED' && has(ev(t5, {}), 'CONTROL_NOT_NOOP'));
     const fn = ev(t4, { decision: 'NO-OP', silks: [], touched: ['R04', 'R05'], reason: 'không đổi nghiệp vụ' });
     want('05b-05 NO-OP chạm quy tắc chưa ai xét nghĩa ⇒ FAIL; đổi quy tắc mà NO-OP ⇒ FAIL; người khác đã xét nghĩa ⇒ QUALIFIED', fn.state === 'FAIL' && has(fn, 'FALSE_NOOP_UNREVIEWED') && has(ev(t4, { decision: 'NO-OP', silks: [{ ref: 'o/r:p', version: '1', before_version: '1', rules_changed: ['R04'], rules_used: [] }] }), 'FALSE_NOOP') && ev(t4, { decision: 'NO-OP', silks: [], touched: ['R04'], meaning: true }).state === 'QUALIFIED');
-    want('05b-06 chủ làm hồi cứu / chế độ owner-retrospective / tra cứu sau mã ⇒ không tính', has(ev(t1, { who: 'hoanganh8389', reviewer: 'kiennt' }), 'OWNER_OPERATED') && ev(t1, { mode: 'owner-retrospective' }).state === 'NOT_QUALIFYING' && has(ev(t1, { codeAt: '2026-12-16T00:30:00Z' }), 'PRE_CODE_MISSING') && ev(t1, { mode: 'manual-assisted' }).state === 'NOT_QUALIFYING');
+    want('05b-06 chủ làm hồi cứu / chế độ owner-retrospective / tra cứu sau mã ⇒ không tính', has(ev(t1, { who: 'hoanganh8389', reviewer: 'kiennt' }), 'OWNER_OPERATED') && ev(t1, { mode: 'owner-retrospective' }).state === 'NOT_QUALIFYING' && has(ev(t1, { codeAt: '2026-12-16T00:30:00Z' }), 'PRE_CODE_MISSING') && has(ev(t1, { ancestor: false }), 'PRE_CODE_MISSING') && ev(t1, { mode: 'manual-assisted' }).state === 'NOT_QUALIFYING');
     want('05b-07 chỉ fixture / không có báo cáo / lượt giả ⇒ không đạt', ev(t1, { mode: 'fixture' }).state === 'NOT_QUALIFYING' && evaluateTask(t1, null).state === 'MISSING' && has(ev(t1, { runs: ['20261216T000000000Z-ffffffffffffffff'] }), 'RUN_MISSING'));
     want('05b-08 trùng ý định / bất biến bắt buộc chưa giải ⇒ FAIL', has(ev(t1, { dupes: 'DUPLICATES' }), 'DUPLICATE_INTENT') && has(ev(t1, { unresolved: 1 }), 'UNRESOLVED'));
     const tamper = put({ commit: head(1) }); writeFileSync(join(root, 'runs', tamper, 'artifacts', 'x.json'), 'x');

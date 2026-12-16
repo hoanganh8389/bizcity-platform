@@ -16,6 +16,8 @@
 //   node tools/silk.mjs eval-queries [--set <tệp>] [--library <bizcity-platform>]   # [2026-12-16 12:27 PM Johnny Chu - Chu Hoàng Anh] ON-C10: chấm tra trên bộ câu có nhãn, thoát 1 khi dưới ngưỡng
 //   node tools/silk.mjs receipts [--library <bizcity-platform>] [--json]   # 2026-12-16 12:32 PM Johnny Chu - Chu Hoàng Anh] ON-C14: biên nhận dùng lại tính từ thư viện đã ký
 //   node tools/silk.mjs intake-gate --cohort <cohort.json> --evidence <sổ>   # 2026-12-16 01:06 PM Johnny Chu - Chu Hoàng Anh] UIU-05b: chấm cohort Native Contributor Intake, thoát 0 chỉ khi PASS
+//   node tools/silk.mjs intake start --task <mã> --ref <phiếu> --target <nhánh> --query "<ý định>" --decision CREATE|EVOLVE|REUSE|NO-OP [--ids a,b] [--library <platform>]   # 2026-12-16 01:24 PM Johnny Chu - Chu Hoàng Anh] UIU-05b: tra trước mã, ghi biên nhận
+//   node tools/silk.mjs intake report --task <mã> --base <ref> [--head HEAD] --pr N --contributor <gh> --mode native-contributor --runs id,.. --compare CLEAR --manual 0,1,0 [--review r.json] [--out f]   # dựng native-intake-report.json
 //   node tools/silk.mjs project <id> --repo <dir> [--level card|essence|context] [--budget N] [--stale]   # Open Neuralese: phép chiếu JSON (open_neuralese@1)
 //   node tools/silk.mjs --self-test
 //
@@ -30,8 +32,9 @@ import { daily, diffSnapshots, impact, readmeBlock, reportSelfTest, show, syncRe
 import { foreignResolver, publishIndex, publishSelfTest } from './lib/silk-publish.mjs';
 import { kpi, kpiSelfTest } from './lib/silk-kpi.mjs';
 import { findLibrary, libraryCard, librarySelfTest, ownRepo, queryEval } from './lib/silk-library.mjs';
-import { reuseReceipts, receiptSelfTest } from './lib/silk-receipt.mjs';
-import { collectReports, intakeGate, intakeGateSelfTest } from './lib/silk-intake-gate.mjs'; // [2026-12-16 01:06 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05b // [2026-12-16 12:32 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-C14
+import { reuseReceipts, receiptSelfTest } from './lib/silk-receipt.mjs'; // [2026-12-16 12:32 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-C14
+import { collectReports, evaluateTask, intakeGate, intakeGateSelfTest } from './lib/silk-intake-gate.mjs'; // [2026-12-16 01:06 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05b
+import { intakeRecordSelfTest, intakeReport, intakeStart } from './lib/silk-intake-record.mjs'; // [2026-12-16 01:24 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05b
 import { fileURLToPath } from 'node:url';
 // [2026-12-14 05:05 PM Johnny Chu - Chu Hoàng Anh] MAT-12 — cổng Silk mức nhắc và bảng đo tiếp nhận nghiệp vụ
 import { gate, gateReport, gateSelfTest, intake, quality } from './lib/silk-gate.mjs';
@@ -255,6 +258,7 @@ function selfTest() {
   gateSelfTest(want);
   neuraleseSelfTest(want);
   ledgerSelfTest(want); // [2026-12-15 09:29 PM Johnny Chu - Chu Hoàng Anh] MAT-16 SL
+  intakeRecordSelfTest(want, { evaluateTask, SCHEMA }); // [2026-12-16 01:24 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05b
   intakeGateSelfTest(want); // [2026-12-16 01:06 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05b
   receiptSelfTest(want); // [2026-12-16 12:32 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-C14
   offlineSelfTest(want); // [2026-12-16 12:08 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-C12
@@ -294,6 +298,22 @@ function main(argv) {
       return;
     }
     for (const h of hits) console.log(`${h.id} — ${h.title}\n  ${h.intent}\n  mã: ${h.implementation} · kiểm: ${h.verification} · nghiệm thu: ${h.acceptance} · ghim ${h.commit.slice(0, 9)}\n  đọc: ${h.path}`);
+  } else if (cmd === 'intake' && (arg === 'start' || arg === 'report')) {
+    // [2026-12-16 01:24 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05b — ghi bằng chứng Native Intake: start trước mã (ghi biên nhận, không commit), report dựng native-intake-report.json từ Git
+    const csv = (k) => (opt(k, '') ?? '').split(',').map((x) => x.trim()).filter(Boolean);
+    try {
+      if (arg === 'start') {
+        const r = intakeStart(repo, { task: opt('--task', null), ref: opt('--ref', null), target: opt('--target', null), query: opt('--query', null), decision: opt('--decision', null), ids: csv('--ids'), dir, library: opt('--library', null) });
+        for (const d of r.receipt.discovery) console.log(`${d.op} ${d.status}${d.ids.length ? ': ' + d.ids.join(', ') : ''}`);
+        console.log(`đã ghi ${r.path} — commit tệp này TRƯỚC khi sửa mã (git add ${r.path} && git commit -m "intake: ${r.receipt.task_id}")`);
+      } else {
+        const m = csv('--manual').map(Number);
+        const review = opt('--review', null) ? JSON.parse(readFileSync(resolve(opt('--review', null)), 'utf8')) : [];
+        const rep = intakeReport(repo, { task: opt('--task', null), base: opt('--base', null), head: opt('--head', 'HEAD'), pr: opt('--pr', null), contributor: opt('--contributor', null), attribution: opt('--attribution', 'pr-author'), mode: opt('--mode', null), runs: csv('--runs'), compare: opt('--compare', null), required_skipped: csv('--required-skipped'), review, manual: m.length === 3 ? { routine_silk_authoring: m[0], approvals: m[1], clarifications: m[2] } : null, body: opt('--body', ''), rules_used: csv('--rules-used'), changed_reason: opt('--changed-reason', ''), profile_digest: opt('--profile', 'unknown'), agent: opt('--agent', 'unknown'), platform_commit: (() => { try { return execFileSync('git', ['-C', join(fileURLToPath(import.meta.url), '..', '..'), 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(); } catch { return 'unknown'; } })(), dir });
+        const out = opt('--out', null);
+        if (out) { writeFileSync(resolve(out), JSON.stringify(rep, null, 2) + '\n'); console.log(`đã ghi ${out} — lưu làm artifact native-intake-report.json của một lượt kind=acceptance trong sổ bằng chứng`); } else console.log(JSON.stringify(rep, null, 2));
+      }
+    } catch (e) { console.error(`✘ ${e.message}`); process.exit(2); }
   } else if (cmd === 'intake-gate') {
     // [2026-12-16 01:06 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05b — chấm cohort Native Contributor Intake từ sổ bằng chứng; chỉ đọc; thoát 0 chỉ khi PASS (cổng đóng PHASE-009 ở OpenSilk đọc JSON này)
     const cohortFile = opt('--cohort', null), ledger = opt('--evidence', null);

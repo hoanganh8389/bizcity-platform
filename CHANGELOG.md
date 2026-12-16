@@ -2,6 +2,7 @@
 
 ## [Chưa phát hành] — PHASE-009 UIU-07a báo cáo phát hành <!-- [2026-12-16 12:01 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-07a -->
 
+- PHASE-009 UIU-05b: `silk.mjs intake start` (tra trước mã, ghi biên nhận `docs/silk/intake/<mã>.json`) và `silk.mjs intake report` (dựng `native-intake-report.json` từ Git + gate + check + reconcile) — contributor không phải viết JSON tay; thứ tự trước / sau mã lấy theo tổ tiên Git (`ancestor_of_code`), không theo giờ.
 - PHASE-009 UIU-05b: `silk.mjs intake-gate` chấm cohort Native Contributor Intake (`bizcity_native_intake_gate@1`) từ báo cáo `native-intake-report.json` trong sổ bằng chứng hiện có; fail-closed; 18 ca nghiệm thu + 8 đột biến. Cổng đóng PHASE-009 nằm ở OpenSilk.
 - Open Neuralese C14: `silk.mjs receipts` — biên nhận dùng lại `bizcity_silk_reuse_receipt@1` tính từ thư viện đã ký (không lập sổ); `kpi --library` đếm `reused_by_other_repo` theo biên nhận (cận dưới). Thế hệ 38: 1 biên nhận.
 - Open Neuralese C10: `silk.mjs eval-queries` chấm tra Silk trên bộ 32 câu có nhãn (vi / vi không dấu / en; khớp một, mơ hồ, không khớp). Thư viện thế hệ 38: 31/32.
