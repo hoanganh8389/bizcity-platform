@@ -214,3 +214,36 @@ Chưa có số nào. Thiết kế so sánh bốn nhóm (từ đầu · lõi · l
 ## Đếm dùng lại (Gate E) <!-- [2026-12-14 07:17 PM Johnny Chu - Chu Hoàng Anh] Q-SILK-3 -->
 
 Một lượt dùng lại được thư viện hiện khi đủ cả ba: sợi của repo dùng (`sharing: library`) khai `derived_from: [owner/repo:id]` trỏ sợi đang công bố; khai `verification: run` và `runs:`; có phiếu `evidence/runs/<run_id>.json` (`bizcity_verification_run@1`) ghi `PASS`, cây sạch, chạy trên commit thuộc lịch sử repo. Thư viện chỉ kiểm phiếu, **không chạy lại test**, nên chữ hiển thị là "có phiếu test", không phải "đã chứng nhận". Đếm số lượng và đưa link; không điểm, không hạng; cùng chủ thì ghi rõ.
+
+## Native Contributor Intake (UIU-05b) <!-- [2026-12-16 01:16 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05b -->
+
+Chứng minh contributor nhận việc nghiệp vụ thật, cùng agent tra Silk **trước khi viết mã**, đưa quyết định Silk đúng vào chính PR, có kiểm thử và người khác xét. Công cụ không chứng minh được điều này; chỉ việc thật mới chứng minh. Công cụ `silk.gate` hằng ngày vẫn advisory; cổng này dùng khi nghiệm thu đóng PHASE-009 của OpenSilk (OpenSilk quyết đóng phase, Platform chấm).
+
+**Không lập sổ mới.** Mỗi việc có một báo cáo `native-intake-report.json` (`bizcity_native_intake_report@1`) là **artifact của một lượt `kind: acceptance`** trong sổ bằng chứng hiện có (`runs/<run_id>/manifest.json`, `bizcity_verification_run@1`). Lượt kiểm thử của việc cũng đọc từ cùng sổ. Báo cáo là riêng tư mặc định; đồng ý công bố Library không phải điều kiện.
+
+| Khối báo cáo | Nội dung |
+|---|---|
+| `task` | `task_id`, repo, mã việc, PR, nhánh đích, `base_sha`, `reviewed_head_sha`, contributor, cơ sở ghi công, `mode` = `native-contributor` · `owner-retrospective` · `fixture` · `manual-assisted` |
+| `environment` | commit Platform, băm profile, băm khối chỉ dẫn, agent (`unknown` nếu không biết) |
+| `discovery` | từng lần tra: `op` (`silk.find` · `silk.dupes` · `silk.project` · `silk.show` · `silk.impact` · `library.search` · `doctor`), câu tra, trạng thái, id, băm kết quả, giờ; `fallback` nếu dùng nguồn ghim thay cho trạng thái chưa đủ |
+| `initial_decision` · `first_code` · `final_decision` | quyết định trước mã (giờ + commit ghi), commit mã đầu tiên, quyết định cuối + lý do (+ lý do đổi) |
+| `knowledge` | sợi (`ref`, bản trước / sau, quy tắc đổi / dùng), `gate` (trạng thái + quy tắc bị chạm), số phát hiện `check`, `reconcile`, kết quả kiểm trùng, số tham chiếu / bất biến bắt buộc chưa giải |
+| `tests` | `run_id` các lượt kiểm thử, kết quả so ca (`CLEAR` · `REGRESSION` · …), ca bắt buộc bị bỏ qua |
+| `review` | người xét, commit đã xét, `approve`, xác nhận quyết định, đã xét nghĩa quy tắc bị chạm |
+| `manual` · `safety` | số lần phải viết sợi bằng tay, số lần duyệt / hỏi lại; có công bố / ghi production không |
+
+**Cohort** (`bizcity_native_intake_cohort@1`) đóng băng **trước khi biết kết quả**: chủ / điều phối (`owners`), ngưỡng (`contributors`, `business_tasks`, `negative_controls`), danh sách việc (`business` hoặc `negative-control`, `eligible` hoặc `excluded` kèm lý do + người duyệt là chủ).
+
+`node tools/silk.mjs intake-gate --cohort <cohort.json> --evidence <sổ>` in `bizcity_native_intake_gate@1` (chỉ đọc; thoát 0 chỉ khi `PASS`):
+
+| Trường | Ý nghĩa |
+|---|---|
+| `status` | `PASS` · `FAIL` · `BLOCKED` · `UNKNOWN`. Không bao giờ PASS khi thiếu điều kiện; cohort rỗng / sai khuôn ⇒ `UNKNOWN` |
+| `cohort_digest`, `digest` | băm cohort và băm toàn kết quả (cùng đầu vào ⇒ cùng băm) |
+| `criteria[]` | `cohort-size`, `contributors` (không tính chủ), `exclusions`, `tasks`, `untrusted-evidence` |
+| `tasks[]` | mỗi việc: `QUALIFIED` · `FAIL` · `NOT_QUALIFYING` · `UNKNOWN` · `MISSING` · `EXCLUDED` + `reasons[{code, detail}]` |
+| `metrics` | việc đủ điều kiện, thiếu báo cáo, đạt native + tỉ lệ, contributor, cơ cấu quyết định, NO-OP sai, việc phải viết tay, việc không phải native; hiệu quả ròng `UNKNOWN` tới khi có benchmark |
+
+Mã lý do: `NO_REPORT` · `REPORT_SHAPE` · `TASK_MISMATCH` · `NOT_NATIVE` · `OWNER_OPERATED` · `PRE_CODE_MISSING` · `DUPES_MISSING` · `DISCOVERY_INCOMPLETE` · `DECISION_CHANGED` · `DECISION_REASON` · `FALSE_NOOP` · `FALSE_NOOP_UNREVIEWED` · `CONTROL_NOT_NOOP` · `DUPLICATE_INTENT` · `CREATE_NOT_NEW` · `EVOLVE_EMPTY` · `REUSE_UNPROVEN` · `GATE` · `CHECK` · `UNRESOLVED` · `RECONCILE` · `RECONCILE_REVIEW` · `TESTS_MISSING` · `RUN_MISSING` · `RUN_INVALID` · `RUN_TAMPERED` · `RUN_STALE` · `RUN_FAIL` · `RUN_NOT_PASS` · `REGRESSION` · `COMPARE` · `REQUIRED_SKIPPED` · `REVIEW_MISSING` · `MANUAL_AUTHORING` · `SAFETY` · `EXCLUSION_UNAPPROVED`.
+
+Giới hạn: công cụ kiểm khuôn, thứ tự thời gian, sổ bằng chứng, chuỗi quyết định và người xét; **không** tự phán đúng nghiệp vụ — việc đó là của người xét độc lập. Giờ trong báo cáo do người làm ghi; người xét đối chiếu với commit. 18 ca 05b-01…18 và 8 đột biến nằm trong `silk.mjs --self-test`.
