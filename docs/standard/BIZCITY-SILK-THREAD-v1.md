@@ -46,6 +46,17 @@ Bắt buộc: `silk` (`bizcity_silk_thread@1`), `id`, `title`, `intent` (một c
 
 Tuỳ chọn: `keywords`, `requires`, `extends`, `related`, `supersedes`, `derived_from`, `composed_of` (id trong cùng repo, hoặc `repo:id`). <!-- [2026-12-15 09:35 PM Johnny Chu - Chu Hoàng Anh] MAT-16 SL --> Khai **một chiều** ở sợi phụ thuộc; index tự tính chiều ngược (`inbound`: `required_by`, `extended_by`, `related_by`, `superseded_by`, `derived_by`, `composed_into`). Quan hệ có hướng (`requires`, `extends`, `composed_of`, `derived_from`) không được tạo vòng. Trước khi tạo sợi mới: `node tools/silk.mjs dupes "<ý định>" --repo <repo>` (thoát 3 nếu đã có sợi gần ý định đó). <!-- [2026-12-15 09:46 PM Johnny Chu - Chu Hoàng Anh] MAT-16b SC --> **Ghép bất biến (Silk Composition):** phép chiếu (`silk project`, Open Library) tự nạp mọi quy tắc loại `invariant` của sợi được `requires` / `extends` / `composed_of`, bắc cầu tối đa 3 tầng, không lặp khi có vòng; chúng nằm ở mục "Bất biến kế thừa" cuối essence và trong `constraints.invariants` dạng `<sợi>#R01`. Không chép sang tệp sợi (một nguồn sự thật). Ở Open Library chỉ nạp từ sợi đã chia sẻ nội dung; sợi không nạp được ghi vào `constraints.warnings`.
 
+### 3b. Hồ sơ sợi: Business Silk và Trust Silk (One Silk Rule, nháp chờ chủ duyệt) <!-- [2026-12-16 10:56 PM Johnny Chu - Chu Hoàng Anh] ONE-SILK lát A -->
+
+Một họ Silk, một định nghĩa, một bộ công cụ (`check`, `index`, `find`, `dupes`, `show`, `project`, `stale`, `reconcile`, `publish`). Chỉ khác hồ sơ nội dung và oracle kiểm chứng.
+
+| Trường | Giá trị | Luật |
+|---|---|---|
+| `kind` | `business` (mặc định khi vắng) · `trust` | Sợi cũ không có trường này giữ nguyên nghĩa; index chỉ ghi `kind` khi khác `business` nên index cũ không đổi |
+| `property_refs` | danh sách mã thuộc tính `XX-00` | bắt buộc khi `kind: trust`, cấm khi `business`. Nội dung có thẩm quyền của bất biến, phạm vi, oracle, revision nằm ở catalog thuộc tính của repo (vd `docs/trust/stability-properties.json`); tệp sợi trust chỉ dẫn chiếu hoặc là bản SINH từ catalog, không sửa tay |
+
+Với Trust Silk: `id` là mã Silk (vd `trust.idempotency`), **không** phải `capability_key` (Capability Learning chỉ áp cho Business Silk); mã thuộc tính cũ (`TS-03`) giữ nguyên trong `property_refs`. Sửa kỹ thuật thuần vẫn đi Failure Ledger, không ép mọi PR tạo sợi. `acceptance` / `verification` vẫn theo §3: không suy M3 từ `acceptance: accepted`, không ghi `verification: run` khi chỉ có bằng chứng cục bộ chưa công khai. Kiểm: SILK-14.
+
 **Tương thích** và **tái sử dụng giữa repo** không khai tay: tính từ phiên bản ghim, `stale` (§6) và sổ adoption. Không tự khai thứ máy tính được.
 
 ## 4. Thân tệp
@@ -151,6 +162,7 @@ Yêu cầu kế tiếp cùng ý định là EVOLVE trên cùng Silk ID: giữ m�
 | SILK-10 | thân sợi không chứa email | `check` |
 | SILK-12 | không có hai sợi trùng ý định (ý định + tiêu đề bỏ dấu, độ giống ≥ 0,6, hoặc trùng tiêu đề), trừ khi một sợi `supersedes` sợi kia <!-- [2026-12-15 09:35 PM Johnny Chu - Chu Hoàng Anh] MAT-16 SL --> | `check` |
 | SILK-13 | quan hệ không tự trỏ, không vòng ở quan hệ có hướng, không vừa `requires` vừa `supersedes` cùng một sợi, hai sợi không `supersedes` nhau <!-- [2026-12-15 09:35 PM Johnny Chu - Chu Hoàng Anh] MAT-16 SL --> | `check` |
+| SILK-14 | `kind` thuộc `business` · `trust`; `kind: trust` cần `property_refs` dạng `XX-00`; `property_refs` chỉ cho `trust` <!-- [2026-12-16 10:56 PM Johnny Chu - Chu Hoàng Anh] ONE-SILK lát A --> | `check` |
 | SILK-11 | khối `neuralese:` (tuỳ chọn) đúng [`open_neuralese@1`](OPEN-NEURALESE-v1.md); không có khối thì không kiểm <!-- [2026-12-15 03:20 PM Johnny Chu - Chu Hoàng Anh] MAT-14 --> | `check` |
 | SILK-9 | nguồn đã đổi sau commit ghim ⇒ `STALE` (nhắc đọc lại, không tự sửa) | `stale` |
 | SILK-9b | đối chiếu sợi `STALE` theo từng quy tắc: quy tắc dẫn `tệp#ký_hiệu` chỉ phải đọc lại khi diff chạm vùng định nghĩa ký hiệu; dẫn cả tệp thì tệp đổi là đọc lại; ký hiệu hay tệp mất ⇒ đọc lại. Kết luận `FRESH` · `REPIN` (ghim lại được, `--write --author` chỉ đổi `commit`, `updated` và thêm một dòng dấu) · `REVIEW` (liệt kê đúng quy tắc phải đọc). Chỉ chỉ chỗ phải đọc, không đoán nghĩa thay đổi <!-- [2026-12-15 11:04 PM Johnny Chu - Chu Hoàng Anh] MAT-16d --> | `reconcile` |
@@ -208,6 +220,8 @@ Chưa có số nào. Thiết kế so sánh bốn nhóm (từ đầu · lõi · l
 | Q-SILK-5 | Chuẩn này là ngoại lệ của "PHASE-007 không tạo chuẩn mới" | **Quyết 2026-12-13:** mở rộng chuẩn trong MAT-11, có kiểm thử |
 
 ## 11. Lịch sử
+
+- **Bổ sung One Silk Rule (2026-12-16, nháp chờ chủ duyệt):** §3b hồ sơ `kind` (business mặc định) + `property_refs`, SILK-14, `find --kind`. Sợi cũ, index cũ không đổi; không bump `bizcity_silk_thread@1`. <!-- [2026-12-16 10:56 PM Johnny Chu - Chu Hoàng Anh] ONE-SILK lát A -->
 
 - **Bổ sung thí điểm (2026-12-14):** §5c tiếp nhận trước khi code, cổng `gate` mức nhắc, `kpi` thêm `intake` và `quality`. Không đổi frontmatter, sợi cũ không phải sửa.
 - **0.2.0-draft (2026-12-13):** Silk ID, loại quy tắc, nạp dần `show`, `impact`, khối README, delta `daily`, SILK-10, Native trong khối chung và starter.

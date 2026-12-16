@@ -41,7 +41,8 @@ import { fileURLToPath } from 'node:url';
 // [2026-12-14 05:05 PM Johnny Chu - Chu Hoàng Anh] MAT-12 — cổng Silk mức nhắc và bảng đo tiếp nhận nghiệp vụ
 import { gate, gateReport, gateSelfTest, intake, quality } from './lib/silk-gate.mjs';
 // [2026-12-15 03:14 PM Johnny Chu - Chu Hoàng Anh] ON-02 — Open Neuralese: khối mô tả tuỳ chọn + phép chiếu có ngân sách (tools/lib/silk-neuralese.mjs)
-import { checkDescriptor, neuraleseSelfTest, projectSilk } from './lib/silk-neuralese.mjs';
+import { checkDescriptor, checkEnvelope, ENVELOPE_SCHEMA, neuraleseSelfTest, projectSilk } from './lib/silk-neuralese.mjs';
+import { validate } from './lib/json-schema.mjs'; // [2026-12-16 10:56 PM Johnny Chu - Chu Hoàng Anh] ONE-SILK lát A
 // [2026-12-15 09:29 PM Johnny Chu - Chu Hoàng Anh] MAT-16 SL — sổ quan hệ: chống trùng ý định, quản trị quan hệ, chiều ngược trong index (tools/lib/silk-ledger.mjs)
 import { duplicateIntents, inbound, ledgerSelfTest, RELATIONS, relationFindings, similarSilks } from './lib/silk-ledger.mjs';
 import { offlineSelfTest, offlineSilk } from './lib/silk-offline.mjs'; // [2026-12-16 12:08 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-C12
@@ -57,6 +58,11 @@ const ENUMS = {
   sharing: ['repo', 'library'],
 };
 const REQUIRED = ['silk', 'id', 'title', 'intent', 'version', 'language', 'repo', 'commit', 'updated', ...Object.keys(ENUMS)];
+// [2026-12-16 10:56 PM Johnny Chu - Chu Hoàng Anh] ONE-SILK lát A — One Silk Rule: một họ Silk, hai hồ sơ. `kind` vắng = business (mọi sợi cũ giữ nguyên nghĩa, index cũ giữ nguyên từng byte).
+//   trust: sợi bảo vệ bất biến kiểm chứng; `property_refs` (mã thuộc tính XX-0n trong catalog của repo) là bắt buộc, nội dung bất biến có thẩm quyền nằm ở catalog.
+export const KINDS = ['business', 'trust'];
+const PROPERTY_RE = /^[A-Z]{2}-\d{2}$/;
+export const kindOf = (meta) => meta?.kind || 'business';
 const SECTIONS = { vi: ['Ý định', 'Quy tắc hiện hành', 'Nguồn'], en: ['Intent', 'Current rules', 'Sources'] };
 const RULE_TYPES = ['invariant', 'policy', 'decision', 'exception', 'implementation'];
 const ID_RE = /^[a-z][a-z0-9-]*(\.[a-z][a-z0-9-]*)+$/;
@@ -110,6 +116,11 @@ export function check(repo, dir = 'docs/silk') {
     if (seen.has(m.id)) bad('SILK-1', `trùng id ${m.id}`);
     seen.add(m.id);
     for (const [k, allowed] of Object.entries(ENUMS)) if (m[k] && !allowed.includes(m[k])) bad('SILK-1', `${k}="${m[k]}" ngoài ${allowed.join(' | ')}`);
+    // [2026-12-16 10:56 PM Johnny Chu - Chu Hoàng Anh] ONE-SILK lát A — SILK-14: hồ sơ sợi (kind) và tham chiếu thuộc tính
+    if (m.kind !== undefined && !KINDS.includes(m.kind)) bad('SILK-14', `kind="${m.kind}" ngoài ${KINDS.join(' | ')}`);
+    if (kindOf(m) === 'trust' && !list(m.property_refs).length) bad('SILK-14', 'kind: trust cần property_refs: [mã thuộc tính, vd TS-03]');
+    if (kindOf(m) !== 'trust' && list(m.property_refs).length) bad('SILK-14', 'property_refs chỉ dùng cho kind: trust');
+    for (const p of list(m.property_refs)) if (!PROPERTY_RE.test(p)) bad('SILK-14', `property_refs: "${p}" không theo dạng XX-00`);
     // Trạng thái không tự nâng: mức cao phải có tham chiếu chứng minh.
     if (m.verification === 'run' && !list(m.runs).length) bad('SILK-2', 'verification: run cần runs: [run_id của Evidence Ledger]');
     if (m.acceptance === 'accepted' && !list(m.acceptance_ref).length) bad('SILK-2', 'acceptance: accepted cần acceptance_ref: [phiếu nghiệm thu]');
@@ -159,6 +170,7 @@ export function buildIndex(repo, dir = 'docs/silk') {
       id: i.meta.id, title: i.meta.title, intent: i.meta.intent, keywords: list(i.meta.keywords), version: i.meta.version,
       spec: i.meta.spec, implementation: i.meta.implementation, verification: i.meta.verification, acceptance: i.meta.acceptance,
       requires: list(i.meta.requires), repo: i.meta.repo, commit: i.meta.commit, path: i.path,
+      ...(kindOf(i.meta) !== 'business' ? { kind: kindOf(i.meta), property_refs: list(i.meta.property_refs) } : {}), // [2026-12-16 10:56 PM Johnny Chu - Chu Hoàng Anh] ONE-SILK lát A — chỉ ghi khi khác business: index cũ không đổi
       // [2026-12-15 09:29 PM Johnny Chu - Chu Hoàng Anh] MAT-16 SL — đủ sáu quan hệ đã khai + chiều ngược tính ra (requires giữ lại cho bên đọc cũ)
       relations: Object.fromEntries(RELATIONS.map((r) => [r, list(i.meta[r])])),
     })).map((it, _, all) => ({ ...it, inbound: (all.ib ??= inbound(all))[it.id] })),
@@ -167,10 +179,10 @@ export function buildIndex(repo, dir = 'docs/silk') {
 const indexText = (repo, dir) => JSON.stringify(buildIndex(repo, dir), null, 2) + '\n';
 
 export const fold = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[đĐ]/g, 'd').toLowerCase();
-export function find(index, query, limit = 5) {
+export function find(index, query, limit = 5, kind = null) {
   const words = [...new Set(fold(query).split(/[^a-z0-9]+/).filter((w) => w.length > 1))];
-  return index.items.map((it) => {
-    const strong = fold([it.id, it.title, ...it.keywords].join(' ')).split(/[^a-z0-9]+/);
+  return index.items.filter((it) => !kind || (it.kind ?? 'business') === kind).map((it) => { // [2026-12-16 10:56 PM Johnny Chu - Chu Hoàng Anh] ONE-SILK lát A — --kind lọc hồ sơ
+    const strong = fold([it.id, it.title, ...it.keywords, ...(it.property_refs ?? [])].join(' ')).split(/[^a-z0-9]+/);
     const weak = fold(it.intent).split(/[^a-z0-9]+/);
     const hit = words.filter((w) => strong.includes(w) || weak.includes(w));
     return { it, hit: hit.length, score: hit.reduce((n, w) => n + (strong.includes(w) ? 2 : 1), 0) };
@@ -230,6 +242,32 @@ function selfTest() {
     want('library thiếu đồng ý', codes({ sharing: 'library' }).includes('SILK-2'));
     want('loại quy tắc lạ', codes({}, '| ID | Quy tắc | Loại | Nguồn |\n| R01 | x | luật | `src/a.ts` |').includes('SILK-5'));
     want('loại quy tắc đúng', !codes({}, '| ID | Quy tắc | Loại | Nguồn |\n| R01 | x | invariant | `src/a.ts` |').includes('SILK-5'));
+    // [2026-12-16 10:56 PM Johnny Chu - Chu Hoàng Anh] ONE-SILK lát A — hồ sơ trust: khuôn, index tương thích ngược, lọc, phép chiếu, ON-D2, bên đọc cũ
+    const T = { kind: 'trust', property_refs: '[TS-03]' };
+    want('OS-1 trust có property_refs đạt', codes(T).length === 0);
+    want('OS-2 trust thiếu property_refs', codes({ kind: 'trust' }).includes('SILK-14'));
+    want('OS-3 kind lạ', codes({ kind: 'safety' }).includes('SILK-14'));
+    want('OS-4 business kèm property_refs', codes({ property_refs: '[TS-03]' }).includes('SILK-14'));
+    want('OS-5 property_refs sai dạng', codes({ kind: 'trust', property_refs: '[ts3]' }).includes('SILK-14'));
+    writeFileSync(file, doc()); const ib = buildIndex(dir).items[0];
+    want('OS-6 index sợi business không thêm trường (index cũ giữ nguyên từng byte)', !('kind' in ib) && !('property_refs' in ib));
+    writeFileSync(file, doc(T)); const it = buildIndex(dir).items[0];
+    want('OS-7 index sợi trust có kind + property_refs', it.kind === 'trust' && it.property_refs.join() === 'TS-03');
+    const idx = { items: [ib, it] };
+    want('OS-8 find --kind trust chỉ trả sợi trust; tra theo mã thuộc tính', find(idx, 'điều chuyển', 5, 'trust').every((x) => x.kind === 'trust') && find(idx, 'TS-03', 5).length === 1 && find(idx, 'điều chuyển', 5, 'business').every((x) => !x.kind));
+    const tp = projectSilk(doc(T), { path: 'docs/silk/inventory.transfer-request.silk.md', level: 'essence' });
+    want('OS-9 phép chiếu trust ⇒ trust-silk, khớp schema', tp.identity?.asset_type === 'trust-silk' && checkEnvelope(tp).length === 0);
+    want('OS-10 phép chiếu business giữ business-silk', projectSilk(doc(), { level: 'essence' }).identity?.asset_type === 'business-silk');
+    want('OS-11 tất định: cùng tệp ⇒ cùng JSON', JSON.stringify(projectSilk(doc(T), { level: 'essence' })) === JSON.stringify(projectSilk(doc(T), { level: 'essence' })));
+    want('OS-12 kind lạ ⇒ INVALID, không đoán thành business', projectSilk(doc({ kind: 'safety' }), { level: 'card' }).status === 'INVALID');
+    const withDesc = (over, at) => doc(over).replace('\n---\n', `\nneuralese:\n  schema: open_neuralese@1\n  asset_type: ${at}\n---\n`);
+    want('OS-13 ON-D2: trust ghi asset_type business-silk ⇒ lỗi', checkDescriptor(withDesc(T, 'business-silk')).some((e) => e.code === 'ON-D2'));
+    want('OS-14 ON-D2: trust ghi trust-silk ⇒ đạt; business ghi business-silk ⇒ đạt', !checkDescriptor(withDesc(T, 'trust-silk')).length && !checkDescriptor(withDesc({}, 'business-silk')).length);
+    want('OS-15 ON-D2: business ghi trust-silk ⇒ lỗi', checkDescriptor(withDesc({}, 'trust-silk')).some((e) => e.code === 'ON-D2'));
+    const old = JSON.parse(JSON.stringify(ENVELOPE_SCHEMA)); old.$defs.assetType.enum = old.$defs.assetType.enum.filter((x) => x !== 'trust-silk');
+    want('OS-16 bên đọc schema cũ từ chối trust-silk (không lặng lẽ nhận)', validate(old, old, tp).length > 0);
+    const tb = projectSilk(doc(T), { level: 'essence', budget: 5 });
+    want('OS-17 thiếu ngân sách ⇒ BUDGET_TOO_SMALL, không cắt', tb.status === 'BUDGET_TOO_SMALL');
     want('đường dẫn ra ngoài', codes({}, '| R01 | x | `../a/b.ts` |').includes('SILK-7'));
     want('email trong thân', codes({}, '| R01 | a@b.vn | `src/a.ts` |').includes('SILK-10'));
     want('quan hệ treo', codes({ requires: '[inventory.khong-co]' }).includes('SILK-3'));
@@ -293,7 +331,7 @@ function main(argv) {
       if (!same) process.exit(1);
     } else { writeFileSync(file, indexText(repo, dir)); console.log(`đã ghi ${dir}/index.json`); }
   } else if (cmd === 'find' && arg) {
-    const hits = find(buildIndex(repo, dir), arg);
+    const hits = find(buildIndex(repo, dir), arg, 5, opt('--kind', null));
     // [2026-12-13 11:20 PM Johnny Chu - Chu Hoàng Anh] MAT-11 — repo không có thì tra Open Library (thư viện đi cùng bản công cụ đang chạy, hoặc --library)
     if (!hits.length) {
       const shared = findLibrary(resolve(opt('--library', join(fileURLToPath(import.meta.url), '..', '..'))), arg, ownRepo(repo));
@@ -302,7 +340,7 @@ function main(argv) {
       for (const h of shared) console.log(libraryCard(h));
       return;
     }
-    for (const h of hits) console.log(`${h.id} — ${h.title}\n  ${h.intent}\n  mã: ${h.implementation} · kiểm: ${h.verification} · nghiệm thu: ${h.acceptance} · ghim ${h.commit.slice(0, 9)}\n  đọc: ${h.path}`);
+    for (const h of hits) console.log(`${h.id}${h.kind ? ` [${h.kind}${h.property_refs?.length ? ` · ${h.property_refs.join(', ')}` : ''}]` : ''} — ${h.title}\n  ${h.intent}\n  mã: ${h.implementation} · kiểm: ${h.verification} · nghiệm thu: ${h.acceptance} · ghim ${h.commit.slice(0, 9)}\n  đọc: ${h.path}`);
   } else if (cmd === 'new') {
     // [2026-12-16 02:16 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-AT-20 — tạo sợi mới; mỗi --rule "chữ|nguồn;nguồn"
     const all = (k) => argv.flatMap((x, i) => (x === k && i + 1 < argv.length ? [argv[i + 1]] : []));
