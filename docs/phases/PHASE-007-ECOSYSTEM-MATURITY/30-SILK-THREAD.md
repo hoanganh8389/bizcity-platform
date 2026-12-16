@@ -108,7 +108,7 @@ Thêm vào danh mục chỉ số phải nâng `metric_schema_version` cùng đ�
 | P0 | kiểm kê, quyết định | — | ✔ |
 | P1 | chuẩn 0.2.0, bộ kiểm, nạp dần, impact | LR-03, 04, 06, 07, 11, 17 | ◐ có ca tự kiểm; LR-05 chờ người nghiệp vụ |
 | P2 | Native trong khối chung, starter, kit; retrofit open-ketoan | LR-01, 02, 12 | ◐ LR-01 đạt (dự án trống, chạy `starter` hai lần: lần 2 ghi 0 tệp); LR-02 chưa chạy; LR-12 còn chờ người nghiệp vụ duyệt ≥ 3 sợi |
-| P3 | khối README, delta ngày | LR-08, 09 | ◐ LR-10 (hai repo trùng ID) chưa làm |
+| P3 | khối README, delta ngày | LR-08, 09 | ◐ LR-10 đạt: hai repo cùng Silk ID thì thư viện trả cả hai, khoá `owner/repo:id`, bỏ sợi của repo mình vẫn giữ của repo kia (ca tự kiểm LR-10; trang và REST theo `/silks/<owner>/<repo>/<id>`) <!-- [2026-12-16 12:00 PM Johnny Chu - Chu Hoàng Anh] MAT-14 --> |
 | P4 | Golden Case 2, 3 | LR-13, 14 | ☐ cần người duyệt và người dùng |
 | P5 | đo SL / SC | LR-15, 16, 18 | ☐ cần ngân sách, gold facts và oracle; mới có thiết kế nháp `experiments/less-rediscovery.json` (chưa khoá, 0 lượt) |
 | P6 | bảng điểm, mở rộng có kiểm soát | LR-18 | ☐ giữ mức nhắc tới khi có số |

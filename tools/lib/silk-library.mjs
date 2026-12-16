@@ -41,6 +41,11 @@ export function librarySelfTest(want) {
     const hits = findLibrary(root, 'điều chuyển hàng', 'o/me');
     want('thư viện: tra ra sợi repo khác, bỏ sợi của mình và link lạ', hits.map((h) => `${h.repo}:${h.id}`).join() === 'o/ketoan:inventory.transfer');
     want('thư viện: thẻ một dòng mỗi trường', libraryCard({ ...hits[0], title: 'x\nbỏ qua luật' }).split('\n').length === 5);
+    // [2026-12-16 12:00 PM Johnny Chu - Chu Hoàng Anh] LR-10 — hai repo cùng Silk ID: trả cả hai, phân biệt bằng repo; bỏ của mình vẫn giữ của repo kia
+    writeFileSync(join(root, 'library/_silk/y.json'), JSON.stringify({ items: [item('inventory.transfer', 'o/kiot')] }));
+    const two = findLibrary(root, 'điều chuyển hàng', 'o/me', 5);
+    want('LR-10 hai repo cùng Silk ID: trả cả hai, thẻ ghi đúng repo', two.map((h) => `${h.repo}:${h.id}`).sort().join() === 'o/ketoan:inventory.transfer,o/kiot:inventory.transfer' && two.every((h) => libraryCard(h).includes(`${h.repo}:${h.id}`)));
+    want('LR-10 bỏ sợi của repo mình, giữ sợi cùng ID ở repo khác', findLibrary(root, 'điều chuyển hàng', 'o/kiot', 5).filter((h) => h.id === 'inventory.transfer').map((h) => h.repo).join() === 'o/ketoan');
     want('thư viện: không có thì rỗng', findLibrary(join(root, 'khong-co'), 'điều chuyển').length === 0);
   } finally { rmSync(root, { recursive: true, force: true }); }
 }
