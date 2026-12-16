@@ -1,0 +1,262 @@
+{
+  "$comment": "MAT-14 ON-C10 — bộ câu tra có nhãn cho Silk trong Open Library (vi, vi không dấu, en; khớp một, mơ hồ, không khớp). Nhãn do người chỉ đạo dự án viết sau khi xem tên sợi, nên có thiên lệch; không chỉnh bộ tra theo bộ câu này. Ngưỡng: không khớp 100%, mơ hồ 100% (mọi sợi đúng nằm trong 3 đầu), khớp một ≥ 90% đứng đầu.",
+  "thresholds": {
+    "none": 1,
+    "ambiguous": 1,
+    "exact": 0.9
+  },
+  "limit": 3,
+  "cases": [
+    {
+      "q": "đối chiếu công nợ",
+      "lang": "vi",
+      "kind": "exact",
+      "want": [
+        "accounting.debt-reconciliation"
+      ]
+    },
+    {
+      "q": "doi tru cong no",
+      "lang": "vi-ascii",
+      "kind": "exact",
+      "want": [
+        "accounting.debt-reconciliation"
+      ]
+    },
+    {
+      "q": "debt reconciliation",
+      "lang": "en",
+      "kind": "exact",
+      "want": [
+        "accounting.debt-reconciliation"
+      ]
+    },
+    {
+      "q": "truy vết chứng từ hạch toán",
+      "lang": "vi",
+      "kind": "exact",
+      "want": [
+        "accounting.posting-traceability"
+      ]
+    },
+    {
+      "q": "posting traceability",
+      "lang": "en",
+      "kind": "exact",
+      "want": [
+        "accounting.posting-traceability"
+      ]
+    },
+    {
+      "q": "định danh combo quà tặng",
+      "lang": "vi",
+      "kind": "exact",
+      "want": [
+        "catalog.combo-identity"
+      ]
+    },
+    {
+      "q": "combo gift identity",
+      "lang": "en",
+      "kind": "exact",
+      "want": [
+        "catalog.combo-identity"
+      ]
+    },
+    {
+      "q": "định danh mặt hàng",
+      "lang": "vi",
+      "kind": "exact",
+      "want": [
+        "catalog.item-identity"
+      ]
+    },
+    {
+      "q": "item identity",
+      "lang": "en",
+      "kind": "exact",
+      "want": [
+        "catalog.item-identity"
+      ]
+    },
+    {
+      "q": "lô hết hạn trước",
+      "lang": "vi",
+      "kind": "exact",
+      "want": [
+        "inventory.fefo-picking"
+      ]
+    },
+    {
+      "q": "FEFO",
+      "lang": "en",
+      "kind": "exact",
+      "want": [
+        "inventory.fefo-picking"
+      ]
+    },
+    {
+      "q": "first expired first out picking",
+      "lang": "en",
+      "kind": "exact",
+      "want": [
+        "inventory.fefo-picking"
+      ]
+    },
+    {
+      "q": "giá vốn FIFO",
+      "lang": "vi",
+      "kind": "exact",
+      "want": [
+        "inventory.fifo-costing"
+      ]
+    },
+    {
+      "q": "FIFO costing",
+      "lang": "en",
+      "kind": "exact",
+      "want": [
+        "inventory.fifo-costing"
+      ]
+    },
+    {
+      "q": "chọn lô nhập trước",
+      "lang": "vi",
+      "kind": "exact",
+      "want": [
+        "inventory.fifo-picking"
+      ]
+    },
+    {
+      "q": "nhận thiếu trả hàng nhà cung cấp",
+      "lang": "vi",
+      "kind": "exact",
+      "want": [
+        "inventory.short-receipt-return"
+      ]
+    },
+    {
+      "q": "short receipt return",
+      "lang": "en",
+      "kind": "exact",
+      "want": [
+        "inventory.short-receipt-return"
+      ]
+    },
+    {
+      "q": "chuyển kho",
+      "lang": "vi",
+      "kind": "exact",
+      "want": [
+        "inventory.stock-transfer"
+      ]
+    },
+    {
+      "q": "stock transfer between warehouses",
+      "lang": "en",
+      "kind": "exact",
+      "want": [
+        "inventory.stock-transfer"
+      ]
+    },
+    {
+      "q": "đề nghị điều chuyển hàng",
+      "lang": "vi",
+      "kind": "exact",
+      "want": [
+        "inventory.transfer-request"
+      ]
+    },
+    {
+      "q": "transfer request",
+      "lang": "en",
+      "kind": "exact",
+      "want": [
+        "inventory.transfer-request"
+      ]
+    },
+    {
+      "q": "giá bán cố định theo tỷ lệ lãi",
+      "lang": "vi",
+      "kind": "exact",
+      "want": [
+        "pricing.fixed-selling-price"
+      ]
+    },
+    {
+      "q": "fixed selling price markup",
+      "lang": "en",
+      "kind": "exact",
+      "want": [
+        "pricing.fixed-selling-price"
+      ]
+    },
+    {
+      "q": "tiền hoàn tại quầy",
+      "lang": "vi",
+      "kind": "exact",
+      "want": [
+        "sales.pos-line-money"
+      ]
+    },
+    {
+      "q": "hoàn tiền luỹ kế bán lẻ",
+      "lang": "vi",
+      "kind": "exact",
+      "want": [
+        "retail.line-money"
+      ]
+    },
+    {
+      "q": "tiền một dòng bán hàng",
+      "lang": "vi",
+      "kind": "ambiguous",
+      "want": [
+        "sales.pos-line-money",
+        "retail.line-money"
+      ]
+    },
+    {
+      "q": "line money refund",
+      "lang": "en",
+      "kind": "ambiguous",
+      "want": [
+        "sales.pos-line-money",
+        "retail.line-money"
+      ]
+    },
+    {
+      "q": "FIFO",
+      "lang": "en",
+      "kind": "ambiguous",
+      "want": [
+        "inventory.fifo-costing",
+        "inventory.fifo-picking"
+      ]
+    },
+    {
+      "q": "lương nhân viên bảo hiểm xã hội",
+      "lang": "vi",
+      "kind": "none",
+      "want": []
+    },
+    {
+      "q": "payroll social insurance",
+      "lang": "en",
+      "kind": "none",
+      "want": []
+    },
+    {
+      "q": "xuất hoá đơn điện tử",
+      "lang": "vi",
+      "kind": "none",
+      "want": []
+    },
+    {
+      "q": "oauth login token refresh",
+      "lang": "en",
+      "kind": "none",
+      "want": []
+    }
+  ]
+}

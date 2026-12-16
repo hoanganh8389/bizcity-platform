@@ -13,6 +13,7 @@
 //   node tools/silk.mjs kpi --repo <dir>… [--library <platform>] [--since YYYY-MM-DD]        # sáu chỉ số + PR đụng vùng có sợi
 //   node tools/silk.mjs gate --repo <dir> [--base origin/main] [--head HEAD] [--pr-body <tệp>] [--json] [--strict]   # thay đổi nghiệp vụ đã có quyết định Silk chưa (mặc định chỉ nhắc, luôn thoát 0)
 //   node tools/silk.mjs library <owner/repo:id> [--library <bizcity-platform>] [--keys <trusted.json>] [--level …] [--budget N]   # [2026-12-16 12:14 PM Johnny Chu - Chu Hoàng Anh] ON-C12: đọc offline từ thư viện đã ký khi website không trả lời
+//   node tools/silk.mjs eval-queries [--set <tệp>] [--library <bizcity-platform>]   # [2026-12-16 12:27 PM Johnny Chu - Chu Hoàng Anh] ON-C10: chấm tra trên bộ câu có nhãn, thoát 1 khi dưới ngưỡng
 //   node tools/silk.mjs project <id> --repo <dir> [--level card|essence|context] [--budget N] [--stale]   # Open Neuralese: phép chiếu JSON (open_neuralese@1)
 //   node tools/silk.mjs --self-test
 //
@@ -26,7 +27,7 @@ import { join, resolve } from 'node:path';
 import { daily, diffSnapshots, impact, readmeBlock, reportSelfTest, show, syncReadme } from './lib/silk-report.mjs';
 import { foreignResolver, publishIndex, publishSelfTest } from './lib/silk-publish.mjs';
 import { kpi, kpiSelfTest } from './lib/silk-kpi.mjs';
-import { findLibrary, libraryCard, librarySelfTest, ownRepo } from './lib/silk-library.mjs';
+import { findLibrary, libraryCard, librarySelfTest, ownRepo, queryEval } from './lib/silk-library.mjs';
 import { fileURLToPath } from 'node:url';
 // [2026-12-14 05:05 PM Johnny Chu - Chu Hoàng Anh] MAT-12 — cổng Silk mức nhắc và bảng đo tiếp nhận nghiệp vụ
 import { gate, gateReport, gateSelfTest, intake, quality } from './lib/silk-gate.mjs';
@@ -287,6 +288,15 @@ function main(argv) {
       return;
     }
     for (const h of hits) console.log(`${h.id} — ${h.title}\n  ${h.intent}\n  mã: ${h.implementation} · kiểm: ${h.verification} · nghiệm thu: ${h.acceptance} · ghim ${h.commit.slice(0, 9)}\n  đọc: ${h.path}`);
+  } else if (cmd === 'eval-queries') {
+    // [2026-12-16 12:27 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-C10 — chấm tra trên bộ câu có nhãn; thoát 1 khi dưới ngưỡng
+    const set = JSON.parse(readFileSync(resolve(opt('--set', join(fileURLToPath(import.meta.url), '..', '..', 'schema/silk-library/silk-queries.vectors.json'))), 'utf8'));
+    const r = queryEval(resolve(opt('--library', join(fileURLToPath(import.meta.url), '..', '..'))), set);
+    for (const [k, [a, n]] of Object.entries(r.by)) console.log(`${k.padEnd(9)} ${a}/${n}`);
+    for (const m of r.misses) console.log(`TRƯỢT [${m.kind} ${m.lang}] "${m.q}" muốn ${m.want.join(', ') || '(không gì)'} — được ${m.got.join(', ') || '(không gì)'}`);
+    for (const u of r.unknown) console.log(`NHÃN LẠ ${u}`);
+    console.log(r.pass ? `ĐẠT ${r.correct}/${r.total}` : `KHÔNG ĐẠT ${r.correct}/${r.total}`);
+    if (!r.pass) process.exitCode = 1;
   } else if (cmd === 'dupes' && arg) {
     // [2026-12-15 09:29 PM Johnny Chu - Chu Hoàng Anh] MAT-16 SL — kiểm trước khi tạo sợi mới; thoát 3 khi đã có sợi gần ý định này
     const hits = similarSilks(buildIndex(repo, dir).items, arg);

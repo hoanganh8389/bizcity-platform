@@ -32,7 +32,31 @@ export const libraryCard = (h) => oneLine(`[Open Library] ${h.repo}:${h.id} — 
   + '\n  ' + oneLine(`mã: ${h.implementation} · kiểm: ${h.verification} · nghiệm thu: ${h.acceptance}`) + '\n  ' + h.url
   + `\n  dùng lại: hỏi người chỉ đạo có áp dụng không; có thì khai derived_from: [${h.repo}:${h.id}] trong sợi của mình, không chép chữ`;
 
+// [2026-12-16 12:27 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-C10 — chấm bộ tra trên bộ câu có nhãn (schema/silk-library/silk-queries.vectors.json); nhãn trỏ sợi không còn trong thư viện thì báo, không bỏ qua
+export function queryEval(root, set) {
+  const items = loadLibrary(root); const ids = new Set(items.map((it) => it.id));
+  const by = { exact: [0, 0], ambiguous: [0, 0], none: [0, 0] }; const misses = []; const unknown = [];
+  for (const c of set.cases) {
+    for (const w of c.want) if (!ids.has(w)) unknown.push(`${c.q} → ${w}`);
+    const got = find({ items }, c.q, set.limit ?? 3).map((x) => x.id);
+    const ok = c.kind === 'none' ? got.length === 0 : c.kind === 'exact' ? got[0] === c.want[0] : c.want.every((w) => got.includes(w));
+    by[c.kind][1]++; if (ok) by[c.kind][0]++; else misses.push({ q: c.q, lang: c.lang, kind: c.kind, want: c.want, got });
+  }
+  const pass = unknown.length === 0 && Object.entries(by).every(([k, [a, n]]) => n === 0 || a / n >= (set.thresholds?.[k] ?? 1));
+  return { pass, by, misses, unknown, total: set.cases.length, correct: Object.values(by).reduce((n, [a]) => n + a, 0) };
+}
+
 export function librarySelfTest(want) {
+  { const set = JSON.parse(readFileSync(new URL('../../schema/silk-library/silk-queries.vectors.json', import.meta.url), 'utf8'));
+    const r = queryEval(new URL('../..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'), set);
+    want(`ON-C10 bộ câu có nhãn đạt ngưỡng trên thư viện thật (${r.correct}/${r.total})`, r.pass);
+    want('ON-C10 đủ ba loại câu và ba cách viết', ['exact', 'ambiguous', 'none'].every((k) => r.by[k][1] >= 4 || (k === 'ambiguous' && r.by[k][1] >= 3)) && ['vi', 'vi-ascii', 'en'].every((l) => set.cases.some((c) => c.lang === l)));
+    const bad = queryEval(new URL('../..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'), { ...set, cases: [...set.cases, { q: 'x', lang: 'en', kind: 'exact', want: ['khong.co'] }] });
+    want('ON-C10 nhãn trỏ sợi không có ⇒ không đạt', !bad.pass && bad.unknown.length === 1); }
+  librarySelfTestInner(want);
+}
+
+function librarySelfTestInner(want) {
   const root = mkdtempSync(join(tmpdir(), 'silk-lib-'));
   try {
     mkdirSync(join(root, 'library/_silk'), { recursive: true });
