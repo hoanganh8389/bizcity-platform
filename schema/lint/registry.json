@@ -1,7 +1,7 @@
 {
   "$comment": "[2026-12-14 10:02 PM Johnny Chu - Chu Hoàng Anh] LINT-01 — danh bạ luật OpenSilk Lint, nguồn duy nhất của năm luật. Bí danh OSQ-00x của bản nháp trước chỉ để tra, không phát hành. Đổi cách dò của một luật ⇒ tăng version của luật đó.",
   "schema": "bizcity_lint_registry@1",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "rules": [
     {
       "id": "LINT-001",
@@ -233,6 +233,49 @@
       },
       "semantic": {
         "instruction": "Review one public schema, command definition or reference page. Report a description only when deleting it would lose nothing: it restates the identifier, or repeats a policy already stated earlier in this same file. Stay silent for units, limits, examples, defaults, migration and compatibility notes, safety warnings, short command summaries and deliberate translations. Never judge implementation duplication. Quote the redundant phrase and suggest the missing meaning or removal."
+      }
+    },
+    {
+      "id": "LINT-006",
+      "slug": "no-silent-copy-drift",
+      "aliases": [],
+      "version": "0.1.0",
+      "title": "Bản chép của lõi không lệch lặng lẽ",
+      "owner": "bizcity-platform",
+      "lifecycle": "shadow",
+      "severity": "warn",
+      "execution": "static",
+      "scope": {
+        "files": "source",
+        "description": "Tệp app khai trong copies của bizcity.lint.json: lõi đã chép phần này sang một mảnh dùng chung"
+      },
+      "provenance": {
+        "inspired_by": "https://github.com/hoanganh8389/open-silk/blob/15ddeb6a7ae643db0a4c50d54fc18178fce06e30/docs/phases/PHASE-008-SILK-UI-CONSOLIDATION/README.md",
+        "commit": "15ddeb6a7ae643db0a4c50d54fc18178fce06e30",
+        "relation": "Rào DOT-3E §4 đòi mà chưa có (open-silk PHASE-008 SUC-08a = open-ketoan S047-44): app sửa tiếp bản của mình sau khi lõi đã chép, hai bản lệch dần và không ai thấy."
+      },
+      "invariant": "Tệp app mà lõi đã chép chỉ đổi khi người duyệt thấy và chấp nhận lệch; mặc định sửa ở lõi rồi app dùng lại.",
+      "detects": [
+        "Nội dung tệp khai trong copies khác dấu băm sha256 của bản đã duyệt (xuống dòng CRLF / LF coi như nhau)"
+      ],
+      "not_detected": [
+        "Tệp chưa khai trong copies, dù lõi đã có mảnh tương ứng — việc của bản kê độ lệch (S047-52 / SUC-08)",
+        "Mã viết lại dưới tên tệp khác: đó là bản trùng, jscpd (LCQ) và PE08 đo",
+        "Lệch ở phía lõi: lõi đổi mảnh của mình còn app đứng yên — so phiên bản lõi đang ghim, không phải luật này"
+      ],
+      "exclusions": [
+        "Tệp không khai trong copies",
+        "Đổi chỉ kiểu xuống dòng",
+        "Lệch đã duyệt: digest mới ghi vào copies trong PR có người duyệt, hoặc ngoại lệ R-LINT-7 cho đúng phát hiện đó"
+      ],
+      "remediation": "Sửa ở mảnh lõi rồi app dùng lại bản lõi. Lệch có lý do (lõi chưa có năng lực, sửa khẩn) thì ghi digest mới vào copies, nói lý do trong PR và nhờ người duyệt.",
+      "vectors": "vectors/LINT-006.json",
+      "cost": {
+        "static": "0 lượt gọi model; băm nội dung tệp đã khai, có đệm theo tệp × luật.",
+        "semantic": "Không có lớp semantic: lệch hay không là phép so dấu băm."
+      },
+      "semantic": {
+        "instruction": "Not applicable: this rule is a deterministic digest comparison. Report nothing."
       }
     }
   ]

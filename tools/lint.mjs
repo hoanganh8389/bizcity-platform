@@ -21,7 +21,7 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { ROOT, validate } from './lib/json-schema.mjs';
 import { approvedExceptions, canon, changedFiles, expandPaths, fingerprint, globToRe, matchDebt } from './code-quality-check.mjs';
 import { checkRun } from './verification-run-check.mjs';
-import { CHECKS, CODE_FILE, HELPERS_VERSION, isTestFile, parseFile, PARTS, tenancyCatalog } from './lib/lint-rules.mjs';
+import { CHECKS, CODE_FILE, copyDigest, HELPERS_VERSION, isTestFile, parseFile, PARTS, tenancyCatalog } from './lib/lint-rules.mjs';
 import { parseAlint, planSemantic, runAlint } from './lib/lint-semantic.mjs';
 
 const DIR = join(ROOT, 'schema/lint');
@@ -62,16 +62,17 @@ function walk(repo, dirs, keep) {
   return [...new Set(out)];
 }
 /** Khoá đệm của một luật: phiên bản + cách dò của riêng luật đó + phần dùng chung + bản TypeScript (+ danh mục bảng với LINT-004). */
-export function ruleKey(rule, tsVersion, tenancy) {
-  return sha([rule.id, rule.version, HELPERS_VERSION, parseFile.toString(), PARTS[rule.id].map(String).join('\n'), tsVersion, rule.id === 'LINT-004' ? canon(tenancy ?? null) : ''].join('\u0000')).slice(0, 24);
+export function ruleKey(rule, tsVersion, tenancy, copies = null) {
+  const input = rule.id === 'LINT-004' ? canon(tenancy ?? null) : rule.id === 'LINT-006' ? canon(copies ?? null) : '';
+  return sha([rule.id, rule.version, HELPERS_VERSION, parseFile.toString(), PARTS[rule.id].map(String).join('\n'), tsVersion, input].join('\u0000')).slice(0, 24);
 }
 const cacheFile = (repo) => (existsSync(join(repo, 'node_modules')) ? join(repo, 'node_modules/.cache/opensilk-lint.json') : join(tmpdir(), 'opensilk-lint', `${sha(resolve(repo)).slice(0, 16)}.json`));
 const readCache = (file) => { try { return json(file); } catch { return {}; } };
 
 /** Chạy các luật trên danh sách tệp. `cache` (nếu có) được đọc và cập nhật tại chỗ theo tệp × luật. Tệp lỗi cú pháp không vào đệm. */
-export function runRules({ ts, files, read, rules, tenancy = null, cache = null }) {
+export function runRules({ ts, files, read, rules, tenancy = null, copies = null, cache = null }) {
   const raw = []; const stats = {}; const hits = { hit: 0, miss: 0 }; let fatal = 0;
-  const keys = new Map(rules.map((r) => [r.id, ruleKey(r, ts.version, tenancy)]));
+  const keys = new Map(rules.map((r) => [r.id, ruleKey(r, ts.version, tenancy, copies)]));
   for (const path of files) {
     const text = read(path); const digest = sha(text).slice(0, 24); const test = isTestFile(path); let c; let bad = false;
     for (const r of rules.filter((x) => (x.scope.files === 'test') === test)) {
@@ -81,7 +82,7 @@ export function runRules({ ts, files, read, rules, tenancy = null, cache = null 
         if (!c) { c = parseFile(ts, path, text); if (c.fatal) fatal++; }
         if (c.fatal) { bad = true; break; }
         const own = {}; const lines = text.split(/\r?\n/);
-        res = { key, findings: CHECKS[r.id](c, { tenancy, stats: own }).map((f) => ({ ...f, anchor: lines[f.line - 1] ?? '' })), stats: own };
+        res = { key, findings: CHECKS[r.id](c, { tenancy, copies, stats: own }).map((f) => ({ ...f, anchor: lines[f.line - 1] ?? '' })), stats: own };
         hits.miss++;
         if (cache) (cache[path] ??= {})[r.id] = res;
       }
@@ -101,6 +102,8 @@ export function scan(repo, policy, ts, { changed, useCache = true } = {}) {
   const t0 = Date.now(); const rules = activeRules(policy);
   const ex = policy.exclude.map((g) => new RegExp(globToRe(g)));
   const all = walk(repo, expandPaths(repo, policy.paths), CODE_FILE).filter((f) => !ex.some((r) => r.test(f)));
+  // [2026-12-15 03:39 PM Võ Hoàng] LINT-19 — bản chép khai trong copies mà không nằm trong phạm vi quét thì số đo LINT-006 không đủ: chặn, không coi là không lệch (đóng góp)
+  const live = new Set(all); const lost = (policy.copies ?? []).map((x) => x.path).filter((p) => !live.has(p));
   let tenancy = null; let sqlDirs = [];
   if (policy.tenancy) {
     sqlDirs = expandPaths(repo, policy.tenancy.migrations);
@@ -117,7 +120,7 @@ export function scan(repo, policy, ts, { changed, useCache = true } = {}) {
     scope = { base: changed, files: diff, wide };
   }
   const file = cacheFile(repo); const cache = useCache ? readCache(file) : null;
-  const parts = pairs.filter(([r]) => r.length).map(([r, files]) => runRules({ ts, files, read: (f) => readFileSync(join(repo, f), 'utf8'), rules: r, tenancy, cache }));
+  const parts = pairs.filter(([r]) => r.length).map(([r, files]) => runRules({ ts, files, read: (f) => readFileSync(join(repo, f), 'utf8'), rules: r, tenancy, copies: policy.copies ?? null, cache }));
   if (cache) {
     if (!changed) { const live = new Set(all); for (const k of Object.keys(cache)) if (!live.has(k)) delete cache[k]; }
     mkdirSync(dirname(file), { recursive: true }); writeFileSync(file, JSON.stringify(cache));
@@ -128,7 +131,7 @@ export function scan(repo, policy, ts, { changed, useCache = true } = {}) {
     repo: policy.repo, commit: git(['rev-parse', 'HEAD']), dirty: git(['status', '--porcelain']) !== '', policy_hash: policyHash(policy), rules: Object.fromEntries(rules.map((r) => [r.id, r.version])),
     finished_at: new Date().toISOString(), duration_ms: Date.now() - t0, files: pairs.length === 1 ? all.length : new Set(pairs.flatMap(([r, f]) => (r.length ? f : []))).size,
     tests: all.filter(isTestFile).length, fatal: parts.reduce((s, p) => s + p.fatal, 0), cache: { hit: sum('hit'), miss: sum('miss') }, mutations: Object.assign({}, ...parts.map((p) => p.stats)),
-    missing: rules.some((r) => r.id === 'LINT-004') && !tenancy ? ['LINT-004'] : [], scope, findings: parts.flatMap((p) => p.findings),
+    missing: [...(rules.some((r) => r.id === 'LINT-004') && !tenancy ? ['LINT-004'] : []), ...(rules.some((r) => r.id === 'LINT-006') && lost.length ? ['LINT-006'] : [])], copies_lost: lost, scope, findings: parts.flatMap((p) => p.findings),
   };
 }
 
@@ -144,7 +147,7 @@ export function checkGate({ policy, report, debt, exceptions, now, strict = fals
   if (!report) { add('R-LINT-6', 'blocked', 'chưa có số đo'); return done(); }
   const life = new Map(registry.rules.map((r) => [r.id, r.lifecycle]));
   for (const id of policy.enforce ?? []) if (!['verified', 'enforced'].includes(life.get(id))) add('R-LINT-5', 'blocked', `${id} đang ở nấc ${life.get(id) ?? 'không có'} — chỉ luật verified / enforced trong danh bạ mới được bật chặn`);
-  for (const id of report.missing) add('R-LINT-6', 'blocked', `${id} cần "tenancy" trong chính sách, hoặc khai not_applicable kèm lý do`);
+  for (const id of report.missing) add('R-LINT-6', 'blocked', id === 'LINT-006' ? `copies khai tệp không có trong phạm vi quét: ${(report.copies_lost ?? []).join(', ')} — sửa đường dẫn, hoặc bỏ mục chép đã gỡ` : `${id} cần "tenancy" trong chính sách, hoặc khai not_applicable kèm lý do`);
   if (report.fatal) add('R-LINT-6', 'blocked', `${report.fatal} tệp lỗi cú pháp — số đo không đủ`);
   if (!debt) add('R-LINT-6', 'blocked', 'chưa có sổ nợ ban đầu (debt --init rồi mở PR)');
   else {
@@ -335,9 +338,16 @@ const DEMO_SQL = "CREATE TABLE notes (id bigint PRIMARY KEY, tenant_id bigint NO
 const SHIFTS = 'CREATE TABLE shifts (id bigint, tenant_id bigint);';
 const demoTenancy = () => tenancyCatalog([{ path: 'a.sql', text: DEMO_SQL }, { path: 'modules/pos/migrations/1.sql', text: SHIFTS }, { path: 'modules/crm/migrations/1.sql', text: `${SHIFTS} ALTER TABLE shifts FORCE ROW LEVEL SECURITY;` }], 'tenant_id');
 
+/** Bản chép đã duyệt dùng cho vector LINT-006: dấu băm đúng nội dung các ca tốt. */
+const DEMO_COPIES = [
+  { path: 'src/components/DataGrid.tsx', core: '@bizcity/web-shell/data-grid', digest: 'sha256:566d131afbf8b954a86f77c15f80c4fc7bf24c4bdca74bacef658e8bf4883784' },
+  { path: 'src/lib/format.ts', core: '@bizcity/web-shell/format', digest: 'sha256:3b376abf43d8cb3f696d70fd6077ff75824627b67025782711cbb1b00bb53e5c' },
+  { path: 'src/layout/Shell.tsx', core: '@bizcity/web-shell/shell', digest: 'sha256:37ceecc670fc1cfb9d5cf129e5f858af0dd7658770b306865090595c3b0f624f' },
+];
+
 function selfTestVectors(ts) {
-  const bad = []; let n = 0; let deferred = 0; const tenancy = demoTenancy();
-  const run = (r, x, checks = CHECKS) => checks[r.id](parseFile(ts, x.path, x.lines.join('\n')), { tenancy }).map((f) => f.line);
+  const bad = []; let n = 0; let deferred = 0; const tenancy = demoTenancy(); const copies = DEMO_COPIES;
+  const run = (r, x, checks = CHECKS) => checks[r.id](parseFile(ts, x.path, x.lines.join('\n')), { tenancy, copies }).map((f) => f.line);
   const diff = (checks) => REGISTRY.rules.flatMap((r) => vectorsOf(r).cases.filter((x) => canon(run(r, x, checks)) !== canon(x.expect)).map((x) => `${r.id} ${x.id}: cần dòng ${x.expect}, ra ${run(r, x, checks)}`));
   for (const r of REGISTRY.rules) for (const x of vectorsOf(r).cases) {
     n++; if (x.kind === 'semantic-bad') deferred++;
@@ -362,11 +372,19 @@ function selfTestCache(ts) {
   const src = { 'src/a.ts': "await db.deleteFrom('notes').where('id', '=', id).execute();", 'src/b.ts': "const s = z.string().describe('documentId');", 'test/c.test.ts': "test('x', () => { expect(f(1)).toEqual(f(1)); });" };
   const go = (o = {}) => runRules({ ts, files: Object.keys(src), read: (f) => src[f], rules, tenancy, cache, ...o });
   const eq = (name, r, hit, miss) => { if (r.hits.hit !== hit || r.hits.miss !== miss) bad.push(`đệm ${name}: cần ${hit}/${miss}, ra ${r.hits.hit}/${r.hits.miss}`); };
-  const cold = go(); eq('nguội', cold, 0, 9);
-  const warm = go(); eq('ấm', warm, 9, 0); if (canon(cold.findings) !== canon(warm.findings) || canon(cold.stats) !== canon(warm.stats) || cold.findings.length !== 3) bad.push('đệm ấm ra kết quả khác đệm nguội');
-  eq('sửa một luật', go({ rules: rules.map((r) => (r.id === 'LINT-005' ? { ...r, version: '0.1.1' } : r)) }), 7, 2); go();
-  src['src/b.ts'] += '\n'; eq('sửa một tệp', go(), 5, 4);
-  const rls = go({ tenancy: { ...tenancy, rls: ['assets', 'notes'] } }); eq('đổi RLS', rls, 7, 2); if (rls.findings.some((f) => f.rule === 'LINT-004')) bad.push('bảng vừa ép RLS mà vẫn báo'); go();
+  const cold = go(); eq('nguội', cold, 0, 11);
+  const warm = go(); eq('ấm', warm, 11, 0); if (canon(cold.findings) !== canon(warm.findings) || canon(cold.stats) !== canon(warm.stats) || cold.findings.length !== 3) bad.push('đệm ấm ra kết quả khác đệm nguội');
+  eq('sửa một luật', go({ rules: rules.map((r) => (r.id === 'LINT-005' ? { ...r, version: '0.1.1' } : r)) }), 9, 2); go();
+  src['src/b.ts'] += '\n'; eq('sửa một tệp', go(), 6, 5);
+  const rls = go({ tenancy: { ...tenancy, rls: ['assets', 'notes'] } }); eq('đổi RLS', rls, 9, 2); if (rls.findings.some((f) => f.rule === 'LINT-004')) bad.push('bảng vừa ép RLS mà vẫn báo'); go();
+  // LINT-006: khai bản chép ⇒ chỉ đệm của LINT-006 mất; sửa tệp đã chép ⇒ báo; ghi digest mới (lệch đã duyệt) ⇒ hết báo.
+  const pin = [{ path: 'src/b.ts', core: '@bizcity/demo', digest: copyDigest(src['src/b.ts']) }];
+  const same = go({ copies: pin }); eq('khai bản chép', same, 9, 2); if (same.findings.some((f) => f.rule === 'LINT-006')) bad.push('bản chép đúng dấu băm mà vẫn báo');
+  src['src/b.ts'] += '// sửa riêng\n'; const drift = go({ copies: pin }).findings.filter((f) => f.rule === 'LINT-006');
+  if (drift.length !== 1 || drift[0].path !== 'src/b.ts') bad.push(`sửa tệp đã chép phải báo đúng một lần, ra ${drift.length}`);
+  if (go({ copies: [{ ...pin[0], digest: copyDigest(src['src/b.ts']) }] }).findings.some((f) => f.rule === 'LINT-006')) bad.push('ghi digest mới (lệch đã duyệt) mà vẫn báo');
+  if (go({ copies: [{ ...pin[0], digest: copyDigest(src['src/b.ts'].replace(/\n/g, '\r\n')) }] }).findings.some((f) => f.rule === 'LINT-006')) bad.push('chỉ đổi xuống dòng mà báo lệch');
+  go();
   src['src/b.ts'] = 'const = ;'; const broken = go(); if (broken.fatal !== 1 || cache['src/b.ts']) bad.push('tệp lỗi cú pháp phải đếm fatal và không vào đệm');
   if (go().fatal !== 1) bad.push('lượt sau của tệp lỗi không được coi là đạt');
   // Lớp semantic: không cho gửi ⇒ không gọi; vượt hạn mức, có bí mật ⇒ chặn trước khi gọi.

@@ -21,5 +21,6 @@ Ký hiệu: ☐ chưa · 🟡 đang · ✅ xong · ⛔ chờ. "Xong" = có mã h
 | LINT-14 | Lint tự chạy ở open-ketoan: bước chỉ báo trong hook pre-push, `npm run lint:opensilk` quét cả repo (giữ chỗ #1866, mã #1867) <!-- [2026-12-15 06:40 PM Johnny Chu - Chu Hoàng Anh] LINT-17 --> | ✅ |
 | LINT-17 | Lượt quét thật ngày 15/12 trên `main` cả bốn repo, không đệm, ghi sổ + bảng điểm: open-ketoan 2350 tệp, open-silk 824, open-cake 199, open-kiot 50 (nhánh #41, đo lại trên main 8328447 cùng kết quả); 0 phát hiện; LINT-004 còn 1 / 2 / 8 lệnh ghi trên bảng chưa biết ở ketoan / silk / cake <!-- [2026-12-15 06:40 PM Johnny Chu - Chu Hoàng Anh] LINT-17 --> | ✅ |
 <!-- [2026-12-15 06:31 PM Johnny Chu - Chu Hoàng Anh] LINT-18 — sửa giờ dấu (không sửa dấu cũ): các dấu LINT-17 ghi 06:40 PM, giờ thật 06:01 PM (commit 7fd9b7f) -->
+| LINT-19 | LINT-006 no-silent-copy-drift: `copies` trong chính sách, so dấu băm bản đã duyệt, vector 3 xấu / 4 tốt, test đệm và lệch đã duyệt (open-ketoan S047-44, open-silk PHASE-008 SUC-08a) <!-- [2026-12-15 03:40 PM Võ Hoàng] LINT-19 (đóng góp) --> | 🟡 |
 | LINT-10 | Lượt semantic thật đầu tiên: chủ chọn provider, cho phép gửi mã, đặt hạn mức | ⛔ |
 | LINT-11 | Người rà độc lập gán nhãn; đủ điều kiện mới đề nghị nâng nấc | ⛔ |

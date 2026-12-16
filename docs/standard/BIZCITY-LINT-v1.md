@@ -33,8 +33,26 @@ Nguồn duy nhất là [`schema/lint/registry.json`](../../schema/lint/registry.
 | LINT-003 | no-volatile-prompt-prefix | giờ, mã ngẫu nhiên nằm ở đầu prompt, làm mất đệm |
 | LINT-004 | no-unscoped-resource-mutation | sửa, xoá dữ liệu đơn vị mà không thấy ranh giới đơn vị |
 | LINT-005 | no-redundant-api-copy | mô tả API chỉ nhắc lại tên trường (không phải API trùng chức năng) |
+| LINT-006 | no-silent-copy-drift | tệp app mà lõi đã chép bị sửa khác bản đã duyệt (§2a) |
 
 Bí danh `OSQ-001…005` trỏ về cùng số.
+
+### 2a. Bản chép của lõi (LINT-006)
+<!-- [2026-12-15 03:40 PM Võ Hoàng] LINT-19 — luật thứ sáu: rào lệch bản chép (open-ketoan S047-44, open-silk PHASE-008 SUC-08a), nấc shadow (đóng góp) -->
+
+Khi lõi đã chép một phần của app thành mảnh dùng chung, app khai tệp đó trong `copies` của `bizcity.lint.json`, mỗi tệp một mục:
+
+```json
+"copies": [
+  { "path": "apps/web/src/components/DataGrid.tsx", "core": "@bizcity/web-shell/data-grid", "digest": "sha256:<64 ký tự>" }
+]
+```
+
+- `digest` là sha256 của bản đã duyệt, xuống dòng CRLF / LF coi như nhau. Nội dung khác dấu ⇒ LINT-006 báo, chỉ tới mảnh lõi.
+- Mặc định sửa ở lõi rồi app dùng lại. Lệch có lý do thì ghi digest mới vào `copies` trong PR có người duyệt, hoặc ngoại lệ R-LINT-7 cho đúng phát hiện đó.
+- Mục khai tệp không có trong phạm vi quét ⇒ BỊ CHẶN (R-LINT-6): không coi tệp đã gỡ là "không lệch".
+- `copies` không thuộc phạm vi đo của luật khác: thêm hay sửa mục không phải lập lại sổ nợ.
+- Không có `copies` ⇒ luật không có gì để so, không báo, không chặn.
 
 ## 3. Luật của chuẩn
 

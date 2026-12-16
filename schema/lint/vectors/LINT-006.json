@@ -1,0 +1,94 @@
+{
+ "rule": "LINT-006",
+ "cases": [
+  {
+   "id": "b01-edited",
+   "set": "calibration",
+   "kind": "bad",
+   "path": "src/components/DataGrid.tsx",
+   "why": "Lõi đã chép DataGrid; app thêm một dòng vào bản của mình.",
+   "lines": [
+    "export function DataGrid(props) {",
+    "  const sorted = sortRows(props.rows);",
+    "  return renderGrid(props);",
+    "}"
+   ],
+   "expect": [
+    1
+   ]
+  },
+  {
+   "id": "b02-one-char",
+   "set": "calibration",
+   "kind": "bad",
+   "path": "src/lib/format.ts",
+   "why": "Đổi một chữ cũng là lệch.",
+   "lines": [
+    "export const fmtMoney = (n) => n.toLocaleString('en-US');"
+   ],
+   "expect": [
+    1
+   ]
+  },
+  {
+   "id": "g01-unchanged",
+   "set": "calibration",
+   "kind": "good",
+   "path": "src/components/DataGrid.tsx",
+   "why": "Đúng bản đã duyệt.",
+   "lines": [
+    "export function DataGrid(props) {",
+    "  return renderGrid(props);",
+    "}"
+   ],
+   "expect": []
+  },
+  {
+   "id": "g02-not-declared",
+   "set": "calibration",
+   "kind": "good",
+   "path": "src/components/Toolbar.tsx",
+   "why": "Tệp không khai trong copies.",
+   "lines": [
+    "export const Toolbar = () => null;"
+   ],
+   "expect": []
+  },
+  {
+   "id": "g03-crlf",
+   "set": "calibration",
+   "kind": "good",
+   "path": "src/lib/format.ts",
+   "why": "Chỉ đổi xuống dòng (máy Windows).",
+   "lines": [
+    "export const fmtMoney = (n) =>\r",
+    "  n.toLocaleString('vi-VN');"
+   ],
+   "expect": []
+  },
+  {
+   "id": "b03-layout-edited",
+   "set": "holdout",
+   "kind": "bad",
+   "path": "src/layout/Shell.tsx",
+   "why": "Bản chép khung bị sửa.",
+   "lines": [
+    "export const Shell = ({ children }) => <main>{children}</main>;"
+   ],
+   "expect": [
+    1
+   ]
+  },
+  {
+   "id": "g04-same-name-other-dir",
+   "set": "holdout",
+   "kind": "good",
+   "path": "src/features/report/DataGrid.tsx",
+   "why": "Cùng tên tệp nhưng khác chỗ, không khai.",
+   "lines": [
+    "export const DataGrid = () => null;"
+   ],
+   "expect": []
+  }
+ ]
+}

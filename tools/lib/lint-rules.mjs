@@ -3,6 +3,8 @@
 // [2026-12-14 10:02 PM Johnny Chu - Chu Hoàng Anh] LINT-01 — phần tất định của năm luật OpenSilk Lint (BIZCITY-LINT-v1.md). Chỉ tìm mẫu thấy rõ trong MỘT tệp; phần cần suy luận để lớp semantic.
 //   TypeScript do repo được quét cung cấp (R-PLAT-5), nhận qua tham số `ts`. Mỗi hàm luật: (c, ctx) => [{ line, message }] — không đọc đĩa, không gọi mạng.
 
+import { createHash } from 'node:crypto';
+
 /** Đổi phần dùng chung bên dưới theo cách làm đổi kết quả ⇒ tăng số này: đệm của mọi luật hết hiệu lực. */
 export const HELPERS_VERSION = 1;
 const TEST_FILE = /(^|\/)(tests?|__tests__)\/|\.(test|spec)\.[cm]?[jt]sx?$/;
@@ -294,9 +296,22 @@ function redundantCopy(c) {
   return out;
 }
 
-export const CHECKS = { 'LINT-001': selfProving, 'LINT-002': duplicatePayload, 'LINT-003': volatilePrefix, 'LINT-004': unscopedMutation, 'LINT-005': redundantCopy };
+// ── LINT-006 — bản chép của lõi không lệch lặng lẽ ───────────────────────────────────────────
+// [2026-12-15 03:38 PM Võ Hoàng] LINT-19 — open-ketoan S047-44 (open-silk PHASE-008 SUC-08a): tệp app mà lõi đã chép có dấu băm bản đã duyệt trong `copies` của chính sách; khác dấu ⇒ cảnh báo, chỉ tới mảnh lõi (đóng góp)
+/** Dấu băm của một bản chép: bỏ khác biệt xuống dòng CRLF / LF để đổi máy không thành "lệch". */
+export const copyDigest = (text) => `sha256:${createHash('sha256').update(text.replace(/\r\n/g, '\n')).digest('hex')}`;
+
+function copyDrift(c, ctx) {
+  const hit = (ctx.copies ?? []).find((x) => x.path === c.path);
+  if (!hit) return [];
+  const now = copyDigest(c.text);
+  if (now === hit.digest) return [];
+  return [{ line: 1, message: `bản chép của ${hit.core} đã khác bản đã duyệt (${hit.digest.slice(7, 19)} → ${now.slice(7, 19)}): sửa ở lõi rồi dùng lại; lệch có lý do thì ghi digest mới vào copies kèm PR có người duyệt` }];
+}
+
+export const CHECKS = { 'LINT-001': selfProving, 'LINT-002': duplicatePayload, 'LINT-003': volatilePrefix, 'LINT-004': unscopedMutation, 'LINT-005': redundantCopy, 'LINT-006': copyDrift };
 /** Phần riêng của từng luật trong khoá đệm: sửa cách dò của một luật chỉ làm mất đệm của luật đó. */
 export const PARTS = {
   'LINT-001': [selfProving, comparison, mockValues, METAMORPHIC], 'LINT-002': [duplicatePayload, LARGE, HISTORY, SAVE_FN], 'LINT-003': [volatilePrefix, VOLATILE, PROMPT_NAME, NOT_PREFIX],
-  'LINT-004': [unscopedMutation, tenancyCatalog, moduleSchema, RAW_WRITE, LIMITS], 'LINT-005': [redundantCopy, letters, ONE_NAME],
+  'LINT-004': [unscopedMutation, tenancyCatalog, moduleSchema, RAW_WRITE, LIMITS], 'LINT-005': [redundantCopy, letters, ONE_NAME], 'LINT-006': [copyDrift, copyDigest],
 };

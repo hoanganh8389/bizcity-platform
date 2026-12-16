@@ -22,6 +22,7 @@ Một nhóm chỉ số của bảng điểm chất lượng, theo chuẩn [`bizc
 | LINT-003 Phần đầu prompt không biến động | 0.1.0 | shadow | 0 | 0 | 0 | 0 | 0 | 0 | 0 | chưa đo | chưa đo |
 | LINT-004 Không sửa, xoá dữ liệu ngoài phạm vi đơn vị | 0.2.0 | shadow | 0 | 0 | 0 | 0 | 0 | 14 | 23 | 0 % | chưa đo |
 | LINT-005 Mô tả API phải thêm thông tin | 0.1.0 | shadow | 0 | 0 | 0 | 0 | 0 | 0 | 0 | chưa đo | chưa đo |
+| LINT-006 Bản chép của lõi không lệch lặng lẽ | 0.1.0 | shadow | không áp dụng | không áp dụng | không áp dụng | không áp dụng | 0 | 0 | 0 | chưa đo | chưa đo |
 
 ## LINT-004: lệnh sửa / xoá được bảo vệ bằng gì
 
