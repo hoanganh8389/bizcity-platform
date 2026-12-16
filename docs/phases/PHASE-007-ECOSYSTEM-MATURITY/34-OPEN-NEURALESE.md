@@ -49,8 +49,8 @@ Số 11 sợi khác số 8 của đợt công bố đầu ([30 §6g](30-SILK-THR
 | C03 | không mất quy tắc, ngoại lệ, mâu thuẫn, câu mở | ca ON-C03 + bench: 64 / 64 quy tắc, 0 mất | ĐẠT |
 | C04 | ngân sách | ca ON-C04 (3 ca) | ĐẠT |
 | C05 | stale, không tự nâng | ca ON-C05 (2 ca); đọc offline giữ nguyên `trust` như lúc phát, kèm thế hệ và tuổi thư viện (ca ON-C05 ở `silk-offline`) <!-- [2026-12-16 12:14 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-C12 --> | ĐẠT |
-| C06 | đồng ý, quyền, cache | dùng `publish` cũ; chiếu chưa đi qua Library | chưa |
-| C07 | đầu vào hỏng, chèn chỉ thị | ca ON-C07, ON-D0…D4 | ĐẠT (phần tệp); URL độc, payload lớn: chưa |
+| C06 | đồng ý, quyền, cache | phép chiếu đi qua Library từ thế hệ 37: chỉ sợi `sharing: library` + đồng ý nội dung mới mang essence, còn lại NOT_SHARED (ca ON-C04, SC-P3…P5); bản sao đã ký trên đĩa khi website không trả lời (ON-C12) <!-- [2026-12-16 12:19 PM Johnny Chu - Chu Hoàng Anh] MAT-14 C06 --> | ĐẠT (đồng ý, quyền, bản sao đã ký); bộ nhớ đệm của website: chưa đo |
+| C07 | đầu vào hỏng, chèn chỉ thị | ca ON-C07, ON-D0…D4; 6 vector URL độc chung Node + PHP (`javascript:`, http, máy chủ giả, `..`, không phải `.silk.md`, kèm truy vấn); payload vượt trần (essence, thẻ, số mục, khái niệm) loại cả tệp; đọc offline có trần 4 MiB / 16 MiB <!-- [2026-12-16 12:19 PM Johnny Chu - Chu Hoàng Anh] MAT-14 C07 --> | ĐẠT |
 | C08 | CLI cũ, ghim, rollback | 50 lệnh test cũ đạt; rollback = ghim commit cũ; chạy thật qua bốn kit (fetch · verify · find · project · verify) 6/6 mỗi kit | ĐẠT <!-- [2026-12-15 04:32 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-03 --> |
 | C09 | 7 loại | schema có enum 7 loại; adapter mới có `business-silk`; adapter `function`, `contract` (ON-08a + `schema/**` ở ON-08c), `evidence`, `failure-knowledge` (ON-08b); `framework`, `workflow` (ON-08d) — đủ 7 loại | ĐẠT |
 | C10 | tra vi/en, không khớp, mơ hồ | — | chưa (chưa có bộ câu có nhãn cho Silk) |

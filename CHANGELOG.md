@@ -2,6 +2,7 @@
 
 ## [Chưa phát hành] — PHASE-009 UIU-07a báo cáo phát hành <!-- [2026-12-16 12:01 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-07a -->
 
+- Open Neuralese C07: thêm 6 vector URL độc dùng chung Node và PHP; payload vượt trần bị loại cả tệp; `silk.mjs library` không đọc manifest > 4 MiB hay tệp > 16 MiB. C06 ghi bằng chứng đồng ý / quyền / bản sao đã ký.
 - `bizcity_conformance_report@1`: `tool` nhận thêm `release-check`, `standard` nhận thêm `bizcity_release@N` (chỉ thêm; báo cáo cũ vẫn hợp lệ). Dùng cho `bizcity release check` của open-silk (S005-UC-1). `BIZCITY-RELEASE-v1` §6 ghi mã SC-UC-1…7.
 
 ## Chưa phát hành — MAT-15 Open Neuralese định vị (15/12/2026) <!-- [2026-12-15 05:52 PM Johnny Chu - Chu Hoàng Anh] MAT-15 ON-POS -->
