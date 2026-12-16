@@ -187,5 +187,9 @@ export function intakeRecordSelfTest(want, { evaluateTask, SCHEMA }) {
     want('UIU-AT-20 silk new: id đã có / trùng ý định / nguồn hoặc symbol không có / thiếu quy tắc / chữ phá bảng ⇒ từ chối, không để lại tệp', refused === 6 && !existsSync(join(dir, 'docs/silk/purchasing.x.silk.md')));
     silkNew(dir, { id: 'purchasing.y', title: 'Giữ chuyển hàng', intent: 'cửa hàng xin chuyển hàng nhưng giữ lại', distinct_from: ['inventory.transfer-request'], rules: [{ text: 'r', sources: ['src/a.ts#canChange'] }] });
     want('UIU-AT-20 silk new: khai --distinct-from ⇒ được tạo, ghi thành related, check sạch', /related: \[inventory\.transfer-request\]/.test(readFileSync(join(dir, 'docs/silk/purchasing.y.silk.md'), 'utf8')) && check(dir).findings.length === 0);
+    // [2026-12-16 02:53 PM Johnny Chu - Chu Hoàng Anh] DSG-LEAN — CREATE hồi cứu bằng lệnh giữ origin retrospective; origin lạ bị từ chối
+    silkNew(dir, { id: 'purchasing.z', title: 'Hạn trả hàng cũ', intent: 'hạn trả nhà cung cấp đã có từ trước', origin: 'retrospective', rules: [{ text: 'r', sources: ['src/a.ts#canChange'] }] });
+    let badOrigin = false; try { silkNew(dir, { id: 'purchasing.w', title: 'T', intent: 'hoá đơn đỏ gộp tháng', origin: 'imported', rules: [{ text: 'r', sources: ['src/a.ts#canChange'] }] }); } catch { badOrigin = true; }
+    want('DSG-LEAN silk new --origin retrospective: sợi hồi cứu dựng bằng lệnh, check sạch; origin lạ ⇒ từ chối', /\norigin: retrospective\n/.test(readFileSync(join(dir, 'docs/silk/purchasing.z.silk.md'), 'utf8')) && check(dir).findings.length === 0 && badOrigin && !existsSync(join(dir, 'docs/silk/purchasing.w.silk.md')));
   } finally { rmSync(dir, { recursive: true, force: true }); rmSync(led, { recursive: true, force: true }); }
 }

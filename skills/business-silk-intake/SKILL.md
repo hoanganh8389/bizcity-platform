@@ -1,6 +1,6 @@
 ---
 name: business-silk-intake
-description: Dùng NGAY khi nhận một yêu cầu có nghiệp vụ và trước khi lập kế hoạch hay viết code — người dùng đưa PDF, Word, Excel, ảnh màn hình, mockup, issue, phiếu nghiệp vụ, hoặc chỉ nói "triển khai nghiệp vụ này", "thêm quy định…", "sửa lỗi tính sai…". Tìm tri thức đã có, tách quy tắc và điều chưa chốt, quyết định REUSE / EVOLVE / CREATE / NO-OP, tạo sợi Silk nháp trước code và giữ một Silk ID tới bằng chứng. Người dùng không cần biết Silk là gì.
+description: Dùng NGAY khi nhận một yêu cầu có nghiệp vụ và trước khi lập kế hoạch hay viết code — người dùng đưa PDF, Word, Excel, ảnh màn hình, mockup, issue, phiếu nghiệp vụ, hoặc chỉ nói "triển khai nghiệp vụ này", "thêm quy định…", "sửa lỗi tính sai…". Tìm tri thức đã có, tách quy tắc và điều chưa chốt, quyết định REUSE / EVOLVE / CREATE / NO-OP, tạo sợi Silk nháp trước code và giữ một Silk ID tới bằng chứng. Cũng dùng khi task buộc phải tìm hiểu một luật nghiệp vụ cũ chưa có sợi, để giữ lại điều đã tìm. Người dùng không cần biết Silk là gì.
 ---
 
 <!-- [2026-12-14 05:40 PM Johnny Chu - Chu Hoàng Anh] MAT-12 — tiếp nhận nghiệp vụ thành Silk trước khi code; thí điểm ở open-ketoan -->
@@ -17,6 +17,21 @@ Chuẩn: [`bizcity_silk_thread@1`](../../docs/standard/BIZCITY-SILK-THREAD-v1.md
 |---|---|
 | Quy tắc, công thức, hạn mức, ai được làm gì, trạng thái, ngoại lệ; lỗi mà cách sửa đổi hoặc làm rõ một luật | làm đủ các bước |
 | Giao diện thuần, chính tả, refactor, nâng gói, lỗi kỹ thuật không đổi luật | dừng ở đây, không cần ghi gì |
+
+## Không phí tri thức đã phải tìm (Never Waste Discovery)
+
+<!-- [2026-12-16 02:53 PM Johnny Chu - Chu Hoàng Anh] DSG-LEAN — Dual Silk Growth bản gọn: hồi cứu và native trong cùng một vòng làm việc, không thêm quy trình -->
+
+Phần lớn nghiệp vụ đã có từ trước nhưng chưa có sợi. Khi task buộc bạn đọc phiếu, mã, test hay lịch sử để hiểu một luật cũ, giữ lại luật đó, đừng để lần sau người khác phải tìm lại. Đây là cách làm mặc định của bốn quyết định ở dưới, không phải việc riêng:
+
+- **Chỉ giữ điều task đã cần tìm.** Không quét thêm repo, không tạo sợi để tăng số đếm. Không có gì đáng giữ thì NO-OP.
+- **Luật cũ chưa có sợi, có nguồn:** CREATE với `origin: retrospective` — `silk new … --origin retrospective` (nguồn phải có ở HEAD). Luật chỉ còn trong lịch sử thì dẫn bằng ref lịch sử (`<sha>:<đường dẫn>`), không coi là còn hiệu lực ở HEAD.
+- **Đã có sợi cùng ý định:** EVOLVE cùng ID, giữ nguyên `origin`. Chỉ đổi ref, từ khoá, định dạng hay REPIN không phải tri thức mới.
+- **Task vừa cũ vừa mới, chưa có sợi:** một sợi retrospective cho cùng ý định, ghi rõ trong `Lịch sử` **luật cũ** (commit trước thay đổi) và **phần mới** của task, dẫn phiếu hoặc PR chốt phần mới. Không đổi sang `native` để tăng chỉ số; không bắt hai tệp hay hai phiên bản. Ý định mới tách biệt thật thì ID riêng, `origin: native`.
+- **Nguồn mâu thuẫn hoặc thiếu:** ghi `Mâu thuẫn chưa giải` / `Chưa quyết`, giữ trạng thái thấp; không suy quyết định nghiệp vụ từ mã.
+- **Ghi công** theo người có tên trong nguồn (phiếu, PR, biên bản), không theo người commit hay `git blame`.
+
+Hồi cứu không thay bằng chứng native: việc trong cohort UIU-05b vẫn phải đủ quy trình native (tra trước mã, biên nhận `intake start`…); `intake-gate` không tính việc chế độ `owner-retrospective`. Không có cổng chặn nào cho hồi cứu. Số đếm xem bằng `silk daily` / `silk kpi` (đã tách retrospective / native / ENRICHED / VERIFIED); không lập sổ riêng.
 
 ## Trước khi code
 
@@ -36,7 +51,7 @@ Chuẩn: [`bizcity_silk_thread@1`](../../docs/standard/BIZCITY-SILK-THREAD-v1.md
 
    Phân vân giữa EVOLVE và CREATE: nếu người nghiệp vụ gọi hai thứ bằng hai tên và cho chúng chạy song song thì CREATE và ghi `related`.
 5. **Ghi đặc tả đã làm sạch** vào chỗ repo quy định (phiếu nghiệm thu, hoặc `docs/BUSINESS-SPEC.md`) rồi commit. Không đưa tệp gốc, ảnh chụp, tên khách, tên cửa hàng, tên người, số liệu thật vào repo công khai; dùng số minh hoạ.
-6. **Tạo hoặc sửa sợi nháp**, ghim commit vừa tạo: khuôn [`templates/silk-thread/TEMPLATE.silk.md`](../../templates/silk-thread/TEMPLATE.silk.md), `origin: native`, `spec: proposed` (hoặc `mixed`), `implementation: spec-only`, `verification: none`, `acceptance: not-recorded`, `sharing: repo`. Quy tắc dẫn phiếu ở bước 5. Chạy `silk index --repo .` và `silk check --repo .`, commit.
+6. **Tạo hoặc sửa sợi nháp**, ghim commit vừa tạo: khuôn [`templates/silk-thread/TEMPLATE.silk.md`](../../templates/silk-thread/TEMPLATE.silk.md), `origin: native` (luật đã có từ trước: `retrospective`, xem mục trên), `spec: proposed` (hoặc `mixed`), `implementation: spec-only`, `verification: none`, `acceptance: not-recorded`, `sharing: repo`. Quy tắc dẫn phiếu ở bước 5. Chạy `silk index --repo .` và `silk check --repo .`, commit.
 7. **Lập kế hoạch**: mỗi năng lực một dòng REUSE / ADAPT / A / B / C (bảng `CAPABILITY-MAP` hoặc mục kế hoạch của phiếu).
 8. **Còn điều chưa chốt thì hỏi gọn một lần**, kèm phương án đề xuất và hệ quả. Không tự chốt thay. Phần không phụ thuộc câu trả lời thì làm tiếp nếu luật của repo cho phép.
 
