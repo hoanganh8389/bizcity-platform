@@ -1,0 +1,216 @@
+{
+  "schema_version": "open_neuralese_failure@1",
+  "repo": "hoanganh8389/open-ketoan",
+  "source_sha": "505d1f0a99dff350aaa30377472c016aea97972b",
+  "items": [
+    {
+      "ref": "hoanganh8389/open-ketoan:apps/web/src/features/posting/QuyTacHachToanPage",
+      "id": "apps/web/src/features/posting/QuyTacHachToanPage",
+      "path": "apps/web/src/features/posting/QuyTacHachToanPage.failure-map.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/505d1f0a99dff350aaa30377472c016aea97972b/apps/web/src/features/posting/QuyTacHachToanPage.failure-map.json",
+      "source_digest": "sha256:1bcf8bd92e34e8df4949c6df8cb3f1defb87f540ee71536a7eaf84b202aae36a",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 70,
+        "essence": 319,
+        "context": 1009
+      },
+      "card": "# ACC41 — ACC41 — Quy tắc hạch toán: Đổi cặp Nợ / Có lý do phiếu kế toán (Chênh lệch két máy bán, NT-BH-042) (bản đồ lỗi)\napps/web/src/features/posting/QuyTacHachToanPage.tsx · 3 lỗi: 3 chặn, 0 cảnh báo, 0 thông tin · thao tác: sua\n",
+      "essence": "# ACC41 — ACC41 — Quy tắc hạch toán: Đổi cặp Nợ / Có lý do phiếu kế toán (Chênh lệch két máy bán, NT-BH-042) (bản đồ lỗi)\napps/web/src/features/posting/QuyTacHachToanPage.tsx · 3 lỗi: 3 chặn, 0 cảnh báo, 0 thông tin · thao tác: sua\n## Lỗi\nACC41-01 [block] sua · VALIDATION_ERROR — khi: TK là tài khoản tổng hợp (vd 138) hoặc ngoài phạm vi đầu số (vd 6421, 64111; Có 3381 cho lý do thiếu) ⟨bắt ở ui, kernel; field debitAccount⟩\n  gợi ý cho người dùng: Chọn tài khoản chi tiết trong phạm vi ghi dưới ô\n  test: apps/api/test/nt-bh-042-lech-ket-quy-tac.test.ts#VALIDATION_ERROR\nACC41-02 [block] sua · CONFLICT — khi: Người khác vừa đổi cặp tài khoản của lý do sau khi mở hộp thoại ⟨bắt ở kernel⟩\n  gợi ý cho người dùng: Tải lại màn rồi sửa trên cặp mới\n  test: apps/api/test/nt-bh-042-lech-ket-quy-tac.test.ts#CONFLICT\nACC41-03 [block] sua · FORBIDDEN — khi: Người không có settings:write gọi thẳng API ⟨bắt ở ui, kernel⟩\n  gợi ý cho người dùng: Nhờ kế toán trưởng đổi; nút đã ẩn với người không quyền\n  test: apps/api/test/nt-bh-042-lech-ket-quy-tac.test.ts#FORBIDDEN\n"
+    },
+    {
+      "ref": "hoanganh8389/open-ketoan:apps/web/src/features/system/ConfigChangeForm",
+      "id": "apps/web/src/features/system/ConfigChangeForm",
+      "path": "apps/web/src/features/system/ConfigChangeForm.failure-map.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/505d1f0a99dff350aaa30377472c016aea97972b/apps/web/src/features/system/ConfigChangeForm.failure-map.json",
+      "source_digest": "sha256:81dcd6832b443ba5156bc0697ec6996a61558b74d554d2d05f35c070b0c14150",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 67,
+        "essence": 318,
+        "context": 1246
+      },
+      "card": "# HT13 — HT13 — Cấu hình hệ thống: đổi giá trị một khoá cấu hình (nhập → xem tác động → lưu) (bản đồ lỗi)\napps/web/src/features/system/ConfigChangeForm.tsx · 3 lỗi: 3 chặn, 0 cảnh báo, 0 thông tin · thao tác: sua\n",
+      "essence": "# HT13 — HT13 — Cấu hình hệ thống: đổi giá trị một khoá cấu hình (nhập → xem tác động → lưu) (bản đồ lỗi)\napps/web/src/features/system/ConfigChangeForm.tsx · 3 lỗi: 3 chặn, 0 cảnh báo, 0 thông tin · thao tác: sua\n## Lỗi\nHT13-01 [block] sua · PERIOD_LOCKED — khi: Ngày hiệu lực thuộc kỳ đã khoá và khoá thuộc loại ảnh hưởng sổ ⟨bắt ở ui, kernel; field validFrom⟩\n  gợi ý cho người dùng: Chọn ngày hiệu lực trong kỳ đang mở, hoặc mở khoá kỳ trước rồi lưu lại\n  test: apps/api/test/cau-hinh-doi-khoa-a.test.ts#PERIOD_LOCKED\nHT13-02 [block] sua · VALIDATION_ERROR — khi: Thiếu lý do hoặc lý do dưới 3 ký tự (khoá loại A, hoặc hiệu lực lùi về trước hôm nay) ⟨bắt ở ui, kernel; field reason⟩\n  gợi ý cho người dùng: Ghi lý do đổi, ít nhất 3 ký tự\n  test: apps/api/test/cau-hinh-doi-khoa-a.test.ts#VALIDATION_ERROR\nHT13-03 [block] sua · VALIDATION_ERROR — khi: Căn cứ sai khuôn ⟨bắt ở kernel; field basisDoc⟩\n  gợi ý cho người dùng: Sửa căn cứ theo câu báo dưới nút, hoặc để trống ô căn cứ\n  test: apps/api/test/cau-hinh-can-cu.test.ts#VALIDATION_ERROR\n"
+    },
+    {
+      "ref": "hoanganh8389/open-ketoan:modules/loyalty/web/screens/diem/CaiDatHangForm",
+      "id": "modules/loyalty/web/screens/diem/CaiDatHangForm",
+      "path": "modules/loyalty/web/screens/diem/CaiDatHangForm.failure-map.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/505d1f0a99dff350aaa30377472c016aea97972b/modules/loyalty/web/screens/diem/CaiDatHangForm.failure-map.json",
+      "source_digest": "sha256:f5b79fff0b3f1c34c1b5f371d374bb9527c5a006318073decfbba3a9927df8a1",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 64,
+        "essence": 669,
+        "context": 1932
+      },
+      "card": "# BH19CD — BH19 — Cài đặt + bảng hạng (bước 1, áp Tất cả / chọn cửa hàng) (bản đồ lỗi)\nmodules/loyalty/web/screens/diem/CaiDatHangForm.tsx · 7 lỗi: 7 chặn, 0 cảnh báo, 0 thông tin · thao tác: sua, luu-nhap, gui\n",
+      "essence": "# BH19CD — BH19 — Cài đặt + bảng hạng (bước 1, áp Tất cả / chọn cửa hàng) (bản đồ lỗi)\nmodules/loyalty/web/screens/diem/CaiDatHangForm.tsx · 7 lỗi: 7 chặn, 0 cảnh báo, 0 thông tin · thao tác: sua, luu-nhap, gui\n## Lỗi\nBH19CD-01 [block] sua · FORBIDDEN — khi: Người dùng không có quyền lập / sửa / duyệt chính sách tích điểm ⟨bắt ở ui, module⟩\n  gợi ý cho người dùng: Bạn chưa có quyền này — nhờ quản trị cấp quyền Chính sách tích điểm (nút đã ẩn khi không có quyền)\n  test: apps/api/test/nt-bh-039-tich-diem.test.ts#FORBIDDEN\nBH19CD-02 [block] sua · CONFLICT — khi: Người khác vừa lưu nháp (revision lệch) ⟨bắt ở ui, module⟩\n  gợi ý cho người dùng: Nháp đã đổi lúc … bởi … — bấm Tải lại nháp rồi sửa tiếp\n  test: apps/api/test/nt-bh-039-tich-diem.test.ts#LOYALTY_DRAFT_CHANGED\nBH19CD-03 [block] sua · CONFLICT — khi: Sửa nháp đã phát hành ⟨bắt ở ui, module⟩\n  gợi ý cho người dùng: Bản đã phát hành không sửa — bấm \"Sửa từ bản hiện hành\" để lập nháp mới\n  test: apps/api/test/nt-bh-039-tich-diem.test.ts#LOYALTY_DRAFT_STATE\nBH19CD-04 [block] gui · VALIDATION_ERROR — khi: Mã hạng trùng hoặc bảng hạng rỗng (LOYALTY_TIER_INVALID) ⟨bắt ở ui, module; field tiers.*.key⟩\n  gợi ý cho người dùng: Mỗi hạng một mã, cần ít nhất một hạng (vd Thành viên từ 0 điểm)\n  test: modules/loyalty/test/program-draft.test.ts#DRAFT_CODES.tier\nBH19CD-05 [block] luu-nhap · VALIDATION_ERROR — khi: Hệ số hạng ≤ 0 hoặc điểm tối thiểu âm (sai kiểu số) ⟨bắt ở ui, module; field tiers.*.multiplier⟩\n  gợi ý cho người dùng: Hệ số hạng phải > 0, điểm tối thiểu ≥ 0 — sửa ô tô đỏ\n  test: apps/api/test/nt-bh-039-tich-diem.test.ts#VALIDATION_ERROR\nBH19CD-06 [block] gui · VALIDATION_ERROR — khi: Tên gọi điểm trống (LOYALTY_FIELD_REQUIRED) ⟨bắt ở ui, module; field settings.pointLabel⟩\n  gợi ý cho người dùng: Nhập tên gọi điểm (vd \"điểm\")\n  test: modules/loyalty/test/program-draft.test.ts#DRAFT_CODES.required\nBH19CD-07 [block] them · VALIDATION_ERROR — khi: Chọn cửa hàng nhưng không tích cửa hàng nào, hoặc cửa hàng không có ở danh mục (LOYALTY_BRANCH_UNKNOWN) ⟨bắt ở ui, module; selector target⟩\n  gợi ý cho người dùng: Chọn ít nhất một cửa hàng, hoặc chọn Tất cả cửa hàng\n  test: apps/api/test/nt-bh-059-tich-diem-de-dung.test.ts#LOYALTY_BRANCH_UNKNOWN\n"
+    },
+    {
+      "ref": "hoanganh8389/open-ketoan:modules/loyalty/web/screens/diem/ChuongTrinhModal",
+      "id": "modules/loyalty/web/screens/diem/ChuongTrinhModal",
+      "path": "modules/loyalty/web/screens/diem/ChuongTrinhModal.failure-map.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/505d1f0a99dff350aaa30377472c016aea97972b/modules/loyalty/web/screens/diem/ChuongTrinhModal.failure-map.json",
+      "source_digest": "sha256:9c4f0701b6da680a6a2368ca983446024d4ec2e8ffe9ac8fc0f0d432cf1d4bbf",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 66,
+        "essence": 451,
+        "context": 1701
+      },
+      "card": "# BH19CT — BH19 — Chương trình tích điểm / đổi điểm (áp Tất cả / chọn cửa hàng) (bản đồ lỗi)\nmodules/loyalty/web/screens/diem/ChuongTrinhModal.tsx · 4 lỗi: 4 chặn, 0 cảnh báo, 0 thông tin · thao tác: them, sua, duyet\n",
+      "essence": "# BH19CT — BH19 — Chương trình tích điểm / đổi điểm (áp Tất cả / chọn cửa hàng) (bản đồ lỗi)\nmodules/loyalty/web/screens/diem/ChuongTrinhModal.tsx · 4 lỗi: 4 chặn, 0 cảnh báo, 0 thông tin · thao tác: them, sua, duyet\n## Lỗi\nBH19CT-01 [block] them · VALIDATION_ERROR — khi: Thiếu tên / số điểm / số tiền / mã hàng / phần thưởng (LOYALTY_FIELD_REQUIRED) — trả mọi lỗi một lần, đường dẫn policies.0.* ⟨bắt ở ui, module; field policies.0.title⟩\n  gợi ý cho người dùng: Ô tô đỏ ở thẻ có dấu ⚠ — sửa rồi lưu lại\n  test: apps/api/test/nt-bh-059-tich-diem-de-dung.test.ts#LOYALTY_FIELD_REQUIRED\nBH19CT-02 [block] them · VALIDATION_ERROR — khi: Chọn cửa hàng nhưng không tích cửa hàng nào, hoặc cửa hàng không có ở danh mục (LOYALTY_BRANCH_UNKNOWN) ⟨bắt ở ui, module; selector target⟩\n  gợi ý cho người dùng: Chọn ít nhất một cửa hàng, hoặc chọn Tất cả cửa hàng\n  test: apps/api/test/nt-bh-059-tich-diem-de-dung.test.ts#LOYALTY_BRANCH_UNKNOWN\nBH19CT-03 [block] duyet · FORBIDDEN — khi: Người chỉ có quyền lập bấm Duyệt (phát hành) — nút đã ẩn, máy chủ vẫn chặn ⟨bắt ở ui, module⟩\n  gợi ý cho người dùng: Cần quyền Duyệt chính sách tích điểm — bấm Gửi duyệt\n  test: apps/api/test/nt-bh-059-tich-diem-de-dung.test.ts#FORBIDDEN\nBH19CT-04 [block] them · VALIDATION_ERROR — khi: Mã trùng chương trình khác của cửa hàng (LOYALTY_POLICY_CODE_DUP) ⟨bắt ở module; field policies.0.code⟩\n  gợi ý cho người dùng: Đổi mã khác (mã tự sinh TD_/DD_ không trùng)\n  test: modules/loyalty/test/program-draft.test.ts#DRAFT_CODES.codeDup\n"
+    },
+    {
+      "ref": "hoanganh8389/open-ketoan:modules/loyalty/web/screens/diem/DieuChinhForm",
+      "id": "modules/loyalty/web/screens/diem/DieuChinhForm",
+      "path": "modules/loyalty/web/screens/diem/DieuChinhForm.failure-map.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/505d1f0a99dff350aaa30377472c016aea97972b/modules/loyalty/web/screens/diem/DieuChinhForm.failure-map.json",
+      "source_digest": "sha256:b0d065e59667ca43b36a45cd2917668e81e89f3b624490aab47b9d13c464cbcb",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 51,
+        "essence": 391,
+        "context": 1441
+      },
+      "card": "# BH19DC — BH19 — Lập yêu cầu điều chỉnh điểm (bản đồ lỗi)\nmodules/loyalty/web/screens/diem/DieuChinhForm.tsx · 4 lỗi: 4 chặn, 0 cảnh báo, 0 thông tin · thao tác: them\n",
+      "essence": "# BH19DC — BH19 — Lập yêu cầu điều chỉnh điểm (bản đồ lỗi)\nmodules/loyalty/web/screens/diem/DieuChinhForm.tsx · 4 lỗi: 4 chặn, 0 cảnh báo, 0 thông tin · thao tác: them\n## Lỗi\nBH19DC-01 [block] them · VALIDATION_ERROR — khi: Trừ quá số điểm khách đang dùng được (LOYALTY_ADJUST_OVER_BALANCE) ⟨bắt ở ui, module; field points⟩\n  gợi ý cho người dùng: Không trừ quá số điểm khách đang có — giảm số điểm trừ\n  test: apps/api/test/nt-bh-039-tich-diem.test.ts#LOYALTY_ADJUST_OVER_BALANCE\nBH19DC-02 [block] them · VALIDATION_ERROR — khi: Thiếu lý do, số điểm bằng 0, chưa nhập khách (LOYALTY_FIELD_REQUIRED) ⟨bắt ở ui, module; field reason⟩\n  gợi ý cho người dùng: Ghi lý do điều chỉnh; số điểm khác 0 (âm = trừ)\n  test: modules/loyalty/test/program-draft.test.ts#DRAFT_CODES.required\nBH19DC-03 [block] them · VALIDATION_ERROR — khi: Khách không có ở danh mục đối tượng và chưa có điểm (LOYALTY_CUSTOMER_UNKNOWN) ⟨bắt ở ui, module; field customerCode⟩\n  gợi ý cho người dùng: Không có khách này — kiểm lại SĐT / mã đối tượng\n  test: apps/api/test/nt-bh-039-tich-diem.test.ts#LOYALTY_CUSTOMER_UNKNOWN\nBH19DC-04 [block] them · FORBIDDEN — khi: Không có quyền lập điều chỉnh ⟨bắt ở ui, module⟩\n  gợi ý cho người dùng: Bạn chưa có quyền Lập điều chỉnh điểm (nút đã ẩn)\n  test: apps/api/test/nt-bh-039-tich-diem.test.ts#FORBIDDEN\n"
+    },
+    {
+      "ref": "hoanganh8389/open-ketoan:modules/loyalty/web/screens/diem/DuyetModal",
+      "id": "modules/loyalty/web/screens/diem/DuyetModal",
+      "path": "modules/loyalty/web/screens/diem/DuyetModal.failure-map.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/505d1f0a99dff350aaa30377472c016aea97972b/modules/loyalty/web/screens/diem/DuyetModal.failure-map.json",
+      "source_digest": "sha256:f8ce49a4d56cb825125391d5d3eb9f445541a6f7a00b3d0c408d34aeee368182",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 59,
+        "essence": 550,
+        "context": 1658
+      },
+      "card": "# BH19DY — BH19 — Duyệt / từ chối chính sách và điều chỉnh điểm (bản đồ lỗi)\nmodules/loyalty/web/screens/diem/DuyetModal.tsx · 6 lỗi: 6 chặn, 0 cảnh báo, 0 thông tin · thao tác: duyet, x-tu-choi\n",
+      "essence": "# BH19DY — BH19 — Duyệt / từ chối chính sách và điều chỉnh điểm (bản đồ lỗi)\nmodules/loyalty/web/screens/diem/DuyetModal.tsx · 6 lỗi: 6 chặn, 0 cảnh báo, 0 thông tin · thao tác: duyet, x-tu-choi\n## Lỗi\nBH19DY-01 [block] duyet · FORBIDDEN — khi: Không có quyền duyệt; hoặc người lập tự duyệt / từ chối ĐIỀU CHỈNH điểm của mình (chương trình thì người có quyền duyệt tự duyệt được — NT-BH-059) ⟨bắt ở module⟩\n  gợi ý cho người dùng: Cần quyền Duyệt; điều chỉnh điểm do người khác duyệt\n  test: apps/api/test/nt-bh-039-tich-diem.test.ts#FORBIDDEN\nBH19DY-02 [block] duyet · CONFLICT — khi: Mục không còn chờ duyệt (đã duyệt / đã từ chối / bấm lại) ⟨bắt ở ui, module⟩\n  gợi ý cho người dùng: Mục này đã được xử lý — tải lại danh sách\n  test: apps/api/test/nt-bh-039-tich-diem.test.ts#LOYALTY_ADJUST_STATE\nBH19DY-03 [block] duyet · CONFLICT — khi: Lúc duyệt điều chỉnh trừ, khách không còn đủ điểm ⟨bắt ở module⟩\n  gợi ý cho người dùng: Khách không còn đủ điểm để trừ — từ chối yêu cầu hoặc lập lại với số nhỏ hơn\n  test: apps/api/test/nt-bh-039-tich-diem.test.ts#LOYALTY_ADJUST_OVER_BALANCE\nBH19DY-04 [block] duyet · VALIDATION_ERROR — khi: Nháp chính sách còn lỗi nội dung lúc duyệt (LOYALTY_FIELD_REQUIRED) ⟨bắt ở module⟩\n  gợi ý cho người dùng: Nháp còn ô chưa đúng — từ chối kèm lý do để người lập sửa\n  test: apps/api/test/nt-bh-039-tich-diem.test.ts#LOYALTY_FIELD_REQUIRED\nBH19DY-05 [block] x-tu-choi · VALIDATION_ERROR — khi: Từ chối không ghi lý do ⟨bắt ở ui, module; field reason⟩\n  gợi ý cho người dùng: Ghi lý do từ chối\n  test: apps/api/test/nt-bh-039-tich-diem.test.ts#VALIDATION_ERROR\nBH19DY-06 [block] duyet · VALIDATION_ERROR — khi: Chưa chọn mục nào ⟨bắt ở ui, module; field ids⟩\n  gợi ý cho người dùng: Chọn ít nhất một mục để duyệt\n  test: apps/api/test/nt-bh-039-tich-diem.test.ts#VALIDATION_ERROR\n"
+    },
+    {
+      "ref": "hoanganh8389/open-ketoan:modules/nhan-su/web/screens/CaForm",
+      "id": "modules/nhan-su/web/screens/CaForm",
+      "path": "modules/nhan-su/web/screens/CaForm.failure-map.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/505d1f0a99dff350aaa30377472c016aea97972b/modules/nhan-su/web/screens/CaForm.failure-map.json",
+      "source_digest": "sha256:bd726ab0aedbc4d73e8d38fbc4836bfe181de34cd963dd787065e2960f4c1d9c",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 43,
+        "essence": 190,
+        "context": 894
+      },
+      "card": "# NSU06 — NSU06 — Ca làm việc (bản đồ lỗi)\nmodules/nhan-su/web/screens/CaForm.tsx · 2 lỗi: 2 chặn, 0 cảnh báo, 0 thông tin · thao tác: them, sua\n",
+      "essence": "# NSU06 — NSU06 — Ca làm việc (bản đồ lỗi)\nmodules/nhan-su/web/screens/CaForm.tsx · 2 lỗi: 2 chặn, 0 cảnh báo, 0 thông tin · thao tác: them, sua\n## Lỗi\nNSU06C-01 [block] them · VALIDATION_ERROR — khi: Trùng mã ca đã có (NS_CC_SHIFT_CODE) ⟨bắt ở module, db; field code⟩\n  gợi ý cho người dùng: Đặt mã khác hoặc sửa ca đã có\n  test: apps/api/test/nhan-su-b6.test.ts#NS_CC_SHIFT_CODE\nNSU06C-02 [block] them · VALIDATION_ERROR — khi: Nghỉ giữa ca dài hơn ca / giờ đêm vượt giờ làm (NS_CC_SHIFT_HOURS) ⟨bắt ở ui, module; field breakMinutes⟩\n  gợi ý cho người dùng: Kiểm tra giờ vào / ra, nghỉ giữa ca\n  test: modules/nhan-su/test/cham-cong.test.ts#shiftHours\n"
+    },
+    {
+      "ref": "hoanganh8389/open-ketoan:modules/phieu-ban/web/screens/LapChuyenKhoDialog",
+      "id": "modules/phieu-ban/web/screens/LapChuyenKhoDialog",
+      "path": "modules/phieu-ban/web/screens/LapChuyenKhoDialog.failure-map.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/505d1f0a99dff350aaa30377472c016aea97972b/modules/phieu-ban/web/screens/LapChuyenKhoDialog.failure-map.json",
+      "source_digest": "sha256:90b3c2fd754f6651422b56156d547328fcc598ea7f85674cffbf913f7e232816",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 59,
+        "essence": 729,
+        "context": 2235
+      },
+      "card": "# BH20CK — BH20 — Lập chuyển kho cho đơn đặt hàng thiếu hàng (bản đồ lỗi)\nmodules/phieu-ban/web/screens/LapChuyenKhoDialog.tsx · 7 lỗi: 7 chặn, 0 cảnh báo, 0 thông tin · thao tác: them, x-giu-lai-hang\n",
+      "essence": "# BH20CK — BH20 — Lập chuyển kho cho đơn đặt hàng thiếu hàng (bản đồ lỗi)\nmodules/phieu-ban/web/screens/LapChuyenKhoDialog.tsx · 7 lỗi: 7 chặn, 0 cảnh báo, 0 thông tin · thao tác: them, x-giu-lai-hang\n## Lỗi\nBH20CK-01 [block] them · FORBIDDEN — khi: Có phieu-ban:write nhưng không có quyền Lập phiếu chuyển kho (kho:chuyen-kho-lap) ⟨bắt ở ui, module⟩\n  gợi ý cho người dùng: Cần quyền Lập phiếu chuyển kho (KHO01) — nhờ quản trị cho quyền kho:chuyen-kho-lap\n  test: apps/api/test/nt-bh-041-chuyen-kho-don-dat-hang.test.ts#FORBIDDEN\nBH20CK-02 [block] them · VALIDATION_ERROR — khi: Số lượng chuyển lớn hơn tồn của kho xuất (PHIEU_BAN_TRANSFER_OVER_STOCK) ⟨bắt ở ui, module; field lines.*.qty⟩\n  gợi ý cho người dùng: Kho xuất không đủ hàng — giảm số lượng (≤ tồn) hoặc chọn kho khác\n  test: apps/api/test/nt-bh-041-chuyen-kho-don-dat-hang.test.ts#PHIEU_BAN_TRANSFER_OVER_STOCK\nBH20CK-03 [block] them · VALIDATION_ERROR — khi: Chưa chọn kho xuất hoặc kho không còn trong danh sách kho có hàng (PHIEU_BAN_TRANSFER_SOURCE) ⟨bắt ở ui, module; field fromWarehouse⟩\n  gợi ý cho người dùng: Chọn một kho trong danh sách kho có hàng (cùng cửa hàng, chi nhánh cha, cửa hàng cùng cha)\n  test: apps/api/test/nt-bh-041-chuyen-kho-don-dat-hang.test.ts#PHIEU_BAN_TRANSFER_SOURCE\nBH20CK-04 [block] them · VALIDATION_ERROR — khi: Không dòng nào có số lượng chuyển > 0 (PHIEU_BAN_TRANSFER_EMPTY) ⟨bắt ở ui, module; field lines⟩\n  gợi ý cho người dùng: Nhập số lượng chuyển (> 0) ít nhất một dòng\n  test: modules/phieu-ban/test/order.test.ts#checkTransferLines\nBH20CK-05 [block] them · CONFLICT — khi: Người khác đang lập chuyển kho cho cùng đơn (CONFLICT PHIEU_BAN_ORDER_STATE, cause transfer_busy) ⟨bắt ở module⟩\n  gợi ý cho người dùng: Đơn đang được người khác lập chuyển kho — chờ xong rồi tải lại đơn\n  test: apps/api/test/nt-bh-041-chuyen-kho-don-dat-hang.test.ts#transfer_busy\nBH20CK-06 [block] them · CONFLICT — khi: Đơn không còn Đã gửi (Nháp, Đã đóng, Đã huỷ) khi lập chuyển kho / giữ lại hàng (PHIEU_BAN_ORDER_STATE) ⟨bắt ở ui, module⟩\n  gợi ý cho người dùng: Chỉ đơn Đã gửi mới lập chuyển kho / giữ lại hàng — tải lại đơn để xem trạng thái\n  test: apps/api/test/nt-bh-041-chuyen-kho-don-dat-hang.test.ts#PHIEU_BAN_ORDER_STATE\nBH20CK-08 [block] x-giu-lai-hang · FORBIDDEN — khi: Bấm Giữ lại hàng khi không có quyền phieu-ban:write ⟨bắt ở ui, module⟩\n  gợi ý cho người dùng: Cần quyền phieu-ban:write (kế toán) để giữ lại hàng cho đơn\n  test: apps/api/test/nt-bh-041-chuyen-kho-don-dat-hang.test.ts#FORBIDDEN\n"
+    },
+    {
+      "ref": "hoanganh8389/open-ketoan:modules/pos/web/screens/CaiDatPage",
+      "id": "modules/pos/web/screens/CaiDatPage",
+      "path": "modules/pos/web/screens/CaiDatPage.failure-map.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/505d1f0a99dff350aaa30377472c016aea97972b/modules/pos/web/screens/CaiDatPage.failure-map.json",
+      "source_digest": "sha256:8b047795a912580fc4ee06b785e3bce3013b9016eca7c10365dac0ea1b740db2",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 68,
+        "essence": 247,
+        "context": 868
+      },
+      "card": "# BH17 — BH17 — Cài đặt bán hàng (khối ③ Chênh lệch két chỉ còn bật / tắt; tài khoản khai ở ACC41 — NT-BH-042) (bản đồ lỗi)\nmodules/pos/web/screens/CaiDatPage.tsx · 2 lỗi: 2 chặn, 0 cảnh báo, 0 thông tin · thao tác: sua\n",
+      "essence": "# BH17 — BH17 — Cài đặt bán hàng (khối ③ Chênh lệch két chỉ còn bật / tắt; tài khoản khai ở ACC41 — NT-BH-042) (bản đồ lỗi)\nmodules/pos/web/screens/CaiDatPage.tsx · 2 lỗi: 2 chặn, 0 cảnh báo, 0 thông tin · thao tác: sua\n## Lỗi\nBH17-01 [block] sua · FORBIDDEN — khi: Người không có settings:write gọi thẳng API ghi cài đặt / đổi cặp tài khoản lý do ⟨bắt ở ui, kernel⟩\n  gợi ý cho người dùng: Nhờ kế toán trưởng đổi; nút Ghi / Đổi đã ẩn với người không quyền\n  test: apps/api/test/nt-bh-042-lech-ket-quy-tac.test.ts#FORBIDDEN\nBH17-02 [block] sua · FORBIDDEN — khi: Người không có users:write xem / tạo / thu hồi khoá kết nối bot ⟨bắt ở ui, kernel⟩\n  gợi ý cho người dùng: Nhờ chủ đơn vị tạo khoá; khối Kết nối bot ẩn bảng khoá và nút Tạo khoá\n  test: apps/api/test/nt-bh-126-khoa-ket-noi-bot.test.ts#FORBIDDEN\n"
+    },
+    {
+      "ref": "hoanganh8389/open-ketoan:modules/pos/web/screens/khuyen-mai/PolicyForm",
+      "id": "modules/pos/web/screens/khuyen-mai/PolicyForm",
+      "path": "modules/pos/web/screens/khuyen-mai/PolicyForm.failure-map.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/505d1f0a99dff350aaa30377472c016aea97972b/modules/pos/web/screens/khuyen-mai/PolicyForm.failure-map.json",
+      "source_digest": "sha256:94f26d82e490c79f1a4eff520098aa336b1c21e7f549a840f2481152f5545f4e",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 61,
+        "essence": 1212,
+        "context": 3362
+      },
+      "card": "# BH18 — Khai khuyến mại (BH18) — form 2 thẻ như plugin cũ, 7 loại cũ (NT-BH-049) (bản đồ lỗi)\nmodules/pos/web/screens/khuyen-mai/PolicyForm.tsx · 11 lỗi: 8 chặn, 3 cảnh báo, 0 thông tin · thao tác: them, sua\n",
+      "essence": "# BH18 — Khai khuyến mại (BH18) — form 2 thẻ như plugin cũ, 7 loại cũ (NT-BH-049) (bản đồ lỗi)\nmodules/pos/web/screens/khuyen-mai/PolicyForm.tsx · 11 lỗi: 8 chặn, 3 cảnh báo, 0 thông tin · thao tác: them, sua\n## Lỗi\nBH18-01 [block] them · VALIDATION_ERROR — khi: Mã khuyến mại trống / sai khuôn (key) ⟨bắt ở ui, module; field key⟩\n  gợi ý cho người dùng: Mã khuyến mại 2–64 ký tự chữ, số, dấu chấm, gạch (vd KM-TET-2026) — sửa ô Mã rồi lưu lại.\n  test: apps/api/test/sale-promo-v2.test.ts#VALIDATION_ERROR\nBH18-02 [block] them · CONFLICT — khi: Mã khuyến mại đã có nháp đang mở (key) — kể cả bấm Lưu hai lần ⟨bắt ở module; field key⟩\n  gợi ý cho người dùng: Mã này đã có bản nháp đang mở — mở bản nháp đó ở thẻ Nháp để sửa, không lập nháp thứ hai.\n  test: apps/api/test/nt-bh-025-ctkm-duyet-han-muc.test.ts#POS_PROMO_DRAFT_STATE\nBH18-03 [block] sua · CONFLICT — khi: Sửa nháp đã duyệt / đã phát hành ⟨bắt ở module; state status⟩\n  gợi ý cho người dùng: Nháp đã duyệt hoặc đã phát hành không sửa được — bấm Sửa ở chương trình để lập nháp mới.\n  test: apps/api/test/nt-bh-025-ctkm-duyet-han-muc.test.ts#POS_PROMO_DRAFT_STATE\nBH18-04 [block] them · VALIDATION_ERROR — khi: Giá riêng từng mã (K1): dòng chưa có mã, mã khai hai lần, dòng không có mức giảm hoặc vừa mức giảm vừa bậc, bậc không tăng dần (priceLines) ⟨bắt ở ui, kernel; field priceLines⟩\n  gợi ý cho người dùng: Mỗi mã một dòng, chọn đúng một cách giảm hoặc bật \"theo bậc\" với các bậc tăng dần — sửa dòng được nêu ở khung Kiểm tra.\n  test: apps/api/test/sale-promo-v2.test.ts#VALIDATION_ERROR\nBH18-05 [block] them · VALIDATION_ERROR — khi: Mua nhiều mã (K2a): kiểu bất kỳ thiếu tổng số lượng, kiểu đủ từng mã thiếu số lượng của mã, không có mã mua lẫn phạm vi, mã mua trùng (buyItems) ⟨bắt ở ui, kernel; field buyItems⟩\n  gợi ý cho người dùng: Nhập tổng số lượng (mua bất kỳ) hoặc số lượng từng mã (mua đủ từng mã); không có mã mua thì phải chọn phạm vi nhóm / nhãn.\n  test: apps/api/test/sale-promo-v2.test.ts#VALIDATION_ERROR\nBH18-06 [block] them · VALIDATION_ERROR — khi: Quà lựa chọn (K2b): chưa có quà, quà trùng mã, số quà được chọn lớn hơn số quà khai (choose) ⟨bắt ở ui, kernel; field choose⟩\n  gợi ý cho người dùng: Số món khách được chọn phải từ 1 tới số quà đã khai — thêm quà hoặc giảm số được chọn.\n  test: apps/api/test/sale-promo-v2.test.ts#VALIDATION_ERROR\nBH18-07 [block] them · VALIDATION_ERROR — khi: Quà nhân bội số (K4): bật nhân mà có bậc ngưỡng 0, số lần tối đa không phải số nguyên ≥ 1 (maxTimes) ⟨bắt ở ui, kernel; field maxTimes⟩\n  gợi ý cho người dùng: Nhân bội số cần ngưỡng tổng đơn lớn hơn 0 ở mọi bậc; số lần tối đa là số nguyên từ 1, để trống nếu không giới hạn.\n  test: apps/api/test/sale-promo-v2.test.ts#VALIDATION_ERROR\nBH18-08 [warn] them · null — khi: Phạm vi (K3): nhóm / nhãn đã chọn nay ngừng dùng ở danh mục (groupCodes, brandCodes) ⟨bắt ở ui; field groupCodes⟩\n  gợi ý cho người dùng: Nhóm / nhãn gắn \"(ngừng)\" không còn dùng ở danh mục — bấm × để bỏ, chọn mã đang dùng.\nBH18-09 [warn] sua · null — khi: Hai người cùng sửa một nháp — người lưu sau (Q-CHUNG-03, chưa làm: lưu nháp chưa so phiên bản) ⟨bắt ở module; state updatedAt⟩\n  gợi ý cho người dùng: Nháp đã đổi bởi người khác — tải lại nháp rồi sửa tiếp (cần thêm so phiên bản ở action nháp, ngoài phạm vi NT-BH-040).\nBH18-10 [warn] them · null — khi: Giá chương trình dưới giá vốn (Q-BAN-01, chưa làm ở màn duyệt) ⟨bắt ở module; field priceLines⟩\n  gợi ý cho người dùng: Giá chương trình thấp hơn giá vốn — người duyệt xem lại trước khi duyệt; vẫn duyệt được và được ghi nhật ký.\nBH18-11 [block] them · VALIDATION_ERROR — khi: Đến ngày trước từ ngày; giờ kết thúc trước giờ bắt đầu (validTo, timeTo) ⟨bắt ở ui, kernel; field validTo⟩\n  gợi ý cho người dùng: Ngày (giờ) kết thúc phải sau ngày (giờ) bắt đầu — sửa ô Đến ngày / khung giờ.\n  test: apps/api/test/sale-promo-v2.test.ts#VALIDATION_ERROR\n## Cảnh báo\n- BH18-08: chưa có test\n- BH18-09: chưa có test\n- BH18-10: chưa có test\n"
+    },
+    {
+      "ref": "hoanganh8389/open-ketoan:modules/xuat-dieu-chinh/web/screens/PhieuXuatForm",
+      "id": "modules/xuat-dieu-chinh/web/screens/PhieuXuatForm",
+      "path": "modules/xuat-dieu-chinh/web/screens/PhieuXuatForm.failure-map.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/505d1f0a99dff350aaa30377472c016aea97972b/modules/xuat-dieu-chinh/web/screens/PhieuXuatForm.failure-map.json",
+      "source_digest": "sha256:89115d9512846a7e25e3883fd467cdfcd431fb8e5e2a91212f3ee52be3751ed4",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 65,
+        "essence": 1873,
+        "context": 5056
+      },
+      "card": "# BH06 — BH06 — Phiếu xuất điều chỉnh (lập, lưu nháp, ghi sổ, huỷ) (bản đồ lỗi)\nmodules/xuat-dieu-chinh/web/screens/PhieuXuatForm.tsx · 20 lỗi: 19 chặn, 1 cảnh báo, 0 thông tin · thao tác: luu-nhap, ghi-so, sua, xoa, huy\n",
+      "essence": "# BH06 — BH06 — Phiếu xuất điều chỉnh (lập, lưu nháp, ghi sổ, huỷ) (bản đồ lỗi)\nmodules/xuat-dieu-chinh/web/screens/PhieuXuatForm.tsx · 20 lỗi: 19 chặn, 1 cảnh báo, 0 thông tin · thao tác: luu-nhap, ghi-so, sua, xoa, huy\n## Lỗi\nBH06-01 [block] ghi-so · VALIDATION_ERROR — khi: Số lượng (đã quy về ĐVT nhỏ nhất) lớn hơn tồn của kho phiếu (XDC_OVER_STOCK) ⟨bắt ở ui, module; field lines.*.qty⟩\n  gợi ý cho người dùng: Kho không đủ hàng — giảm số lượng (≤ tồn) hoặc chọn kho khác\n  test: apps/api/test/nt-bh-044-xuat-dieu-chinh.test.ts#lines[0].qty\nBH06-02 [block] ghi-so · VALIDATION_ERROR — khi: SL ≤ 0 hoặc số lẻ với ĐVT không cho số lẻ (XDC_LINE_QTY / XDC_LINE_FRACTION) ⟨bắt ở ui, module; field lines.*.qty⟩\n  gợi ý cho người dùng: Nhập số lượng lớn hơn 0, số nguyên với ĐVT này\n  test: apps/api/test/nt-bh-044-xuat-dieu-chinh.test.ts#lines[0].qty\nBH06-03 [block] ghi-so · VALIDATION_ERROR — khi: Dòng chưa chọn mặt hàng, hoặc mặt hàng không có / đã ngừng dùng (XDC_LINE_SKU) ⟨bắt ở ui, module; selector lines.*.sku⟩\n  gợi ý cho người dùng: Chọn mặt hàng đang dùng trong danh mục\n  test: apps/api/test/nt-bh-044-xuat-dieu-chinh.test.ts#lines[0].sku\nBH06-04 [block] ghi-so · VALIDATION_ERROR — khi: Phiếu không có dòng hàng nào (XDC_LINES_EMPTY) ⟨bắt ở ui, module; field lines⟩\n  gợi ý cho người dùng: Thêm ít nhất một dòng hàng có mã và số lượng\n  test: apps/api/test/nt-bh-044-xuat-dieu-chinh.test.ts#lines\nBH06-05 [block] ghi-so · VALIDATION_ERROR — khi: Chưa chọn kho, hoặc kho không phải kho đang dùng của chi nhánh phiếu (XDC_WAREHOUSE) ⟨bắt ở ui, module; selector warehouseCode⟩\n  gợi ý cho người dùng: Chọn kho đang dùng của chi nhánh (kho bán hoặc kho quà)\n  test: apps/api/test/nt-bh-044-xuat-dieu-chinh.test.ts#warehouseCode\nBH06-06 [block] ghi-so · VALIDATION_ERROR — khi: Lý do đã có màn riêng (XBA, XBB, XCKho, XKK, XCN, XCN3, XNB*) hoặc lý do chưa có mục đích xuất cho phiếu 0 đ (XDC_REASON_EXCLUDED / XDC_REASON_NOT_READY) ⟨bắt ở ui, module; selector reasonCode⟩\n  gợi ý cho người dùng: Chọn lý do khác trong danh sách; lý do chưa khai thì nhờ kế toán khai ở Quy tắc hạch toán\n  test: apps/api/test/nt-bh-044-xuat-dieu-chinh.test.ts#reasonCode\nBH06-07 [block] ghi-so · VALIDATION_ERROR — khi: Phiếu có giá bỏ trống người nhận, hoặc mã người nhận không có trong danh mục (XDC_PARTNER) ⟨bắt ở ui, module; field partnerCode⟩\n  gợi ý cho người dùng: Phiếu có giá phải chọn người nhận (công nợ 131) — nhập mã khách hàng có trong danh mục\n  test: apps/api/test/nt-bh-044-xuat-dieu-chinh.test.ts#partnerCode\nBH06-08 [block] ghi-so · VALIDATION_ERROR — khi: Thu ngân (không có quyền ghi chứng từ của kế toán) gửi ngày khác hôm nay (XDC_DATE_TODAY) ⟨bắt ở ui, module; field docDate⟩\n  gợi ý cho người dùng: Thu ngân chỉ lập phiếu ngày hôm nay — phiếu ngày lùi nhờ kế toán lập\n  test: apps/api/test/nt-bh-044-xuat-dieu-chinh.test.ts#docDate\nBH06-09 [block] ghi-so · PERIOD_LOCKED — khi: Ngày phiếu thuộc kỳ kế toán đã khoá ⟨bắt ở kernel, module; field docDate⟩\n  gợi ý cho người dùng: Kỳ kế toán đã khoá — chọn ngày thuộc kỳ còn mở hoặc nhờ kế toán trưởng mở khoá kỳ\n  test: apps/api/test/nt-bh-044-xuat-dieu-chinh.test.ts#PERIOD_LOCKED\nBH06-10 [block] ghi-so · FORBIDDEN — khi: Người không có quyền lập phiếu (xuat-dieu-chinh:phieu-lap) gọi thẳng Lưu ⟨bắt ở ui, module⟩\n  gợi ý cho người dùng: Bạn không có quyền lập phiếu xuất điều chỉnh — nhờ quản trị gán quyền ở màn phân quyền (HT12)\n  test: apps/api/test/nt-bh-044-xuat-dieu-chinh.test.ts#FORBIDDEN\nBH06-11 [block] ghi-so · FORBIDDEN — khi: Người bị giới hạn chi nhánh lập phiếu cho chi nhánh ngoài phạm vi (BRANCH_OUT_OF_SCOPE) ⟨bắt ở ui, module; selector branchCode⟩\n  gợi ý cho người dùng: Bạn chỉ lập phiếu ở chi nhánh được gán — chọn đúng chi nhánh\n  test: apps/api/test/nt-bh-044-xuat-dieu-chinh.test.ts#BRANCH_OUT_OF_SCOPE\nBH06-12 [block] sua · CONFLICT — khi: Lưu nháp với phiên bản cũ — người khác đã lưu trước (XDC_DRAFT_CHANGED) ⟨bắt ở module⟩\n  gợi ý cho người dùng: Phiếu đã được người khác sửa — tải lại phiếu rồi sửa tiếp\n  test: apps/api/test/nt-bh-044-xuat-dieu-chinh.test.ts#CONFLICT\nBH06-13 [block] sua · CONFLICT — khi: Sửa phiếu đã ghi sổ (XDC_NOT_DRAFT) ⟨bắt ở ui, module⟩\n  gợi ý cho người dùng: Phiếu đã ghi sổ không sửa — huỷ phiếu hoặc bấm Chép thành phiếu mới\n  test: apps/api/test/nt-bh-044-xuat-dieu-chinh.test.ts#CONFLICT\nBH06-14 [block] sua · FORBIDDEN — khi: Thu ngân sửa nháp do người khác lập (không phải người lập, không phải kế toán) ⟨bắt ở module⟩\n  gợi ý cho người dùng: Chỉ người lập hoặc kế toán sửa được nháp này\n  test: apps/api/test/nt-bh-044-xuat-dieu-chinh.test.ts#FORBIDDEN\nBH06-15 [block] xoa · FORBIDDEN — khi: Thu ngân xoá nháp do người khác lập ⟨bắt ở module⟩\n  gợi ý cho người dùng: Chỉ người lập hoặc kế toán xoá được nháp này\n  test: apps/api/test/nt-bh-044-xuat-dieu-chinh.test.ts#FORBIDDEN\nBH06-16 [block] huy · VALIDATION_ERROR — khi: Huỷ phiếu mà bỏ trống lý do huỷ (XDC_CANCEL_REASON) ⟨bắt ở ui, module; field cancelReason⟩\n  gợi ý cho người dùng: Nhập lý do huỷ rồi bấm Xác nhận huỷ\n  test: apps/api/test/nt-bh-044-xuat-dieu-chinh.test.ts#cancelReason\nBH06-17 [block] huy · FORBIDDEN — khi: Người không có quyền huỷ (xuat-dieu-chinh:phieu-huy — thu ngân, quản lý cửa hàng) gọi thẳng Huỷ ⟨bắt ở ui, module⟩\n  gợi ý cho người dùng: Chỉ kế toán, kế toán trưởng, chủ đơn vị được huỷ phiếu — nhờ kế toán huỷ\n  test: apps/api/test/nt-bh-044-xuat-dieu-chinh.test.ts#FORBIDDEN\nBH06-18 [block] huy · PERIOD_LOCKED — khi: Huỷ phiếu (có bút toán) có ngày thuộc kỳ đã khoá ⟨bắt ở kernel, module⟩\n  gợi ý cho người dùng: Kỳ của phiếu đã khoá — nhờ kế toán trưởng mở khoá kỳ rồi huỷ, hoặc lập phiếu điều chỉnh ở kỳ mở\n  test: apps/api/test/nt-bh-044-xuat-dieu-chinh.test.ts#PERIOD_LOCKED\nBH06-19 [block] luu-nhap · VALIDATION_ERROR — khi: Lưu nháp thiếu kho / lý do / dòng hoặc dòng sai (kiểm như Lưu, trừ kiểm tồn) ⟨bắt ở ui, module; field warehouseCode⟩\n  gợi ý cho người dùng: Sửa các ô tô đỏ rồi lưu nháp lại\n  test: apps/api/test/nt-bh-044-xuat-dieu-chinh.test.ts#warehouseCode\nBH06-20 [warn] ghi-so · VALIDATION_ERROR — khi: Đơn giá dưới giá vốn bình quân (cảnh báo, vẫn lưu, ghi nhật ký) ⟨bắt ở ui, module; field lines.*.unitPrice⟩\n  gợi ý cho người dùng: Dưới giá vốn — kiểm lại đơn giá; vẫn lưu được, lần lưu có ghi nhật ký\n## Cảnh báo\n- BH06-20: chưa có test\n"
+    }
+  ]
+}
