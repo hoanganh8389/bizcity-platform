@@ -14,6 +14,7 @@
 //   node tools/silk.mjs gate --repo <dir> [--base origin/main] [--head HEAD] [--pr-body <tệp>] [--json] [--strict]   # thay đổi nghiệp vụ đã có quyết định Silk chưa (mặc định chỉ nhắc, luôn thoát 0)
 //   node tools/silk.mjs library <owner/repo:id> [--library <bizcity-platform>] [--keys <trusted.json>] [--level …] [--budget N]   # [2026-12-16 12:14 PM Johnny Chu - Chu Hoàng Anh] ON-C12: đọc offline từ thư viện đã ký khi website không trả lời
 //   node tools/silk.mjs eval-queries [--set <tệp>] [--library <bizcity-platform>]   # [2026-12-16 12:27 PM Johnny Chu - Chu Hoàng Anh] ON-C10: chấm tra trên bộ câu có nhãn, thoát 1 khi dưới ngưỡng
+//   node tools/silk.mjs receipts [--library <bizcity-platform>] [--json]   # 2026-12-16 12:32 PM Johnny Chu - Chu Hoàng Anh] ON-C14: biên nhận dùng lại tính từ thư viện đã ký
 //   node tools/silk.mjs project <id> --repo <dir> [--level card|essence|context] [--budget N] [--stale]   # Open Neuralese: phép chiếu JSON (open_neuralese@1)
 //   node tools/silk.mjs --self-test
 //
@@ -28,6 +29,7 @@ import { daily, diffSnapshots, impact, readmeBlock, reportSelfTest, show, syncRe
 import { foreignResolver, publishIndex, publishSelfTest } from './lib/silk-publish.mjs';
 import { kpi, kpiSelfTest } from './lib/silk-kpi.mjs';
 import { findLibrary, libraryCard, librarySelfTest, ownRepo, queryEval } from './lib/silk-library.mjs';
+import { reuseReceipts, receiptSelfTest } from './lib/silk-receipt.mjs'; // [2026-12-16 12:32 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-C14
 import { fileURLToPath } from 'node:url';
 // [2026-12-14 05:05 PM Johnny Chu - Chu Hoàng Anh] MAT-12 — cổng Silk mức nhắc và bảng đo tiếp nhận nghiệp vụ
 import { gate, gateReport, gateSelfTest, intake, quality } from './lib/silk-gate.mjs';
@@ -251,6 +253,7 @@ function selfTest() {
   gateSelfTest(want);
   neuraleseSelfTest(want);
   ledgerSelfTest(want); // [2026-12-15 09:29 PM Johnny Chu - Chu Hoàng Anh] MAT-16 SL
+  receiptSelfTest(want); // [2026-12-16 12:32 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-C14
   offlineSelfTest(want); // [2026-12-16 12:08 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-C12
   reconcileSelfTest(want); // [2026-12-15 11:01 PM Johnny Chu - Chu Hoàng Anh] MAT-16d
   if (fails.length) { console.error('SILK self-test HỎNG: ' + fails.join(', ')); process.exit(1); }
@@ -288,6 +291,14 @@ function main(argv) {
       return;
     }
     for (const h of hits) console.log(`${h.id} — ${h.title}\n  ${h.intent}\n  mã: ${h.implementation} · kiểm: ${h.verification} · nghiệm thu: ${h.acceptance} · ghim ${h.commit.slice(0, 9)}\n  đọc: ${h.path}`);
+  } else if (cmd === 'receipts') {
+    // [2026-12-16 12:32 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-C14 — biên nhận dùng lại tính từ thư viện đã ký; --json in nguyên bản
+    const r = reuseReceipts(resolve(opt('--library', join(fileURLToPath(import.meta.url), '..', '..'))));
+    if (argv.includes('--json')) return console.log(JSON.stringify(r, null, 2));
+    for (const x of r.receipts) console.log(`BIÊN NHẬN ${x.by} dùng ${x.uses} (${x.rules.join(', ')}) — ${x.receipt_id.slice(0, 19)}`);
+    for (const x of r.rejected) console.log(`TỪ CHỐI ${x.by} → ${x.uses}: ${x.reason}`);
+    for (const f of r.skipped) console.log(`BỎ TỆP ${f} (sai khuôn)`);
+    console.log(`${r.receipts.length} biên nhận`);
   } else if (cmd === 'eval-queries') {
     // [2026-12-16 12:27 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-C10 — chấm tra trên bộ câu có nhãn; thoát 1 khi dưới ngưỡng
     const set = JSON.parse(readFileSync(resolve(opt('--set', join(fileURLToPath(import.meta.url), '..', '..', 'schema/silk-library/silk-queries.vectors.json'))), 'utf8'));
