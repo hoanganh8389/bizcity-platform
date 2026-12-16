@@ -84,6 +84,7 @@ const list = (v) => (Array.isArray(v) ? v : v ? [v] : []);
 
 const git = (repo, args) => execFileSync('git', ['-C', repo, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 * 1024 * 1024 });
 const exists = (repo, commit, path) => { try { git(repo, ['cat-file', '-e', `${commit}:${path.replace(/\/$/, '')}`]); return true; } catch { return false; } };
+const commitExists = (repo, commit) => { try { git(repo, ['cat-file', '-e', `${commit}^{commit}`]); return true; } catch { return false; } };
 const objectId = (repo, commit, path) => { try { return git(repo, ['rev-parse', `${commit}:${path.replace(/\/$/, '')}`]).trim(); } catch { return null; } };
 const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -125,7 +126,8 @@ export function check(repo, dir = 'docs/silk') {
       if (!refsOf(row).length) bad('SILK-5', `quy tắc ${row.split('|')[1].trim()} không dẫn nguồn`);
     }
     if (!/^[0-9a-f]{40}$/.test(m.commit ?? '')) { bad('SILK-6', 'commit phải là 40 ký tự hex'); continue; }
-    if (!exists(repo, m.commit, '.gitignore') && !exists(repo, m.commit, 'README.md')) { bad('SILK-6', `không có commit ${m.commit} trong repo`); continue; }
+    // [2026-12-16 02:42 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-AT-20 — hỏi git đúng câu "commit có không", không đoán qua README.md / .gitignore (repo không có hai tệp đó bị báo nhầm)
+    if (!commitExists(repo, m.commit)) { bad('SILK-6', `không có commit ${m.commit} trong repo`); continue; }
 // [2026-12-15 03:14 PM Johnny Chu - Chu Hoàng Anh] ON-02 — SILK-11: khối neuralese (nếu có) đúng open_neuralese@1; không có khối thì không kiểm
     for (const e of checkDescriptor(readFileSync(join(repo, it.path), 'utf8'))) bad('SILK-11', `${e.code} ${e.msg}`);
     if (/[\w.+-]+@[\w-]+\.[a-z]{2,}/i.test(it.body)) bad('SILK-10', 'thân sợi có địa chỉ email (dữ liệu cá nhân)');
@@ -232,6 +234,7 @@ function selfTest() {
     want('email trong thân', codes({}, '| R01 | a@b.vn | `src/a.ts` |').includes('SILK-10'));
     want('quan hệ treo', codes({ requires: '[inventory.khong-co]' }).includes('SILK-3'));
     want('commit sai', codes({ commit: 'abc' }).includes('SILK-6'));
+    want('SILK-6 commit 40 hex không có trong repo ⇒ báo', codes({ commit: 'f'.repeat(40) }).includes('SILK-6'));
     want('giá trị ngoài enum', codes({ implementation: 'done' }).includes('SILK-1'));
     // [2026-12-15 09:29 PM Johnny Chu - Chu Hoàng Anh] MAT-16 SL — trùng ý định giữa hai tệp, vòng quan hệ, index hai chiều
     writeFileSync(file, doc());
