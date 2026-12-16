@@ -9,6 +9,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, 
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { checkLibrary } from './silk-neuralese.mjs';
+import { checkReuse } from './silk-content.mjs';
 
 export const RECEIPT_SCHEMA = 'bizcity_silk_reuse_receipt@1';
 const HEADS = ['## Bất biến kế thừa (tự nạp từ sợi được dẫn)', '## Inherited invariants (loaded from referenced silks)'];
@@ -65,6 +66,18 @@ export function reuseReceipts(root) {
       });
     }
   }
+  // [2026-12-16 12:52 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-C14 — cơ sở thứ hai: Gate E (_reuse-<repo>.json: derived_from + phiếu test PASS, publish đã kiểm phiếu). Sợi được dùng phải có trong thư viện.
+  const dir = join(root, 'library', '_silk');
+  for (const f of existsSync(dir) ? readdirSync(dir).filter((x) => /^_reuse-[\w.-]+\.json$/.test(x)).sort() : []) {
+    let d; try { d = JSON.parse(readFileSync(join(dir, f), 'utf8')); } catch { skipped.push(f); continue; }
+    if (checkReuse(d).length) { skipped.push(f); continue; }
+    for (const x of d.edges) {
+      const by = `${d.repo}:${x.consumer}`, target = byRef.get(x.source.toLowerCase());
+      if (!target) { rejected.push({ by, uses: x.source, reason: 'sợi được dùng không có trong thư viện' }); continue; }
+      const core = { by, by_url: x.silk_url, uses: target.ref, uses_url: target.url, run_url: x.run_url };
+      receipts.push({ schema_version: RECEIPT_SCHEMA, receipt_id: 'sha256:' + createHash('sha256').update(JSON.stringify(core)).digest('hex'), ...core, rules: [], evidence: 'test-run' });
+    }
+  }
   return { receipts, rejected, skipped };
 }
 
@@ -88,6 +101,15 @@ export function receiptSelfTest(want) {
     put('open-kiot', kiot); put('open-ketoan', { ...kt, items: kt.items.filter((x) => x.id !== 'sales.pos-line-money') });
     const c = reuseReceipts(root);
     want('ON-C14 sợi được dùng không có trong thư viện ⇒ không cấp biên nhận', !c.receipts.some((x) => x.by === it.ref) && c.rejected.some((x) => x.by === it.ref));
+    put('open-ketoan', kt);
+    { const sha = 'b'.repeat(40), u = (p) => `https://github.com/o/app/blob/${sha}/${p}`;
+      const edge = { source: 'hoanganh8389/open-ketoan:inventory.fefo-picking', consumer: 'app.lot', run_id: 'run-20261216-a', run_url: u('evidence/runs/run-20261216-a.json'), silk_url: u('docs/silk/app.lot.silk.md') };
+      writeFileSync(join(root, 'library/_silk/_reuse-app.json'), JSON.stringify({ schema_version: 'bizcity_silk_reuse@1', source_sha: sha, repo: 'o/app', edges: [edge] }));
+      const g = reuseReceipts(root).receipts.find((x) => x.evidence === 'test-run');
+      want('ON-C14 Gate E (derived_from + phiếu test) cũng là biên nhận, kèm link phiếu', g?.by === 'o/app:app.lot' && g.uses === edge.source && g.run_url === edge.run_url);
+      writeFileSync(join(root, 'library/_silk/_reuse-app.json'), JSON.stringify({ schema_version: 'bizcity_silk_reuse@1', source_sha: sha, repo: 'o/app', edges: [{ ...edge, source: 'o/x:khong.co' }] }));
+      want('ON-C14 Gate E trỏ sợi không có trong thư viện ⇒ không cấp', !reuseReceipts(root).receipts.some((x) => x.evidence === 'test-run'));
+      rmSync(join(root, 'library/_silk/_reuse-app.json')); }
     put('open-ketoan', '{"schema_version":"x"}');
     want('ON-C14 tệp sai khuôn bị bỏ, ghi tên', reuseReceipts(root).skipped.join() === '_neuralese-open-ketoan.json');
     want('ON-C14 dòng kế thừa cùng repo không tính, dừng ở mục kế', inheritedLines('## Bất biến kế thừa (tự nạp từ sợi được dẫn)\n- o/b:b.two R01: x\n- o/a:a.one R02: y\n## Khác\n- o/a:a.one R03: z', 'o/b').map((x) => x.rule).join() === 'R02');
