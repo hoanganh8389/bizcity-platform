@@ -7,7 +7,8 @@
 //   node tools/verification-run-check.mjs --group <tệp>        # SC-VR-3: { parent, children } — lượt cha và các lượt con
 //   … --json                                                   # in { valid, errors: [{ rule, message }] }
 import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { ROOT, validate } from './lib/json-schema.mjs';
 
 const DIR = join(ROOT, 'schema/verification-run');
@@ -175,4 +176,6 @@ function main(argv) {
   return errs.length ? 1 : 0;
 }
 
-if (import.meta.url === `file://${process.argv[1].replace(/\\/g, '/').replace(/^([A-Za-z]):/, '/$1:')}` || process.argv[1]?.endsWith('verification-run-check.mjs')) process.exit(main(process.argv.slice(2)));
+// [2026-12-16 01:38 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05b — chỉ chạy CLI khi là tệp chính; argv[1] vắng (node -e, import từ REPL) không còn làm sập khi nạp
+const isMain = Boolean(process.argv[1]) && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isMain) process.exit(main(process.argv.slice(2)));
