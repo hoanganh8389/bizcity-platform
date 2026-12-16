@@ -12,6 +12,7 @@
 //   node tools/silk.mjs publish --repo <dir> [--library <platform>] [--ref origin/main]   # Silk Index của Open Library (chỉ sợi có đồng ý)
 //   node tools/silk.mjs kpi --repo <dir>… [--library <platform>] [--since YYYY-MM-DD]        # sáu chỉ số + PR đụng vùng có sợi
 //   node tools/silk.mjs gate --repo <dir> [--base origin/main] [--head HEAD] [--pr-body <tệp>] [--json] [--strict]   # thay đổi nghiệp vụ đã có quyết định Silk chưa (mặc định chỉ nhắc, luôn thoát 0)
+//   node tools/silk.mjs library <owner/repo:id> [--library <bizcity-platform>] [--keys <trusted.json>] [--level …] [--budget N]   # [2026-12-16 12:14 PM Johnny Chu - Chu Hoàng Anh] ON-C12: đọc offline từ thư viện đã ký khi website không trả lời
 //   node tools/silk.mjs project <id> --repo <dir> [--level card|essence|context] [--budget N] [--stale]   # Open Neuralese: phép chiếu JSON (open_neuralese@1)
 //   node tools/silk.mjs --self-test
 //
@@ -33,6 +34,7 @@ import { gate, gateReport, gateSelfTest, intake, quality } from './lib/silk-gate
 import { checkDescriptor, neuraleseSelfTest, projectSilk } from './lib/silk-neuralese.mjs';
 // [2026-12-15 09:29 PM Johnny Chu - Chu Hoàng Anh] MAT-16 SL — sổ quan hệ: chống trùng ý định, quản trị quan hệ, chiều ngược trong index (tools/lib/silk-ledger.mjs)
 import { duplicateIntents, inbound, ledgerSelfTest, RELATIONS, relationFindings, similarSilks } from './lib/silk-ledger.mjs';
+import { offlineSelfTest, offlineSilk } from './lib/silk-offline.mjs'; // [2026-12-16 12:08 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-C12
 import { reconcileSelfTest, reconcileSilk, repinText } from './lib/silk-reconcile.mjs'; // [2026-12-15 11:01 PM Johnny Chu - Chu Hoàng Anh] MAT-16d
 
 const SCHEMA = 'bizcity_silk_thread@1';
@@ -248,6 +250,7 @@ function selfTest() {
   gateSelfTest(want);
   neuraleseSelfTest(want);
   ledgerSelfTest(want); // [2026-12-15 09:29 PM Johnny Chu - Chu Hoàng Anh] MAT-16 SL
+  offlineSelfTest(want); // [2026-12-16 12:08 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-C12
   reconcileSelfTest(want); // [2026-12-15 11:01 PM Johnny Chu - Chu Hoàng Anh] MAT-16d
   if (fails.length) { console.error('SILK self-test HỎNG: ' + fails.join(', ')); process.exit(1); }
   console.log(`SILK self-test ĐẠT (${ran} ca)`);
@@ -319,6 +322,14 @@ function main(argv) {
     const text = show(repo, arg, opt('--level', 'essence'), dir);
     if (text === null) return console.log('NOT_FOUND');
     process.stdout.write(text);
+  } else if (cmd === 'library' && arg) {
+    // [2026-12-16 12:08 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-C12 — website Open Library không trả lời thì đọc phép chiếu từ thư viện đã ký trên đĩa (--library: thư mục bizcity-platform)
+    const keys = opt('--keys', null);
+    let trusted = null; if (keys) { try { trusted = JSON.parse(readFileSync(keys, 'utf8')); } catch { console.error('✘ không đọc được --keys'); process.exit(2); } }
+    const r = offlineSilk(resolve(opt('--library', join(fileURLToPath(import.meta.url), '..', '..'))), arg, { level: opt('--level', 'essence'), budget: opt('--budget', null), trusted });
+    console.log(JSON.stringify(r, null, 2));
+    if (r.status === 'BUDGET_TOO_SMALL') process.exit(3);
+    if (!['OK', 'NOT_SHARED'].includes(r.status)) process.exit(1);
   } else if (cmd === 'project' && arg) {
     // [2026-12-15 03:14 PM Johnny Chu - Chu Hoàng Anh] ON-02 — chiếu một sợi theo open_neuralese@1; sợi không có ⇒ NOT_FOUND, thiếu ngân sách ⇒ thoát 3
     if (!/^[a-z0-9.-]+$/.test(arg) || !existsSync(join(repo, dir, `${arg}.silk.md`))) return console.log(JSON.stringify({ status: 'NOT_FOUND', id: arg }));
