@@ -8,9 +8,9 @@
   "additionalProperties": false,
   "properties": {
     "schema": { "const": "bizcity_conformance_report@1" },
-    "tool": { "enum": ["spine-check", "spine-contract", "spine-house", "standard-check", "users-check", "delivery-check", "failure-check", "loi"], "$comment": "[2026-11-25 06:12 PM Johnny Chu - Chu Hoàng Anh] STD-11 — thêm loi · [2026-11-25 05:18 PM Johnny Chu - Chu Hoàng Anh] STD-10 — thêm failure-check · [2026-11-25 01:39 PM Johnny Chu - Chu Hoàng Anh] STD-8 — thêm delivery-check · [2026-11-25 10:34 AM Johnny Chu - Chu Hoàng Anh] USERS-1 — thêm users-check · [2026-11-24 11:48 PM Johnny Chu - Chu Hoàng Anh] STD-1 — thêm standard-check (khuôn repo, bizcity_standard_map@1)" },
+    "tool": { "enum": ["spine-check", "spine-contract", "spine-house", "standard-check", "users-check", "delivery-check", "failure-check", "loi", "release-check"], "$comment": "[2026-12-16 12:01 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-07a — thêm release-check (open-silk `bizcity release check`, S005-UC-1) · [2026-11-25 06:12 PM Johnny Chu - Chu Hoàng Anh] STD-11 — thêm loi · [2026-11-25 05:18 PM Johnny Chu - Chu Hoàng Anh] STD-10 — thêm failure-check · [2026-11-25 01:39 PM Johnny Chu - Chu Hoàng Anh] STD-8 — thêm delivery-check · [2026-11-25 10:34 AM Johnny Chu - Chu Hoàng Anh] USERS-1 — thêm users-check · [2026-11-24 11:48 PM Johnny Chu - Chu Hoàng Anh] STD-1 — thêm standard-check (khuôn repo, bizcity_standard_map@1)" },
     "tool_version": { "type": "string" },
-    "standard": { "type": "string", "pattern": "^bizcity_(spine|standard_map)@[0-9]+$" },
+    "standard": { "type": "string", "pattern": "^bizcity_(spine|standard_map|release)@[0-9]+$", "$comment": "[2026-12-16 12:01 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-07a — thêm bizcity_release (release-check báo theo chuẩn T8)" },
     "ran_at": { "type": "string", "minLength": 20 },
     "app_id": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,40}$" },
     "target": { "type": "string", "maxLength": 300, "$comment": "lane CONTRACT: địa chỉ bản đang chạy; lane MANIFEST: đường tệp" },
