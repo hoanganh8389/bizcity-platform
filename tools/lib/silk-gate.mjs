@@ -8,6 +8,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { parse, refsOf } from '../silk.mjs';
+import { reconcileSilk } from './silk-reconcile.mjs';
 
 const git = (repo, args) => execFileSync('git', ['-C', repo, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 * 1024 * 1024 });
 const tryGit = (repo, args) => { try { return git(repo, args); } catch { return null; } };
@@ -73,7 +74,19 @@ export function gate(repo, { base = 'origin/main', head = 'HEAD', body = '', dir
     if (state === 'A' && /migrations?\/.+\.sql$/.test(path) && changesSchema(at(head, path))) mark(path, 'migration đổi cấu trúc');
   }
 
-  const decisions = []; const problems = [];
+  // [2026-12-16 11:51 AM Johnny Chu - Chu Hoàng Anh] MAT-12 — quy tắc bị chạm: đọc như silk reconcile (vùng ký hiệu × diff -U0) trên các sợi dẫn tệp đổi.
+  //   Ca thật open-ketoan #1893: mô tả ghi "Silk NO-OP" trong khi diff đổi hàm mà 9 quy tắc của sợi giá bán đang dẫn.
+  const state = new Map(changed.map((c) => [c.path, c.state]));
+  const view = { changed: (p) => (!state.has(p) ? 'SAME' : state.get(p) === 'D' ? 'GONE' : 'CHANGED'), show: (p) => at(head, p), diff: (p) => tryGit(repo, ['diff', '-U0', from, head, '--', p]) ?? '' };
+  const hit = (ref) => (ref.endsWith('/') ? [...state.keys()].some((p) => p.startsWith(ref)) : state.has(ref));
+  const rulesTouched = [];
+  for (const id of [...new Set(cited.filter((c) => hit(c.ref)).map((c) => c.id))].sort()) {
+    const s = parse(at(from, `${dir}/${id}.silk.md`)); if (!s) continue;
+    const rules = reconcileSilk(s.meta, s.body, view).rules.filter((r) => r.state === 'review').map((r) => r.id);
+    if (rules.length) rulesTouched.push({ id, rules });
+  }
+
+  const decisions = []; const problems = []; const warnings = [];
   for (const { state, path } of changed) if (path.startsWith(`${dir}/`) && path.endsWith('.silk.md') && state !== 'D') {
     decisions.push({ decision: state === 'A' ? 'CREATE' : 'EVOLVE', ids: [path.slice(dir.length + 1, -'.silk.md'.length)], from: 'diff' });
   }
@@ -93,8 +106,12 @@ export function gate(repo, { base = 'origin/main', head = 'HEAD', body = '', dir
       else if (!touched.has(id)) decisions.push({ decision: 'REUSE', ids: [id], from: 'khai' });
     }
   }
+  // [2026-12-16 11:51 AM Johnny Chu - Chu Hoàng Anh] MAT-12 — NO-OP mà chạm quy tắc của sợi không được sửa ⇒ nhắc đọc lại (không đổi trạng thái: đổi mã không đổi luật vẫn là NO-OP đúng)
+  if (decisions.some((d) => d.decision === 'NO-OP')) for (const r of rulesTouched) if (!touched.has(r.id)) warnings.push(`khai NO-OP nhưng thay đổi chạm ${r.rules.join(', ')} của sợi ${r.id} — luật đổi thì sửa sợi (EVOLVE), không đổi thì ghi rõ trong lý do`);
+  // Viết "Silk NO-OP" mà thiếu dấu hai chấm thì máy không đọc được
+  if (!decisions.length && /(^|[^\p{L}])Silk\s+(NO-?OP|CREATE|EVOLVE|REUSE)\b/imu.test(text)) warnings.push('có chữ "Silk NO-OP / EVOLVE…" nhưng không đúng dòng máy đọc — viết một dòng riêng: Silk: NO-OP — <lý do> (hoặc Silk: EVOLVE <Silk ID>)');
   const status = problems.length ? 'INVALID' : decisions.length ? 'COVERED' : signals.size ? 'MISSING' : 'NOT_BUSINESS';
-  return { status, business: signals.size > 0, signals: [...signals].map(([path, why]) => ({ path, why })), decisions, problems };
+  return { status, business: signals.size > 0, signals: [...signals].map(([path, why]) => ({ path, why })), decisions, problems, warnings, rules_touched: rulesTouched };
 }
 
 export function gateReport(r) {
@@ -102,6 +119,8 @@ export function gateReport(r) {
   const what = { COVERED: '✔ đã có quyết định Silk', MISSING: '! chạm nghiệp vụ, chưa có quyết định Silk', INVALID: '! quyết định Silk chưa khớp', NOT_BUSINESS: '· không thấy dấu hiệu nghiệp vụ, không cần Silk', UNKNOWN: '· CHƯA ĐO' }[r.status];
   out.push(`${what}${r.decisions.length ? `: ${[...new Set(r.decisions.map((d) => `${d.decision}${d.ids.length ? ` ${d.ids.join(', ')}` : ` (${d.reason})`}`))].join(' · ')}` : ''}`);
   for (const p of r.problems) out.push(`  ${p}`);
+  for (const w of r.warnings ?? []) out.push(`  ! ${w}`);
+  if (r.status === 'MISSING') for (const x of r.rules_touched ?? []) out.push(`  quy tắc bị chạm: ${x.id} ${x.rules.join(', ')} — đọc lại, sửa sợi (EVOLVE) nếu luật đổi`);
   if (r.status === 'MISSING') {
     for (const s of r.signals.slice(0, 5)) out.push(`  ${s.path} (${s.why})`);
     if (r.signals.length > 5) out.push(`  … còn ${r.signals.length - 5}`);
@@ -183,6 +202,17 @@ export function gateSelfTest(want) {
     want('gate: khai CREATE mà không có tệp là INVALID', on('t10', rule, 'x\n\nSilk: CREATE a.one').status === 'INVALID');
     want('gate: NO-OP có lý do', on('t11', rule, 'x\n\nSilk: NO-OP — đổi tên biến, không đổi luật').status === 'COVERED');
     want('gate: NO-OP thiếu lý do', on('t12', rule, 'x\n\nSilk: NO-OP').status === 'INVALID');
+    // [2026-12-16 11:51 AM Johnny Chu - Chu Hoàng Anh] MAT-12 — quy tắc bị chạm (ca open-ketoan #1893)
+    const code2 = 'export function a(n) {\n  return n + 1;\n}\n\nexport function b(n) {\n  return n;\n}\n';
+    const ruled = '---\nid: a.gia\nversion: 1\n---\n\n## Quy tắc hiện hành\n\n| ID | Quy tắc | Nguồn |\n|---|---|---|\n| R01 | cộng một | `src/ma.ts#a` |\n';
+    run('checkout', '-q', '-B', 'base3', 'base'); put('src/ma.ts', code2); put('docs/silk/a.gia.silk.md', ruled); run('add', '-A'); run('commit', '-qm', 'sợi');
+    const on3 = (name, src, msg) => { run('checkout', '-q', '-B', name, 'base3'); put('src/ma.ts', src); run('add', '-A'); run('commit', '-qm', msg); return gate(dir, { base: 'base3', head: name }); };
+    const n1 = on3('t13', code2.replace('n + 1', 'n + 2'), 'x\n\nSilk: NO-OP — chỉ đổi cách viết');
+    want('gate: NO-OP mà đổi vùng hàm quy tắc dẫn ⇒ nhắc đúng mã quy tắc, vẫn COVERED', n1.status === 'COVERED' && n1.warnings.some((w) => w.includes('R01') && w.includes('a.gia')));
+    const n2 = on3('t14', code2.replace('return n;', 'return n * 1;'), 'x\n\nSilk: NO-OP — chỉ đổi hàm b');
+    want('gate: NO-OP đổi hàm khác trong cùng tệp ⇒ không nhắc', n2.status === 'COVERED' && n2.warnings.length === 0 && n2.rules_touched.length === 0);
+    const n3 = on3('t15', code2.replace('n + 1', 'n + 2'), 'x\n\nOpenSilk: không đụng lõi. Silk NO-OP.');
+    want('gate: chưa có quyết định ⇒ MISSING, báo quy tắc bị chạm và cách viết dòng Silk', n3.status === 'MISSING' && n3.rules_touched[0]?.rules.join() === 'R01' && n3.warnings.some((w) => w.includes('Silk: NO-OP')) && gateReport(n3).includes('quy tắc bị chạm: a.gia R01'));
     want('gate: không đọc được Git là UNKNOWN', gate(dir, { base: 'khong-co' }).status === 'UNKNOWN');
     const d = parseDecisions('- **Silk:** `a.one`\nSilk: không — chỉ giao diện\nSilk: dùng o/r:a.b\nSilk: <!-- điền -->\nSilk Thread là gì');
     want('gate: đọc cách viết cũ, bỏ dòng mẫu trống', d.length === 3 && d[0].ids[0] === 'a.one' && d[1].decision === 'NO-OP' && d[1].reason === 'chỉ giao diện' && d[2].ids[0] === 'o/r:a.b');

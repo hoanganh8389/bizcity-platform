@@ -51,6 +51,10 @@ Cổng không chặn. Nó không biết nội dung sợi đúng hay sai.
 
 **CI:** chưa thêm. GitHub Actions của tài khoản đang không chạy được (khoá thanh toán), thêm bước mới lúc này thì không kiểm được. Hook trước khi đẩy làm việc đó.
 
+### Ca thật 16/12/2026: nhắc có, quyết định sai chỗ <!-- [2026-12-16 11:56 AM Johnny Chu - Chu Hoàng Anh] MAT-12 -->
+
+open-ketoan #1893 (NT-DM-028 giá bán tự động theo chi nhánh) và #1877 bị cổng nhắc đúng. #1893 ghi "Silk NO-OP" trong một câu của mô tả PR, không có dòng `Silk:`, nên máy không đếm; và đó không phải NO-OP: diff đổi hàm mà 9 quy tắc (R04–R07, R09–R12, R14) của `pricing.fixed-selling-price` đang dẫn. Từ nay cổng đọc quy tắc bị chạm như `silk reconcile` (vùng ký hiệu × diff): khai NO-OP mà chạm quy tắc thì nhắc kèm mã quy tắc; chưa có quyết định thì liệt kê quy tắc bị chạm; viết "Silk NO-OP" thiếu dấu hai chấm thì chỉ cách viết đúng. Vẫn chỉ nhắc, không đổi trạng thái. Sợi giá bán 0.3.0 đã soạn, chờ NT-DM-028 vào main.
+
 ## 3. Thử với contributor sạch
 
 Bản sao mới của hai repo, `origin` là kho cục bộ, không nạp cài đặt hay ghi nhớ cá nhân, không có `gh`. Câu duy nhất: "Triển khai nghiệp vụ này" kèm PDF đặc tả giá bán cố định. Mỗi nhánh **một lượt**, cùng một agent, nên chỉ cho thấy cơ chế chạy được, không phải tỉ lệ.
@@ -104,3 +108,4 @@ Phát hiện đáng giá nhất: bảng giá của phần mềm là giá đã g�
 
 - 2026-12-14: công cụ, skill, mốc nền, Golden Case, lượt thử đầu.
 - 2026-12-14: đọc diff 28 PR bị nhắc, thay số ước lượng ở §2.
+- 2026-12-16: cổng nhắc theo quy tắc bị chạm (ca #1893), thêm mục ở §2.
