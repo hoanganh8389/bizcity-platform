@@ -184,7 +184,8 @@ export function intakeRecordSelfTest(want, { evaluateTask, SCHEMA }) {
     tryNew({ rules: [{ text: 'r', sources: ['src/a.ts#khongCo'] }] }); // symbol không có
     tryNew({ rules: [] }); // không quy tắc
     tryNew({ title: 'a | b' }); // phá bảng
-    want('UIU-AT-20 silk new: id đã có / trùng ý định / nguồn hoặc symbol không có / thiếu quy tắc / chữ phá bảng ⇒ từ chối, không để lại tệp', refused === 6 && !existsSync(join(dir, 'docs/silk/purchasing.x.silk.md')));
+    tryNew({ repo_name: 'khac/repo' }); // [2026-12-16 03:08 PM Johnny Chu - Chu Hoàng Anh] UIU-AT-20 — --repo-name khác remote origin
+    want('UIU-AT-20 silk new: id đã có / trùng ý định / nguồn hoặc symbol không có / thiếu quy tắc / chữ phá bảng / --repo-name khác remote ⇒ từ chối, không để lại tệp', refused === 7 && !existsSync(join(dir, 'docs/silk/purchasing.x.silk.md')));
     silkNew(dir, { id: 'purchasing.y', title: 'Giữ chuyển hàng', intent: 'cửa hàng xin chuyển hàng nhưng giữ lại', distinct_from: ['inventory.transfer-request'], rules: [{ text: 'r', sources: ['src/a.ts#canChange'] }] });
     want('UIU-AT-20 silk new: khai --distinct-from ⇒ được tạo, ghi thành related, check sạch', /related: \[inventory\.transfer-request\]/.test(readFileSync(join(dir, 'docs/silk/purchasing.y.silk.md'), 'utf8')) && check(dir).findings.length === 0);
     // [2026-12-16 02:53 PM Johnny Chu - Chu Hoàng Anh] DSG-LEAN — CREATE hồi cứu bằng lệnh giữ origin retrospective; origin lạ bị từ chối

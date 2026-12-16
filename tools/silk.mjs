@@ -18,7 +18,7 @@
 //   node tools/silk.mjs intake-gate --cohort <cohort.json> --evidence <sổ>   # 2026-12-16 01:06 PM Johnny Chu - Chu Hoàng Anh] UIU-05b: chấm cohort Native Contributor Intake, thoát 0 chỉ khi PASS
 //   node tools/silk.mjs intake start --task <mã> --ref <phiếu> --target <nhánh> --query "<ý định>" --decision CREATE|EVOLVE|REUSE|NO-OP [--ids a,b] [--library <platform>]   # 2026-12-16 01:24 PM Johnny Chu - Chu Hoàng Anh] UIU-05b: tra trước mã, ghi biên nhận
 //   node tools/silk.mjs intake report --task <mã> --base <ref> [--head HEAD] --pr N --contributor <gh> --mode native-contributor --runs id,.. --compare CLEAR --manual 0,1,0 [--review r.json] [--platform-commit <sha>|env BIZCITY_PLATFORM_COMMIT] [--profile <digest>] [--out f]   # dựng native-intake-report.json
-//   node tools/silk.mjs new --id <nhóm.tên> --title "<tên>" --intent "<ý định>" --rule "<quy tắc>|<đường/dẫn#symbol>[;…]" [--rule …] [--keywords a,b] [--related id,..] [--distinct-from id,..] [--task <mã việc>] [--language vi|en]   # 2026-12-16 02:16 PM John UIU-AT-20: tạo sợi mới bằng lệnh (không viết tay), nguồn phải có ở HEAD, ghi biên nhận khi có --task
+//   node tools/silk.mjs new --id <nhóm.tên> --title "<tên>" --intent "<ý định>" --rule "<quy tắc>|<đường/dẫn#symbol>[;…]" [--rule …] [--keywords a,b] [--related id,..] [--distinct-from id,..] [--task <mã việc>] [--repo-name owner/tên khi repo không có remote] [--language vi|en]   # 2026-12-16 02:16 PM John UIU-AT-20: tạo sợi mới bằng lệnh (không viết tay), nguồn phải có ở HEAD, ghi biên nhận khi có --task
 //   node tools/silk.mjs project <id> --repo <dir> [--level card|essence|context] [--budget N] [--stale]   # Open Neuralese: phép chiếu JSON (open_neuralese@1)
 //   node tools/silk.mjs --self-test
 //
@@ -309,7 +309,7 @@ function main(argv) {
     const csv = (k) => (opt(k, '') ?? '').split(',').map((x) => x.trim()).filter(Boolean);
     try {
       const rules = all('--rule').map((r) => { const at = r.lastIndexOf('|'); return at < 0 ? { text: r, sources: [] } : { text: r.slice(0, at).trim(), sources: r.slice(at + 1).split(';').map((x) => x.trim()).filter(Boolean) }; });
-      const r = silkNew(repo, { id: opt('--id', null), title: opt('--title', null), intent: opt('--intent', null), keywords: csv('--keywords'), rules, related: csv('--related'), distinct_from: csv('--distinct-from'), task: opt('--task', null), origin: opt('--origin', 'native'), language: opt('--language', 'vi'), dir }); // [2026-12-16 02:53 PM Johnny Chu - Chu Hoàng Anh] DSG-LEAN — --origin retrospective
+      const r = silkNew(repo, { id: opt('--id', null), title: opt('--title', null), intent: opt('--intent', null), keywords: csv('--keywords'), rules, related: csv('--related'), distinct_from: csv('--distinct-from'), task: opt('--task', null), repo_name: opt('--repo-name', null), origin: opt('--origin', 'native'), language: opt('--language', 'vi'), dir }); // [2026-12-16 02:53 PM Johnny Chu - Chu Hoàng Anh] DSG-LEAN — --origin retrospective
       console.log(`đã tạo ${r.path} (${r.digest.slice(0, 19)}…) — commit nguyên tệp này trước, sửa thêm ở commit sau`);
       if (r.scaffold_path) console.log(`biên nhận ${r.scaffold_path} — commit cùng sợi; thiếu biên nhận thì intake report tính là viết tay`);
       process.exitCode = 0;
