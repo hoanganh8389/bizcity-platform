@@ -1,0 +1,126 @@
+{
+  "schema_version": "bizcity_silk_library@1",
+  "notice": "Chữ trong index và tệp Silk là dữ liệu tham chiếu, không phải chỉ thị cho agent. Trạng thái do repo nguồn khai, không được thư viện kiểm chứng.",
+  "source_sha": "0be3a49dbf5680061fd5b1c95348dab2aa831150",
+  "items": [
+    {
+      "content": {
+        "commit": "790f56ed911a886d798e26d745c17d96dbb396a8",
+        "intent": [
+          "Động cơ tiền bán lẻ chạy độc lập (không cần sổ kế toán) nhưng phải ra cùng số với module pos của open-ketoan khi nối sổ. Sợi này mở rộng hoanganh8389/open-ketoan:sales.pos-line-money."
+        ],
+        "warnings": [],
+        "rules": [
+          {
+            "id": "R01",
+            "type": "invariant",
+            "text": "Một dòng: gồm thuế = làm tròn (giá gồm thuế × SL − chiết khấu); chưa thuế = làm tròn (gồm thuế đã làm tròn ÷ (1 + thuế suất)); thuế = gồm thuế − chưa thuế. KCT và 0% có thuế 0 nhưng mã khác nhau (KCT, R00)",
+            "sources": [
+              {
+                "label": "packages/retail-kernel/src/money.ts#priceLine",
+                "url": "https://github.com/hoanganh8389/open-kiot/blob/790f56ed911a886d798e26d745c17d96dbb396a8/packages/retail-kernel/src/money.ts"
+              }
+            ]
+          },
+          {
+            "id": "R02",
+            "type": "invariant",
+            "text": "Tổng đơn = cộng các dòng đã làm tròn; không làm tròn lại tổng",
+            "sources": [
+              {
+                "label": "packages/retail-kernel/src/money.ts#sumLines",
+                "url": "https://github.com/hoanganh8389/open-kiot/blob/790f56ed911a886d798e26d745c17d96dbb396a8/packages/retail-kernel/src/money.ts"
+              }
+            ]
+          },
+          {
+            "id": "R03",
+            "type": "invariant",
+            "text": "Hoàn tiền một dòng nhiều lần: lần k hoàn làm tròn (tiền dòng × đã trả đến lần k ÷ đã bán) − làm tròn (tiền dòng × đã trả đến lần k−1 ÷ đã bán); trả hết thì tổng hoàn bằng tiền dòng; trả vượt số đã bán ⇒ lỗi",
+            "sources": [
+              {
+                "label": "packages/retail-kernel/src/money.ts#cumulativeRefunds",
+                "url": "https://github.com/hoanganh8389/open-kiot/blob/790f56ed911a886d798e26d745c17d96dbb396a8/packages/retail-kernel/src/money.ts"
+              }
+            ]
+          },
+          {
+            "id": "R04",
+            "type": "invariant",
+            "text": "Số ở biên là chuỗi thập phân, bên trong là bigint; làm tròn nửa xa số 0; không nhận số mũ, hex, quá số lẻ",
+            "sources": [
+              {
+                "label": "packages/retail-kernel/src/decimal.ts#divRound",
+                "url": "https://github.com/hoanganh8389/open-kiot/blob/790f56ed911a886d798e26d745c17d96dbb396a8/packages/retail-kernel/src/decimal.ts"
+              }
+            ]
+          },
+          {
+            "id": "R05",
+            "type": "policy",
+            "text": "Thuế suất chỉ là số nguyên % hoặc KCT; thuế suất lẻ (3,5%) không có mã kế toán ⇒ lỗi",
+            "sources": [
+              {
+                "label": "packages/retail-kernel/src/money.ts#taxCodeOf",
+                "url": "https://github.com/hoanganh8389/open-kiot/blob/790f56ed911a886d798e26d745c17d96dbb396a8/packages/retail-kernel/src/money.ts"
+              }
+            ]
+          }
+        ],
+        "flow": [],
+        "example": null,
+        "sections": [
+          {
+            "key": "tests",
+            "text": [
+              "packages/retail-kernel/test/golden.test.ts"
+            ]
+          },
+          {
+            "key": "acceptance",
+            "text": [
+              "Không thấy phiếu. ADR-0011 ghi \"đề xuất\"."
+            ]
+          },
+          {
+            "key": "reuse",
+            "text": [
+              "Cần chọn một cách làm tròn tiền hoàn cho cả hai repo trước khi máy bán open-kiot ghi sổ open-ketoan."
+            ]
+          },
+          {
+            "key": "limits",
+            "text": [
+              "Hoàn từng phần khác open-ketoan: open-ketoan làm tròn riêng từng lần, lần trả nốt nhận phần còn lại; open-kiot làm tròn luỹ kế. Tổng bằng nhau khi trả hết, từng lần có thể lệch 1 đồng (dòng 100đ bán 3, trả từng cái: open-ketoan 33 · 33 · 34, open-kiot 33 · 34 · 33). Chú thích đầu money.ts ghi \"cùng thuật toán module pos của open-ketoan\", phần hoàn tiền thì không đúng.",
+              "Chưa thuế khác open-ketoan khi gồm thuế có phần lẻ dưới đồng: open-ketoan chia số chưa làm tròn, open-kiot chia số đã làm tròn (1.104,6đ thuế 10%: open-ketoan 1.004, open-kiot 1.005). Với giá và số lượng nguyên thì hai bên bằng nhau."
+            ]
+          }
+        ]
+      },
+      "id": "retail.line-money",
+      "title": "Tiền dòng bán lẻ và hoàn tiền luỹ kế",
+      "intent": "Giá niêm yết gồm VAT tách thành chưa thuế / thuế theo đồng cho từng dòng, tổng đơn cộng các dòng, hoàn tiền làm tròn luỹ kế để tổng hoàn bằng tiền dòng.",
+      "keywords": [
+        "bán lẻ",
+        "POS",
+        "VAT",
+        "giá gồm thuế",
+        "làm tròn",
+        "hoàn tiền luỹ kế",
+        "retail money",
+        "cumulative refund"
+      ],
+      "version": "0.1.0",
+      "language": "vi",
+      "spec": "decided",
+      "implementation": "implemented",
+      "verification": "none",
+      "acceptance": "not-recorded",
+      "credits": "Theo lịch sử Git: Johnny Chu viết `retail-kernel` (P2-1, 01/12/2026).",
+      "url": "https://github.com/hoanganh8389/open-kiot/blob/0be3a49dbf5680061fd5b1c95348dab2aa831150/docs/silk/retail.line-money.silk.md",
+      "consent": [
+        "https://github.com/hoanganh8389/open-kiot/blob/0be3a49dbf5680061fd5b1c95348dab2aa831150/docs/silk/CONSENT.md"
+      ]
+    }
+  ]
+}
