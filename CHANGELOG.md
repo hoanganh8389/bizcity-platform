@@ -8,6 +8,9 @@
 
 ## [Chưa phát hành] — MAT-14 Open Neuralese
 
+<!-- [2026-12-16 11:57 AM Johnny Chu - Chu Hoàng Anh] MAT-12 -->
+- `silk.mjs gate` (#268): đọc quy tắc bị chạm (vùng ký hiệu × diff, như `reconcile`). Khai NO-OP mà chạm quy tắc ⇒ nhắc kèm mã; chưa quyết định ⇒ liệt kê quy tắc bị chạm; "Silk NO-OP" thiếu dấu hai chấm ⇒ chỉ cách viết. Kết quả có `warnings`, `rules_touched`; trạng thái không đổi.
+
 <!-- [2026-12-15 11:20 PM Johnny Chu - Chu Hoàng Anh] MAT-16e -->
 - Cross-repo Composition: `silk project|publish --with owner/repo=<thư mục>` nạp bất biến từ sợi `owner/repo:id` của repo khác (`foreignResolver`, cùng luật đồng ý nội dung). Không `--with` ⇒ hành vi cũ.
 
