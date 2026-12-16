@@ -37,6 +37,9 @@ export function capture(repo, { ref = 'origin/main', since, dir = 'docs/silk' })
 
 export function kpi(repos, { library, ref = 'origin/main', since, dir = 'docs/silk' } = {}) {
   const sum = { retrospective: 0, native: 0, accepted: 0 };
+  // [2026-12-16 11:09 PM Johnny Chu - Chu Hoàng Anh] ONE-SILK lát C1 — đếm theo loại tài sản (business / trust, thiếu kind = business) và ma trận gốc × repo: sợi trust nào được repo nào khai dùng lại.
+  //   Chỉ là tự khai (derived_from / extends / composed_of / requires); dùng lại đã kiểm chứng vẫn chỉ tính từ biên nhận thư viện đã ký.
+  const byKind = {}; const roots = new Map();
   const people = new Set();
   let uncredited = 0;
   const reuse = [];
@@ -44,6 +47,8 @@ export function kpi(repos, { library, ref = 'origin/main', since, dir = 'docs/si
     let silks;
     try { silks = silksAt(repo, ref, dir); } catch { return { repo, status: 'UNKNOWN' }; }
     for (const { meta: m } of silks) {
+      const kind = m.kind ?? 'business'; byKind[kind] = (byKind[kind] ?? 0) + 1;
+      if (kind === 'trust') roots.set(`${m.repo}:${m.id}`, roots.get(`${m.repo}:${m.id}`) ?? new Set());
       // [2026-12-13 11:20 PM Johnny Chu - Chu Hoàng Anh] MAT-11 — tái sử dụng tự khai: sợi trỏ sang sợi của repo khác (owner/repo:id)
       for (const target of ['derived_from', 'extends', 'composed_of', 'requires'].flatMap((k) => list(m[k]))) {
         const other = String(target).split(':')[0];
@@ -67,6 +72,8 @@ export function kpi(repos, { library, ref = 'origin/main', since, dir = 'docs/si
     retrospective: sum.retrospective, native: sum.native,
     native_contributors: [...people].sort(), native_without_contributor: uncredited,
     indexed_in_library: indexed, reused_by_other_repo: rc ? new Set(rc.map((x) => x.uses)).size : 'UNKNOWN', ...(rc ? { reuse_receipts: rc.length, reuse_basis: 'receipts-lower-bound', reuse_by_evidence: Object.fromEntries(['inherited-invariants', 'inherited-invariants-target-card-only', 'test-run'].map((e) => [e, rc.filter((x) => x.evidence === e).length])) } : {}), declared_reuse: reuse, accepted: sum.accepted,
+    by_kind: Object.fromEntries(Object.entries(byKind).sort()),
+    trust_roots: Object.fromEntries([...roots.keys()].sort().map((root) => [root, [...new Set(reuse.filter((x) => x.uses.toLowerCase() === root.toLowerCase()).map((x) => x.by.split(':')[0]))].sort()])),
     repos: per,
   };
 }
@@ -91,6 +98,13 @@ export function kpiSelfTest(want) {
     want('kpi: không đọc được ref là UNKNOWN', kpi([dir], { ref: 'khong-co' }).repos[0].status === 'UNKNOWN');
     put('library/_silk/a.json', '{"items":[{},{}]}'); put('library/_silk/_people-a.json', '{"people":[]}');
     want('kpi: tệp người góp trong thư viện không làm sập, không tính là sợi', kpi([dir], { ref: 'HEAD', library: dir }).indexed_in_library === 2);
+    // [2026-12-16 11:09 PM Johnny Chu - Chu Hoàng Anh] ONE-SILK lát C1 — tự kiểm
+    put('docs/silk/trust.idem.silk.md', '---\nid: trust.idem\nkind: trust\nproperty_refs: [TS-03]\nrepo: o/me\norigin: retrospective\n---\n'); commit('gốc trust');
+    const k = kpi([dir], { ref: 'HEAD' });
+    want('kpi C1: đếm theo kind, thiếu kind là business', k.by_kind.business === 2 && k.by_kind.trust === 1);
+    want('kpi C1: gốc trust chưa ai dùng ⇒ hàng rỗng (không bịa dùng lại)', JSON.stringify(k.trust_roots) === '{"o/me:trust.idem":[]}');
+    put('docs/silk/a.three.silk.md', '---\nid: a.three\nrepo: o/cake\norigin: native\ncontributors: [x]\nderived_from: [o/me:trust.idem]\n---\n'); commit('repo khác khai dùng gốc trust');
+    want('kpi C1: repo khác khai derived_from ⇒ hiện ở ma trận', kpi([dir], { ref: 'HEAD' }).trust_roots['o/me:trust.idem'].join() === 'o/cake');
     want('kpi: không có thư viện là UNKNOWN', r.indexed_in_library === 'UNKNOWN' && r.reused_by_other_repo === 'UNKNOWN');
   } finally { rmSync(dir, { recursive: true, force: true }); }
 }
