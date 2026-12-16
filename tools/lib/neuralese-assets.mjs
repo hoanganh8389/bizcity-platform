@@ -70,7 +70,10 @@ export function projectFailureMap(text, { repo = null, path = null, docCommit = 
   // [2026-12-15 05:40 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-08b — hàng chưa gán mã (code null) không vào keywords (envelope chỉ nhận chuỗi)
   const sem = { intent: `Lỗi người dùng có thể gặp ở ${one(m.screen.label)} và cách xử lý`, title: m.screen.label, language: null, concepts: [], aliases: [], keywords: [...new Set(rows.map((r) => r.code).filter(Boolean))], concepts_source: 'none', relations: m.codeSources?.length ? { code_sources: m.codeSources } : {} };
   const warnings = rows.filter((r) => !r.test).map((r) => `${r.id}: chưa có test`);
-  const head = `# ${m.screen.code} — ${one(m.screen.label)} (bản đồ lỗi)\n${m.screen.file} · ${rows.length} lỗi: ${by('block')} chặn, ${by('warn')} cảnh báo, ${by('info')} thông tin · thao tác: ${m.actions.join(', ')}\n`;
+  // [2026-12-16 09:03 PM Johnny Chu - Chu Hoàng Anh] MAT-14/ON-11 — nhãn màn đã mở đầu bằng mã thì không lặp mã trong tiêu đề
+  const label = one(m.screen.label);
+  const titled = label.startsWith(m.screen.code) ? label : `${m.screen.code} — ${label}`;
+  const head = `# ${titled} (bản đồ lỗi)\n${m.screen.file} · ${rows.length} lỗi: ${by('block')} chặn, ${by('warn')} cảnh báo, ${by('info')} thông tin · thao tác: ${m.actions.join(', ')}\n`;
   const essence = head + `## Lỗi\n${rows.map((r) => `${r.id} [${r.level}] ${r.action} · ${r.code} — khi: ${one(r.when)} ⟨bắt ở ${(r.catchAt ?? []).join(', ')}${r.target?.path ? `; ${r.target.kind} ${r.target.path}` : ''}⟩\n  gợi ý cho người dùng: ${one(r.hint)}${r.test ? `\n  test: ${r.test}` : ''}${r.approvedBy ? `\n  duyệt: ${r.approvedBy}` : ''}`).join('\n')}\n`
     + (warnings.length ? `## Cảnh báo\n${warnings.map((w) => `- ${w}`).join('\n')}\n` : '');
   const constraints = { rule_ids: rows.map((r) => r.id), invariants: rows.filter((r) => r.level === 'block').map((r) => r.id), exceptions: [], warnings };
