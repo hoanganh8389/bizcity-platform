@@ -2,6 +2,8 @@
 
 ## [Chưa phát hành] — PHASE-009 UIU-07a báo cáo phát hành <!-- [2026-12-16 12:01 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-07a -->
 
+- PHASE-009 UIU-04b <!-- [2026-12-16 07:55 PM Johnny Chu - Chu Hoàng Anh] open-silk PHASE-009 UIU-04b -->: khối AGENTS chung chỉ agent tới `bizcity tool run …` (`agents-block.write`, `code-quality.check`, `lint.check`, `silk.<lệnh>`) — chạy đúng bản Platform app ghim, không cần checkout `../bizcity-platform`; cần @bizcity/cli ≥ 0.9.3, CLI cũ vẫn có đường `node ../bizcity-platform/tools/…`. `reconcile --write`, `symbol-inventory`, `i18n-check`, `library-agent --receipt` chưa có trong tool nên giữ đường cũ. AGENTS.md của repo này đồng bộ lại.
+
 - Dual Silk Growth (bản gọn, Never Waste Discovery) <!-- [2026-12-16 02:53 PM Johnny Chu - Chu Hoàng Anh] DSG-LEAN -->: `silk.mjs new --origin retrospective` giữ luật cũ mà task đã phải tìm, không ghi nhầm là native; skill `business-silk-intake`, khối chung `bizcity:loi-truoc@1` và chuẩn §5c thêm nhánh hồi cứu / task vừa cũ vừa mới (một ID, giữ `origin`). Không thêm cổng, sổ, schema; UIU-05b giữ nguyên. Đo bằng `daily` / `kpi` có sẵn.
 
 - PHASE-009 UIU-AT-20: `silk.mjs new` tạo sợi mới bằng lệnh (nguồn phải có ở HEAD, chặn trùng ý định, qua `silk.check` mới giữ tệp) và ghi biên nhận `bizcity_silk_scaffold@1`; `intake report` tính sợi mới không có biên nhận khớp là viết tay, dù khai 0 — CREATE trong cohort UIU-05b không còn buộc dính `MANUAL_AUTHORING`.
