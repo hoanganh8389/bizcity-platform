@@ -276,6 +276,66 @@
         ]
       ],
       "valid": false
+    },
+    {
+      "name": "url javascript:",
+      "patch": [
+        [
+          "items.0.url",
+          "javascript:alert(1)//docs/silk/pricing.demo.silk.md"
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "url http thường",
+      "patch": [
+        [
+          "items.0.url",
+          "http://github.com/o/r/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/docs/silk/pricing.demo.silk.md"
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "url máy chủ khác",
+      "patch": [
+        [
+          "items.0.url",
+          "https://github.com.evil.example/o/r/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/docs/silk/pricing.demo.silk.md"
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "url leo thư mục ..",
+      "patch": [
+        [
+          "items.0.url",
+          "https://github.com/o/r/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/docs/silk/../../secrets/x.silk.md"
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "url không phải tệp sợi",
+      "patch": [
+        [
+          "items.0.url",
+          "https://github.com/o/r/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/docs/silk/pricing.demo.md"
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "url kèm truy vấn",
+      "patch": [
+        [
+          "items.0.url",
+          "https://github.com/o/r/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/docs/silk/pricing.demo.silk.md?x=1"
+        ]
+      ],
+      "valid": false
     }
   ],
   "select": [
