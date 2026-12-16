@@ -2,6 +2,7 @@
 
 ## [Chưa phát hành] — PHASE-009 UIU-07a báo cáo phát hành <!-- [2026-12-16 12:01 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-07a -->
 
+- Open Neuralese C14: `silk.mjs receipts` — biên nhận dùng lại `bizcity_silk_reuse_receipt@1` tính từ thư viện đã ký (không lập sổ); `kpi --library` đếm `reused_by_other_repo` theo biên nhận (cận dưới). Thế hệ 38: 1 biên nhận.
 - Open Neuralese C10: `silk.mjs eval-queries` chấm tra Silk trên bộ 32 câu có nhãn (vi / vi không dấu / en; khớp một, mơ hồ, không khớp). Thư viện thế hệ 38: 31/32.
 - Open Neuralese C07: thêm 6 vector URL độc dùng chung Node và PHP; payload vượt trần bị loại cả tệp; `silk.mjs library` không đọc manifest > 4 MiB hay tệp > 16 MiB. C06 ghi bằng chứng đồng ý / quyền / bản sao đã ký.
 - `bizcity_conformance_report@1`: `tool` nhận thêm `release-check`, `standard` nhận thêm `bizcity_release@N` (chỉ thêm; báo cáo cũ vẫn hợp lệ). Dùng cho `bizcity release check` của open-silk (S005-UC-1). `BIZCITY-RELEASE-v1` §6 ghi mã SC-UC-1…7.

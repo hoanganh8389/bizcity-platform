@@ -6,6 +6,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, 
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { parse, refsOf } from '../silk.mjs';
+import { reuseReceipts } from './silk-receipt.mjs';
 
 const git = (repo, args) => execFileSync('git', ['-C', repo, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 * 1024 * 1024 });
 const list = (v) => (Array.isArray(v) ? v : v ? [v] : []);
@@ -59,11 +60,13 @@ export function kpi(repos, { library, ref = 'origin/main', since, dir = 'docs/si
   const lib = library && join(library, 'library', '_silk');
   // [2026-12-14 08:07 PM Johnny Chu - Chu Hoàng Anh] SILK-LOOP — _silk còn có tệp người góp (_people-*.json) không có items; trước đây làm kpi sập
   const indexed = !library ? 'UNKNOWN' : !existsSync(lib) ? 0 : readdirSync(lib).filter((f) => f.endsWith('.json')).reduce((n, f) => n + (JSON.parse(readFileSync(join(lib, f), 'utf8')).items?.length ?? 0), 0);
+  // [2026-12-16 12:32 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-C14 — có thư viện thì đếm sợi có biên nhận dùng lại (cận dưới; dùng lại chỉ tự khai không tính)
+  const rc = library ? reuseReceipts(library).receipts : null;
   return {
     schema_version: 'bizcity_silk_kpi@1',
     retrospective: sum.retrospective, native: sum.native,
     native_contributors: [...people].sort(), native_without_contributor: uncredited,
-    indexed_in_library: indexed, reused_by_other_repo: 'UNKNOWN', declared_reuse: reuse, accepted: sum.accepted,
+    indexed_in_library: indexed, reused_by_other_repo: rc ? new Set(rc.map((x) => x.uses)).size : 'UNKNOWN', ...(rc ? { reuse_receipts: rc.length, reuse_basis: 'receipts-lower-bound' } : {}), declared_reuse: reuse, accepted: sum.accepted,
     repos: per,
   };
 }

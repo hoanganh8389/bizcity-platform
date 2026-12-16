@@ -57,7 +57,7 @@ Số 11 sợi khác số 8 của đợt công bố đầu ([30 §6g](30-SILK-THR
 | C11 | ca vàng open-ketoan | §5 | ĐẠT cho giá bán cố định; bốn ca còn lại chỉ có kiểm máy, chưa người chấm |
 | C12 | offline, Library lỗi | phép chiếu chạy cục bộ không mạng; website không trả lời ⇒ `silk.mjs library <owner/repo:id>` đọc thư viện đã ký trên đĩa (sha256 theo manifest, chữ ký khi có khoá; tệp bị sửa ⇒ LIBRARY_MISMATCH; khoá lạ ⇒ UNTRUSTED). 8 ca, 4/4 đột biến bị bắt; chạy thật: open-kiot `retail.line-money` thế hệ 38 VERIFIED <!-- [2026-12-16 12:14 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-C12 --> | ĐẠT |
 | C13 | REUSE / NO-OP không sinh tệp | phép chiếu không ghi tệp | ĐẠT |
-| C14 | biên nhận dùng lại | chưa đụng | chưa |
+| C14 | biên nhận dùng lại | `silk.mjs receipts` tính biên nhận `bizcity_silk_reuse_receipt@1` từ thư viện đã ký, không lập sổ: sợi B được phát kèm bất biến kế thừa từ sợi A (repo khác) và các quy tắc đó đúng là bất biến của A trong cùng thư viện ⇒ một biên nhận, mã = băm nội dung, ghim commit hai bên. `kpi --library` đếm `reused_by_other_repo` theo biên nhận (cận dưới; dùng lại chỉ tự khai vẫn ở `declared_reuse`). 6 ca, 3/3 đột biến bị bắt. Thế hệ 38: 1 biên nhận — open-kiot `retail.line-money` dùng open-ketoan `sales.pos-line-money` R01–R04 <!-- [2026-12-16 12:32 PM Johnny Chu - Chu Hoàng Anh] MAT-14 C14 --> | ĐẠT |
 | C15 | kích thước, phụ thuộc | +2 tệp mã, 0 phụ thuộc mới | ĐẠT |
 
 ## 3. Phase
