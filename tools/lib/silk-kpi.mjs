@@ -66,7 +66,7 @@ export function kpi(repos, { library, ref = 'origin/main', since, dir = 'docs/si
     schema_version: 'bizcity_silk_kpi@1',
     retrospective: sum.retrospective, native: sum.native,
     native_contributors: [...people].sort(), native_without_contributor: uncredited,
-    indexed_in_library: indexed, reused_by_other_repo: rc ? new Set(rc.map((x) => x.uses)).size : 'UNKNOWN', ...(rc ? { reuse_receipts: rc.length, reuse_basis: 'receipts-lower-bound' } : {}), declared_reuse: reuse, accepted: sum.accepted,
+    indexed_in_library: indexed, reused_by_other_repo: rc ? new Set(rc.map((x) => x.uses)).size : 'UNKNOWN', ...(rc ? { reuse_receipts: rc.length, reuse_basis: 'receipts-lower-bound', reuse_by_evidence: Object.fromEntries(['inherited-invariants', 'inherited-invariants-target-card-only', 'test-run'].map((e) => [e, rc.filter((x) => x.evidence === e).length])) } : {}), declared_reuse: reuse, accepted: sum.accepted,
     repos: per,
   };
 }
