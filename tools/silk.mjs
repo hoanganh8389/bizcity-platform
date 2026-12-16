@@ -17,7 +17,7 @@
 //   node tools/silk.mjs receipts [--library <bizcity-platform>] [--json]   # 2026-12-16 12:32 PM Johnny Chu - Chu Hoàng Anh] ON-C14: biên nhận dùng lại tính từ thư viện đã ký
 //   node tools/silk.mjs intake-gate --cohort <cohort.json> --evidence <sổ>   # 2026-12-16 01:06 PM Johnny Chu - Chu Hoàng Anh] UIU-05b: chấm cohort Native Contributor Intake, thoát 0 chỉ khi PASS
 //   node tools/silk.mjs intake start --task <mã> --ref <phiếu> --target <nhánh> --query "<ý định>" --decision CREATE|EVOLVE|REUSE|NO-OP [--ids a,b] [--library <platform>]   # 2026-12-16 01:24 PM Johnny Chu - Chu Hoàng Anh] UIU-05b: tra trước mã, ghi biên nhận
-//   node tools/silk.mjs intake report --task <mã> --base <ref> [--head HEAD] --pr N --contributor <gh> --mode native-contributor --runs id,.. --compare CLEAR --manual 0,1,0 [--review r.json] [--out f]   # dựng native-intake-report.json
+//   node tools/silk.mjs intake report --task <mã> --base <ref> [--head HEAD] --pr N --contributor <gh> --mode native-contributor --runs id,.. --compare CLEAR --manual 0,1,0 [--review r.json] [--platform-commit <sha>|env BIZCITY_PLATFORM_COMMIT] [--profile <digest>] [--out f]   # dựng native-intake-report.json
 //   node tools/silk.mjs project <id> --repo <dir> [--level card|essence|context] [--budget N] [--stale]   # Open Neuralese: phép chiếu JSON (open_neuralese@1)
 //   node tools/silk.mjs --self-test
 //
@@ -307,9 +307,14 @@ function main(argv) {
         for (const d of r.receipt.discovery) console.log(`${d.op} ${d.status}${d.ids.length ? ': ' + d.ids.join(', ') : ''}`);
         console.log(`đã ghi ${r.path} — commit tệp này TRƯỚC khi sửa mã (git add ${r.path} && git commit -m "intake: ${r.receipt.task_id}")`);
       } else {
+        // [2026-12-16 01:41 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05b — commit Platform: --platform-commit > env BIZCITY_PLATFORM_COMMIT > git của thư mục công cụ (bản cache không phải repo ⇒ 'unknown', không in lỗi git)
+        const platformCommit = (given) => {
+          if (given) { if (!/^[0-9a-f]{40}$/.test(given)) throw new Error('--platform-commit phải là sha 40 ký tự'); return given; }
+          try { return execFileSync('git', ['-C', join(fileURLToPath(import.meta.url), '..', '..'), 'rev-parse', 'HEAD'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { return 'unknown'; }
+        };
         const m = csv('--manual').map(Number);
         const review = opt('--review', null) ? JSON.parse(readFileSync(resolve(opt('--review', null)), 'utf8')) : [];
-        const rep = intakeReport(repo, { task: opt('--task', null), base: opt('--base', null), head: opt('--head', 'HEAD'), pr: opt('--pr', null), contributor: opt('--contributor', null), attribution: opt('--attribution', 'pr-author'), mode: opt('--mode', null), runs: csv('--runs'), compare: opt('--compare', null), required_skipped: csv('--required-skipped'), review, manual: m.length === 3 ? { routine_silk_authoring: m[0], approvals: m[1], clarifications: m[2] } : null, body: opt('--body', ''), rules_used: csv('--rules-used'), changed_reason: opt('--changed-reason', ''), profile_digest: opt('--profile', 'unknown'), agent: opt('--agent', 'unknown'), platform_commit: (() => { try { return execFileSync('git', ['-C', join(fileURLToPath(import.meta.url), '..', '..'), 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(); } catch { return 'unknown'; } })(), dir });
+        const rep = intakeReport(repo, { task: opt('--task', null), base: opt('--base', null), head: opt('--head', 'HEAD'), pr: opt('--pr', null), contributor: opt('--contributor', null), attribution: opt('--attribution', 'pr-author'), mode: opt('--mode', null), runs: csv('--runs'), compare: opt('--compare', null), required_skipped: csv('--required-skipped'), review, manual: m.length === 3 ? { routine_silk_authoring: m[0], approvals: m[1], clarifications: m[2] } : null, body: opt('--body', ''), rules_used: csv('--rules-used'), changed_reason: opt('--changed-reason', ''), profile_digest: opt('--profile', 'unknown'), agent: opt('--agent', 'unknown'), platform_commit: platformCommit(opt('--platform-commit', process.env.BIZCITY_PLATFORM_COMMIT ?? '')), dir });
         const out = opt('--out', null);
         if (out) { writeFileSync(resolve(out), JSON.stringify(rep, null, 2) + '\n'); console.log(`đã ghi ${out} — lưu làm artifact native-intake-report.json của một lượt kind=acceptance trong sổ bằng chứng`); } else console.log(JSON.stringify(rep, null, 2));
       }
