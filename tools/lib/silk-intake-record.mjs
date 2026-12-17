@@ -26,7 +26,7 @@ const digest = (v) => 'sha256:' + createHash('sha256').update(JSON.stringify(v))
 export const receiptPath = (task, dir = 'docs/silk') => `${dir}/intake/${task}.json`;
 
 /** Tra trước mã. Ghi biên nhận (không commit). Trả { path, receipt }. */
-export function intakeStart(repo, { task, ref, target, query, decision, ids = [], dir = 'docs/silk', library = null, now = new Date().toISOString() } = {}) {
+export function intakeStart(repo, { task, ref, target, query, decision, ids = [], assets = [], dir = 'docs/silk', library = null, now = new Date().toISOString() } = {}) {
   if (!TASK_RE.test(String(task))) throw new Error('--task phải là mã việc (chữ, số, . _ -)');
   if (!ref || !target || !query) throw new Error('cần --ref (mã việc / phiếu), --target (nhánh đích), --query (ý định)');
   if (!DECISIONS.includes(decision)) throw new Error(`--decision phải là ${DECISIONS.join(' | ')}`);
@@ -40,7 +40,8 @@ export function intakeStart(repo, { task, ref, target, query, decision, ids = []
     { op: 'silk.dupes', query, status: dupes.length ? 'DUPLICATES' : 'OK', ids: dupes, result_digest: digest(dupes), at: now },
   ];
   if (library && !hits.length) { const lib = findLibrary(library, query, ownRepo(repo)).map((h) => `${h.repo}:${h.id}`); discovery.push({ op: 'library.search', query, status: lib.length ? 'LIBRARY_ONLY' : 'NOT_FOUND', ids: lib, result_digest: digest(lib), at: now }); }
-  const receipt = { schema_version: START_SCHEMA, task_id: task, ref, target_branch: target, base_sha: base, discovery, initial_decision: { decision, ids } };
+  // [2026-12-17 09:26 AM Johnny Chu - Chu Hoàng Anh] ONE-SILK B — quyết định đầu theo từng tài sản (Business / Trust Silk); khoá thêm, vắng khi không khai: biên nhận cũ giữ nguyên từng byte
+  const receipt = { schema_version: START_SCHEMA, task_id: task, ref, target_branch: target, base_sha: base, discovery, initial_decision: { decision, ids }, ...(assets.length ? { asset_decisions: assets } : {}) };
   const path = receiptPath(task, dir);
   mkdirSync(dirname(join(repo, path)), { recursive: true });
   writeFileSync(join(repo, path), JSON.stringify(receipt, null, 2) + '\n');

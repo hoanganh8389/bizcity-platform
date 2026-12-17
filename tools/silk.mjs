@@ -16,7 +16,8 @@
 //   node tools/silk.mjs eval-queries [--set <tệp>] [--library <bizcity-platform>]   # [2026-12-16 12:27 PM Johnny Chu - Chu Hoàng Anh] ON-C10: chấm tra trên bộ câu có nhãn, thoát 1 khi dưới ngưỡng
 //   node tools/silk.mjs receipts [--library <bizcity-platform>] [--json]   # 2026-12-16 12:32 PM Johnny Chu - Chu Hoàng Anh] ON-C14: biên nhận dùng lại tính từ thư viện đã ký
 //   node tools/silk.mjs intake-gate --cohort <cohort.json> --evidence <sổ>   # 2026-12-16 01:06 PM Johnny Chu - Chu Hoàng Anh] UIU-05b: chấm cohort Native Contributor Intake, thoát 0 chỉ khi PASS
-//   node tools/silk.mjs intake start --task <mã> --ref <phiếu> --target <nhánh> --query "<ý định>" --decision CREATE|EVOLVE|REUSE|NO-OP [--ids a,b] [--library <platform>]   # 2026-12-16 01:24 PM Johnny Chu - Chu Hoàng Anh] UIU-05b: tra trước mã, ghi biên nhận
+//   node tools/silk.mjs intake start --task <mã> --ref <phiếu> --target <nhánh> --query "<ý định>" --decision CREATE|EVOLVE|REUSE|NO-OP [--ids a,b] [--assets id=EVOLVE,id2=NO-OP] [--library <platform>]   # 2026-12-16 01:24 PM Johnny Chu - Chu Hoàng Anh] UIU-05b: tra trước mã, ghi biên nhận
+//   node tools/silk.mjs intake assets --task <mã> --base <ref> [--head HEAD] [--body <mô tả PR>] [--changed-reason id=lý do,..] [--out f]   # [2026-12-17 09:26 AM Johnny Chu - Chu Hoàng Anh] ONE-SILK B: một biên nhận, nhiều quyết định theo từng Business / Trust Silk (native-intake-assets.json)
 //   node tools/silk.mjs intake report --task <mã> --base <ref> [--head HEAD] --pr N --contributor <gh> --mode native-contributor --runs id,.. --compare CLEAR --manual 0,1,0 [--review r.json] [--platform-commit <sha>|env BIZCITY_PLATFORM_COMMIT] [--profile <digest>] [--out f]   # dựng native-intake-report.json
 //   node tools/silk.mjs new --id <nhóm.tên> --title "<tên>" --intent "<ý định>" --rule "<quy tắc>|<đường/dẫn#symbol>[;…]" [--rule …] [--keywords a,b] [--related id,..] [--distinct-from id,..] [--task <mã việc>] [--repo-name owner/tên khi repo không có remote] [--language vi|en]   # 2026-12-16 02:16 PM John UIU-AT-20: tạo sợi mới bằng lệnh (không viết tay), nguồn phải có ở HEAD, ghi biên nhận khi có --task
 //   node tools/silk.mjs project <id> --repo <dir> [--level card|essence|context] [--budget N] [--stale]   # Open Neuralese: phép chiếu JSON (open_neuralese@1)
@@ -34,8 +35,9 @@ import { foreignResolver, publishIndex, publishSelfTest } from './lib/silk-publi
 import { kpi, kpiSelfTest } from './lib/silk-kpi.mjs';
 import { findLibrary, libraryCard, librarySelfTest, ownRepo, queryEval } from './lib/silk-library.mjs';
 import { reuseReceipts, receiptSelfTest } from './lib/silk-receipt.mjs'; // [2026-12-16 12:32 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-C14
-import { collectReports, evaluateTask, intakeGate, intakeGateSelfTest } from './lib/silk-intake-gate.mjs'; // [2026-12-16 01:06 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05b
-import { intakeRecordSelfTest, intakeReport, intakeStart } from './lib/silk-intake-record.mjs';
+import { checkReport, collectReports, evaluateTask, intakeGate, intakeGateSelfTest } from './lib/silk-intake-gate.mjs'; // [2026-12-16 01:06 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05b
+import { intakeRecordSelfTest, intakeReport, intakeStart, receiptPath } from './lib/silk-intake-record.mjs';
+import { ASSETS_FILE, intakeAssets, intakeAssetsSelfTest, parseAssetArgs } from './lib/silk-intake-assets.mjs'; // [2026-12-17 09:26 AM Johnny Chu - Chu Hoàng Anh] ONE-SILK B
 import { silkNew } from './lib/silk-new.mjs'; // [2026-12-16 02:16 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-AT-20 // [2026-12-16 01:24 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05b
 import { fileURLToPath } from 'node:url';
 // [2026-12-14 05:05 PM Johnny Chu - Chu Hoàng Anh] MAT-12 — cổng Silk mức nhắc và bảng đo tiếp nhận nghiệp vụ
@@ -303,6 +305,7 @@ function selfTest() {
   ledgerSelfTest(want); // [2026-12-15 09:29 PM Johnny Chu - Chu Hoàng Anh] MAT-16 SL
   intakeRecordSelfTest(want, { evaluateTask, SCHEMA }); // [2026-12-16 01:24 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05b
   intakeGateSelfTest(want); // [2026-12-16 01:06 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05b
+  intakeAssetsSelfTest(want, { intakeStart, intakeReport, checkReport }); // [2026-12-17 09:26 AM Johnny Chu - Chu Hoàng Anh] ONE-SILK B
   receiptSelfTest(want); // [2026-12-16 12:32 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-C14
   offlineSelfTest(want); // [2026-12-16 12:08 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-C12
   reconcileSelfTest(want); // [2026-12-15 11:01 PM Johnny Chu - Chu Hoàng Anh] MAT-16d
@@ -352,14 +355,26 @@ function main(argv) {
       if (r.scaffold_path) console.log(`biên nhận ${r.scaffold_path} — commit cùng sợi; thiếu biên nhận thì intake report tính là viết tay`);
       process.exitCode = 0;
     } catch (e) { console.error(`✘ ${e.message}`); process.exitCode = 2; }
-  } else if (cmd === 'intake' && (arg === 'start' || arg === 'report')) {
+  } else if (cmd === 'intake' && (arg === 'start' || arg === 'report' || arg === 'assets')) {
     // [2026-12-16 01:24 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05b — ghi bằng chứng Native Intake: start trước mã (ghi biên nhận, không commit), report dựng native-intake-report.json từ Git
     const csv = (k) => (opt(k, '') ?? '').split(',').map((x) => x.trim()).filter(Boolean);
     try {
       if (arg === 'start') {
-        const r = intakeStart(repo, { task: opt('--task', null), ref: opt('--ref', null), target: opt('--target', null), query: opt('--query', null), decision: opt('--decision', null), ids: csv('--ids'), dir, library: opt('--library', null) });
+        const r = intakeStart(repo, { task: opt('--task', null), ref: opt('--ref', null), target: opt('--target', null), query: opt('--query', null), decision: opt('--decision', null), ids: csv('--ids'), assets: parseAssetArgs(csv('--assets')), dir, library: opt('--library', null) });
         for (const d of r.receipt.discovery) console.log(`${d.op} ${d.status}${d.ids.length ? ': ' + d.ids.join(', ') : ''}`);
         console.log(`đã ghi ${r.path} — commit tệp này TRƯỚC khi sửa mã (git add ${r.path} && git commit -m "intake: ${r.receipt.task_id}")`);
+      } else if (arg === 'assets') {
+        // [2026-12-17 09:26 AM Johnny Chu - Chu Hoàng Anh] ONE-SILK B — biên nhận nhiều tài sản: đọc biên nhận start đã commit ở --head (nếu có), quyết định cuối từ diff; thoát 1 khi có vấn đề theo tài sản
+        const task = opt('--task', null), head = opt('--head', 'HEAD');
+        let start = null; try { start = JSON.parse(execFileSync('git', ['-C', repo, 'show', `${head}:${receiptPath(task, dir)}`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })); } catch { start = null; }
+        const reasons = Object.fromEntries(csv('--changed-reason').map((x) => { const i = x.indexOf('='); return [x.slice(0, i), x.slice(i + 1)]; }).filter(([k, v]) => k && v));
+        const rep = intakeAssets(repo, { task, base: opt('--base', null), head, start, body: opt('--body', ''), changed_reasons: reasons, dir });
+        const out = opt('--out', null);
+        if (out) writeFileSync(resolve(out), JSON.stringify(rep, null, 2) + '\n');
+        for (const a of rep.assets) console.log(`${a.kind.padEnd(8)} ${a.ref} ${a.initial ?? '—'} → ${a.final} ${a.version_before ?? '∅'} → ${a.version_after ?? '∅'}${a.problems.length ? '  ✘ ' + a.problems.join(', ') : ''}`);
+        console.log(rep.problems.length ? `✘ ${rep.problems.length} vấn đề` : '✔ mọi tài sản nhất quán');
+        if (out) console.log(`đã ghi ${out} — lưu làm artifact ${ASSETS_FILE} cạnh native-intake-report.json`);
+        if (rep.problems.length) process.exitCode = 1;
       } else {
         // [2026-12-16 01:41 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05b — commit Platform: --platform-commit > env BIZCITY_PLATFORM_COMMIT > git của thư mục công cụ (bản cache không phải repo ⇒ 'unknown', không in lỗi git)
         const platformCommit = (given) => {
