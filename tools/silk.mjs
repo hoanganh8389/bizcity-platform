@@ -33,7 +33,7 @@ import { join, resolve } from 'node:path';
 import { daily, diffSnapshots, impact, readmeBlock, reportSelfTest, show, syncReadme } from './lib/silk-report.mjs';
 import { foreignResolver, publishIndex, publishSelfTest } from './lib/silk-publish.mjs';
 import { kpi, kpiSelfTest } from './lib/silk-kpi.mjs';
-import { findLibrary, libraryCard, librarySelfTest, ownRepo, queryEval } from './lib/silk-library.mjs';
+import { findLibrary, libraryCard, librarySelfTest, loadLibrary, ownRepo, queryEval } from './lib/silk-library.mjs';
 import { reuseReceipts, receiptSelfTest } from './lib/silk-receipt.mjs'; // [2026-12-16 12:32 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-C14
 import { checkReport, collectReports, evaluateTask, intakeGate, intakeGateSelfTest } from './lib/silk-intake-gate.mjs'; // [2026-12-16 01:06 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05b
 import { intakeRecordSelfTest, intakeReport, intakeStart, receiptPath } from './lib/silk-intake-record.mjs';
@@ -507,11 +507,13 @@ function main(argv) {
     const ref = opt('--ref', 'origin/main'); const since = opt('--since', undefined);
     const r = kpi(repos.length ? repos : [repo], { library: opt('--library', null), ref, since, dir });
     // [2026-12-14 05:05 PM Johnny Chu - Chu Hoàng Anh] MAT-12 — độ phủ tiếp nhận (cần --since) và chất lượng sợi theo từng repo
-    for (const p of r.repos) if (p.status === 'OK') { if (since) p.intake = intake(p.repo, { ref, since, dir }); p.quality = quality(p.repo, check(p.repo, dir).findings, { ref, dir }); }
+    for (const p of r.repos) if (p.status === 'OK') { if (since) p.intake = intake(p.repo, { ref, since, dir, library: loadLibrary(resolve(opt('--library', join(fileURLToPath(import.meta.url), '..', '..')))) }); p.quality = quality(p.repo, check(p.repo, dir).findings, { ref, dir }); }
     console.log(JSON.stringify(r, null, 2));
   } else if (cmd === 'gate') {
     const file = opt('--pr-body', null);
-    const r = gate(repo, { base: opt('--base', 'origin/main'), head: opt('--head', 'HEAD'), body: file ? readFileSync(file, 'utf8') : '', dir });
+    // [2026-12-18 02:03 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05c SCG-1 — REUSE ngoài repo giải qua thư viện của chính bản Platform đang chạy (commit ghim)
+    const library = loadLibrary(resolve(opt('--library', join(fileURLToPath(import.meta.url), '..', '..'))));
+    const r = gate(repo, { base: opt('--base', 'origin/main'), head: opt('--head', 'HEAD'), body: file ? readFileSync(file, 'utf8') : '', dir, library });
     console.log(argv.includes('--json') ? JSON.stringify(r, null, 2) : gateReport(r));
     if (argv.includes('--strict') && ['MISSING', 'INVALID', 'UNKNOWN'].includes(r.status)) process.exit(1);
   } else if (cmd === 'daily') {

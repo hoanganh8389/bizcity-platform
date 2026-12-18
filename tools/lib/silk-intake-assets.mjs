@@ -10,6 +10,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { parse } from '../silk.mjs';
 import { gate } from './silk-gate.mjs';
+import { compareVersion } from './silk-gate-check.mjs';
 import { contentOf } from './silk-content.mjs';
 import { ownRepo } from './silk-library.mjs';
 import { REPORT_SCHEMA } from './silk-intake-gate.mjs';
@@ -24,14 +25,8 @@ const ID = /^(?:[\w.-]+\/[\w.-]+:)?[a-z][a-z0-9-]*(?:\.[a-z][a-z0-9-]*)+$/;
 const tryGit = (repo, args) => { try { return execFileSync('git', ['-C', repo, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 * 1024 * 1024 }); } catch { return null; } };
 const keys = (o, want, opt = []) => o && typeof o === 'object' && !Array.isArray(o) && Object.keys(o).every((k) => want.includes(k) || opt.includes(k)) && want.every((k) => k in o);
 
-/** So hai version x.y.z: > 0 khi a mới hơn b. Version lạ ⇒ NaN (không coi là đã tăng). */
-export function compareVersion(a, b) {
-  const p = (v) => (/^\d+\.\d+\.\d+$/.test(String(v)) ? String(v).split('.').map(Number) : null);
-  const x = p(a), y = p(b);
-  if (!x || !y) return NaN;
-  for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] - y[i];
-  return 0;
-}
+// [2026-12-18 02:03 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05c SCG-1 — compareVersion dời sang silk-gate-check.mjs (một chỗ cho cổng và biên nhận), xuất lại để bên gọi cũ không đổi
+export { compareVersion };
 
 /** Đọc `--assets id=DECISION,id2=DECISION`. Trả [{ id, decision }]; sai dạng ⇒ ném lỗi. */
 export function parseAssetArgs(list) {
