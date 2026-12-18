@@ -6,7 +6,7 @@
 //   NO-OP: lý do thật, không phải câu mẫu. Dùng lại compareVersion / contentOf / similarSilks đã có, không viết lần hai. Chỉ đọc Git.
 import { execFileSync } from 'node:child_process';
 import { parse, refsOf } from '../silk.mjs';
-import { contentOf } from './silk-content.mjs';
+import { contentOf, plain } from './silk-content.mjs';
 import { similarSilks } from './silk-ledger.mjs';
 
 const tryGit = (repo, args) => { try { return execFileSync('git', ['-C', repo, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 * 1024 * 1024 }); } catch { return null; } };
@@ -21,14 +21,19 @@ export function compareVersion(a, b) {
   return 0;
 }
 
-/** Sợi ở một ref: meta, khoá tri thức (tên, ý định, quy tắc — KHÔNG gồm nguồn / commit / ngày, vì ghim lại không đổi luật) và mã quy tắc. */
+// [2026-12-18 02:41 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05c SCG-2 — khoá tri thức: meta trừ trường trạng thái / ghim + các mục có cấu trúc (ý định, quy tắc, luồng, ví dụ, test / nghiệm thu / dùng lại / giới hạn);
+//   KHÔNG gồm Lịch sử / Ghi công / Nguồn (ghi nhận đồng ý công bố không đổi luật — ca thật open-ketoan #1899). Bảng quy tắc khác khuôn ⇒ lấy nguyên dòng `| Rxx |`.
+const VOLATILE = new Set(['commit', 'updated', 'version', 'runs', 'verification', 'acceptance', 'acceptance_ref', 'sharing', 'consent_ref', 'implementation', 'spec']);
+/** Sợi ở một ref: meta, khoá tri thức (KHÔNG gồm commit / ngày / version / trạng thái, vì ghim lại hay đổi trạng thái không đổi luật) và mã quy tắc. */
 export function silkAt(repo, ref, path) {
   const text = ref ? tryGit(repo, ['show', `${ref}:${path}`]) : null;
   const s = text && parse(text);
   if (!s) return null;
   const c = contentOf(s.meta, s.body);
-  return { meta: s.meta, body: s.body, rules: new Set(c.rules.map((r) => r.id)), knowledge: JSON.stringify([s.meta.title ?? '', s.meta.intent ?? '', c.intent, c.rules.map((r) => [r.id, r.type, r.text])]) };
+  return { meta: s.meta, body: s.body, rules: new Set(c.rules.map((r) => r.id)), knowledge: JSON.stringify([Object.entries(s.meta).filter(([k]) => !VOLATILE.has(k)).sort(), c.intent, c.warnings, rulesKey(c, s.body), c.flow, c.example, c.sections]) };
 }
+
+const rulesKey = (c, body) => (c.rules.length ? c.rules.map((x) => [x.id, x.type, x.text]) : body.split('\n').filter((l) => /^\|\s*R\d{1,3}\s*\|/.test(l)).map((l) => plain(l)));
 
 /** Nguồn sợi dẫn mà không có ở `ref` (tệp hay thư mục). */
 function missingSources(repo, ref, body) {
@@ -121,11 +126,13 @@ export function ownSilks(repo, ref, dir) {
   return out;
 }
 
-/** Đường nghiệp vụ riêng của repo (`<dir>/gate.json`, đọc ở BASE: PR không tự nới cổng của mình). Hỗ trợ `*` và `**`. */
-export function businessPaths(repo, base, dir) {
+/** Glob đường dẫn (`*`, `**`) ⇒ RegExp. */
+export const globRe = (g) => new RegExp(`^${String(g).replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*\*\//g, '\u0000').replace(/\*\*/g, '\u0001').replace(/\*/g, '[^/]*').replace(/\u0000/g, '(?:.*/)?').replace(/\u0001/g, '.*')}$`);
+
+/** Đường nghiệp vụ riêng của repo (`<dir>/gate.json`, đọc ở BASE: PR không tự nới cổng của mình) cộng `extra` (chỉ để đo thử khi chạy bóng). */
+export function businessPaths(repo, base, dir, extra = []) {
   const raw = tryGit(repo, ['show', `${base}:${dir}/gate.json`]);
-  if (raw === null) return [];
-  try {
-    return list(JSON.parse(raw).business_paths).map((g) => new RegExp(`^${g.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*\*\//g, '\u0000').replace(/\*\*/g, '\u0001').replace(/\*/g, '[^/]*').replace(/\u0000/g, '(?:.*/)?').replace(/\u0001/g, '.*')}$`));
-  } catch { return []; }
+  let own = [];
+  try { own = raw === null ? [] : list(JSON.parse(raw).business_paths); } catch { own = []; }
+  return [...own, ...list(extra)].map(globRe);
 }

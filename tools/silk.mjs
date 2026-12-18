@@ -11,7 +11,7 @@
 //   node tools/silk.mjs reconcile [<id>] --repo <dir> [--ref origin/main] [--json] [--write --author "<tên>"]   # [2026-12-15 11:01 PM Johnny Chu - Chu Hoàng Anh] MAT-16d: quy tắc nào thật sự bị chạm; --write ghim lại sợi REPIN
 //   node tools/silk.mjs publish --repo <dir> [--library <platform>] [--ref origin/main]   # Silk Index của Open Library (chỉ sợi có đồng ý)
 //   node tools/silk.mjs kpi --repo <dir>… [--library <platform>] [--since YYYY-MM-DD]        # sáu chỉ số + PR đụng vùng có sợi
-//   node tools/silk.mjs gate --repo <dir> [--base origin/main] [--head HEAD] [--pr-body <tệp>] [--json] [--strict]   # thay đổi nghiệp vụ đã có quyết định Silk chưa (mặc định chỉ nhắc, luôn thoát 0)
+//   node tools/silk.mjs gate --repo <dir> [--base origin/main] [--head HEAD] [--pr-body <tệp>] [--json] [--strict] | gate --repo <dir> --shadow <prs.json>   # thay đổi nghiệp vụ đã có quyết định Silk chưa (mặc định chỉ nhắc, luôn thoát 0)
 //   node tools/silk.mjs library <owner/repo:id> [--library <bizcity-platform>] [--keys <trusted.json>] [--level …] [--budget N]   # [2026-12-16 12:14 PM Johnny Chu - Chu Hoàng Anh] ON-C12: đọc offline từ thư viện đã ký khi website không trả lời
 //   node tools/silk.mjs eval-queries [--set <tệp>] [--library <bizcity-platform>]   # [2026-12-16 12:27 PM Johnny Chu - Chu Hoàng Anh] ON-C10: chấm tra trên bộ câu có nhãn, thoát 1 khi dưới ngưỡng
 //   node tools/silk.mjs receipts [--library <bizcity-platform>] [--json]   # 2026-12-16 12:32 PM Johnny Chu - Chu Hoàng Anh] ON-C14: biên nhận dùng lại tính từ thư viện đã ký
@@ -41,7 +41,7 @@ import { ASSETS_FILE, intakeAssets, intakeAssetsSelfTest, parseAssetArgs } from 
 import { silkNew } from './lib/silk-new.mjs'; // [2026-12-16 02:16 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-AT-20 // [2026-12-16 01:24 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05b
 import { fileURLToPath } from 'node:url';
 // [2026-12-14 05:05 PM Johnny Chu - Chu Hoàng Anh] MAT-12 — cổng Silk mức nhắc và bảng đo tiếp nhận nghiệp vụ
-import { gate, gateReport, gateSelfTest, intake, quality } from './lib/silk-gate.mjs';
+import { gate, gateReport, gateSelfTest, intake, quality, shadow } from './lib/silk-gate.mjs';
 // [2026-12-15 03:14 PM Johnny Chu - Chu Hoàng Anh] ON-02 — Open Neuralese: khối mô tả tuỳ chọn + phép chiếu có ngân sách (tools/lib/silk-neuralese.mjs)
 import { checkDescriptor, checkEnvelope, ENVELOPE_SCHEMA, neuraleseSelfTest, projectSilk } from './lib/silk-neuralese.mjs';
 import { validate } from './lib/json-schema.mjs'; // [2026-12-16 10:56 PM Johnny Chu - Chu Hoàng Anh] ONE-SILK lát A
@@ -513,6 +513,9 @@ function main(argv) {
     const file = opt('--pr-body', null);
     // [2026-12-18 02:03 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05c SCG-1 — REUSE ngoài repo giải qua thư viện của chính bản Platform đang chạy (commit ghim)
     const library = loadLibrary(resolve(opt('--library', join(fileURLToPath(import.meta.url), '..', '..'))));
+    // [2026-12-18 02:41 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05c SCG-2 — --shadow <prs.json>: chạy bóng trên PR đã merge (`gh pr list --state merged --json number,title,body,author,headRefName,baseRefName,mergeCommit`), chỉ báo cáo, luôn thoát 0
+    // --business-path <glob> (lặp được): đo thử đường nghiệp vụ trước khi repo khai docs/silk/gate.json — chỉ khi chạy bóng
+    if (opt('--shadow', null)) return console.log(JSON.stringify(shadow(repo, JSON.parse(readFileSync(opt('--shadow'), 'utf8')), { dir, library, paths: argv.flatMap((a, i) => (a === '--business-path' ? [argv[i + 1]] : [])) }), null, 2));
     const r = gate(repo, { base: opt('--base', 'origin/main'), head: opt('--head', 'HEAD'), body: file ? readFileSync(file, 'utf8') : '', dir, library });
     console.log(argv.includes('--json') ? JSON.stringify(r, null, 2) : gateReport(r));
     if (argv.includes('--strict') && ['MISSING', 'INVALID', 'UNKNOWN'].includes(r.status)) process.exit(1);

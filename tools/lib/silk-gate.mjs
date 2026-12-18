@@ -15,6 +15,7 @@ const git = (repo, args) => execFileSync('git', ['-C', repo, ...args], { encodin
 const tryGit = (repo, args) => { try { return git(repo, args); } catch { return null; } };
 const lines = (s) => (s ?? '').split('\n').filter(Boolean);
 const ID = /^(?:[\w.-]+\/[\w.-]+:)?[a-z][a-z0-9-]*(?:\.[a-z][a-z0-9-]*)+$/;
+const FILE_EXT = /\.(m?js|cjs|tsx?|jsx|md|json|sql|php|ya?ml|css|html?)$/; // [2026-12-18 02:41 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05c SCG-2 — tên tệp (agents-block.mjs) không phải Silk ID (ca thật #1916)
 
 // Dấu hiệu nghiệp vụ theo đường dẫn. Giao diện, kiểm thử, cấu hình, tài liệu khác không phải dấu hiệu.
 const isTest = (f) => /(^|\/)(tests?|__tests__)\/|\.(test|spec)\.[a-z]+$/.test(f);
@@ -38,9 +39,10 @@ export function parseDecisions(text) {
     // [2026-12-18 02:03 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05c SCG-1 — `id@x.y.z` (version đã dùng) và `R03` (quy tắc đã dùng) là bằng chứng của REUSE
     const tokens = (kw ? kw[2] : raw).split(/[\s,·;()]+/);
     const ids = []; const versions = {};
-    for (const t of tokens) { const m = /^(.+?)(?:@(\d+\.\d+\.\d+))?$/.exec(t); if (m && ID.test(m[1])) { ids.push(m[1]); if (m[2]) versions[m[1]] = m[2]; } }
+    for (const t of tokens) { const m = /^(.+?)(?:@(\d+\.\d+\.\d+))?$/.exec(t); if (m && ID.test(m[1]) && !FILE_EXT.test(m[1])) { ids.push(m[1]); if (m[2]) versions[m[1]] = m[2]; } }
     const rules = tokens.filter((t) => /^R\d{1,3}$/.test(t));
     const word = kw?.[1].toUpperCase();
+    if (!word && !ids.length) continue; // [2026-12-18 02:41 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05c SCG-2 — dòng "Silk: …" văn xuôi (không từ khoá, không ID) không phải quyết định
     out.push({ decision: !word ? 'ID' : word === 'DÙNG' ? 'REUSE' : word, ids, reason: '', versions, rules });
   }
   return out;
@@ -59,7 +61,7 @@ const silkFiles = (repo, ref, dir) => lines(tryGit(repo, ['ls-tree', '--name-onl
  * Xét thay đổi base...head. status: NOT_BUSINESS | COVERED | MISSING | INVALID | UNKNOWN (không đọc được Git).
  * `body` là mô tả PR nếu có; thông điệp commit luôn được đọc.
  */
-export function gate(repo, { base = 'origin/main', head = 'HEAD', body = '', dir = 'docs/silk', library = null } = {}) {
+export function gate(repo, { base = 'origin/main', head = 'HEAD', body = '', dir = 'docs/silk', library = null, paths = [] } = {}) {
   const from = tryGit(repo, ['merge-base', base, head])?.trim();
   const names = from && tryGit(repo, ['diff', '--name-status', '--no-renames', from, head, '--']);
   if (names === null || names === undefined) return { status: 'UNKNOWN', signals: [], decisions: [], problems: [`không đọc được ${base}...${head}`], codes: ['GIT_UNREADABLE'] };
@@ -69,7 +71,7 @@ export function gate(repo, { base = 'origin/main', head = 'HEAD', body = '', dir
   const signals = new Map();
   const mark = (path, why) => { if (!signals.has(path)) signals.set(path, why); };
   const cited = citedAt(repo, from, dir);
-  const extra = businessPaths(repo, from, dir); // [2026-12-18 02:03 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05c SCG-1 — đường nghiệp vụ riêng của repo (đọc ở base)
+  const extra = businessPaths(repo, from, dir, paths); // [2026-12-18 02:03 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05c SCG-1 — đường nghiệp vụ riêng của repo (đọc ở base)
   for (const { state, path } of changed) {
     if (path.startsWith(`${dir}/`)) continue;
     // Phiếu cũ chỉ sửa vài dòng (đổi trạng thái, giữ chỗ) không phải nghiệp vụ mới
@@ -99,7 +101,8 @@ export function gate(repo, { base = 'origin/main', head = 'HEAD', body = '', dir
   for (const d of diffDecisions(repo, { from, head, dir, changed })) { take(problems, d.problems); decisions.push({ decision: d.decision, ids: d.ids, from: d.from }); }
   const own = ownSilks(repo, head, dir);
   const touched = new Map(decisions.map((d) => [d.ids[0], d.decision]));
-  const text = `${tryGit(repo, ['log', '--format=%B', `${from}..${head}`]) ?? ''}\n${body}`;
+  // [2026-12-18 02:41 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05c SCG-2 — chỉ commit của chính nhánh (--first-parent): dòng Silk của PR khác mà nhánh nhận về từ main không phải quyết định của PR này (ca thật #1943)
+  const text = `${tryGit(repo, ['log', '--first-parent', '--format=%B', `${from}..${head}`]) ?? ''}\n${body}`;
   for (const d of parseDecisions(text)) {
     const x = declared(d, { own, touched, library, business: signals.size > 0, dir });
     take(problems, x.problems); take(unknowns, x.unknowns); take(warnings, x.warnings); decisions.push(...x.decisions);
@@ -111,7 +114,7 @@ export function gate(repo, { base = 'origin/main', head = 'HEAD', body = '', dir
   if (!decisions.length && /(^|[^\p{L}])Silk\s+(NO-?OP|CREATE|EVOLVE|REUSE)\b/imu.test(text)) warnings.push('có chữ "Silk NO-OP / EVOLVE…" nhưng không đúng dòng máy đọc — viết một dòng riêng: Silk: NO-OP — <lý do> (hoặc Silk: EVOLVE <Silk ID>)');
   // MISSING / INVALID / UNKNOWN không bao giờ là COVERED: quyết định ngoài repo không giải được ⇒ UNKNOWN
   const status = problems.length ? 'INVALID' : unknowns.length ? 'UNKNOWN' : decisions.length ? 'COVERED' : signals.size ? 'MISSING' : 'NOT_BUSINESS';
-  return { status, business: signals.size > 0, signals: [...signals].map(([path, why]) => ({ path, why })), decisions, problems, unknowns, warnings, codes: [...new Set(codes)].sort(), rules_touched: rulesTouched };
+  return { status, business: signals.size > 0, signals: [...signals].map(([path, why]) => ({ path, why })), decisions, problems: [...new Set(problems)], unknowns: [...new Set(unknowns)], warnings: [...new Set(warnings)], codes: [...new Set(codes)].sort(), rules_touched: rulesTouched };
 }
 
 /** Một dòng `Silk:` đã khai, kiểm theo loại. `touched`: id → quyết định suy từ diff. */
@@ -183,6 +186,39 @@ export function intake(repo, { ref = 'origin/main', since, dir = 'docs/silk', ma
     if (r.business) { direct.business_commits++; if (r.status === 'COVERED') direct.covered++; }
   }
   return { status: 'OK', since: since ?? null, ...sum, outside_pr: direct, missing };
+}
+
+// [2026-12-18 02:41 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05c SCG-2 — chạy bóng: cổng trên các PR ĐÃ merge, đọc cả mô tả PR (đầu vào là JSON `gh pr list --json …` xuất sẵn; công cụ không gọi mạng).
+//   Chỉ báo cáo, không chặn. Cột `review` gom ca nghi báo nhầm để người xét (không tự kết luận là nhầm).
+const NON_BUSINESS_TITLE = /^(docs|chore|refactor|test|style|ci|build|perf|revert)(\(|:|!)/i;
+const PROMOTION = /^(dev|main|master|staging)$|^sync\//;
+/** Dự phòng khi không có baseRefOid / headRefOid: merge commit (2 cha) ⇒ cha 1 / cha 2; squash / rebase (1 cha) ⇒ cha / chính nó. */
+function mergedRange(repo, sha) {
+  const parents = sha ? (lines(tryGit(repo, ['rev-list', '--parents', '-n', '1', sha]))[0] ?? '').split(' ').slice(1) : [];
+  return parents.length === 2 ? parents : parents.length === 1 ? [parents[0], sha] : null;
+}
+function suspect(pr, r) {
+  if (!['MISSING', 'INVALID', 'UNKNOWN'].includes(r.status)) return null;
+  if (NON_BUSINESS_TITLE.test(pr.title ?? '')) return 'tiêu đề kiểu không phải nghiệp vụ';
+  if (r.status === 'MISSING' && r.signals.length && r.signals.every((x) => x.why.startsWith('sợi '))) return 'chỉ chạm tệp một sợi đang dẫn';
+  return null;
+}
+/** Chạy bóng cổng trên danh sách PR đã merge. `prs`: mảng { number, title, body, author{login}, headRefName, baseRefName, mergeCommit{oid} }. */
+export function shadow(repo, prs, { dir = 'docs/silk', library = null, paths = [] } = {}) {
+  const rows = []; const by_status = {}; const by_code = {}; let promotion = 0;
+  for (const pr of prs ?? []) {
+    if (PROMOTION.test(pr.headRefName ?? '')) { promotion++; continue; }
+    // Đúng diff GitHub hiện cho PR: merge-base(baseRefOid, headRefOid)…headRefOid (merge fast-forward thì merge commit chính là commit nhánh PR nhận nhánh khác)
+    const range = pr.baseRefOid && pr.headRefOid ? [pr.baseRefOid, pr.headRefOid] : mergedRange(repo, pr.mergeCommit?.oid ?? null);
+    const g = range ? gate(repo, { base: range[0], head: range[1], body: pr.body ?? '', dir, library, paths }) : { status: 'UNKNOWN', codes: ['MERGE_NOT_FOUND'], decisions: [], signals: [] };
+    const row = { number: pr.number, author: pr.author?.login ?? null, title: String(pr.title ?? '').slice(0, 120), base: pr.baseRefName ?? null, status: g.status, business: !!g.business, codes: g.codes ?? [],
+      decisions: [...new Set(g.decisions.map((d) => `${d.decision}${d.ids.length ? ` ${d.ids.join(',')}` : ''}`))], signals: g.signals.length, review: suspect(pr, g) };
+    rows.push(row);
+    by_status[row.status] = (by_status[row.status] ?? 0) + 1;
+    for (const c of row.codes) by_code[c] = (by_code[c] ?? 0) + 1;
+  }
+  const business = rows.filter((x) => x.business).length;
+  return { schema_version: 'bizcity_silk_gate_shadow@1', business_paths_trial: paths, prs: rows.length, promotion_skipped: promotion, business, by_status, by_code, review: rows.filter((x) => x.review).length, rows };
 }
 
 /** Chất lượng sợi đang có, tính từ tệp: quy tắc có nguồn và trạng thái cao có bằng chứng. `findings` lấy từ check(). */
@@ -272,6 +308,7 @@ export function gateSelfTest(want) {
     run('checkout', '-q', '-B', 'base4', 'base'); put('docs/silk/gate.json', '{"business_paths":["apps/api/src/phan-he/**"]}'); run('add', '-A'); run('commit', '-qm', 'cấu hình');
     const p1 = (name, files, from = 'base4') => { run('checkout', '-q', '-B', name, from); for (const [f, t] of Object.entries(files)) put(f, t); run('add', '-A'); run('commit', '-qm', 'x'); return gate(dir, { base: from, head: name }); };
     want('SCG-1 đường nghiệp vụ của repo (gate.json) ⇒ MISSING; giao diện và test cùng chỗ thì không', p1('s14', { 'apps/api/src/phan-he/kho/ton-max.ts': 'x' }).status === 'MISSING' && p1('s15', { 'apps/web/src/a.tsx': 'x', 'apps/api/src/phan-he/kho/a.test.ts': 'x' }).status === 'NOT_BUSINESS');
+    want('SCG-2 --business-path (đo thử) cộng vào đường của repo', gate(dir, { base: 'base', head: on('s21', { 'web/b.ts': 'x' }) && 's21', paths: ['web/**'] }).status === 'MISSING');
     want('SCG-1 PR tự thêm gate.json không tự đổi cổng của chính nó (đọc ở base)', p1('s16', { 'docs/silk/gate.json': '{"business_paths":["web/**"]}', 'web/a.ts': 'x' }, 'base').status === 'NOT_BUSINESS');
     want('gate: không đọc được Git là UNKNOWN', gate(dir, { base: 'khong-co' }).status === 'UNKNOWN');
     const d = parseDecisions('- **Silk:** `a.one`\nSilk: không — chỉ giao diện\nSilk: dùng o/r:a.b\nSilk: <!-- điền -->\nSilk Thread là gì');
@@ -282,6 +319,38 @@ export function gateSelfTest(want) {
     const k = intake(dir, { ref: 'main' });
     run('checkout', '-q', 'main'); put('modules/y/domain/r.ts', 'x'); run('add', '-A'); run('commit', '-qm', 'đẩy thẳng');
     want('gate: commit nghiệp vụ ngoài PR được báo riêng', intake(dir, { ref: 'main' }).outside_pr.business_commits === 1);
+    // [2026-12-18 02:41 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05c SCG-2 — chạy bóng trên PR đã merge, đọc mô tả PR; PR dồn nhánh bỏ qua; squash (1 cha) vẫn đọc được; tiêu đề docs/chore bị đưa vào cột xét
+    const mergeOf = (b) => lines(run('log', '--merges', '--format=%H %s', 'main')).find((l) => l.endsWith(`from o/${b}`))?.split(' ')[0];
+    const sh = shadow(dir, [
+      { number: 1, title: 'feat: luật mới', body: 'Silk: NO-OP — chỉ đổi tên hàm, luật giữ nguyên', headRefName: 't2', mergeCommit: { oid: mergeOf('t2') }, author: { login: 'a' } },
+      { number: 2, title: 'docs: sửa chữ', body: '', headRefName: 't9', mergeCommit: { oid: mergeOf('t9') } },
+      { number: 3, title: 'chore: dồn', body: '', headRefName: 'dev', mergeCommit: { oid: mergeOf('dev') } },
+      { number: 4, title: 'feat: đẩy', body: '**Silk:** <!-- agent tự điền -->', headRefName: 'x', mergeCommit: { oid: run('rev-parse', 'main').trim() } },
+      { number: 5, title: 'feat: mất', body: '', headRefName: 'y', mergeCommit: { oid: 'f'.repeat(40) } },
+      { number: 6, title: 'docs: giữ chỗ', body: 'Silk: NO-OP — chỉ giữ chỗ trong CLAIMS', headRefName: 't1', mergeCommit: { oid: mergeOf('t1') } },
+    ]);
+    const st = Object.fromEntries(sh.rows.map((x) => [x.number, x]));
+    want('SCG-2 chạy bóng: mô tả PR được đọc (NO-OP ⇒ COVERED), PR dồn nhánh bỏ qua, squash đọc được, merge không có ⇒ UNKNOWN, docs: hỏng ⇒ cột xét',
+      st[1]?.status === 'COVERED' && st[1].author === 'a' && sh.promotion_skipped === 1 && st[4]?.status === 'MISSING' && st[5]?.status === 'UNKNOWN' && st[5].codes.includes('MERGE_NOT_FOUND')
+      && st[2]?.status === 'INVALID' && st[2].review === 'tiêu đề kiểu không phải nghiệp vụ' && sh.prs === 5 && sh.by_status.MISSING === 1
+      && st[6]?.status === 'COVERED' && st[6].business === false && sh.business === 3);
+    // [2026-12-18 02:41 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05c SCG-2 — PR đã nhận main (có sợi mới) rồi mới merge: sợi đó không được tính vào PR; dòng "Silk:" văn xuôi không phải quyết định
+    run('checkout', '-q', '-B', 'pr-x', 'base'); put('modules/z/domain/r.ts', 'z'); run('add', '-A'); run('commit', '-qm', 'luật'); run('merge', '-q', '--no-ff', '-m', 'nhận main', 'main');
+    const mainBefore = run('rev-parse', 'main').trim(); const prTip = run('rev-parse', 'pr-x').trim();
+    run('checkout', '-q', 'main'); run('merge', '-q', '--ff-only', 'pr-x');
+    const sx = shadow(dir, [{ number: 9, title: 'feat: z', body: 'Silk: NO-OP — chỉ đổi tên, luật giữ nguyên', headRefName: 'pr-x', baseRefOid: mainBefore, headRefOid: prTip, mergeCommit: { oid: prTip } }]).rows[0];
+    want('SCG-2 merge fast-forward sau khi PR nhận main: phạm vi = merge-base(baseRefOid, headRefOid), sợi nhận từ main không bị tính vào PR', sx?.status === 'COVERED' && sx.decisions.join() === 'NO-OP');
+    want('SCG-2 dòng "Silk: …" văn xuôi và tên tệp bị bỏ qua', parseDecisions('Silk: theo khuôn gate đọc.\nSilk: ghi bằng agents-block.mjs --write\nSilk: REUSE a.one').length === 1);
+    const h1 = on('s17', { ...rule, 'docs/silk/a.one.silk.md': silk('a.one') + '\n## Lịch sử\n\n- 16/12: chủ đồng ý công bố\n' });
+    want('SCG-2 chỉ thêm Lịch sử (đồng ý công bố) ⇒ ghim lại / REUSE, không đòi tăng version', h1.status === 'COVERED' && h1.decisions[0]?.decision === 'REUSE');
+    const odd = (t) => silk('a.one').replace('| ID | Quy tắc | Nguồn |\n|---|---|---|\n| R01 | x |', '| Mã | Nội dung | Nguồn |\n|---|---|---|\n| R01 | ' + t + ' |');
+    run('checkout', '-q', '-B', 'base5', 'base'); put('docs/silk/a.one.silk.md', odd('x')); run('add', '-A'); run('commit', '-qm', 'khác khuôn');
+    const p5 = (name, text) => { run('checkout', '-q', '-B', name, 'base5'); put('docs/silk/a.one.silk.md', text); put('modules/x/domain/rules.ts', name); run('add', '-A'); run('commit', '-qm', 'x'); return gate(dir, { base: 'base5', head: name }); };
+    const h2 = p5('s18', odd('y')); const h4 = p5('s20', odd('x') + '\n## Lịch sử\n\n- ghi chú\n');
+    want('SCG-2 bảng quy tắc khác khuôn: đổi chữ quy tắc vẫn là đổi tri thức; chỉ thêm Lịch sử thì không', h2.status === 'INVALID' && (h2.codes ?? []).includes('VERSION_NOT_BUMPED') && h4.decisions[0]?.decision === 'REUSE');
+    run('checkout', '-q', '-B', 'dev3', 'base'); run('checkout', '-q', '-B', 'pr-y', 'dev3'); run('merge', '-q', '--no-ff', '-m', 'nhận main', 'main'); put('modules/y2/domain/r.ts', 'y'); run('add', '-A'); run('commit', '-qm', 'luật');
+    const fy = gate(dir, { base: 'dev3', head: 'pr-y', body: 'Silk: NO-OP — chỉ đổi tên, luật giữ nguyên' });
+    want('SCG-2 dòng Silk trong commit nhánh nhận từ main không bị tính (chỉ --first-parent)', !(fy.codes ?? []).includes('UNKNOWN_ID') && fy.decisions.some((d) => d.decision === 'NO-OP'));
     want('gate: gộp theo merge, bỏ PR dồn nhánh', k.merges === 4 && k.business === 3 && k.covered === 1 && k.invalid === 1 && k.missing.length === 2);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 }
