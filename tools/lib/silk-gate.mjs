@@ -98,7 +98,12 @@ export function gate(repo, { base = 'origin/main', head = 'HEAD', body = '', dir
   // [2026-12-18 02:03 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05c SCG-1 — quyết định suy từ diff và quyết định khai đều qua phần kiểm theo loại (silk-gate-check.mjs)
   const decisions = []; const problems = []; const warnings = []; const unknowns = []; const codes = [];
   const take = (bucket, items) => { for (const x of items) { bucket.push(x.msg); codes.push(x.code); } };
-  for (const d of diffDecisions(repo, { from, head, dir, changed })) { take(problems, d.problems); decisions.push({ decision: d.decision, ids: d.ids, from: d.from }); }
+  // [2026-12-18 06:42 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05c SCG-6b — sợi chỉ đổi qua lần gộp nhánh khác (đồng bộ main / dev) không phải quyết định của PR: không INVALID, không COVERED, chỉ nhắc (ca thật open-ketoan #1988)
+  const inherited = (id) => { const own = tryGit(repo, ['log', '--first-parent', '--no-merges', '--format=%H', `${from}..${head}`, '--', `${dir}/${id}.silk.md`]); return own !== null && !own.trim(); };
+  for (const d of diffDecisions(repo, { from, head, dir, changed })) {
+    if (inherited(d.ids[0])) { take(warnings, [{ code: 'INHERITED_VIA_MERGE', msg: `${d.ids[0]}: sợi đổi qua lần gộp nhánh khác, không phải quyết định của PR này — không tính` }]); continue; }
+    take(problems, d.problems); decisions.push({ decision: d.decision, ids: d.ids, from: d.from });
+  }
   const own = ownSilks(repo, head, dir);
   const touched = new Map(decisions.map((d) => [d.ids[0], d.decision]));
   // [2026-12-18 02:41 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05c SCG-2 — chỉ commit của chính nhánh (--first-parent): dòng Silk của PR khác mà nhánh nhận về từ main không phải quyết định của PR này (ca thật #1943)
@@ -351,6 +356,12 @@ export function gateSelfTest(want) {
     run('checkout', '-q', '-B', 'dev3', 'base'); run('checkout', '-q', '-B', 'pr-y', 'dev3'); run('merge', '-q', '--no-ff', '-m', 'nhận main', 'main'); put('modules/y2/domain/r.ts', 'y'); run('add', '-A'); run('commit', '-qm', 'luật');
     const fy = gate(dir, { base: 'dev3', head: 'pr-y', body: 'Silk: NO-OP — chỉ đổi tên, luật giữ nguyên' });
     want('SCG-2 dòng Silk trong commit nhánh nhận từ main không bị tính (chỉ --first-parent)', !(fy.codes ?? []).includes('UNKNOWN_ID') && fy.decisions.some((d) => d.decision === 'NO-OP'));
+    // [2026-12-18 06:42 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05c SCG-6b — sợi (thiếu chỉ mục) nhận qua gộp nhánh khác: không làm PR INVALID, cũng không che MISSING; sợi PR tự thêm vẫn bị kiểm
+    run('checkout', '-q', '-B', 'side', 'base'); put('docs/silk/index.json', '{"items":[{"id":"a.one"}]}'); put('docs/silk/a.inh.silk.md', silk('a.inh', '0.1.0', 'tính khấu hao tài sản cố định hằng tháng')); run('add', '-A'); run('commit', '-qm', 'sợi nhánh khác');
+    run('checkout', '-q', '-B', 'pr-z', 'base'); put('modules/z2/domain/r.ts', 'z'); run('add', '-A'); run('commit', '-qm', 'luật'); run('merge', '-q', '--no-ff', '-m', 'đồng bộ', 'side');
+    const iz = gate(dir, { base: 'base', head: 'pr-z', body: 'Silk: NO-OP — chỉ đổi tên, luật giữ nguyên' }); const iz0 = gate(dir, { base: 'base', head: 'pr-z' });
+    want('SCG-6b sợi nhận qua gộp nhánh: không INDEX_STALE của PR, nhắc INHERITED_VIA_MERGE; thiếu quyết định vẫn MISSING', iz.status === 'COVERED' && (iz.codes ?? []).includes('INHERITED_VIA_MERGE') && !(iz.codes ?? []).includes('INDEX_STALE') && !iz.decisions.some((d) => d.ids?.includes('a.inh')) && iz0.status === 'MISSING');
+    want('SCG-6b sợi PR tự thêm trong commit của mình vẫn bị kiểm chỉ mục', gate(dir, { base: 'base', head: 'side' }).status === 'INVALID');
     want('gate: gộp theo merge, bỏ PR dồn nhánh', k.merges === 4 && k.business === 3 && k.covered === 1 && k.invalid === 1 && k.missing.length === 2);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 }

@@ -2,6 +2,8 @@
 
 ## [Chưa phát hành] — PHASE-009 UIU-07a báo cáo phát hành <!-- [2026-12-16 12:01 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-07a -->
 
+- PHASE-009 UIU-05c SCG-6b (sợi nhận qua gộp nhánh) <!-- [2026-12-18 06:44 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05c SCG-6b -->: `silk gate` không còn tính sợi chỉ đổi qua lần gộp nhánh khác (đồng bộ main / dev, không có commit thường nào của chính PR chạm tệp sợi) là quyết định của PR. Sợi đó không làm PR INVALID (vd INDEX_STALE kế thừa, báo nhầm open-ketoan #1988) và cũng không che MISSING; gate nhắc `INHERITED_VIA_MERGE`. Sợi PR tự thêm hay sửa trong commit của mình vẫn được kiểm như cũ.
+
 - PHASE-009 UIU-05c SCG-4a (mẫu kế thừa) <!-- [2026-12-18 04:03 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05c SCG-4a -->: mẫu PR chung (`templates/loi-truoc/pull_request_template.md`, mục "Lõi hay app?") có dòng **`Silk:`** cho `silk gate`; khối AGENTS chung §6 thêm ý **Silk Completion Gate** (kiểm theo loại, MISSING / INVALID / UNKNOWN không phải đạt, vẫn chỉ nhắc); skill `business-silk-intake` thêm bước ghi quyết định trước khi code (`intake start`, `--assets` cho nhiều tài sản) và quy tắc cổng theo loại. AGENTS.md và mẫu PR của chính Platform đã đồng bộ. App nhận qua `agents-block.write` khi open-silk dời ghim.
 
 - PHASE-009 UIU-05c SCG-3 (ghi công hồi cứu) <!-- [2026-12-18 03:46 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05c SCG-3 -->: `silk.mjs new` nhận `--contributor gh:<login>` (lặp) và `--from [owner/repo]#<PR>[@<sha>]` / `@<sha>` (lặp): ghi `contributors`, mục **Ghi công** dẫn PR / commit gốc; sợi `--origin retrospective` **bắt buộc** có cả hai và thêm mục **Lịch sử** ghi rõ không tính là bằng chứng native (UIU-05b). Login phải dạng `gh:`, commit của chính repo phải có thật.
