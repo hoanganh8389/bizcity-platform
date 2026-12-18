@@ -13,6 +13,23 @@ import { dirname, join } from 'node:path';
 import { buildIndex, check } from '../silk.mjs';
 import { similarSilks } from './silk-ledger.mjs';
 import { ownRepo } from './silk-library.mjs';
+import { GH_RE } from './silk-content.mjs';
+
+// [2026-12-18 03:46 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05c SCG-3 — ghi công và nguồn gốc: `--contributor gh:<login>` (lặp), `--from [owner/repo]#<PR>[@<sha>]` hoặc `@<sha>` (lặp).
+//   Sợi hồi cứu BẮT BUỘC có cả hai (Never Waste Discovery ghi công đúng người, dẫn PR / commit gốc); commit của chính repo phải có thật.
+const FROM_RE = /^(?:([\w.-]+\/[\w.-]+))?(?:#(\d+))?(?:@([0-9a-f]{7,40}))?$/;
+function credits(repo, owner, origin, contributors, from) {
+  for (const c of contributors) if (!GH_RE.test(c)) throw new Error(`--contributor ${c} phải dạng gh:<login>`);
+  const refs = from.map((f) => {
+    const m = FROM_RE.exec(String(f));
+    if (!m || (!m[2] && !m[3])) throw new Error(`--from ${f} phải dạng [owner/repo]#<PR>[@<sha>] hoặc @<sha>`);
+    const same = !m[1] || m[1].toLowerCase() === String(owner).toLowerCase();
+    if (m[3] && same && tryGit(repo, ['cat-file', '-e', `${m[3]}^{commit}`]) === null) throw new Error(`--from ${f}: commit ${m[3]} không có trong repo`);
+    return `${m[1] ?? owner}${m[2] ? `#${m[2]}` : ''}${m[3] ? `@${m[3]}` : ''}`;
+  });
+  if (origin === 'retrospective' && (!contributors.length || !refs.length)) throw new Error('sợi hồi cứu cần --contributor gh:<người làm ra luật> và --from <PR / commit gốc>');
+  return refs;
+}
 
 export const SCAFFOLD_SCHEMA = 'bizcity_silk_scaffold@1';
 const SILK_SCHEMA = 'bizcity_silk_thread@1';
@@ -26,7 +43,7 @@ export const scaffoldPath = (task, id, dir = 'docs/silk') => `${dir}/intake/${ta
 const ESC = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 /** Dựng sợi mới. rules = [{ text, sources: ['path#symbol', …] }]. Trả { path, scaffold_path, digest }. */
-export function silkNew(repo, { id, title, intent, keywords = [], rules = [], related = [], distinct_from = [], task = null, repo_name = null, origin = 'native', language = 'vi', dir = 'docs/silk', today = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10) } = {}) {
+export function silkNew(repo, { id, title, intent, keywords = [], rules = [], related = [], distinct_from = [], task = null, repo_name = null, origin = 'native', contributors = [], from = [], language = 'vi', dir = 'docs/silk', today = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10) } = {}) {
   if (!ID_RE.test(String(id))) throw new Error('--id phải dạng nhóm.tên (chữ thường, số, -)');
   if (task !== null && !TASK_RE.test(String(task))) throw new Error('--task phải là mã việc (chữ, số, . _ -)');
   for (const [k, v] of Object.entries({ title, intent })) if (!v || !SAFE.test(v)) throw new Error(`--${k} bắt buộc, một dòng, không chứa | hay \``);
@@ -42,6 +59,7 @@ export function silkNew(repo, { id, title, intent, keywords = [], rules = [], re
   if (remote && repo_name && remote.toLowerCase() !== String(repo_name).toLowerCase()) throw new Error(`--repo-name ${repo_name} khác remote origin ${remote}`);
   const owner = remote ?? repo_name;
   if (!owner) throw new Error('không đọc được owner/repo từ remote origin — khai --repo-name owner/tên');
+  const refs = credits(repo, owner, origin, contributors, from);
   const path = `${dir}/${id}.silk.md`;
   if (existsSync(join(repo, path))) throw new Error(`đã có ${path} — sửa sợi có sẵn là EVOLVE, không tạo mới`);
   const index = buildIndex(repo, dir);
@@ -70,13 +88,19 @@ export function silkNew(repo, { id, title, intent, keywords = [], rules = [], re
     ['repo', owner], ['commit', head], ['updated', today], ['origin', origin],
     ['spec', 'proposed'], ['implementation', 'partial'], ['verification', 'none'], ['acceptance', 'not-recorded'], ['sharing', 'repo'],
     ...(rel.length ? [['related', `[${rel.join(', ')}]`]] : []),
+    ...(contributors.length ? [['contributors', `[${contributors.join(', ')}]`]] : []),
   ];
+  const L = language === 'vi'
+    ? { credit: 'Ghi công', history: 'Lịch sử', by: 'làm ra luật trong', retro: `${today}: hồi cứu (origin retrospective) từ ${refs.join(', ')}; không tính là bằng chứng native (UIU-05b).` }
+    : { credit: 'Credits', history: 'History', by: 'authored the rules in', retro: `${today}: recovered retrospectively from ${refs.join(', ')}; not native evidence (UIU-05b).` };
+  const extra = (contributors.length || refs.length ? `\n## ${L.credit}\n\n- ${contributors.join(', ') || '—'}${refs.length ? ` — ${L.by} ${refs.join(', ')}` : ''}\n` : '')
+    + (origin === 'retrospective' ? `\n## ${L.history}\n\n- ${L.retro}\n` : '');
   const srcs = [...new Set(rules.flatMap((r) => r.sources.map((s) => s.split('#')[0])))];
   const text = `---\n${meta.map(([k, v]) => `${k}: ${v}`).join('\n')}\n---\n\n`
     + `<!-- sinh bằng silk.mjs new${task ? ` (việc ${task})` : ''}; trạng thái để mức thấp nhất, nâng khi có bằng chứng -->\n\n`
     + `# Silk — ${title}\n\n## ${H[0]}\n\n${intent}\n\n## ${H[1]}\n\n| ID | ${H[3]} | ${H[4]} |\n|---|---|---|\n`
     + rules.map((r, i) => `| R${String(i + 1).padStart(2, '0')} | ${r.text} | ${r.sources.map((s) => `\`${s}\``).join(' · ')} |`).join('\n')
-    + `\n\n## ${H[2]}\n\n${srcs.map((p) => `- \`${p}\``).join('\n')}\n`;
+    + `\n${extra}\n## ${H[2]}\n\n${srcs.map((p) => `- \`${p}\``).join('\n')}\n`;
   mkdirSync(join(repo, dir), { recursive: true });
   writeFileSync(join(repo, path), text);
   const bad = check(repo, dir).findings.filter((f) => f.where === path);

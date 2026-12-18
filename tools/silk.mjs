@@ -350,7 +350,7 @@ function main(argv) {
     const csv = (k) => (opt(k, '') ?? '').split(',').map((x) => x.trim()).filter(Boolean);
     try {
       const rules = all('--rule').map((r) => { const at = r.lastIndexOf('|'); return at < 0 ? { text: r, sources: [] } : { text: r.slice(0, at).trim(), sources: r.slice(at + 1).split(';').map((x) => x.trim()).filter(Boolean) }; });
-      const r = silkNew(repo, { id: opt('--id', null), title: opt('--title', null), intent: opt('--intent', null), keywords: csv('--keywords'), rules, related: csv('--related'), distinct_from: csv('--distinct-from'), task: opt('--task', null), repo_name: opt('--repo-name', null), origin: opt('--origin', 'native'), language: opt('--language', 'vi'), dir }); // [2026-12-16 02:53 PM Johnny Chu - Chu Hoàng Anh] DSG-LEAN — --origin retrospective
+      const r = silkNew(repo, { id: opt('--id', null), title: opt('--title', null), intent: opt('--intent', null), keywords: csv('--keywords'), rules, related: csv('--related'), distinct_from: csv('--distinct-from'), contributors: all('--contributor'), from: all('--from'), task: opt('--task', null), repo_name: opt('--repo-name', null), origin: opt('--origin', 'native'), language: opt('--language', 'vi'), dir }); // [2026-12-16 02:53 PM Johnny Chu - Chu Hoàng Anh] DSG-LEAN — --origin retrospective
       console.log(`đã tạo ${r.path} (${r.digest.slice(0, 19)}…) — commit nguyên tệp này trước, sửa thêm ở commit sau`);
       if (r.scaffold_path) console.log(`biên nhận ${r.scaffold_path} — commit cùng sợi; thiếu biên nhận thì intake report tính là viết tay`);
       process.exitCode = 0;
