@@ -11,6 +11,8 @@
 
 **Một tệp Markdown cho một năng lực nghiệp vụ, chỉ dẫn tới nơi tri thức đang nằm (đặc tả, quy tắc, mã, test, bằng chứng, nghiệm thu), để người và agent đi sau không phải đọc lại cả repo.**
 
+Nói theo định vị: Silk là **kinh nghiệm thực tế chuyển giao được** (nghiệp vụ hoặc kỹ thuật), không phụ thuộc mô hình AI. Luật của ý này (hai loại, nguồn có thẩm quyền, thẩm quyền ở con người) ở [Silk Thread Canon](../canon/SILK-THREAD-CANON.md) mục "Silk là kinh nghiệm thực tế chuyển giao được". <!-- [2026-12-19 05:58 PM Johnny Chu - Chu Hoàng Anh] EXP — chủ chốt 2026-12-19: Silk là kinh nghiệm thực tế chuyển giao được (lớp kinh nghiệm); không thêm loại Silk, schema, index, engine hay runtime -->
+
 ## 1. Ranh giới: Silk không thay thứ gì
 
 | Đã có | Silk làm gì |
@@ -223,6 +225,7 @@ Chưa có số nào. Thiết kế so sánh bốn nhóm (từ đầu · lõi · l
 
 ## 11. Lịch sử
 
+- **Bổ sung định vị (2026-12-19):** §0 dẫn tới canon "Silk là kinh nghiệm thực tế chuyển giao được". Chỉ là chữ; không đổi frontmatter, công cụ, index, không bump `bizcity_silk_thread@1`. <!-- [2026-12-19 05:58 PM Johnny Chu - Chu Hoàng Anh] EXP — chủ chốt 2026-12-19: Silk là kinh nghiệm thực tế chuyển giao được (lớp kinh nghiệm); không thêm loại Silk, schema, index, engine hay runtime -->
 - **Bổ sung One Silk Rule (2026-12-16, nháp chờ chủ duyệt):** §3b hồ sơ `kind` (business mặc định) + `property_refs`, SILK-14, `find --kind`. Sợi cũ, index cũ không đổi; không bump `bizcity_silk_thread@1`. <!-- [2026-12-16 10:56 PM Johnny Chu - Chu Hoàng Anh] ONE-SILK lát A -->
 
 - **Bổ sung thí điểm (2026-12-14):** §5c tiếp nhận trước khi code, cổng `gate` mức nhắc, `kpi` thêm `intake` và `quality`. Không đổi frontmatter, sợi cũ không phải sửa.

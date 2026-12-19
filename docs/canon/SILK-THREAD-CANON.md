@@ -8,6 +8,21 @@
 
 **Mục tiêu:** càng nhiều người vibe coding trên OpenSilk, hệ sinh thái càng giàu tri thức nghiệp vụ; AI càng ít phải nghiên cứu lại, làm lại và mắc lại lỗi đã giải. Đây là mục tiêu, chưa phải kết quả đo được.
 
+## Silk là kinh nghiệm thực tế chuyển giao được <!-- [2026-12-19 05:58 PM Johnny Chu - Chu Hoàng Anh] EXP — chủ chốt 2026-12-19: Silk là kinh nghiệm thực tế chuyển giao được (lớp kinh nghiệm); không thêm loại Silk, schema, index, engine hay runtime -->
+
+**AI có trí thông minh. Silks trao cho AI kinh nghiệm.** Mô hình AI suy luận được và biết nhiều từ dữ liệu huấn luyện, nhưng không mặc nhiên có kinh nghiệm trực tiếp của người đã triển khai, vận hành, xử lý ngoại lệ, sửa lỗi và nghiệm thu phần mềm doanh nghiệp. Silk đóng gói phần kinh nghiệm **có căn cứ** đó thành tài sản dùng lại được. Đây là ý nghĩa kỹ thuật của câu định vị bên opensilk-growth (`brand/messaging.json › silkExperience`); chữ marketing ở đó, luật ở đây.
+
+| Luật | Nghĩa |
+|---|---|
+| **Hai loại, không thêm loại thứ ba** | **Business Silk** (quy tắc nghiệp vụ, quyết định, ngoại lệ) và **Trust Silk** (bài học kỹ thuật, lỗi, bất biến, kiểm chứng), phân biệt bằng `kind: business \| trust` ([chuẩn §3b](../standard/BIZCITY-SILK-THREAD-v1.md)). Kinh nghiệm là bản chất của cả hai. Không có "Experience Silk", không thêm schema, index, engine hay runtime chỉ vì định vị. Trong [Open Neuralese](../standard/OPEN-NEURALESE-v1.md) `trust-silk` vẫn là hồ sơ con của họ Silk, bảy loại tài sản giữ nguyên. |
+| **Nguồn có thẩm quyền ở repo gốc** | `docs/silk/<id>.silk.md` ở repo nghiệp vụ hoặc lõi, có `id`, `version`, `commit`, dẫn chiếu quy tắc và bằng chứng, nguồn gốc (`origin: native \| retrospective`, `contributors`) và đồng ý chia sẻ (`sharing`). Open Library là sổ cái và chỉ mục, không phải bản sao có thẩm quyền. |
+| **Không phụ thuộc mô hình** | Silk là Markdown + frontmatter + phép chiếu Open Neuralese (bản nháp). Agent nào đọc được chuẩn đều dùng được; không hứa mọi mô hình cho cùng kết quả. |
+| **Vòng của agent** | tìm → kiểm phạm vi → đọc đúng phiên bản → REUSE / EVOLVE / CREATE / NO-OP → kiểm chứng → ghi nhận, bằng công cụ đang có: Native Intake, Silk Completion Gate (mức nhắc), Failure Ledger, Evidence Ledger, Conformance, đồng ý chia sẻ. Bài học mới phát sinh **không** tự coi là đã duyệt. |
+| **Thẩm quyền ở con người** | Kế thừa quyết định trong phạm vi đã được duyệt. Thiếu căn cứ, có mâu thuẫn, đổi chính sách hoặc có rủi ro nghiệp vụ thì đề xuất hoặc hỏi người có thẩm quyền. Silk không thay trách nhiệm của chuyên gia hay chủ doanh nghiệp. |
+| **Ghép nhiều Silk** | Hướng dài hạn: AI kết hợp nhiều Silk cho một yêu cầu. Chưa tuyên bố làm được trọn vẹn khi chưa có bằng chứng end-to-end. |
+
+Ai giữ gì: bizcity-platform giữ chuẩn và bộ kiểm; opensilk-growth giữ câu chữ; open-silk giữ runtime và framework; opensilk-benchmarks giữ bằng chứng. Không dựng hệ thống thứ hai.
+
 ## Bốn mặc định của OpenSilk <!-- [2026-12-14 06:05 PM Johnny Chu - Chu Hoàng Anh] MAT-12 -->
 
 | Mặc định | Nghĩa |
