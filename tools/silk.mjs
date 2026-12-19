@@ -20,6 +20,7 @@
 //   node tools/silk.mjs intake assets --task <mã> --base <ref> [--head HEAD] [--body <mô tả PR>] [--changed-reason id=lý do,..] [--out f]   # [2026-12-17 09:26 AM Johnny Chu - Chu Hoàng Anh] ONE-SILK B: một biên nhận, nhiều quyết định theo từng Business / Trust Silk (native-intake-assets.json)
 //   node tools/silk.mjs intake report --task <mã> --base <ref> [--head HEAD] --pr N --contributor <gh> --mode native-contributor --runs id,.. --compare CLEAR --manual 0,1,0 [--review r.json] [--platform-commit <sha>|env BIZCITY_PLATFORM_COMMIT] [--profile <digest>] [--out f]   # dựng native-intake-report.json
 //   node tools/silk.mjs new --id <nhóm.tên> --title "<tên>" --intent "<ý định>" --rule "<quy tắc>|<đường/dẫn#symbol>[;…]" [--rule …] [--keywords a,b] [--related id,..] [--distinct-from id,..] [--task <mã việc>] [--repo-name owner/tên khi repo không có remote] [--language vi|en]   # 2026-12-16 02:16 PM John UIU-AT-20: tạo sợi mới bằng lệnh (không viết tay), nguồn phải có ở HEAD, ghi biên nhận khi có --task
+//   node tools/silk.mjs evolve --id <nhóm.tên> --rule "<quy tắc>|<đường/dẫn#symbol>[;…]" [--rule …] [--kind <loại>] [--origin native|retrospective --contributor gh:x --from <repo>#<PR>@<sha>] [--task <mã>]   # [2026-12-19 05:17 PM Johnny Chu - Chu Hoàng Anh] SCG-9 — EVOLVE bằng lệnh: Rnn kế tiếp, tăng bản phụ, Lịch sử + Ghi công
 //   node tools/silk.mjs project <id> --repo <dir> [--level card|essence|context] [--budget N] [--stale]   # Open Neuralese: phép chiếu JSON (open_neuralese@1)
 //   node tools/silk.mjs --self-test
 //
@@ -38,6 +39,7 @@ import { reuseReceipts, receiptSelfTest } from './lib/silk-receipt.mjs'; // [202
 import { checkReport, collectReports, evaluateTask, intakeGate, intakeGateSelfTest } from './lib/silk-intake-gate.mjs'; // [2026-12-16 01:06 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05b
 import { intakeRecordSelfTest, intakeReport, intakeStart, receiptPath } from './lib/silk-intake-record.mjs';
 import { ASSETS_FILE, intakeAssets, intakeAssetsSelfTest, parseAssetArgs } from './lib/silk-intake-assets.mjs'; // [2026-12-17 09:26 AM Johnny Chu - Chu Hoàng Anh] ONE-SILK B
+import { silkEvolve, evolveSelfTest } from './lib/silk-evolve.mjs'; // [2026-12-19 05:17 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05c SCG-9
 import { silkNew } from './lib/silk-new.mjs'; // [2026-12-16 02:16 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-AT-20 // [2026-12-16 01:24 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05b
 import { fileURLToPath } from 'node:url';
 // [2026-12-14 05:05 PM Johnny Chu - Chu Hoàng Anh] MAT-12 — cổng Silk mức nhắc và bảng đo tiếp nhận nghiệp vụ
@@ -301,6 +303,7 @@ function selfTest() {
   kpiSelfTest(want);
   librarySelfTest(want);
   gateSelfTest(want);
+  evolveSelfTest(want); // [2026-12-19 05:17 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05c SCG-9
   neuraleseSelfTest(want);
   ledgerSelfTest(want); // [2026-12-15 09:29 PM Johnny Chu - Chu Hoàng Anh] MAT-16 SL
   intakeRecordSelfTest(want, { evaluateTask, SCHEMA }); // [2026-12-16 01:24 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05b
@@ -353,6 +356,16 @@ function main(argv) {
       const r = silkNew(repo, { id: opt('--id', null), title: opt('--title', null), intent: opt('--intent', null), keywords: csv('--keywords'), rules, related: csv('--related'), distinct_from: csv('--distinct-from'), contributors: all('--contributor'), from: all('--from'), task: opt('--task', null), repo_name: opt('--repo-name', null), origin: opt('--origin', 'native'), language: opt('--language', 'vi'), dir }); // [2026-12-16 02:53 PM Johnny Chu - Chu Hoàng Anh] DSG-LEAN — --origin retrospective
       console.log(`đã tạo ${r.path} (${r.digest.slice(0, 19)}…) — commit nguyên tệp này trước, sửa thêm ở commit sau`);
       if (r.scaffold_path) console.log(`biên nhận ${r.scaffold_path} — commit cùng sợi; thiếu biên nhận thì intake report tính là viết tay`);
+      process.exitCode = 0;
+    } catch (e) { console.error(`✘ ${e.message}`); process.exitCode = 2; }
+  } else if (cmd === 'evolve') {
+    // [2026-12-19 05:17 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05c SCG-9 — EVOLVE bằng lệnh: --id, --rule "chữ|nguồn;nguồn" (lặp), --kind khi bảng có cột Loại, --contributor / --from (lặp), --origin, --task
+    const all = (k) => argv.flatMap((x, i) => (x === k && i + 1 < argv.length ? [argv[i + 1]] : []));
+    try {
+      const rules = all('--rule').map((r) => { const at = r.lastIndexOf('|'); return at < 0 ? { text: r, sources: [] } : { text: r.slice(0, at).trim(), sources: r.slice(at + 1).split(';').map((x) => x.trim()).filter(Boolean) }; });
+      const r = silkEvolve(repo, { id: opt('--id', null), rules, kind: opt('--kind', null), contributors: all('--contributor'), from: all('--from'), origin: opt('--origin', 'native'), task: opt('--task', null), dir });
+      console.log(`đã sửa ${r.path}: ${r.before_version} → ${r.after_version}, thêm ${r.added.join(', ')} (${r.digest.slice(0, 19)}…)`);
+      if (r.receipt_path) console.log(`biên nhận ${r.receipt_path} — commit cùng sợi`);
       process.exitCode = 0;
     } catch (e) { console.error(`✘ ${e.message}`); process.exitCode = 2; }
   } else if (cmd === 'intake' && (arg === 'start' || arg === 'report' || arg === 'assets')) {
