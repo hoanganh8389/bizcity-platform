@@ -18,7 +18,7 @@ import { GH_RE } from './silk-content.mjs';
 // [2026-12-18 03:46 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05c SCG-3 — ghi công và nguồn gốc: `--contributor gh:<login>` (lặp), `--from [owner/repo]#<PR>[@<sha>]` hoặc `@<sha>` (lặp).
 //   Sợi hồi cứu BẮT BUỘC có cả hai (Never Waste Discovery ghi công đúng người, dẫn PR / commit gốc); commit của chính repo phải có thật.
 const FROM_RE = /^(?:([\w.-]+\/[\w.-]+))?(?:#(\d+))?(?:@([0-9a-f]{7,40}))?$/;
-function credits(repo, owner, origin, contributors, from) {
+export function credits(repo, owner, origin, contributors, from) { // [2026-12-19 05:17 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05c SCG-9 — dùng chung với silk evolve
   for (const c of contributors) if (!GH_RE.test(c)) throw new Error(`--contributor ${c} phải dạng gh:<login>`);
   const refs = from.map((f) => {
     const m = FROM_RE.exec(String(f));
@@ -29,6 +29,21 @@ function credits(repo, owner, origin, contributors, from) {
   });
   if (origin === 'retrospective' && (!contributors.length || !refs.length)) throw new Error('sợi hồi cứu cần --contributor gh:<người làm ra luật> và --from <PR / commit gốc>');
   return refs;
+}
+
+/** Mỗi quy tắc: chữ một dòng, có nguồn; nguồn là đường tương đối có thật ở HEAD, symbol có trong tệp. [2026-12-19 05:17 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05c SCG-9 — dùng chung với silk evolve */
+export function checkRules(repo, head, rules) {
+for (const [i, r] of rules.entries()) {
+  if (!r.text || !SAFE.test(r.text)) throw new Error(`quy tắc ${i + 1}: chữ bắt buộc, một dòng, không chứa | hay \``);
+  if (!r.sources.length) throw new Error(`quy tắc ${i + 1}: thiếu nguồn`);
+  for (const s of r.sources) {
+    const [p, sym] = s.split('#');
+    if (!p || p.startsWith('/') || p.split('/').includes('..') || !p.includes('/')) throw new Error(`nguồn "${s}" phải là đường dẫn tương đối trong repo`);
+    const body = tryGit(repo, ['show', `${head}:${p}`]);
+    if (body === null) throw new Error(`nguồn "${p}" không có ở HEAD — commit mã trước rồi tạo sợi`);
+    if (sym && !new RegExp(`(^|[^\\w$])${ESC(sym)}([^\\w$]|$)`).test(body)) throw new Error(`"${p}" không chứa "${sym}"`);
+  }
+}
 }
 
 export const SCAFFOLD_SCHEMA = 'bizcity_silk_scaffold@1';
@@ -70,17 +85,7 @@ export function silkNew(repo, { id, title, intent, keywords = [], rules = [], re
   if (unexplained.length) throw new Error(`ý định gần với ${unexplained.join(', ')} — dùng lại / EVOLVE sợi đó, hoặc khai --distinct-from ${unexplained.join(',')} nếu thật sự khác`);
   for (const r of related) if (!index.items.some((x) => x.id === r)) throw new Error(`--related ${r} không có trong repo`);
   // Nguồn có thật ở HEAD (đúng kiểm SILK-7 của check, chạy trước để báo lỗi rõ)
-  for (const [i, r] of rules.entries()) {
-    if (!r.text || !SAFE.test(r.text)) throw new Error(`quy tắc ${i + 1}: chữ bắt buộc, một dòng, không chứa | hay \``);
-    if (!r.sources.length) throw new Error(`quy tắc ${i + 1}: thiếu nguồn`);
-    for (const s of r.sources) {
-      const [p, sym] = s.split('#');
-      if (!p || p.startsWith('/') || p.split('/').includes('..') || !p.includes('/')) throw new Error(`nguồn "${s}" phải là đường dẫn tương đối trong repo`);
-      const body = tryGit(repo, ['show', `${head}:${p}`]);
-      if (body === null) throw new Error(`nguồn "${p}" không có ở HEAD — commit mã trước rồi tạo sợi`);
-      if (sym && !new RegExp(`(^|[^\\w$])${ESC(sym)}([^\\w$]|$)`).test(body)) throw new Error(`"${p}" không chứa "${sym}"`);
-    }
-  }
+  checkRules(repo, head, rules);
   const rel = [...new Set([...related, ...distinct_from])];
   const H = language === 'vi' ? ['Ý định', 'Quy tắc hiện hành', 'Nguồn', 'Quy tắc', 'Nguồn'] : ['Intent', 'Current rules', 'Sources', 'Rule', 'Source'];
   const meta = [
