@@ -114,7 +114,8 @@ export function gate(repo, { base = 'origin/main', head = 'HEAD', body = '', dir
   }
   const kept = new Set(decisions.filter((d) => d.decision !== 'NO-OP').flatMap((d) => d.ids));
   // [2026-12-16 11:51 AM Johnny Chu - Chu Hoàng Anh] MAT-12 — NO-OP mà chạm quy tắc của sợi không được sửa ⇒ nhắc đọc lại (không đổi trạng thái: đổi mã không đổi luật vẫn là NO-OP đúng)
-  if (decisions.some((d) => d.decision === 'NO-OP')) for (const r of rulesTouched) if (!kept.has(r.id)) warnings.push(`khai NO-OP nhưng thay đổi chạm ${r.rules.join(', ')} của sợi ${r.id} — luật đổi thì sửa sợi (EVOLVE), không đổi thì ghi rõ trong lý do`);
+  // [2026-12-20 12:13 AM Johnny Chu - Chu Hoàng Anh] SCG-8 — NO-OP chạm quy tắc có mã NOOP_TOUCHES_RULES: chạy bóng đếm được, không đổi trạng thái (ca thật open-ketoan #2050, #2062)
+  if (decisions.some((d) => d.decision === 'NO-OP')) for (const r of rulesTouched) if (!kept.has(r.id)) take(warnings, [{ code: 'NOOP_TOUCHES_RULES', msg: `khai NO-OP nhưng thay đổi chạm ${r.rules.join(', ')} của sợi ${r.id} — luật đổi thì sửa sợi (EVOLVE), không đổi thì ghi rõ trong lý do` }]);
   // Viết "Silk NO-OP" mà thiếu dấu hai chấm thì máy không đọc được
   if (!decisions.length && /(^|[^\p{L}])Silk\s+(NO-?OP|CREATE|EVOLVE|REUSE)\b/imu.test(text)) warnings.push('có chữ "Silk NO-OP / EVOLVE…" nhưng không đúng dòng máy đọc — viết một dòng riêng: Silk: NO-OP — <lý do> (hoặc Silk: EVOLVE <Silk ID>)');
   // MISSING / INVALID / UNKNOWN không bao giờ là COVERED: quyết định ngoài repo không giải được ⇒ UNKNOWN
@@ -217,7 +218,7 @@ export function shadow(repo, prs, { dir = 'docs/silk', library = null, paths = [
     const range = pr.baseRefOid && pr.headRefOid ? [pr.baseRefOid, pr.headRefOid] : mergedRange(repo, pr.mergeCommit?.oid ?? null);
     const g = range ? gate(repo, { base: range[0], head: range[1], body: pr.body ?? '', dir, library, paths }) : { status: 'UNKNOWN', codes: ['MERGE_NOT_FOUND'], decisions: [], signals: [] };
     const row = { number: pr.number, author: pr.author?.login ?? null, title: String(pr.title ?? '').slice(0, 120), base: pr.baseRefName ?? null, status: g.status, business: !!g.business, codes: g.codes ?? [],
-      decisions: [...new Set(g.decisions.map((d) => `${d.decision}${d.ids.length ? ` ${d.ids.join(',')}` : ''}`))], signals: g.signals.length, review: suspect(pr, g) };
+      decisions: [...new Set(g.decisions.map((d) => `${d.decision}${d.ids.length ? ` ${d.ids.join(',')}` : ''}`))], signals: g.signals.length, review: suspect(pr, g), rules_touched: g.rules_touched ?? [] };
     rows.push(row);
     by_status[row.status] = (by_status[row.status] ?? 0) + 1;
     for (const c of row.codes) by_code[c] = (by_code[c] ?? 0) + 1;
@@ -277,8 +278,11 @@ export function gateSelfTest(want) {
     const on3 = (name, src, msg) => { run('checkout', '-q', '-B', name, 'base3'); put('src/ma.ts', src); run('add', '-A'); run('commit', '-qm', msg); return gate(dir, { base: 'base3', head: name }); };
     const n1 = on3('t13', code2.replace('n + 1', 'n + 2'), 'x\n\nSilk: NO-OP — chỉ đổi cách viết');
     want('gate: NO-OP mà đổi vùng hàm quy tắc dẫn ⇒ nhắc đúng mã quy tắc, vẫn COVERED', n1.status === 'COVERED' && n1.warnings.some((w) => w.includes('R01') && w.includes('a.gia')));
+    want('SCG-8 NO-OP chạm quy tắc ⇒ mã NOOP_TOUCHES_RULES, không chặn', (n1.codes ?? []).includes('NOOP_TOUCHES_RULES') && n1.problems.length === 0);
     const n2 = on3('t14', code2.replace('return n;', 'return n * 1;'), 'x\n\nSilk: NO-OP — chỉ đổi hàm b');
-    want('gate: NO-OP đổi hàm khác trong cùng tệp ⇒ không nhắc', n2.status === 'COVERED' && n2.warnings.length === 0 && n2.rules_touched.length === 0);
+    want('gate: NO-OP đổi hàm khác trong cùng tệp ⇒ không nhắc', n2.status === 'COVERED' && n2.warnings.length === 0 && n2.rules_touched.length === 0 && !(n2.codes ?? []).includes('NOOP_TOUCHES_RULES'));
+    const sn = shadow(dir, [{ number: 8, title: 'feat: nhận nhiều lần', body: '', headRefName: 't13', baseRefOid: execFileSync('git', ['-C', dir, 'rev-parse', 'base3'], { encoding: 'utf8' }).trim(), headRefOid: execFileSync('git', ['-C', dir, 'rev-parse', 't13'], { encoding: 'utf8' }).trim(), mergeCommit: null }]);
+    want('SCG-8 chạy bóng: PR NO-OP chạm quy tắc hiện trong by_code và rules_touched, vẫn COVERED', sn.by_code.NOOP_TOUCHES_RULES === 1 && sn.rows[0].status === 'COVERED' && sn.rows[0].rules_touched[0]?.rules.join() === 'R01');
     const n3 = on3('t15', code2.replace('n + 1', 'n + 2'), 'x\n\nOpenSilk: không đụng lõi. Silk NO-OP.');
     want('gate: chưa có quyết định ⇒ MISSING, báo quy tắc bị chạm và cách viết dòng Silk', n3.status === 'MISSING' && n3.rules_touched[0]?.rules.join() === 'R01' && n3.warnings.some((w) => w.includes('Silk: NO-OP')) && gateReport(n3).includes('quy tắc bị chạm: a.gia R01'));
     // [2026-12-18 02:03 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05c SCG-1 — AT-SCG-1: không vượt cổng bằng trường trống, NO-OP rỗng / câu mẫu, version không tăng, bằng chứng giả, id ngoài repo không giải được
