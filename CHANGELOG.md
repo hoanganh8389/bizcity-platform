@@ -1,5 +1,9 @@
 # Changelog
 
+## [Chưa phát hành] — i18n-check in đủ nợ mới khi máy đọc <!-- [2026-12-20 10:17 AM Võ Hoàng] I18N — open-ketoan SC-UI-5 (đóng góp) -->
+
+- `i18n-check check` chỉ cắt danh sách nợ mới ở 40 dòng khi đầu ra là terminal; đầu ra là ống (bộ kiểm khác gọi, vd SC-UI-5 của open-ketoan) hoặc có `--all` thì in đủ. Trước đây bộ kiểm chỉ thấy 40 dòng đầu, nên hook trước khi đẩy của open-ketoan (so tập dấu vân nhánh ↔ main) báo nợ có sẵn là "mới" mỗi khi nhánh trả bớt nợ ở tệp đứng trước trong danh sách. Không đổi cổng, sổ nợ, phán quyết hay mã thoát. Self-test SC-I18N-1 thêm 3 ca cho giới hạn dòng.
+
 ## [Chưa phát hành] — PHASE-009 UIU-10 mức trưởng thành của Silk <!-- [2026-12-20 12:50 AM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-10 -->
 
 - `silk.mjs maturity` (`bizcity_silk_maturity@1`): tính mức M1 Mapped, M2 Verified, M3 Observable, M4 Transferable, M5 Adaptive cho từng Silk từ bằng chứng đang có (silk.check, index, reconcile, Evidence Ledger, biên nhận intake). Chỉ đọc, không lưu, không có trường tự khai. UNKNOWN, STALE, ca bị bỏ qua, lượt trên cây bẩn, sổ bị sửa tay đều không tính là đạt. Ngưỡng M5: 2 vòng, theo dõi sau 3 ngày, chủ chốt 2026-12-20 (Q009-19) <!-- [2026-12-20 09:23 AM Johnny Chu - Chu Hoàng Anh] Q009-19 -->.

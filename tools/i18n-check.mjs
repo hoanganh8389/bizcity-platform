@@ -4,7 +4,7 @@
 // [2026-12-14 08:24 PM Johnny Chu - Chu Hoàng Anh] I18N-02 — SelfCheck + bánh cóc i18n cho mọi repo (BIZCITY-I18N-v1.md §9, §10). Một công cụ; repo chỉ giữ chính sách `bizcity.i18n.json` và sổ nợ.
 //   node tools/i18n-check.mjs --self-test                          # SC-I18N-1 cổng + đột biến · SC-I18N-2 bộ quét trên fixture (cần TypeScript; thiếu ⇒ in SKIP)
 //   node tools/i18n-check.mjs measure --repo <dir> [--out r.json]  # đo, không phán ĐẠT / KHÔNG ĐẠT
-//   node tools/i18n-check.mjs check   --repo <dir> [--list]        # so sổ nợ: nợ MỚI ⇒ thoát 1
+//   node tools/i18n-check.mjs check   --repo <dir> [--list] [--all] # so sổ nợ: nợ MỚI ⇒ thoát 1 (terminal 40 dòng đầu; --all / máy đọc: đủ)
 //   node tools/i18n-check.mjs debt    --repo <dir> --init|--shrink # sổ nợ ban đầu (cần PR duyệt) / chỉ giảm
 //   node tools/i18n-check.mjs record  --repo <dir> [--env local|ci] # một lượt đo → bizcity_verification_run@1 ở ledger/i18n/<repo>/
 //   node tools/i18n-check.mjs board   [--check]                    # sinh / kiểm ledger/i18n/BANG-DIEM.md
@@ -245,6 +245,8 @@ function selfTestGate() {
     if (r.status !== want) bad.push(`record: cần ${want}, ra ${r.status}`);
     for (const e of checkRun(r)) bad.push(`record ${want}: ${e.rule} ${e.message}`);
   }
+  // [2026-12-20 10:16 AM Võ Hoàng] I18N — giới hạn dòng của check: terminal 40, máy đọc / --all in đủ (đóng góp)
+  for (const [args, tty, want] of [[[], true, 40], [[], undefined, Infinity], [['--all'], true, Infinity]]) if (gioiHanDong(args, tty) !== want) bad.push(`giới hạn dòng ${JSON.stringify(args)} tty=${tty}: cần ${want}, ra ${gioiHanDong(args, tty)}`);
   for (const b of bad) console.log(`  ✗ ${b}`);
   console.log(`SC-I18N-1 cổng nợ i18n: ${cases.length} ca, ${Object.keys(mutants).length} đột biến, 3 bản ghi — ${bad.length ? 'KHÔNG ĐẠT' : 'ĐẠT'}`);
   return bad.length;
@@ -287,10 +289,14 @@ function cmdBoard() {
   return errors.length || stale ? 1 : 0;
 }
 
+// [2026-12-20 10:16 AM Võ Hoàng] I18N — check chỉ cắt danh sách nợ mới ở 40 dòng khi người đọc trên terminal; máy đọc (đầu ra là ống, vd SC-UI-5 của open-ketoan) hoặc --all thì in đủ. Cắt khi máy đọc làm bộ so dấu vân của hook trước khi đẩy thấy nợ cũ "mới" chỉ vì nợ khác đã trả (đóng góp)
+const gioiHanDong = (args, tty) => (args.includes('--all') || !tty ? Infinity : 40);
+
 function cmdCheck(report, debt, gate) {
   if (argv.includes('--list')) for (const f of report.findings) console.log(`${f.rule} ${f.path}:${f.line} ${f.anchor.slice(0, 120)}`);
-  for (const e of gate.errors.slice(0, 40)) console.log(`  ${e.level === 'blocked' ? '⛔' : '✗'} ${e.rule}: ${e.message}`);
-  if (gate.errors.length > 40) console.log(`  … và ${gate.errors.length - 40} dòng nữa`);
+  const max = gioiHanDong(argv, process.stdout.isTTY);
+  for (const e of gate.errors.slice(0, max)) console.log(`  ${e.level === 'blocked' ? '⛔' : '✗'} ${e.rule}: ${e.message}`);
+  if (gate.errors.length > max) console.log(`  … và ${gate.errors.length - max} dòng nữa`);
   if (gate.errors.some((e) => e.level === 'fail')) console.log('  Cách sửa: khai chữ bằng defineMessages rồi gọi t(); định dạng qua formatter chung; chữ không dành cho người dùng thì ghi `// i18n: miễn — <lý do>` ở dòng đó hoặc dòng trên.');
   if (gate.delta.retired) console.log(`  ↓ đã trả ${gate.delta.retired} — chạy "debt --shrink" để thu sổ nợ`);
   const label = { PASS: 'ĐẠT', FAIL: 'KHÔNG ĐẠT', BLOCKED: 'BỊ CHẶN', NOT_MEASURED: 'CHƯA ĐO' }[gate.verdict];
@@ -324,7 +330,7 @@ function main() {
   const cmd = argv[0];
   if (cmd === 'board') return cmdBoard();
   if (!['measure', 'check', 'debt', 'record'].includes(cmd) || !arg('--repo')) {
-    console.error('Dùng: node tools/i18n-check.mjs --self-test | board [--check] | measure|check|debt|record --repo <dir> [--ts <dir>] [--policy <tệp>] [--out <tệp>] [--list]'); return 2;
+    console.error('Dùng: node tools/i18n-check.mjs --self-test | board [--check] | measure|check|debt|record --repo <dir> [--ts <dir>] [--policy <tệp>] [--out <tệp>] [--list] [--all]'); return 2;
   }
   const repo = resolve(arg('--repo')); const pf = arg('--policy') ? resolve(arg('--policy')) : join(repo, 'bizcity.i18n.json');
   if (!existsSync(pf)) { console.error(`thiếu chính sách ${posix(relative(process.cwd(), pf))}`); return cmd === 'check' ? 1 : 2; }
