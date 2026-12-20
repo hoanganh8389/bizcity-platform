@@ -27,6 +27,16 @@ Nói theo định vị: Silk là **kinh nghiệm thực tế chuyển giao đư�
 
 Silk **không** phải runtime, database, ledger, registry, điểm Trust, hay bản sao tài liệu.
 
+### 1b. Failure Ledger là bộ nhớ kinh nghiệm của One Silk <!-- [2026-12-20 09:55 PM Johnny Chu - Chu Hoàng Anh] PHASE-003 FL-SILK — chủ chốt 2026-12-20 -->
+
+Chủ dự án chốt 2026-12-20: Failure Ledger là bộ nhớ kinh nghiệm trọng yếu của One Silk, **đo tăng trưởng hằng ngày cùng với Business Silk và Trust Silk**. Nó **không** phải loại Silk thứ ba: bài học giữ định danh riêng ở sổ lỗi, không tự sinh sợi.
+
+- Nhiều lỗi có thể củng cố một sợi; một lỗi có thể liên quan nhiều sợi và nhiều repo. Không sợi nào bắt buộc phải có lỗi lịch sử; không ngoại lệ nghiệp vụ nào tự thành bài học.
+- Liên kết viết **một lần** ở sợi, mục `Lỗi đã biết`, mỗi dòng một bài học: `- open-silk:L-215 · R01 · áp dụng` (mã trần = sổ của repo chứa sợi). Trust Silk sinh từ catalog không sửa tay: liên kết của nó đi qua `property_refs`.
+- Chiều ngược tính ra khi đọc: `node tools/silk.mjs failures <repo:L-nn> --repo <dir> [--with owner/repo=<dir>]`. Không đổi frontmatter, index hay sổ lỗi.
+- Trước khi lập kế hoạch: `find` và `dupes` cho sợi, `kiem-loi-da-gap --tra` cho bài học. Tra, lập chỉ mục, chép hay thêm liên kết chỉ là **khám phá**; truyền thừa chỉ tính khi repo nhận tự chạy ca liên quan và có bằng chứng.
+- Tăng trưởng: open-silk `node tools/kiem-loi-da-gap.mjs --tang-truong`. Bằng chứng xử lý giao dịch và biên nhận chạy test là hai loại riêng; không đưa bill, khách, nhân sự, sao kê vào sổ hay sợi.
+
 ## 2. Tệp và vị trí
 
 `docs/silk/<id>.silk.md`, `id` dạng `nhóm.tên` (vd `inventory.transfer-request`). Index sinh máy: `docs/silk/index.json` (không sửa tay). Khuôn: [`templates/silk-thread/TEMPLATE.silk.md`](../../templates/silk-thread/TEMPLATE.silk.md).
