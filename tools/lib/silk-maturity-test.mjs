@@ -158,8 +158,9 @@ function reuseCases(want, { l, root, c0, one }) {
     l.book({ commit: base, at: at(3), report: reportFor(l, { task: 'T2', decision: 'EVOLVE', ids: ['debt.pay'], base, runs: [run], ...second }) });
     l.book({ commit: base, at: at(day) }); return one();
   };
-  want('SM-36 hai vòng, theo dõi sau ≥ 7 ngày ⇒ M5', two(11).level === 5);
-  want('SM-37 theo dõi quá sớm ⇒ vòng chưa khép', two(5).level === 4);
+  want('SM-36 hai vòng, theo dõi đúng mốc 3 ngày ⇒ M5', two(6).level === 5);
+  const early = two(5);
+  want('SM-37 việc thứ hai mới qua 2 ngày ⇒ chỉ một vòng khép, chưa M5', early.level === 4 && early.gates.M5.closed === 1);
   const twice = two(11, { task: 'T1', decision: 'REUSE' });
   want('SM-38 một việc nộp hai lần vẫn là một vòng', twice.level === 4 && twice.gates.M5.closed === 1);
   const o = lab(root, 'shop'); o.put('src/a.ts', CODE); const oc = o.commit('mã');

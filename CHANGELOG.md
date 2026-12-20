@@ -2,7 +2,7 @@
 
 ## [Chưa phát hành] — PHASE-009 UIU-10 mức trưởng thành của Silk <!-- [2026-12-20 12:50 AM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-10 -->
 
-- `silk.mjs maturity` (`bizcity_silk_maturity@1`): tính mức M1 Mapped, M2 Verified, M3 Observable, M4 Transferable, M5 Adaptive cho từng Silk từ bằng chứng đang có (silk.check, index, reconcile, Evidence Ledger, biên nhận intake). Chỉ đọc, không lưu, không có trường tự khai. UNKNOWN, STALE, ca bị bỏ qua, lượt trên cây bẩn, sổ bị sửa tay đều không tính là đạt. Ngưỡng M5 (2 vòng, 7 ngày) là đề xuất, chờ chủ duyệt.
+- `silk.mjs maturity` (`bizcity_silk_maturity@1`): tính mức M1 Mapped, M2 Verified, M3 Observable, M4 Transferable, M5 Adaptive cho từng Silk từ bằng chứng đang có (silk.check, index, reconcile, Evidence Ledger, biên nhận intake). Chỉ đọc, không lưu, không có trường tự khai. UNKNOWN, STALE, ca bị bỏ qua, lượt trên cây bẩn, sổ bị sửa tay đều không tính là đạt. Ngưỡng M5: 2 vòng, theo dõi sau 3 ngày, chủ chốt 2026-12-20 (Q009-19) <!-- [2026-12-20 09:23 AM Johnny Chu - Chu Hoàng Anh] Q009-19 -->.
 - `silk.mjs bind`: nối một quy tắc với ca test hay phép kiểm có thật ở HEAD, ghi vào mục `## Kiểm chứng` của chính Silk. Từ chối ca không có trong tệp.
 - `silk.mjs` đọc cây Git một lần cho mỗi commit cố định; kết quả của `check`, `index`, `reconcile` không đổi.
 - Không đổi `silk gate`, không bật `--strict`, không đổi Stability Maturity của Trust.

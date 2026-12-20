@@ -215,7 +215,7 @@ Lệnh: `silk.mjs maturity --repo <dir> [--with owner/repo=<dir>]… [--evidence
 | M2 Verified | Mỗi quy tắc có ca dương và ca âm PASS trong một lượt còn hiệu lực | Evidence Ledger |
 | M3 Observable | Mỗi quy tắc có phép kiểm thật trong mã, và một ca chứng minh phép kiểm đó bắt được vi phạm | mã nguồn, Evidence Ledger |
 | M4 Transferable | Một việc sau đó tra Silk trước khi viết mã, dùng đúng version và có lượt test PASS | biên nhận intake, Evidence Ledger |
-| M5 Adaptive | Hai vòng học đã khép (việc thật, quyết định, kiểm chứng, chạy lại ca sau ít nhất 7 ngày), có ít nhất một vòng khác NO-OP. *Ngưỡng là đề xuất, chờ chủ duyệt* | như M4 |
+| M5 Adaptive | Hai vòng học đã khép (việc thật, quyết định, kiểm chứng, chạy lại ca sau ít nhất 3 ngày), có ít nhất một vòng khác NO-OP. Ngưỡng chủ chốt 2026-12-20 <!-- [2026-12-20 09:23 AM Johnny Chu - Chu Hoàng Anh] Q009-19 --> | như M4 |
 
 - Mức cộng dồn: hụt M2 thì không có M3, dù cổng M3 đã PASS. Kết quả luôn in từng cổng và việc cần làm để lên mức kế tiếp.
 - UNKNOWN, STALE, ca bị bỏ qua, lượt trên cây bẩn, lượt của repo khác và sổ bị sửa tay không bao giờ là PASS. Số lượng test hay số Silk không làm tăng mức.

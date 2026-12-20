@@ -24,9 +24,9 @@ export const LEVELS = Object.freeze(['M1', 'M2', 'M3', 'M4', 'M5']);
 /** Vai của một dòng nối. Ca test: positive · systematic · negative · limit · detects. Phép kiểm: check. Miễn có người rà: na-negative · na-check. */
 export const ROLES = Object.freeze(['positive', 'systematic', 'negative', 'limit', 'check', 'detects', 'na-negative', 'na-check']);
 const CASE_ROLES = ['positive', 'systematic', 'negative', 'limit', 'detects'];
-/** Ngưỡng ĐỀ XUẤT, chờ chủ duyệt: hai vòng học đã khép, chạy lại ca sau ít nhất bảy ngày. */
+/** [2026-12-20 09:23 AM Johnny Chu - Chu Hoàng Anh] Q009-19 — chủ chốt 2026-12-20: hai vòng học đã khép, chạy lại ca sau ít nhất ba ngày. */
 export const CYCLES = 2;
-export const FOLLOW_UP_DAYS = 7;
+export const FOLLOW_UP_DAYS = 3;
 const CATALOG = 'docs/trust/stability-properties.json';
 const REVIEW_FILE = 'REVIEW.md';
 const RANK = { PASS: 0, UNKNOWN: 1, STALE: 2, BLOCKED: 3, FAIL: 4 };
@@ -329,7 +329,7 @@ export function maturity(repos, { dir = 'docs/silk', library = null, only = null
     repo: ctx.name, commit: ctx.head, clean: ctx.clean, evidence: { given: Boolean(ctx.evidence), runs: ctx.runs.length, rejected: ctx.bad },
     silks: ctx.silks.filter((s) => !only || s.meta.id === only || `${ctx.name}:${s.meta.id}` === only).map((s) => assess(s, ctx, shared)),
   }));
-  const body = { schema_version: MATURITY_SCHEMA, thresholds: { closed_loops: CYCLES, follow_up_days: FOLLOW_UP_DAYS, state: 'proposed' }, summary: summarize(out.flatMap((r) => r.silks)), repos: out };
+  const body = { schema_version: MATURITY_SCHEMA, thresholds: { closed_loops: CYCLES, follow_up_days: FOLLOW_UP_DAYS, state: 'approved' }, summary: summarize(out.flatMap((r) => r.silks)), repos: out };
   return { ...body, digest: 'sha256:' + createHash('sha256').update(JSON.stringify(body)).digest('hex') };
 }
 
