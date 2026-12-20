@@ -1,5 +1,12 @@
 # Changelog
 
+## [Chưa phát hành] — PHASE-009 UIU-10 mức trưởng thành của Silk <!-- [2026-12-20 12:50 AM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-10 -->
+
+- `silk.mjs maturity` (`bizcity_silk_maturity@1`): tính mức M1 Mapped, M2 Verified, M3 Observable, M4 Transferable, M5 Adaptive cho từng Silk từ bằng chứng đang có (silk.check, index, reconcile, Evidence Ledger, biên nhận intake). Chỉ đọc, không lưu, không có trường tự khai. UNKNOWN, STALE, ca bị bỏ qua, lượt trên cây bẩn, sổ bị sửa tay đều không tính là đạt. Ngưỡng M5 (2 vòng, 7 ngày) là đề xuất, chờ chủ duyệt.
+- `silk.mjs bind`: nối một quy tắc với ca test hay phép kiểm có thật ở HEAD, ghi vào mục `## Kiểm chứng` của chính Silk. Từ chối ca không có trong tệp.
+- `silk.mjs` đọc cây Git một lần cho mỗi commit cố định; kết quả của `check`, `index`, `reconcile` không đổi.
+- Không đổi `silk gate`, không bật `--strict`, không đổi Stability Maturity của Trust.
+
 ## [Chưa phát hành] — PHASE-009 UIU-07a báo cáo phát hành <!-- [2026-12-16 12:01 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-07a -->
 
 - Silk gate: NO-OP chạm quy tắc có mã <!-- [2026-12-20 12:13 AM Johnny Chu - Chu Hoàng Anh] SCG-8 — open-ketoan SCG-8: mã NOOP_TOUCHES_RULES, cột rules_touched ở chạy bóng -->: cảnh báo "khai NO-OP nhưng thay đổi chạm R… của sợi …" trước đây chỉ là chữ, nên chạy bóng không đếm được. Nay có mã `NOOP_TOUCHES_RULES` trong `codes` / `by_code`, và mỗi hàng chạy bóng có `rules_touched`. Không đổi trạng thái (`COVERED` vẫn là `COVERED`), không chặn. Chuẩn và skill ghi rõ: NO-OP là không có luật nghiệp vụ mới hay đổi. Chạy lại trên 9 PR thật của open-ketoan: 0 → 3 PR được chỉ ra (#2050, #2053, #2062).

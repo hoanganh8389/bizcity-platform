@@ -205,6 +205,34 @@ Index chung của Open Library (nhiều repo) là bước Publish: chỉ lấy s
 
 `--since` thêm hai khối cho mỗi repo <!-- [2026-12-14 06:05 PM Johnny Chu - Chu Hoàng Anh] MAT-12 -->: `intake` (số PR đã merge chạm nghiệp vụ, số có quyết định, từng loại CREATE / EVOLVE / REUSE / NO-OP, danh sách thiếu, và commit nghiệp vụ đẩy thẳng ngoài PR) và `quality` (số quy tắc, quy tắc thiếu nguồn, tham chiếu hỏng, trạng thái cao thiếu bằng chứng). Số tệp sợi không phải chỉ số thành công. Số thao tác tay của contributor và lượng tìm hiểu lại **không tính được từ Git**: lấy từ lượt thử có ghi chép, chưa có thì `UNKNOWN`.
 
+## 7d. Mức trưởng thành M1–M5 (tính ra, không khai) <!-- [2026-12-20 12:50 AM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-10 -->
+
+Lệnh: `silk.mjs maturity --repo <dir> [--with owner/repo=<dir>]… [--evidence [owner/repo=]<sổ>]… [--md | --json]`. Qua CLI: `bizcity tool run silk.maturity` (khi app ghim bản Platform có lệnh này).
+
+| Mức | Đạt khi | Đọc từ |
+|---|---|---|
+| M1 Mapped | Silk sạch, index khớp, nguồn chưa đổi so với commit ghim, không còn mâu thuẫn mở, có người rà phạm vi của đúng version | `check`, `index`, `reconcile`, `docs/silk/REVIEW.md` |
+| M2 Verified | Mỗi quy tắc có ca dương và ca âm PASS trong một lượt còn hiệu lực | Evidence Ledger |
+| M3 Observable | Mỗi quy tắc có phép kiểm thật trong mã, và một ca chứng minh phép kiểm đó bắt được vi phạm | mã nguồn, Evidence Ledger |
+| M4 Transferable | Một việc sau đó tra Silk trước khi viết mã, dùng đúng version và có lượt test PASS | biên nhận intake, Evidence Ledger |
+| M5 Adaptive | Hai vòng học đã khép (việc thật, quyết định, kiểm chứng, chạy lại ca sau ít nhất 7 ngày), có ít nhất một vòng khác NO-OP. *Ngưỡng là đề xuất, chờ chủ duyệt* | như M4 |
+
+- Mức cộng dồn: hụt M2 thì không có M3, dù cổng M3 đã PASS. Kết quả luôn in từng cổng và việc cần làm để lên mức kế tiếp.
+- UNKNOWN, STALE, ca bị bỏ qua, lượt trên cây bẩn, lượt của repo khác và sổ bị sửa tay không bao giờ là PASS. Số lượng test hay số Silk không làm tăng mức.
+- Không có trường `maturity` trong frontmatter. Muốn đổi mức thì đổi bằng chứng.
+- Khác **Stability Maturity** M0–M5 của Trust (`docs/trust` ở open-silk): đó là thang của thuộc tính tin cậy. Hai thang không quy đổi cho nhau.
+
+**Mục `## Kiểm chứng` (`## Verification`)** nối quy tắc với bằng chứng, thêm bằng `silk.mjs bind`, không gõ tay:
+
+| Quy tắc | Vai | Tệp | Ca |
+|---|---|---|---|
+| R01 | positive | `test/pay.test.ts` | tên ca test |
+| R01 | check | `src/diagnostics.ts` | mã phép kiểm |
+
+Vai: `positive`, `systematic`, `negative`, `limit` (ca test); `check` (phép kiểm trong mã); `detects` (ca gài vi phạm và chờ phép kiểm báo); `na-negative`, `na-check` (miễn, cần lý do và PR đã rà dạng `owner/repo#N@sha`). Thêm dòng nối không đổi tri thức nên không tăng version. Trust Silk sinh từ catalog lấy ca từ `verifiers` của catalog, không nối lại trong Silk.
+
+**Người rà phạm vi** ghi một dòng trong `docs/silk/REVIEW.md`: `silk-review: <id>@<version> gh:<người> <YYYY-MM-DD>`. Version đổi thì rà lại. Agent không tự ghi dòng này. Trust Silk sinh từ catalog dùng ô `review` của catalog.
+
 ## 8. Dùng tri thức, không ép dùng mã
 
 Với mỗi sợi, agent chọn và ghi một quyết định vào CAPABILITY-MAP: **INVOKE** (gọi), **COMPOSE** (ghép), **ADAPT** (chỉnh), **REGENERATE** (sinh lại mã từ quy tắc + hợp đồng + test), **BUILD** (viết mới). Sinh lại mã mà giữ quy tắc và test vẫn là khai thác Silk. Kernel tiền và tồn: chỉ INVOKE / COMPOSE / ADAPT qua cổng có thẩm quyền.
