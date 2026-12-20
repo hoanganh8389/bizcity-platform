@@ -167,7 +167,7 @@ function gateM1(s, ctx) {
   if (!s.review) b.push(blocker('UNKNOWN', 'SCOPE_NOT_REVIEWED', `no person has reviewed the scope of version ${s.meta.version}`, s.fromCatalog ? 'the owner fills `review` of the property in the catalog' : `a reviewer adds a silk-review line to ${ctx.dir}/${REVIEW_FILE}`));
   return gateOf(b, { mapping });
 }
-const RERUN = 'run the case through `bizcity-evidence run` on a clean commit';
+const RERUN = 'run the case through `bizcity-evidence run --report-file <junit.xml>` on a clean commit (without a JUnit report the ledger keeps only totals)';
 function needM2(r, own, coded) {
   const b = [];
   if (!coded) b.push(blocker('BLOCKED', 'RULE_NOT_IMPLEMENTED', `${r.id}: no code source`, 'implement the rule, or cite its code'));
