@@ -214,6 +214,28 @@ export function find(index, query, limit = 5, kind = null) {
   }).filter((x) => x.hit && x.hit * 2 >= words.length).sort((a, b) => b.score - a.score).slice(0, limit).map((x) => x.it);
 }
 
+// [2026-12-20 09:55 PM Johnny Chu - Chu Hoàng Anh] PHASE-003 FL-SILK — tra ngược bài học → Silk. Liên kết viết MỘT lần ở sợi (mục "Lỗi đã biết"), chiều ngược tính ra
+//   khi đọc: không đổi frontmatter, index, sổ lỗi. `L-12` không ghi repo = sổ của chính repo chứa sợi.
+export function failureLinks(repo, dir = 'docs/silk', query = null) {
+  const out = [];
+  for (const i of load(repo, dir)) {
+    if (!i.meta) continue;
+    const own = String(i.meta.repo ?? '').split('/').pop();
+    for (const part of i.body.split(/^## /m).slice(1)) {
+      if (!/^(?:Lỗi đã biết|Known failures)/.test(part)) continue;
+      for (const line of part.split('\n').slice(1)) {
+        const rules = [...new Set(line.match(/\bR\d{2,3}\b/g) ?? [])];
+        for (const m of line.matchAll(/(?<![\w-])(?:(?:[\w.-]+\/)?([a-z0-9-]+):)?(L-\d+)\b/g)) {
+          out.push({ failure_ref: `${m[1] ?? own}:${m[2]}`, silk_id: i.meta.id, silk_version: i.meta.version, silk_repo: i.meta.repo, rule_ids: rules, path: i.path });
+        }
+      }
+    }
+  }
+  if (!query) return out;
+  const q = query.includes(':') ? query : null;
+  return out.filter((x) => (q ? x.failure_ref === q : x.failure_ref.endsWith(`:${query}`)));
+}
+
 // [2026-12-15 11:01 PM Johnny Chu - Chu Hoàng Anh] MAT-16d — đối chiếu từng quy tắc của sợi với thay đổi giữa commit ghim và ref (đọc qua git, không đọc cây làm việc)
 // [2026-12-20 12:25 AM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-10: tách phần đọc Git để `maturity` dùng cùng một phép đối chiếu
 export function changeView(repo, from, to) {
@@ -275,6 +297,12 @@ function selfTest() {
     want('tự nâng run', codes({ verification: 'run' }).includes('SILK-2'));
     want('library thiếu đồng ý', codes({ sharing: 'library' }).includes('SILK-2'));
     want('loại quy tắc lạ', codes({}, '| ID | Quy tắc | Loại | Nguồn |\n| R01 | x | luật | `src/a.ts` |').includes('SILK-5'));
+    // [2026-12-20 09:55 PM Johnny Chu - Chu Hoàng Anh] PHASE-003 FL-SILK
+    writeFileSync(file, doc() + '\n## Lỗi đã biết\n\n- L-12 · R01 · áp dụng\n- hoanganh8389/open-silk:L-215 — tham khảo\n\n## Lịch sử\n\n- L-99\n');
+    want('FL-1 liên kết đọc từ mục Lỗi đã biết, mã trần là của repo chứa sợi', failureLinks(dir).map((x) => x.failure_ref + ' ' + x.rule_ids.join()).join(';') === 'r:L-12 R01;open-silk:L-215 ');
+    want('FL-2 tra ngược theo mã đủ repo hoặc mã trần', failureLinks(dir, 'docs/silk', 'open-silk:L-215').length === 1 && failureLinks(dir, 'docs/silk', 'L-12').length === 1);
+    want('FL-3 khác repo hoặc mục khác ⇒ không có', failureLinks(dir, 'docs/silk', 'open-cake:L-215').length === 0 && failureLinks(dir, 'docs/silk', 'L-99').length === 0);
+    writeFileSync(file, doc());
     want('loại quy tắc đúng', !codes({}, '| ID | Quy tắc | Loại | Nguồn |\n| R01 | x | invariant | `src/a.ts` |').includes('SILK-5'));
     // [2026-12-16 10:56 PM Johnny Chu - Chu Hoàng Anh] ONE-SILK lát A — hồ sơ trust: khuôn, index tương thích ngược, lọc, phép chiếu, ON-D2, bên đọc cũ
     const T = { kind: 'trust', property_refs: '[TS-03]' };
@@ -464,6 +492,13 @@ function main(argv) {
     console.log('Đã có sợi gần ý định này — đọc trước, sửa sợi đó thay vì tạo sợi mới (hoặc ghi supersedes):');
     for (const h of hits) console.log(`  ${h.score.toFixed(2)}  ${h.id} — ${h.title}`);
     process.exitCode = 3;
+  } else if (cmd === 'failures') {
+    // [2026-12-20 09:55 PM Johnny Chu - Chu Hoàng Anh] PHASE-003 FL-SILK — failures [<repo:L-nn> | L-nn] [--with owner/repo=<dir>]… [--json]
+    const query = arg && !arg.startsWith('--') ? arg : null;
+    const hits = [repo, ...Object.values(withRepos() ?? {})].flatMap((r) => failureLinks(r, dir, query));
+    if (argv.includes('--json')) console.log(JSON.stringify(hits, null, 2));
+    else if (!hits.length) console.log('KHÔNG CÓ LIÊN KẾT — chưa sợi nào dẫn bài học này; không chứng minh an toàn');
+    else for (const h of hits) console.log(`${h.failure_ref} → ${h.silk_repo}:${h.silk_id}@${h.silk_version}${h.rule_ids.length ? ' ' + h.rule_ids.join(' ') : ''}  (${h.path})`);
   } else if (cmd === 'stale') {
     const r = stale(repo, opt('--ref', 'origin/main'), dir);
     for (const s of r) console.log(`${s.changed.length ? 'STALE' : 'OK   '} ${s.id}${s.changed.length ? ': ' + s.changed.map((c) => `${c.state} ${c.path}`).join(', ') : ''}`);
@@ -581,7 +616,7 @@ function main(argv) {
     console.log(JSON.stringify(r, null, 2));
     if (r.status !== 'OK') process.exit(1);
   } else {
-    console.log('dùng: silk.mjs check|index|find "<ý định>"|show <id>|project <id> [--level card|essence|context] [--budget N]|impact|gate|readme|daily|stale|kpi|maturity|bind|publish --repo <dir> [--dir docs/silk]; silk.mjs --self-test'); // [2026-12-15 04:23 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-03 — câu dùng có project
+    console.log('dùng: silk.mjs check|index|find "<ý định>"|show <id>|project <id> [--level card|essence|context] [--budget N]|impact|gate|readme|daily|stale|failures [<repo:L-nn>]|kpi|maturity|bind|publish --repo <dir> [--dir docs/silk]; silk.mjs --self-test'); // [2026-12-15 04:23 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-03 — câu dùng có project
     process.exit(2);
   }
 }
