@@ -1,6 +1,6 @@
 {
   "schema": "bizcity_task_board@1",
-  "generated": "2026-12-15T11:30:51.838Z",
+  "generated": "2026-12-21T14:56:10.537Z",
   "phases": [
     {
       "name": "PHASE-001-LUONG-DON-CRM-POS-KE-TOAN",
@@ -773,20 +773,33 @@
           "line": 22
         },
         {
+          "id": "LINT-19",
+          "group": "Đang làm / có mã",
+          "text": "LINT-006 no-silent-copy-drift: copies trong chính sách, so dấu băm bản đã duyệt, vector 3 xấu / 4 tốt, test đệm và lệch đã duyệt (open-ketoan S047-44, open-silk PHASE-008 SUC-08a) <!-- [2026-12-15 03:40 PM Võ Hoàng] LINT-19 (đóng góp) -->",
+          "file": "docs/phases/PHASE-010-LINT/CHECKLIST.md",
+          "line": 24
+        },
+        {
           "id": "LINT-10",
           "group": "Bị chặn",
           "text": "Lượt semantic thật đầu tiên: chủ chọn provider, cho phép gửi mã, đặt hạn mức",
           "file": "docs/phases/PHASE-010-LINT/CHECKLIST.md",
-          "line": 24
+          "line": 25
         },
         {
           "id": "LINT-11",
           "group": "Bị chặn",
           "text": "Người rà độc lập gán nhãn; đủ điều kiện mới đề nghị nâng nấc",
           "file": "docs/phases/PHASE-010-LINT/CHECKLIST.md",
-          "line": 25
+          "line": 26
         }
       ]
+    },
+    {
+      "name": "PHASE-011-BUSINESS-ACCOUNTABILITY",
+      "path": "docs/phases/PHASE-011-BUSINESS-ACCOUNTABILITY",
+      "status": "Đang làm / có mã",
+      "items": []
     }
   ]
 }
