@@ -240,4 +240,4 @@ Chủ xác nhận ngày 2026-12-21: "SHUID" là viết nhầm. Ý đúng là **m
 
 Mã xác nhận chứng minh bản ghi không bị sửa. Nó **không phải chữ ký số**, vì máy chủ tính ra mà không dùng khoá riêng của người ký. Màn hình ghi "đã xác nhận" kèm mã, không ghi "đã ký số" (BA-08, AC12).
 
-**Repo nào phải sửa gì:** open-silk vá bảy chỗ hở BA-C1…BA-C7; open-ketoan bổ sung khuôn 20 mục và nối Store Day. Danh sách và câu hỏi còn mở ở [PHASE-011](../phases/PHASE-011-BUSINESS-ACCOUNTABILITY/README.md).
+**Repo nào phải sửa gì:** open-silk vá bảy chỗ hở BA-C1…BA-C7 (BA-C1…BA-C3 đã xong ở open-silk #890 <!-- [2026-12-21 11:16 PM Johnny Chu - Chu Hoàng Anh] BA-1 -->); open-ketoan bổ sung khuôn 20 mục và nối Store Day. Danh sách và câu hỏi còn mở ở [PHASE-011](../phases/PHASE-011-BUSINESS-ACCOUNTABILITY/README.md).
