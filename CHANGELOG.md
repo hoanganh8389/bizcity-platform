@@ -1,5 +1,12 @@
 # Changelog
 
+## [Chưa phát hành] — PHASE-011 trách nhiệm nghiệp vụ và chốt ngày (G0) <!-- [2026-12-21 09:52 PM Johnny Chu - Chu Hoàng Anh] BA-13 — G0 -->
+
+- Canon BA-01…BA-13 (`docs/canon/BUSINESS-ACCOUNTABILITY-CANON.md`), chủ duyệt 2026-12-21. Chưa repo nào bật phép kiểm.
+- Mã xác nhận: mỗi lần xác nhận có định danh duy nhất là `evidenceId` + `hash` của biên nhận EVIDENCE; không phải chữ ký số.
+- Chuẩn nháp `bizcity_accountability@1` và `tools/accountability-check.mjs`: `score` chấm 20 ca BA-13 và sinh `BA-SCOREBOARD.md`, `day` đếm một ngày trên tập điểm dự kiến, `steps` nêu trường thiếu của bảng bước. Điểm giả lập không ghi được vào lịch sử.
+- PHASE-011: ma trận AC01–AC20 so với Workspace Framework v1 của open-silk, bảy chỗ hở BA-C1…BA-C7. Chưa sửa mã lõi.
+
 ## [Chưa phát hành] — PHASE-003 FL-SILK: bài học trong One Silk <!-- [2026-12-20 09:55 PM Johnny Chu - Chu Hoàng Anh] PHASE-003 FL-SILK -->
 
 - `silk.mjs failures [<repo:L-nn>]`: tra từ một bài học ra các Silk dẫn nó (mục `Lỗi đã biết`), kèm mã quy tắc. Chỉ đọc; không đổi frontmatter, index hay `check`.

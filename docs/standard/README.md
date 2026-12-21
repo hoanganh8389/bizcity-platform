@@ -65,6 +65,7 @@ Mỗi trụ cột có một tệp chuẩn, một bản mẫu tham chiếu đang 
 | T11 | Hub, 1API, khoá, open-setup, bizcity-web | [HUB](BIZCITY-HUB-v1.md) | bizcity-llm-router · bizcity-open-setup · bizcity-web | một phần |
 | T12 | Tri thức và agent (MCP, Twin Brain) | [KNOWLEDGE](BIZCITY-KNOWLEDGE-v1.md) · [MCP](BIZCITY-MCP-v1.md) | open-ketoan `/mcp` | một phần |
 | T13 | Nghiệm thu, bảng việc, rà soát, bàn giao — "đã kiểm lại chưa, đạt chưa" | [DELIVERY](BIZCITY-DELIVERY-v1.md) | open-ketoan `docs/nghiem-thu/`, `BANG-VIEC.md`, `docs/reviews/`, `BAN-GIAO.md` · kiểm `tools/delivery-check.mjs` | một phần <!-- [2026-11-25 01:39 PM Johnny Chu - Chu Hoàng Anh] STD-8 --> |
+| T13 | Trách nhiệm nghiệp vụ và chốt ngày: điểm BA-13, phép đếm một ngày, bảng bước (bản nháp) <!-- [2026-12-21 09:52 PM Johnny Chu - Chu Hoàng Anh] BA-13 — chuẩn nháp --> | [ACCOUNTABILITY](BIZCITY-ACCOUNTABILITY-v1.md) | open-silk Workspace Framework (ADR-0024) · kiểm `tools/accountability-check.mjs` | nháp |
 
 Báo cáo kiểm theo [`bizcity_conformance_report@1`](BIZCITY-CONFORMANCE-REPORT-v1.md).
 

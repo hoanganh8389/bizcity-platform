@@ -406,6 +406,23 @@
       "tool": "tools/order-flow-check.mjs"
     },
     {
+      "id": "bizcity_accountability@1",
+      "file": "BIZCITY-ACCOUNTABILITY-v1.md",
+      "version": "0.1.0-draft",
+      "status": "draft",
+      "pillar": "T13",
+      "reference": [
+        "open-silk"
+      ],
+      "checks": [
+        "SC-BA-1",
+        "SC-BA-2",
+        "SC-BA-3",
+        "SC-BA-4"
+      ],
+      "tool": "tools/accountability-check.mjs"
+    },
+    {
       "id": "bizcity_feedback_loop@1",
       "file": "BIZCITY-FEEDBACK-LOOP-v1.md",
       "version": "0.1.0-draft",

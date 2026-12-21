@@ -1,0 +1,25 @@
+{
+  "schema": "bizcity_accountability_steps@1",
+  "process": "Nhận chuyển kho CK001 (dữ liệu giả lập)",
+  "steps": [
+    {
+      "step": "confirm_receipt",
+      "department": "Kho nhận",
+      "accountable_role": "Quản lý kho",
+      "performer_role": "Thủ kho",
+      "checker_role": "Quản lý kho",
+      "due": "10h ngày kinh doanh",
+      "expected_from": "Phiếu xuất CK001 đã giao",
+      "evidence": "Phiếu nhận, lượng thực theo lô",
+      "done_when": "Lượng thực đã ghi, phần treo đã xác định và có người xử lý",
+      "if_not_done": "Mở hồ sơ đối chiếu, giao quản lý kho, hẹn kiểm lúc 12h",
+      "next_step": "reconcile_receipt",
+      "refusal_cases": ["98/100 không được chốt sạch", "Ghế hết hạn không nhận được hàng"],
+      "who": { "source": "Lần gán ghế còn hiệu lực" },
+      "where": { "source": "Kho nhận 106" },
+      "when": { "source": "Lịch của kho" },
+      "what": { "source": "item_id, lô L02" },
+      "document": { "source": "inventory.transfer:CK001, dòng 01" }
+    }
+  ]
+}

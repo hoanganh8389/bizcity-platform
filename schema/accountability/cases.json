@@ -1,0 +1,35 @@
+{
+  "$comment": "[2026-12-21 09:52 PM Johnny Chu - Chu Hoàng Anh] BA-13 — danh mục 20 ca của bộ kiểm BA. Mẫu số khoá ở 20 ca × 5 điểm; đổi phạm vi thì lên phiên bản bộ kiểm, không bớt ca.",
+  "schema": "bizcity_accountability_cases@1",
+  "suite": "BA-AC-1.1",
+  "points_per_case": 5,
+  "groups": [
+    { "id": "G1", "title": "Định danh và lịch", "cases": ["AC01", "AC02", "AC03", "AC04"] },
+    { "id": "G2", "title": "Phân công và tiếp nhận", "cases": ["AC05", "AC06", "AC07", "AC08"] },
+    { "id": "G3", "title": "Chốt và thẩm quyền", "cases": ["AC09", "AC10", "AC11", "AC12"] },
+    { "id": "G4", "title": "Phiên bản và phạm vi", "cases": ["AC13", "AC14", "AC15", "AC16"] },
+    { "id": "G5", "title": "Học từ lỗi và quy mô", "cases": ["AC17", "AC18", "AC19", "AC20"] }
+  ],
+  "cases": {
+    "AC01": { "rules": "BA-01/02", "text": "Hai lô thiếu 2 và thừa 2 → tổng đúng vẫn giữ hai sai lệch" },
+    "AC02": { "rules": "BA-02/03", "text": "Một user có hai ánh xạ nhân sự cùng hiệu lực → chặn bước đòi hỏi định danh duy nhất và báo người quản trị" },
+    "AC03": { "rules": "BA-02/10", "text": "Cùng mã kho và phiếu ở hai tenant → không lộ số, tệp hay chi tiết, không gộp nhầm" },
+    "AC04": { "rules": "BA-04", "text": "Ca 22h–02h, mốc 04h → một ngày nghiệp vụ. Thay đổi mốc sau đó không đổi ngày đã ký" },
+    "AC05": { "rules": "BA-05", "text": "500 điểm mở nhưng chỉ 490 gửi → hiện 10 thiếu nguồn. Lịch nghỉ có lý do loại riêng" },
+    "AC06": { "rules": "BA-03/06", "text": "Hai người cùng ghế nhận đồng thời → một chủ xử lý cho bước độc quyền, cả hai thao tác có kết quả rõ" },
+    "AC07": { "rules": "BA-06", "text": "Người nhận nghỉ trước khi bàn giao → nghĩa vụ còn, chặn quyền cũ, quản lý nhìn thấy việc cần phân công" },
+    "AC08": { "rules": "BA-06", "text": "Quá hạn và không tìm ra cấp tiếp nhận → cảnh báo unresolved, giữ hạn gốc, thử lại không nhân đôi hồ sơ" },
+    "AC09": { "rules": "BA-07", "text": "98/100, A bàn giao cho C → A xong bàn giao, 2 vẫn treo, không cho chốt sạch" },
+    "AC10": { "rules": "BA-07", "text": "Thiếu người nhận hoặc lý do chuyển tiếp → chặn. Đủ căn cứ mới cho chốt có chuyển tiếp" },
+    "AC11": { "rules": "BA-08", "text": "Đổi phiên bản sau khi ký → chữ ký cũ chỉ tham chiếu bản cũ. Tự duyệt trái điều kiện hoặc ghế hết hạn bị từ chối" },
+    "AC12": { "rules": "BA-08", "text": "Bắt buộc ký số nhưng chỉ có mã xác nhận (mã băm) hoặc bấm xác nhận → không báo đã ký số" },
+    "AC13": { "rules": "BA-09", "text": "Hai lượt ký cùng phiên bản và yêu cầu gửi lại → một quyết định hiệu lực. Hai vai ký độc lập giữ hai bằng chứng" },
+    "AC14": { "rules": "BA-09", "text": "Dữ liệu muộn ở điểm A → giữ bản cũ, kiểm lại đúng phụ thuộc A. Điểm B độc lập vẫn xanh, kỳ vẫn khóa" },
+    "AC15": { "rules": "BA-10", "text": "490 sạch, 3 chuyển tiếp, 4 chặn, 2 chờ, 1 kiểm lại → 10 theo dõi, 7 chưa chốt hiệu lực" },
+    "AC16": { "rules": "BA-10", "text": "1.001 việc mở trong một tenant, việc hợp lệ ở cuối → người được giao phải thấy đủ, kiểm cả phân trang và số đếm" },
+    "AC17": { "rules": "BA-11", "text": "100 phiếu thiếu được phản ánh đúng → 100 tình huống nghiệp vụ, không tự sinh 100 lỗi hoặc sợi" },
+    "AC18": { "rules": "BA-11", "text": "Phần mềm tự xóa 2 khi qua ngày → tái hiện, liên kết lỗi với test hồi quy và quy tắc, không đưa phiếu thật vào repo" },
+    "AC19": { "rules": "BA-12", "text": "PR thêm bước thiếu bộ phận, hạn hoặc ngoại lệ → phép kiểm chỉ ra trường thiếu, không báo sẵn sàng" },
+    "AC20": { "rules": "BA-01/05/10", "text": "Thử 500, 700 và 10.000 điểm, nguồn về muộn, chốt đồng thời, phát lại → so với phép dựng lại độc lập và ghi chênh", "branches": ["500", "700", "10000"] }
+  }
+}
