@@ -69,10 +69,5 @@ Ba chỗ hở đầu tìm thấy khi đọc mã, chưa viết ca tái hiện. B�
 |---|---|
 | Q-BA-1 | BA-01…BA-13 là canon |
 | Q-BA-3 | "SHUID" là viết nhầm; cần định danh duy nhất dạng băm như ký số. Dùng mã xác nhận ở chuẩn §4b |
-
-## Chờ chủ quyết
-
-| Mã | Câu hỏi | Đề xuất |
-|---|---|---|
-| Q-BA-2 | Repo nào giữ liên kết user ↔ nhân sự theo hiệu lực? Trục `employee` còn ghi nợ ở R-CANON-18 | app nhân sự giữ; lõi chỉ có cổng đọc |
-| Q-BA-4 | Chốt có chuyển tiếp: bắt buộc người nhận đã nhận trước khi ký? | có, theo BA-07 |
+| Q-BA-2 | App nhân sự giữ liên kết user ↔ nhân sự theo hiệu lực; lõi chỉ có cổng đọc <!-- [2026-12-21 10:00 PM Johnny Chu - Chu Hoàng Anh] BA-00 — chủ trả lời Q-BA-2, Q-BA-4 --> |
+| Q-BA-4 | Chốt có chuyển tiếp: người nhận phải nhận việc trước khi ký |
