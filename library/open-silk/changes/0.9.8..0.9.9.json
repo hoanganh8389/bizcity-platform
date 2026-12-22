@@ -1,0 +1,3382 @@
+{
+  "schema": "bizcity_symbol_changes@1",
+  "repo": "open-silk",
+  "visibility": "public",
+  "from": {
+    "release": "0.9.8",
+    "head_sha": "1b920c35333783b5f8e716530073d8d89340cad1"
+  },
+  "to": {
+    "release": "0.9.9",
+    "head_sha": "0779fc66d0eac7742efd0cae5c543281bcc5f5fe"
+  },
+  "generated_at": "2026-12-22T13:21:53Z",
+  "counts": {
+    "added": 190,
+    "doc": 2,
+    "role": 1,
+    "signature": 22
+  },
+  "changes": [
+    {
+      "id": "@bizcity/contracts#BankStatementLine",
+      "type": "added",
+      "after": {
+        "path": "packages/contracts/src/documents.ts",
+        "kind": "type",
+        "signature": "type BankStatementLine = z.infer<any>"
+      },
+      "evidence": {
+        "prs": [
+          862,
+          866,
+          867,
+          875
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/contracts#Coverage",
+      "type": "added",
+      "after": {
+        "path": "packages/contracts/src/workspace.ts",
+        "kind": "type",
+        "signature": "type Coverage = z.infer<any>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/contracts#CoverageSchema",
+      "type": "added",
+      "after": {
+        "path": "packages/contracts/src/workspace.ts",
+        "kind": "const",
+        "signature": "const CoverageSchema: any"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/contracts#DUTY_DECISIONS",
+      "type": "added",
+      "after": {
+        "path": "packages/contracts/src/workspace.ts",
+        "kind": "const",
+        "signature": "const DUTY_DECISIONS: readonly [\"none\", \"signed\", \"reopened\", \"recheck\"]"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/contracts#DeskBlockSchema",
+      "type": "added",
+      "after": {
+        "path": "packages/contracts/src/workspace.ts",
+        "kind": "const",
+        "signature": "const DeskBlockSchema: any"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/contracts#DeskTemplate",
+      "type": "added",
+      "after": {
+        "path": "packages/contracts/src/workspace.ts",
+        "kind": "type",
+        "signature": "type DeskTemplate = z.infer<any>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/contracts#DeskTemplateInput",
+      "type": "added",
+      "after": {
+        "path": "packages/contracts/src/workspace.ts",
+        "kind": "type",
+        "signature": "type DeskTemplateInput = z.input<any>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/contracts#DeskTemplateSchema",
+      "type": "added",
+      "after": {
+        "path": "packages/contracts/src/workspace.ts",
+        "kind": "const",
+        "signature": "const DeskTemplateSchema: any"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/contracts#DutyCheck",
+      "type": "added",
+      "after": {
+        "path": "packages/contracts/src/workspace.ts",
+        "kind": "type",
+        "signature": "type DutyCheck = z.infer<any>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/contracts#DutyCheckInput",
+      "type": "added",
+      "after": {
+        "path": "packages/contracts/src/workspace.ts",
+        "kind": "type",
+        "signature": "type DutyCheckInput = z.input<any>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/contracts#DutyCheckSchema",
+      "type": "added",
+      "after": {
+        "path": "packages/contracts/src/workspace.ts",
+        "kind": "const",
+        "signature": "const DutyCheckSchema: any"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/contracts#DutyIdentity",
+      "type": "added",
+      "after": {
+        "path": "packages/contracts/src/workspace.ts",
+        "kind": "type",
+        "signature": "type DutyIdentity = z.infer<any>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/contracts#DutyIdentitySchema",
+      "type": "added",
+      "after": {
+        "path": "packages/contracts/src/workspace.ts",
+        "kind": "const",
+        "signature": "const DutyIdentitySchema: any"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/contracts#DutyView",
+      "type": "added",
+      "after": {
+        "path": "packages/contracts/src/workspace.ts",
+        "kind": "type",
+        "signature": "type DutyView = z.infer<any>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/contracts#DutyViewSchema",
+      "type": "added",
+      "after": {
+        "path": "packages/contracts/src/workspace.ts",
+        "kind": "const",
+        "signature": "const DutyViewSchema: any"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/contracts#QueueItem",
+      "type": "added",
+      "after": {
+        "path": "packages/contracts/src/workspace.ts",
+        "kind": "type",
+        "signature": "type QueueItem = z.infer<any>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/contracts#QueueItemSchema",
+      "type": "added",
+      "after": {
+        "path": "packages/contracts/src/workspace.ts",
+        "kind": "const",
+        "signature": "const QueueItemSchema: any"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/contracts#SourceStateSchema",
+      "type": "added",
+      "after": {
+        "path": "packages/contracts/src/workspace.ts",
+        "kind": "const",
+        "signature": "const SourceStateSchema: any"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/contracts#WORKSPACE_BLOCK_KINDS",
+      "type": "added",
+      "after": {
+        "path": "packages/contracts/src/workspace.ts",
+        "kind": "const",
+        "signature": "const WORKSPACE_BLOCK_KINDS: readonly [\"figures\", \"queue\", \"closing\", \"alerts\", \"shortcuts\", \"view\"]"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/contracts#WORKSPACE_CONTRACT",
+      "type": "added",
+      "after": {
+        "path": "packages/contracts/src/workspace.ts",
+        "kind": "const",
+        "signature": "const WORKSPACE_CONTRACT: \"opensilk_workspace@1\""
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/contracts#WORKSPACE_FIXTURES",
+      "type": "added",
+      "after": {
+        "path": "packages/contracts/src/workspace-fixtures.ts",
+        "kind": "const",
+        "signature": "const WORKSPACE_FIXTURES: { readonly contract: \"opensilk_workspace@1\"; readonly tenants: readonly [{ readonly code: \"tenant-a\"; readonly branches: readonly [\"7\", \"8\"]; readonly warehouses: { readonly 70: \"7\"; readonly 71: \"7\"; readonly 80: \"8\"; }; }, { readonly code: \"tenant-b\"; readonly branches: readonly [\"7\"]; readonly warehouses: { readonly 70: \"7\"; }; }]; readonly seats: { readonly keeper: r…"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/contracts#WORKSPACE_REASONS",
+      "type": "added",
+      "after": {
+        "path": "packages/contracts/src/workspace.ts",
+        "kind": "const",
+        "signature": "const WORKSPACE_REASONS: { readonly NO_SEAT: \"WS-NO-SEAT\"; readonly SEAT_REQUIRED: \"WS-SEAT-REQUIRED\"; readonly SEAT_UNKNOWN: \"WS-SEAT-UNKNOWN\"; readonly SEAT_EXPIRED: \"WS-SEAT-EXPIRED\"; readonly SEAT_UPCOMING: \"WS-SEAT-UPCOMING\"; readonly SEAT_REVOKED: \"WS-SEAT-REVOKED\"; readonly SEAT_ROLE_INACTIVE: \"WS-SEAT-ROLE-INACTIVE\"; readonly SEAT_SCOPE_UNSET: \"WS-SEAT-SCOPE-UNSET\"; readonly SEAT_SCOPE_MI…"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/contracts#WORKSPACE_SEAT_HEADER",
+      "type": "added",
+      "after": {
+        "path": "packages/contracts/src/workspace.ts",
+        "kind": "const",
+        "signature": "const WORKSPACE_SEAT_HEADER: \"x-bizcity-seat\""
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/contracts#WorkspaceBlockResult",
+      "type": "added",
+      "after": {
+        "path": "packages/contracts/src/workspace.ts",
+        "kind": "type",
+        "signature": "type WorkspaceBlockResult = z.infer<any>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/contracts#WorkspaceBlockResultSchema",
+      "type": "added",
+      "after": {
+        "path": "packages/contracts/src/workspace.ts",
+        "kind": "const",
+        "signature": "const WorkspaceBlockResultSchema: any"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/contracts#WorkspaceContextInfo",
+      "type": "added",
+      "after": {
+        "path": "packages/contracts/src/workspace.ts",
+        "kind": "type",
+        "signature": "type WorkspaceContextInfo = z.infer<any>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/contracts#WorkspaceContextSchema",
+      "type": "added",
+      "after": {
+        "path": "packages/contracts/src/workspace.ts",
+        "kind": "const",
+        "signature": "const WorkspaceContextSchema: any"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/contracts#WorkspaceFigure",
+      "type": "added",
+      "after": {
+        "path": "packages/contracts/src/workspace.ts",
+        "kind": "type",
+        "signature": "type WorkspaceFigure = z.infer<any>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/contracts#WorkspaceFigureSchema",
+      "type": "added",
+      "after": {
+        "path": "packages/contracts/src/workspace.ts",
+        "kind": "const",
+        "signature": "const WorkspaceFigureSchema: any"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/contracts#WorkspacePlace",
+      "type": "added",
+      "after": {
+        "path": "packages/contracts/src/workspace.ts",
+        "kind": "type",
+        "signature": "type WorkspacePlace = z.infer<any>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/contracts#WorkspacePlaceSchema",
+      "type": "added",
+      "after": {
+        "path": "packages/contracts/src/workspace.ts",
+        "kind": "const",
+        "signature": "const WorkspacePlaceSchema: any"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/contracts#WorkspaceReason",
+      "type": "added",
+      "after": {
+        "path": "packages/contracts/src/workspace.ts",
+        "kind": "type",
+        "signature": "type WorkspaceReason = \"WS-NO-SEAT\" | \"WS-SEAT-REQUIRED\" | \"WS-SEAT-UNKNOWN\" | \"WS-SEAT-EXPIRED\" | \"WS-SEAT-UPCOMING\" | \"WS-SEAT-REVOKED\" | \"WS-SEAT-ROLE-INACTIVE\" | \"WS-SEAT-SCOPE-UNSET\" | \"WS-SEAT-SCOPE-MISSING\" | \"WS-SCOPE-SOURCE-UNAVAILABLE\" | \"WS-PERMISSION-SOURCE-UNAVAILABLE\" | \"WS-OUT-OF-SCOPE\" | \"WS-PREVIEW-READ-ONLY\" | \"WS-NOT-ALLOWED\" | \"WS-DESK-MISSING\" | \"WS-DESK-AMBIGUOUS\" | \"WS-BLOC…"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/contracts#WorkspaceScope",
+      "type": "added",
+      "after": {
+        "path": "packages/contracts/src/workspace.ts",
+        "kind": "type",
+        "signature": "type WorkspaceScope = z.infer<any>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/contracts#WorkspaceScopeSchema",
+      "type": "added",
+      "after": {
+        "path": "packages/contracts/src/workspace.ts",
+        "kind": "const",
+        "signature": "const WorkspaceScopeSchema: any"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/contracts#WorkspaceSeat",
+      "type": "added",
+      "after": {
+        "path": "packages/contracts/src/workspace.ts",
+        "kind": "type",
+        "signature": "type WorkspaceSeat = z.infer<any>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/contracts#WorkspaceSeatSchema",
+      "type": "added",
+      "after": {
+        "path": "packages/contracts/src/workspace.ts",
+        "kind": "const",
+        "signature": "const WorkspaceSeatSchema: any"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/contracts#WorkspaceSource",
+      "type": "added",
+      "after": {
+        "path": "packages/contracts/src/workspace.ts",
+        "kind": "type",
+        "signature": "type WorkspaceSource = z.infer<any>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/contracts#WorkspaceSourceSchema",
+      "type": "added",
+      "after": {
+        "path": "packages/contracts/src/workspace.ts",
+        "kind": "const",
+        "signature": "const WorkspaceSourceSchema: any"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/contracts#bankStatementLineSchema",
+      "type": "added",
+      "after": {
+        "path": "packages/contracts/src/documents.ts",
+        "kind": "const",
+        "signature": "const bankStatementLineSchema: any"
+      },
+      "evidence": {
+        "prs": [
+          862,
+          866,
+          867,
+          875
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/contracts#closingState",
+      "type": "added",
+      "after": {
+        "path": "packages/contracts/src/workspace.ts",
+        "kind": "function",
+        "signature": "closingState(a: { source: \"complete\" | \"missing\" | \"unknown\"; check: \"pending\" | \"not_run\" | \"match\" | \"mismatch\"; decision: \"none\" | \"signed\" | \"reopened\" | \"recheck\"; }): { state: \"open\" | \"signed\" | \"blocked\" | \"ready\" | \"needs_recheck\"; signable: boolean; reasons: WorkspaceReason[]; }"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/contracts#documentLineSchema",
+      "type": "doc",
+      "before": {
+        "summary": "Schema of one goods or service line of a document: source line key, item code or item id, name, unit, quantity, price, discount and tax."
+      },
+      "after": {
+        "path": "packages/contracts/src/documents.ts",
+        "summary": "UNKNOWN"
+      },
+      "evidence": {
+        "prs": [
+          862,
+          866,
+          867,
+          875
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/contracts#documentLineSchema",
+      "type": "role",
+      "before": {
+        "role": "CTR"
+      },
+      "after": {
+        "path": "packages/contracts/src/documents.ts",
+        "role": "UNKNOWN"
+      },
+      "evidence": {
+        "prs": [
+          862,
+          866,
+          867,
+          875
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/contracts#dutyKey",
+      "type": "added",
+      "after": {
+        "path": "packages/contracts/src/workspace.ts",
+        "kind": "function",
+        "signature": "dutyKey(d: z.input<any>): string"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/contracts#overallSourceState",
+      "type": "added",
+      "after": {
+        "path": "packages/contracts/src/workspace.ts",
+        "kind": "function",
+        "signature": "overallSourceState(sources: readonly Pick<z.infer<any>, \"state\" | \"expected\" | \"actual\">[]): z.infer<any>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#BoundSeat",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/workspace/bind.ts",
+        "kind": "interface",
+        "signature": "interface BoundSeat"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#DutyDef",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/workspace/registry.ts",
+        "kind": "interface",
+        "signature": "interface DutyDef"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#WORKSPACE_ROSTER",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/workspace/registry.ts",
+        "kind": "const",
+        "signature": "const WORKSPACE_ROSTER: PortKey<WorkspaceRoster>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#WorkspaceProviderContext",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/workspace/registry.ts",
+        "kind": "interface",
+        "signature": "interface WorkspaceProviderContext"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#WorkspaceRoster",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/workspace/registry.ts",
+        "kind": "interface",
+        "signature": "interface WorkspaceRoster"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#WorkspaceSourceContext",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/workspace/registry.ts",
+        "kind": "interface",
+        "signature": "interface WorkspaceSourceContext"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#WorkspaceSourceDef",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/workspace/registry.ts",
+        "kind": "interface",
+        "signature": "interface WorkspaceSourceDef"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#WorkspaceSourceResult",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/workspace/registry.ts",
+        "kind": "interface",
+        "signature": "interface WorkspaceSourceResult"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#defineDesk",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/workspace/registry.ts",
+        "kind": "function",
+        "signature": "defineDesk(def: z.input<any>): z.infer<any>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#defineDuty",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/workspace/registry.ts",
+        "kind": "function",
+        "signature": "defineDuty(def: DutyDef): DutyDef"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#defineWorkspaceSource",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/workspace/registry.ts",
+        "kind": "function",
+        "signature": "defineWorkspaceSource(def: WorkspaceSourceDef): WorkspaceSourceDef"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#dutyAsSource",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/entity/workspace-duty.ts",
+        "kind": "function",
+        "signature": "dutyAsSource(tx: any, tenantId: string, identity: { type: string; place: z.infer<any>; businessDate: string; window?: string | undefined; object?: string | undefined; step?: string | undefined; }, key: string): Promise<z.infer<any>>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#dutyRef",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/entity/workspace-duty.ts",
+        "kind": "function",
+        "signature": "dutyRef(id: string): string"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#workspaceRegistry",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/workspace/registry.ts",
+        "kind": "function",
+        "signature": "workspaceRegistry(): { desks: z.infer<any>[]; sources: WorkspaceSourceDef[]; duties: DutyDef[]; }"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/module-sdk#workspaceWhere",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/workspace/bind.ts",
+        "kind": "function",
+        "signature": "workspaceWhere(ctx: Pick<ActionContext, \"data\" | \"seat\" | \"legacyAuth\">, permission: `${string}:${string}`, columns: PlaceColumns | readonly PlaceColumns[], purpose?: \"approve\" | \"operate\" | \"report\" | \"export\"): Promise<{ empty: boolean; where: RawBuilder<boolean>; }>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/actions#SIGNED_IN",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/actions.ts",
+        "kind": "const",
+        "signature": "const SIGNED_IN: `${string}:${string}`"
+      },
+      "evidence": {
+        "prs": [
+          863,
+          873,
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/auth#DocumentOp",
+      "type": "signature",
+      "before": {
+        "signature": "type DocumentOp = \"read\" | \"cancel\" | \"create\" | \"export\""
+      },
+      "after": {
+        "path": "packages/platform/src/core/auth.ts",
+        "signature": "type DocumentOp = \"read\" | \"cancel\" | \"export\" | \"create\""
+      },
+      "evidence": {
+        "prs": [
+          863
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/authz/engine#approvalLimit",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/authz/engine.ts",
+        "kind": "function",
+        "signature": "approvalLimit(input: Pick<AuthorizeInput, \"catalog\" | \"principal\" | \"permission\" | \"now\" | \"authzVersion\" | \"assignments\" | \"roles\">): number | null | undefined"
+      },
+      "evidence": {
+        "prs": [
+          863,
+          872
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/authz/scope#allowedScope",
+      "type": "signature",
+      "before": {
+        "signature": "allowedScope(auth: AuthContext, permission: `${string}:${string}`, purpose?: \"approve\" | \"export\" | \"operate\" | \"report\", conn?: any): Promise<AuthzScopeResult>"
+      },
+      "after": {
+        "path": "packages/platform/src/core/authz/scope.ts",
+        "signature": "allowedScope(auth: AuthContext, permission: `${string}:${string}`, purpose?: \"approve\" | \"operate\" | \"report\" | \"export\", conn?: any): Promise<AuthzScopeResult>"
+      },
+      "evidence": {
+        "prs": [
+          863,
+          870,
+          872,
+          873,
+          881,
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/authz/scope#authorizeDocument",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/authz/scope.ts",
+        "kind": "function",
+        "signature": "authorizeDocument(auth: AuthContext, permission: `${string}:${string}`, resource: AuthzResourceContext, purpose?: \"approve\" | \"operate\" | \"report\" | \"export\", conn?: any): Promise<ScopedDecision>"
+      },
+      "evidence": {
+        "prs": [
+          863,
+          870,
+          872,
+          873,
+          881,
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/authz/scope#authorizeScoped",
+      "type": "signature",
+      "before": {
+        "signature": "authorizeScoped(auth: AuthContext, permission: `${string}:${string}`, resource: AuthzResourceContext, purpose?: \"approve\" | \"export\" | \"operate\" | \"report\", conn?: any): Promise<ScopedDecision>"
+      },
+      "after": {
+        "path": "packages/platform/src/core/authz/scope.ts",
+        "signature": "authorizeScoped(auth: AuthContext, permission: `${string}:${string}`, resource: AuthzResourceContext, purpose?: \"approve\" | \"operate\" | \"report\" | \"export\", conn?: any): Promise<ScopedDecision>"
+      },
+      "evidence": {
+        "prs": [
+          863,
+          870,
+          872,
+          873,
+          881,
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/authz/scope#canUserDo",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/authz/scope.ts",
+        "kind": "function",
+        "signature": "canUserDo(tenantId: string, userId: string, permission: `${string}:${string}`, resource: AuthzResourceContext, purpose?: \"approve\" | \"operate\" | \"report\" | \"export\", conn?: any): Promise<boolean>"
+      },
+      "evidence": {
+        "prs": [
+          863,
+          870,
+          872,
+          873,
+          881,
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/authz/scope#explainDocument",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/authz/scope.ts",
+        "kind": "function",
+        "signature": "explainDocument(auth: AuthContext, permission: `${string}:${string}`, resource: AuthzResourceContext, opts?: { purpose?: \"approve\" | \"operate\" | \"report\" | \"export\" | undefined; userId?: string | undefined; conn?: any; }): Promise<ScopedDecision>"
+      },
+      "evidence": {
+        "prs": [
+          863,
+          870,
+          872,
+          873,
+          881,
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/authz/scope#permissionCatalog",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/authz/scope.ts",
+        "kind": "function",
+        "signature": "permissionCatalog(): Promise<Map<string, CatalogEntry>>"
+      },
+      "evidence": {
+        "prs": [
+          863,
+          870,
+          872,
+          873,
+          881,
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/authz/scope#requireDocument",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/authz/scope.ts",
+        "kind": "function",
+        "signature": "requireDocument(auth: AuthContext, permission: `${string}:${string}`, resource: AuthzResourceContext, purpose?: \"approve\" | \"operate\" | \"report\" | \"export\", conn?: any): Promise<ScopedDecision>"
+      },
+      "evidence": {
+        "prs": [
+          863,
+          870,
+          872,
+          873,
+          881,
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/authz/scope#requireScope",
+      "type": "signature",
+      "before": {
+        "signature": "requireScope(permission: `${string}:${string}`, resolve: ScopeResolver, opts?: { purpose?: \"approve\" | \"export\" | \"operate\" | \"report\" | undefined; }): (req: FastifyRequest, _reply: FastifyReply) => Promise<void>"
+      },
+      "after": {
+        "path": "packages/platform/src/core/authz/scope.ts",
+        "signature": "requireScope(permission: `${string}:${string}`, resolve: ScopeResolver, opts?: { purpose?: \"approve\" | \"operate\" | \"report\" | \"export\" | undefined; }): (req: FastifyRequest, _reply: FastifyReply) => Promise<void>"
+      },
+      "evidence": {
+        "prs": [
+          863,
+          870,
+          872,
+          873,
+          881,
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/authz/store#loadAuthzSnapshot",
+      "type": "signature",
+      "before": {
+        "signature": "loadAuthzSnapshot(conn: any, tenantId: string, userId: string): Promise<AuthzSnapshot>"
+      },
+      "after": {
+        "path": "packages/platform/src/core/authz/store.ts",
+        "signature": "loadAuthzSnapshot(conn: any, tenantId: string, userId: string, ask?: <T>(fn: () => Promise<T>) => Promise<T | undefined>): Promise<AuthzSnapshot>"
+      },
+      "evidence": {
+        "prs": [
+          870,
+          872,
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/authz/store#loadAuthzSnapshots",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/authz/store.ts",
+        "kind": "function",
+        "signature": "loadAuthzSnapshots(conn: any, tenantId: string, userIds: readonly string[], ask?: <T>(fn: () => Promise<T>) => Promise<T | undefined>): Promise<Map<string, AuthzSnapshot>>"
+      },
+      "evidence": {
+        "prs": [
+          870,
+          872,
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/authz/store#loadRoles",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/authz/store.ts",
+        "kind": "function",
+        "signature": "loadRoles(conn: any, tenantId: string, tenantRoleIds: readonly string[]): Promise<Map<string, AuthzRole>>"
+      },
+      "evidence": {
+        "prs": [
+          870,
+          872,
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/authz/types#AuthzOperation",
+      "type": "signature",
+      "before": {
+        "signature": "type AuthzOperation = \"read\" | \"approve\" | \"run\" | \"cancel\" | \"update\" | \"reverse\" | \"create\" | \"export\" | \"void\" | \"print\" | \"import\" | \"configure\" | \"manage\""
+      },
+      "after": {
+        "path": "packages/platform/src/core/authz/types.ts",
+        "signature": "type AuthzOperation = \"read\" | \"approve\" | \"run\" | \"cancel\" | \"update\" | \"export\" | \"reverse\" | \"create\" | \"void\" | \"print\" | \"import\" | \"configure\" | \"manage\""
+      },
+      "evidence": {
+        "prs": [
+          863,
+          872,
+          873
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/authz/types#AuthzPurpose",
+      "type": "signature",
+      "before": {
+        "signature": "type AuthzPurpose = \"approve\" | \"export\" | \"operate\" | \"report\""
+      },
+      "after": {
+        "path": "packages/platform/src/core/authz/types.ts",
+        "signature": "type AuthzPurpose = \"approve\" | \"operate\" | \"report\" | \"export\""
+      },
+      "evidence": {
+        "prs": [
+          863,
+          872,
+          873
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/authz/types#AuthzReasonCode",
+      "type": "signature",
+      "before": {
+        "signature": "type AuthzReasonCode = \"AUTHZ-ALLOW\" | \"AUTHZ-PERM-UNKNOWN\" | \"AUTHZ-PERM-NOT-GRANTED-YET\" | \"AUTHZ-PERM-REMOVED\" | \"AUTHZ-NO-ASSIGNMENT\" | \"AUTHZ-NO-ALLOW\" | \"AUTHZ-DENIED-BY-RULE\" | \"AUTHZ-CONDITION\" | \"AUTHZ-HIGH-RISK-DELEGATION\""
+      },
+      "after": {
+        "path": "packages/platform/src/core/authz/types.ts",
+        "signature": "type AuthzReasonCode = \"AUTHZ-ALLOW\" | \"AUTHZ-PERM-UNKNOWN\" | \"AUTHZ-PERM-NOT-GRANTED-YET\" | \"AUTHZ-PERM-REMOVED\" | \"AUTHZ-NO-ASSIGNMENT\" | \"AUTHZ-NO-ALLOW\" | \"AUTHZ-DENIED-BY-RULE\" | \"AUTHZ-CONDITION\" | \"AUTHZ-HIGH-RISK-DELEGATION\" | \"AUTHZ-SEPARATION\""
+      },
+      "evidence": {
+        "prs": [
+          863,
+          872,
+          873
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/authz/types#AuthzRecord",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/authz/types.ts",
+        "kind": "interface",
+        "signature": "interface AuthzRecord"
+      },
+      "evidence": {
+        "prs": [
+          863,
+          872,
+          873
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/draft-actions#DRAFT_ACTIONS",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/draft-actions.ts",
+        "kind": "const",
+        "signature": "const DRAFT_ACTIONS: readonly AnyActionDef[]"
+      },
+      "evidence": {
+        "prs": [
+          881
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/draft-actions#draftAcceptAction",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/draft-actions.ts",
+        "kind": "const",
+        "signature": "const draftAcceptAction: ActionDef<any, any>"
+      },
+      "evidence": {
+        "prs": [
+          881
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/draft-actions#draftDiscardAction",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/draft-actions.ts",
+        "kind": "const",
+        "signature": "const draftDiscardAction: ActionDef<any, any>"
+      },
+      "evidence": {
+        "prs": [
+          881
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/draft-actions#draftGetAction",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/draft-actions.ts",
+        "kind": "const",
+        "signature": "const draftGetAction: ActionDef<any, any>"
+      },
+      "evidence": {
+        "prs": [
+          881
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/draft-actions#draftHandoverAction",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/draft-actions.ts",
+        "kind": "const",
+        "signature": "const draftHandoverAction: ActionDef<any, any>"
+      },
+      "evidence": {
+        "prs": [
+          881
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/draft-actions#draftMineAction",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/draft-actions.ts",
+        "kind": "const",
+        "signature": "const draftMineAction: ActionDef<any, any>"
+      },
+      "evidence": {
+        "prs": [
+          881
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/draft-actions#draftSaveAction",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/draft-actions.ts",
+        "kind": "const",
+        "signature": "const draftSaveAction: ActionDef<any, any>"
+      },
+      "evidence": {
+        "prs": [
+          881
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/field-mask#maskFields",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/field-mask.ts",
+        "kind": "function",
+        "signature": "maskFields<T>(value: T, rules: Record<string, `${string}:${string}`>, viewer: { can(p: `${string}:${string}`): boolean; } | undefined): { value: T; masked: string[]; }"
+      },
+      "evidence": {
+        "prs": [
+          871
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/i18n#messagesOf",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/i18n.ts",
+        "kind": "function",
+        "signature": "messagesOf(locale: \"vi\" | \"en\", want: ReadonlySet<string> | null): Record<string, Record<string, string>>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/libraries/index#Condition",
+      "type": "signature",
+      "before": {
+        "signature": "type Condition = { all: Condition[]; } | { any: Condition[]; } | { not: Condition; } | { field: string; op: \"in\" | \"eq\" | \"ne\" | \"nin\" | \"gt\" | \"gte\" | \"lt\" | \"lte\" | \"exists\" | \"missing\" | \"matches\"; value?: unknown; }"
+      },
+      "after": {
+        "path": "packages/platform/src/core/libraries/types.ts",
+        "signature": "type Condition = { all: Condition[]; } | { any: Condition[]; } | { not: Condition; } | { field: string; op: \"in\" | \"missing\" | \"eq\" | \"ne\" | \"nin\" | \"gt\" | \"gte\" | \"lt\" | \"lte\" | \"exists\" | \"matches\"; value?: unknown; }"
+      },
+      "evidence": {
+        "prs": [],
+        "source": "unknown",
+        "reason": "không có PR gộp nào chạm tệp (commit thẳng?)"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/list#ColType",
+      "type": "signature",
+      "before": {
+        "signature": "type ColType = \"number\" | \"status\" | \"qty\" | \"text\" | \"date\" | \"bool\" | \"enum\" | \"branch\" | \"partner\" | \"item\" | \"contact\" | \"user\" | \"money\" | \"datetime\""
+      },
+      "after": {
+        "path": "packages/platform/src/core/list.ts",
+        "signature": "type ColType = \"number\" | \"status\" | \"qty\" | \"text\" | \"date\" | \"bool\" | \"enum\" | \"branch\" | \"partner\" | \"item\" | \"contact\" | \"money\" | \"user\" | \"datetime\""
+      },
+      "evidence": {
+        "prs": [
+          871
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/peer-delivery#PingStage",
+      "type": "signature",
+      "before": {
+        "signature": "type PingStage = \"receipt\" | \"key\" | \"http\" | \"ok\" | \"network\""
+      },
+      "after": {
+        "path": "packages/platform/src/core/peer-delivery.ts",
+        "signature": "type PingStage = \"receipt\" | \"ok\" | \"key\" | \"http\" | \"network\""
+      },
+      "evidence": {
+        "prs": [],
+        "source": "unknown",
+        "reason": "không có PR gộp nào chạm tệp (commit thẳng?)"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/report#Measure",
+      "type": "signature",
+      "before": {
+        "signature": "type Measure = \"min\" | \"max\" | \"sum\" | \"count\""
+      },
+      "after": {
+        "path": "packages/platform/src/core/report.ts",
+        "signature": "type Measure = \"count\" | \"min\" | \"max\" | \"sum\""
+      },
+      "evidence": {
+        "prs": [
+          871
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/security/approval-cap#assertApprovalCap",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/security/approval-cap.ts",
+        "kind": "function",
+        "signature": "assertApprovalCap(tx: any, tenantId: string, grantorId: string, permissions: Iterable<string>, amount: number | null, what: string): Promise<void>"
+      },
+      "evidence": {
+        "prs": [
+          872
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/security/assignment-window#assignmentInWindow",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/security/assignment-window.ts",
+        "kind": "const",
+        "signature": "const assignmentInWindow: any"
+      },
+      "evidence": {
+        "prs": [
+          870
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/security/assignment-window#assignmentNotEnded",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/security/assignment-window.ts",
+        "kind": "const",
+        "signature": "const assignmentNotEnded: any"
+      },
+      "evidence": {
+        "prs": [
+          870
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/settings#SettingUseKind",
+      "type": "signature",
+      "before": {
+        "signature": "type SettingUseKind = \"action\" | \"report\" | \"gate\" | \"form\""
+      },
+      "after": {
+        "path": "packages/platform/src/core/settings.ts",
+        "signature": "type SettingUseKind = \"report\" | \"action\" | \"gate\" | \"form\""
+      },
+      "evidence": {
+        "prs": [],
+        "source": "unknown",
+        "reason": "không có PR gộp nào chạm tệp (commit thẳng?)"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/sync/pull#PullStage",
+      "type": "signature",
+      "before": {
+        "signature": "type PullStage = \"limit\" | \"done\" | \"fetch\" | \"shape\" | \"blocked\""
+      },
+      "after": {
+        "path": "packages/platform/src/core/sync/pull.ts",
+        "signature": "type PullStage = \"limit\" | \"blocked\" | \"done\" | \"fetch\" | \"shape\""
+      },
+      "evidence": {
+        "prs": [],
+        "source": "unknown",
+        "reason": "không có PR gộp nào chạm tệp (commit thẳng?)"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/trust-summary#TrustOutcome",
+      "type": "signature",
+      "before": {
+        "signature": "type TrustOutcome = \"pass\" | \"unavailable\" | \"fail\" | \"unknown\" | \"forbidden\""
+      },
+      "after": {
+        "path": "packages/platform/src/core/trust-summary.ts",
+        "signature": "type TrustOutcome = \"pass\" | \"unknown\" | \"forbidden\" | \"unavailable\" | \"fail\""
+      },
+      "evidence": {
+        "prs": [],
+        "source": "unknown",
+        "reason": "không có PR gộp nào chạm tệp (commit thẳng?)"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/workflow#WorkflowInput",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/workflow.ts",
+        "kind": "interface",
+        "signature": "interface WorkflowInput"
+      },
+      "evidence": {
+        "prs": [
+          878
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/workspace/bind#bindSeat",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/workspace/bind.ts",
+        "kind": "function",
+        "signature": "bindSeat(trx: any, auth: AuthContext, seatId: string, permission: string, more?: readonly string[]): Promise<BoundSeat>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/workspace/bind#placeChecked",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/workspace/bind.ts",
+        "kind": "function",
+        "signature": "placeChecked(trx: object): boolean"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/workspace/bind#seatGate",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/workspace/bind.ts",
+        "kind": "function",
+        "signature": "seatGate(trx: any, auth: AuthContext, def: { id: string; permission: string; seat?: \"required\" | \"optional\" | undefined; }, seatId?: string | undefined): Promise<{ seat: BoundSeat | null; branchCodes: readonly string[] | null; }>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/workspace/registry#findDuty",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/workspace/registry.ts",
+        "kind": "function",
+        "signature": "findDuty(type: string): DutyDef | undefined"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/workspace/registry#findWorkspaceSource",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/workspace/registry.ts",
+        "kind": "function",
+        "signature": "findWorkspaceSource(key: string): WorkspaceSourceDef | undefined"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/workspace/registry#resetWorkspaceRegistry",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/workspace/registry.ts",
+        "kind": "function",
+        "signature": "resetWorkspaceRegistry(): void"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/workspace/registry#resolveDesk",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/workspace/registry.ts",
+        "kind": "function",
+        "signature": "resolveDesk(seat: { role: string; roleCode: string; placeType: z.infer<any>; }, off?: ReadonlySet<string>): { desk: z.infer<any>; reason: null; candidates: string[]; } | { desk: null; reason: WorkspaceReason; candidates: string[]; }"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/workspace/seats#PlaceColumns",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/workspace/seats.ts",
+        "kind": "interface",
+        "signature": "interface PlaceColumns"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/workspace/seats#SeatDecision",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/workspace/seats.ts",
+        "kind": "interface",
+        "signature": "interface SeatDecision"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/workspace/seats#ServerSeat",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/workspace/seats.ts",
+        "kind": "interface",
+        "signature": "interface ServerSeat"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/workspace/seats#Workspace",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/workspace/seats.ts",
+        "kind": "interface",
+        "signature": "interface Workspace"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/workspace/seats#authorizeSeat",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/workspace/seats.ts",
+        "kind": "function",
+        "signature": "authorizeSeat(ws: Workspace, seat: ServerSeat, permission: string, resource: AuthzResourceContext, purpose?: \"approve\" | \"operate\" | \"report\" | \"export\"): Promise<SeatDecision>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/workspace/seats#businessDay",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/workspace/seats.ts",
+        "kind": "function",
+        "signature": "businessDay(d: Date): string"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/workspace/seats#contextOf",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/workspace/seats.ts",
+        "kind": "function",
+        "signature": "contextOf(ws: Workspace): z.infer<any>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/workspace/seats#definePrimarySeatPolicy",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/workspace/seats.ts",
+        "kind": "function",
+        "signature": "definePrimarySeatPolicy(policy: PrimaryPolicy | null): void"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/workspace/seats#guarded",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/workspace/seats.ts",
+        "kind": "function",
+        "signature": "guarded<T>(conn: any, fn: () => Promise<T>): Promise<{ ok: true; value: T; } | { ok: false; error: unknown; }>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/workspace/seats#locatePlace",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/workspace/seats.ts",
+        "kind": "function",
+        "signature": "locatePlace(conn: any, tenantId: string, place: z.infer<any>): Promise<AuthzResourceContext | null>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/workspace/seats#narrowScope",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/workspace/seats.ts",
+        "kind": "function",
+        "signature": "narrowScope(scope: z.infer<any>, pick: { branchIds?: readonly string[] | undefined; warehouseIds?: readonly string[] | undefined; }): z.infer<any>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/workspace/seats#openWorkspace",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/workspace/seats.ts",
+        "kind": "function",
+        "signature": "openWorkspace(conn: any, auth: AuthContext, opts?: { seat?: string | null | undefined; businessDate?: string | undefined; now?: Date | undefined; }): Promise<Workspace>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/workspace/seats#openWorkspaces",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/workspace/seats.ts",
+        "kind": "function",
+        "signature": "openWorkspaces(conn: any, tenantId: string, userIds: readonly string[], now?: Date | undefined): Promise<Map<string, Workspace>>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/workspace/seats#publicSeat",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/workspace/seats.ts",
+        "kind": "function",
+        "signature": "publicSeat({ roleCode: _c, roleId: _r, assignments: _a, where: _w, branchCodes: _b, ...s }: ServerSeat): z.infer<any>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/workspace/seats#requireSeatAccess",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/workspace/seats.ts",
+        "kind": "function",
+        "signature": "requireSeatAccess(ws: Workspace, permission: string, resource: AuthzResourceContext, purpose?: \"approve\" | \"operate\" | \"report\" | \"export\"): Promise<ServerSeat>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/workspace/seats#requireSeatOf",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/workspace/seats.ts",
+        "kind": "function",
+        "signature": "requireSeatOf(ws: Workspace): ServerSeat"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/workspace/seats#seatIdOf",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/workspace/seats.ts",
+        "kind": "function",
+        "signature": "seatIdOf(role: string, place: z.infer<any>): string"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/workspace/seats#seatScope",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/workspace/seats.ts",
+        "kind": "function",
+        "signature": "seatScope(ws: Workspace, seat: ServerSeat | null, permission: string, purpose?: \"approve\" | \"operate\" | \"report\" | \"export\"): Promise<z.infer<any>>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/workspace/seats#seatSees",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/workspace/seats.ts",
+        "kind": "function",
+        "signature": "seatSees(scope: z.infer<any>, places: { branchId?: string | null | undefined; warehouseId?: string | null | undefined; orgPath?: string | null | undefined; } | readonly { branchId?: string | null | undefined; warehouseId?: string | null | undefined; orgPath?: string | null | undefined; }[]): boolean"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/workspace/seats#seatViewer",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/workspace/seats.ts",
+        "kind": "function",
+        "signature": "seatViewer(ws: Workspace, seat: ServerSeat, permissions: readonly string[], purpose?: \"approve\" | \"operate\" | \"report\" | \"export\"): Promise<{ can(p: `${string}:${string}`): boolean; }>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/workspace/seats#seatWhere",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/workspace/seats.ts",
+        "kind": "function",
+        "signature": "seatWhere(scope: z.infer<any>, columns: PlaceColumns | readonly PlaceColumns[]): RawBuilder<boolean>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/workspace/seats#workspaceCacheKey",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/workspace/seats.ts",
+        "kind": "function",
+        "signature": "workspaceCacheKey(ws: Workspace, scope: z.infer<any>, query: unknown): string"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/core/workspace/seats#workspaceError",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/core/workspace/seats.ts",
+        "kind": "function",
+        "signature": "workspaceError(kind: \"conflict\" | \"forbidden\" | \"validation\" | \"not_ready\", reason: WorkspaceReason, message: string, more?: Record<string, unknown>): AppError"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/db/schema-snapshot#SchemaItemKind",
+      "type": "signature",
+      "before": {
+        "signature": "type SchemaItemKind = \"column\" | \"constraint\" | \"index\" | \"trigger\" | \"policy\" | \"rls\" | \"view\""
+      },
+      "after": {
+        "path": "packages/platform/src/db/schema-snapshot.ts",
+        "signature": "type SchemaItemKind = \"view\" | \"column\" | \"constraint\" | \"index\" | \"trigger\" | \"policy\" | \"rls\""
+      },
+      "evidence": {
+        "prs": [],
+        "source": "unknown",
+        "reason": "không có PR gộp nào chạm tệp (commit thẳng?)"
+      }
+    },
+    {
+      "id": "@bizcity/platform/entity/collab#taskCompleteAction",
+      "type": "doc",
+      "before": {
+        "summary": "`core.task.complete` — xong / huỷ; chỉ người được giao hoặc người giao."
+      },
+      "after": {
+        "path": "packages/platform/src/entity/collab.ts",
+        "summary": "`core.task.complete` — xong / huỷ; chỉ người được giao (hoặc đang giữ ghế được giao) và người giao."
+      },
+      "evidence": {
+        "prs": [
+          874,
+          876,
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/entity/collab#taskEscalateAction",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/entity/collab.ts",
+        "kind": "const",
+        "signature": "const taskEscalateAction: ActionDef<any, any>"
+      },
+      "evidence": {
+        "prs": [
+          874,
+          876,
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/entity/task-seat#EscalationColumns",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/entity/task-seat.ts",
+        "kind": "interface",
+        "signature": "interface EscalationColumns"
+      },
+      "evidence": {
+        "prs": [
+          874,
+          876,
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/entity/task-seat#SeatColumns",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/entity/task-seat.ts",
+        "kind": "interface",
+        "signature": "interface SeatColumns"
+      },
+      "evidence": {
+        "prs": [
+          874,
+          876,
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/entity/task-seat#TaskSeat",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/entity/task-seat.ts",
+        "kind": "interface",
+        "signature": "interface TaskSeat"
+      },
+      "evidence": {
+        "prs": [
+          874,
+          876,
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/entity/task-seat#escalationsHeld",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/entity/task-seat.ts",
+        "kind": "function",
+        "signature": "escalationsHeld<T extends EscalationColumns>(tx: unknown, tenantId: string, userId: string, rows: readonly T[]): Promise<T[]>"
+      },
+      "evidence": {
+        "prs": [
+          874,
+          876,
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/entity/task-seat#levelHolders",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/entity/task-seat.ts",
+        "kind": "function",
+        "signature": "levelHolders(tx: unknown, tenantId: string, c: EscalationColumns, level: string, limit?: number): Promise<string[]>"
+      },
+      "evidence": {
+        "prs": [
+          874,
+          876,
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/entity/task-seat#levelsOf",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/entity/task-seat.ts",
+        "kind": "function",
+        "signature": "levelsOf(tx: unknown, tenantId: string, c: SeatColumns): Promise<string[] | null>"
+      },
+      "evidence": {
+        "prs": [
+          874,
+          876,
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/entity/task-seat#locateSeats",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/entity/task-seat.ts",
+        "kind": "function",
+        "signature": "locateSeats(tx: unknown, tenantId: string, seats: readonly SeatColumns[]): Promise<(c: SeatColumns) => AuthzResourceContext | null>"
+      },
+      "evidence": {
+        "prs": [
+          874,
+          876,
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/entity/task-seat#resolveRole",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/entity/task-seat.ts",
+        "kind": "function",
+        "signature": "resolveRole(tx: unknown, tenantId: string, key: string, field: string): Promise<{ role: string | null; tenantRole: string | null; label: string; }>"
+      },
+      "evidence": {
+        "prs": [
+          874,
+          876,
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/entity/task-seat#resolveSeat",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/entity/task-seat.ts",
+        "kind": "function",
+        "signature": "resolveSeat(tx: unknown, tenantId: string, seat: TaskSeat): Promise<{ columns: SeatColumns; label: string; }>"
+      },
+      "evidence": {
+        "prs": [
+          874,
+          876,
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/entity/task-seat#seatHolders",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/entity/task-seat.ts",
+        "kind": "function",
+        "signature": "seatHolders(tx: unknown, tenantId: string, seat: SeatColumns, limit?: number): Promise<string[]>"
+      },
+      "evidence": {
+        "prs": [
+          874,
+          876,
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/entity/task-seat#seatOfRow",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/entity/task-seat.ts",
+        "kind": "function",
+        "signature": "seatOfRow(r: Record<string, unknown>): TaskSeat | null"
+      },
+      "evidence": {
+        "prs": [
+          874,
+          876,
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/entity/task-seat#seatsHeld",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/entity/task-seat.ts",
+        "kind": "function",
+        "signature": "seatsHeld<T extends SeatColumns>(tx: unknown, tenantId: string, userId: string, seats: readonly T[]): Promise<T[]>"
+      },
+      "evidence": {
+        "prs": [
+          874,
+          876,
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/entity/workspace#WORKSPACE_ACTIONS",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/entity/workspace.ts",
+        "kind": "const",
+        "signature": "const WORKSPACE_ACTIONS: readonly AnyActionDef[]"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/entity/workspace#WORKSPACE_SEAT_KEY",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/entity/workspace.ts",
+        "kind": "const",
+        "signature": "const WORKSPACE_SEAT_KEY: \"bizcity.workspace.seat\""
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/entity/workspace#dutyAnswerAction",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/entity/workspace.ts",
+        "kind": "const",
+        "signature": "const dutyAnswerAction: ActionDef<any, any>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/entity/workspace#dutyCheckAction",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/entity/workspace.ts",
+        "kind": "const",
+        "signature": "const dutyCheckAction: ActionDef<any, any>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/entity/workspace#dutyClaimAction",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/entity/workspace.ts",
+        "kind": "const",
+        "signature": "const dutyClaimAction: ActionDef<any, any>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/entity/workspace#dutyGetAction",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/entity/workspace.ts",
+        "kind": "const",
+        "signature": "const dutyGetAction: ActionDef<any, any>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/entity/workspace#dutyHandoverAction",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/entity/workspace.ts",
+        "kind": "const",
+        "signature": "const dutyHandoverAction: ActionDef<any, any>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/entity/workspace#dutyReevaluateAction",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/entity/workspace.ts",
+        "kind": "const",
+        "signature": "const dutyReevaluateAction: ActionDef<any, any>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/entity/workspace#dutyReopenAction",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/entity/workspace.ts",
+        "kind": "const",
+        "signature": "const dutyReopenAction: ActionDef<any, any>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/entity/workspace#dutySignAction",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/entity/workspace.ts",
+        "kind": "const",
+        "signature": "const dutySignAction: ActionDef<any, any>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/entity/workspace#dutySyncAction",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/entity/workspace.ts",
+        "kind": "const",
+        "signature": "const dutySyncAction: ActionDef<any, any>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/entity/workspace#workspaceBlockAction",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/entity/workspace.ts",
+        "kind": "const",
+        "signature": "const workspaceBlockAction: ActionDef<any, any>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/entity/workspace#workspaceCoverageAction",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/entity/workspace.ts",
+        "kind": "const",
+        "signature": "const workspaceCoverageAction: ActionDef<any, any>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/entity/workspace#workspaceLabelsAction",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/entity/workspace.ts",
+        "kind": "const",
+        "signature": "const workspaceLabelsAction: ActionDef<any, any>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/entity/workspace#workspaceOpenAction",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/entity/workspace.ts",
+        "kind": "const",
+        "signature": "const workspaceOpenAction: ActionDef<any, any>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/entity/workspace#workspacePreviewAction",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/entity/workspace.ts",
+        "kind": "const",
+        "signature": "const workspacePreviewAction: ActionDef<any, any>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/entity/workspace#workspaceQueueAction",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/entity/workspace.ts",
+        "kind": "const",
+        "signature": "const workspaceQueueAction: ActionDef<any, any>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/entity/workspace#workspaceSwitchAction",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/entity/workspace.ts",
+        "kind": "const",
+        "signature": "const workspaceSwitchAction: ActionDef<any, any>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/entity/workspace-duty#ReevaluateResult",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/entity/workspace-duty.ts",
+        "kind": "interface",
+        "signature": "interface ReevaluateResult"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/entity/workspace-duty#answerHandover",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/entity/workspace-duty.ts",
+        "kind": "function",
+        "signature": "answerHandover(ws: Workspace, id: string, accept: boolean, version: number): Promise<Row>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/entity/workspace-duty#checkDuty",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/entity/workspace-duty.ts",
+        "kind": "function",
+        "signature": "checkDuty(ws: Workspace, id: string): Promise<void>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/entity/workspace-duty#claimTask",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/entity/workspace-duty.ts",
+        "kind": "function",
+        "signature": "claimTask(ws: Workspace, id: string, version: number): Promise<Row>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/entity/workspace-duty#dutyDefs",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/entity/workspace-duty.ts",
+        "kind": "function",
+        "signature": "dutyDefs(tx: any, tenantId: string): Promise<DutyDef[]>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/entity/workspace-duty#dutySeatRole",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/entity/workspace-duty.ts",
+        "kind": "function",
+        "signature": "dutySeatRole(tx: any, tenantId: string, key: string): Promise<Pick<SeatColumns, \"seat_role\" | \"seat_tenant_role_id\"> | null>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/entity/workspace-duty#expectedDuties",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/entity/workspace-duty.ts",
+        "kind": "function",
+        "signature": "expectedDuties(tx: any, tenantId: string, def: DutyDef, businessDate: string): Promise<any[] | null>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/entity/workspace-duty#findDutyRow",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/entity/workspace-duty.ts",
+        "kind": "function",
+        "signature": "findDutyRow(tx: any, tenantId: string, d: { type: string; place: z.infer<any>; businessDate: string; window?: string | undefined; object?: string | undefined; step?: string | undefined; }): Promise<{ id: string; kind: string | null; decision: string | null; decidedAt: string | null; } | undefined>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/entity/workspace-duty#offerHandover",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/entity/workspace-duty.ts",
+        "kind": "function",
+        "signature": "offerHandover(ws: Workspace, id: string, to: string, reason: string, version: number): Promise<Row>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/entity/workspace-duty#placeOfTask",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/entity/workspace-duty.ts",
+        "kind": "function",
+        "signature": "placeOfTask(c: SeatColumns): z.infer<any>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/entity/workspace-duty#providerContext",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/entity/workspace-duty.ts",
+        "kind": "function",
+        "signature": "providerContext(tx: any, tenantId: string, businessDate: string, module: string): WorkspaceProviderContext"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/entity/workspace-duty#reevaluateDuties",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/entity/workspace-duty.ts",
+        "kind": "function",
+        "signature": "reevaluateDuties(tx: any, tenantId: string, which: { ids?: readonly string[] | undefined; businessDate?: string | undefined; type?: string | undefined; place?: any; }, actor: string): Promise<ReevaluateResult>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/entity/workspace-duty#reopenDuty",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/entity/workspace-duty.ts",
+        "kind": "function",
+        "signature": "reopenDuty(ws: Workspace, id: string, reason: string): Promise<void>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/entity/workspace-duty#seatHolds",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/entity/workspace-duty.ts",
+        "kind": "function",
+        "signature": "seatHolds(seat: ServerSeat, c: SeatColumns, where: AuthzResourceContext | null): boolean"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/entity/workspace-duty#signDuty",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/entity/workspace-duty.ts",
+        "kind": "function",
+        "signature": "signDuty(ws: Workspace, id: string, o: { revision: number; reason?: string | undefined; carryForward?: string[] | undefined; }): Promise<{ decision: string; seat: string; }>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/entity/workspace-duty#syncDuties",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/entity/workspace-duty.ts",
+        "kind": "function",
+        "signature": "syncDuties(tx: any, tenantId: string, businessDate: string, actor: string): Promise<{ created: number; existing: number; withoutSeat: number; unknownTypes: string[]; }>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/entity/workspace-duty#viewDuty",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/entity/workspace-duty.ts",
+        "kind": "function",
+        "signature": "viewDuty(ws: Workspace, id: string): Promise<z.infer<any>>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/entity/workspace-duty#workspaceOfUser",
+      "type": "added",
+      "after": {
+        "path": "packages/platform/src/entity/workspace-duty.ts",
+        "kind": "function",
+        "signature": "workspaceOfUser(tx: any, tenantId: string, userId: string): Promise<Workspace | null>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/platform/inspect/collector#inspectCacheRead",
+      "type": "signature",
+      "before": {
+        "signature": "inspectCacheRead(cache: string, result: \"error\" | \"hit\" | \"miss\" | \"stale\", loadMs: number, fullKey: string): void"
+      },
+      "after": {
+        "path": "packages/platform/src/inspect/collector.ts",
+        "signature": "inspectCacheRead(cache: string, result: \"error\" | \"stale\" | \"hit\" | \"miss\", loadMs: number, fullKey: string): void"
+      },
+      "evidence": {
+        "prs": [],
+        "source": "unknown",
+        "reason": "không có PR gộp nào chạm tệp (commit thẳng?)"
+      }
+    },
+    {
+      "id": "@bizcity/testing/workspace#WorkspaceCheckReport",
+      "type": "added",
+      "after": {
+        "path": "packages/testing/src/workspace/index.ts",
+        "kind": "interface",
+        "signature": "interface WorkspaceCheckReport"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/testing/workspace#WorkspaceFinding",
+      "type": "added",
+      "after": {
+        "path": "packages/testing/src/workspace/index.ts",
+        "kind": "interface",
+        "signature": "interface WorkspaceFinding"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/testing/workspace#addSeatRole",
+      "type": "added",
+      "after": {
+        "path": "packages/testing/src/workspace/index.ts",
+        "kind": "function",
+        "signature": "addSeatRole(url: string, tenantId: string, code: string, permissions: readonly string[]): Promise<string>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/testing/workspace#checkContract",
+      "type": "added",
+      "after": {
+        "path": "packages/testing/src/workspace/index.ts",
+        "kind": "function",
+        "signature": "checkContract(): Promise<{ vectors: number; errors: WorkspaceFinding[]; }>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/testing/workspace#checkWorkspace",
+      "type": "added",
+      "after": {
+        "path": "packages/testing/src/workspace/index.ts",
+        "kind": "function",
+        "signature": "checkWorkspace(opts?: { permissions?: readonly string[] | undefined; }): Promise<WorkspaceCheckReport>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/testing/workspace#giveSeat",
+      "type": "added",
+      "after": {
+        "path": "packages/testing/src/workspace/index.ts",
+        "kind": "function",
+        "signature": "giveSeat(url: string, tenantId: string, userId: string, roleId: string, place: { type: \"tenant\" | \"branch\" | \"org_unit\" | \"warehouse\"; id?: string | undefined; }, opts?: { purpose?: \"approve\" | \"operate\" | \"report\" | \"export\" | undefined; until?: string | undefined; amountMax?: number | undefined; }): Promise<{ assignmentId: string; seat: string; }>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/testing/workspace#revokeSeat",
+      "type": "added",
+      "after": {
+        "path": "packages/testing/src/workspace/index.ts",
+        "kind": "function",
+        "signature": "revokeSeat(url: string, assignmentId: string): Promise<void>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell#BlockState",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/workspace-model.ts",
+        "kind": "interface",
+        "signature": "interface BlockState"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell#ClosingCard",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/workspace.tsx",
+        "kind": "function",
+        "signature": "ClosingCard({ session, dutyId, initial }: { session: WorkspaceSession; dutyId: string; initial?: Duty | undefined; }): ReactElement"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell#DeskFrame",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/workspace-model.ts",
+        "kind": "interface",
+        "signature": "interface DeskFrame"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell#DeskFrameBlock",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/workspace-model.ts",
+        "kind": "interface",
+        "signature": "interface DeskFrameBlock"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell#DeskPreview",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/workspace.tsx",
+        "kind": "function",
+        "signature": "DeskPreview({ desk }: { desk: { state: string; reason: string | null; titleKey: string | null; blocks: DeskFrameBlock[]; }; }): ReactElement"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell#SeatHandle",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/workspace-model.ts",
+        "kind": "interface",
+        "signature": "interface SeatHandle"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell#SeatInfo",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/workspace-model.ts",
+        "kind": "interface",
+        "signature": "interface SeatInfo"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell#SeatSwitcher",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/workspace.tsx",
+        "kind": "function",
+        "signature": "SeatSwitcher({ session, machine }: { session: WorkspaceSession; machine?: string | undefined; }): ReactElement"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell#TrustOutcome",
+      "type": "signature",
+      "before": {
+        "signature": "type TrustOutcome = \"pass\" | \"unavailable\" | \"fail\" | \"unknown\" | \"forbidden\""
+      },
+      "after": {
+        "path": "packages/web-shell/src/trust-model.ts",
+        "signature": "type TrustOutcome = \"pass\" | \"unknown\" | \"forbidden\" | \"unavailable\" | \"fail\""
+      },
+      "evidence": {
+        "prs": [],
+        "source": "unknown",
+        "reason": "không có PR gộp nào chạm tệp (commit thẳng?)"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell#TrustStatus",
+      "type": "signature",
+      "before": {
+        "signature": "type TrustStatus = \"verified\" | \"failed\" | \"unavailable\" | \"stale\" | \"not_verified\" | \"not_applicable\" | \"not_authorized\""
+      },
+      "after": {
+        "path": "packages/web-shell/src/trust-model.ts",
+        "signature": "type TrustStatus = \"stale\" | \"verified\" | \"failed\" | \"unavailable\" | \"not_verified\" | \"not_applicable\" | \"not_authorized\""
+      },
+      "evidence": {
+        "prs": [],
+        "source": "unknown",
+        "reason": "không có PR gộp nào chạm tệp (commit thẳng?)"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell#ViewState",
+      "type": "signature",
+      "before": {
+        "signature": "type ViewState = \"error\" | \"empty\" | \"forbidden\" | \"loading\" | \"ready\""
+      },
+      "after": {
+        "path": "packages/web-shell/src/model.ts",
+        "signature": "type ViewState = \"error\" | \"empty\" | \"ready\" | \"forbidden\" | \"loading\""
+      },
+      "evidence": {
+        "prs": [],
+        "source": "unknown",
+        "reason": "không có PR gộp nào chạm tệp (commit thẳng?)"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell#WORKSPACE_CLIENT_REASONS",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/workspace-model.ts",
+        "kind": "const",
+        "signature": "const WORKSPACE_CLIENT_REASONS: { readonly SEAT_CHANGED: \"WS-SEAT-CHANGED\"; }"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell#WORKSPACE_CSS",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/workspace.tsx",
+        "kind": "const",
+        "signature": "const WORKSPACE_CSS: \"\\n.bz-wd{display:grid;gap:var(--space-3)}\\n.bz-wd-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-2)}\\n.bz-wd-seat{display:inline-flex;align-items:center;gap:var(--space-2);font-size:var(--fs-sm)}\\n.bz-wd-seat select{min-height:36px;max-width:100%;border:1px solid var(--border);border-radius:var(--radius);background:var(--car…"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell#WORKSPACE_ROUTES",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/workspace-model.ts",
+        "kind": "const",
+        "signature": "const WORKSPACE_ROUTES: ActionRoutes"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell#WorkQueue",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/workspace.tsx",
+        "kind": "function",
+        "signature": "WorkQueue({ session, duty, onOpenDuty, initial }: { session: WorkspaceSession; duty?: string | null | undefined; onOpenDuty?: ((dutyId: string) => void) | undefined; initial?: Queue | undefined; }): ReactElement"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell#WorkspaceDesk",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/workspace.tsx",
+        "kind": "function",
+        "signature": "WorkspaceDesk({ session, machine, render, onOpenDuty, onOpenScreen }: WorkspaceDeskProps): ReactElement"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell#WorkspaceDeskProps",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/workspace.tsx",
+        "kind": "interface",
+        "signature": "interface WorkspaceDeskProps"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell#WorkspaceSession",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/workspace-model.ts",
+        "kind": "interface",
+        "signature": "interface WorkspaceSession"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell#WorkspaceState",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/workspace-model.ts",
+        "kind": "interface",
+        "signature": "interface WorkspaceState"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell#WorkspaceStyles",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/workspace.tsx",
+        "kind": "function",
+        "signature": "WorkspaceStyles(): ReactElement"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell#WorkspaceTransport",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/workspace-model.ts",
+        "kind": "type",
+        "signature": "type WorkspaceTransport = (action: string, input: Record<string, unknown>, opts: { seat: string | null; signal: AbortSignal; idempotencyKey?: string | undefined; }) => Promise<any>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell#blockMessageKey",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/workspace-model.ts",
+        "kind": "function",
+        "signature": "blockMessageKey(b: BlockState | undefined): string | null"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell#createWorkspaceSession",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/workspace-model.ts",
+        "kind": "function",
+        "signature": "createWorkspaceSession(transport: WorkspaceTransport, opts?: { businessDate?: string | undefined; timers?: { set(fn: () => void, ms: number): unknown; clear(t: unknown): void; } | undefined; newKey?: (() => string) | undefined; }): WorkspaceSession"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell#reasonOf",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/workspace-model.ts",
+        "kind": "function",
+        "signature": "reasonOf(e: unknown): string | null"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell#useWorkspace",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/workspace.tsx",
+        "kind": "function",
+        "signature": "useWorkspace(session: WorkspaceSession): WorkspaceState"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell#workspaceLabels",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/workspace-model.ts",
+        "kind": "function",
+        "signature": "workspaceLabels(transport: WorkspaceTransport): (action: string, input: Record<string, unknown>) => Promise<any>"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell#workspaceTransport",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/workspace-model.ts",
+        "kind": "function",
+        "signature": "workspaceTransport(routes?: ActionRoutes, opts?: HttpCallOptions): WorkspaceTransport"
+      },
+      "evidence": {
+        "prs": [
+          887
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/dialog-model#DialogPhase",
+      "type": "signature",
+      "before": {
+        "signature": "type DialogPhase = \"error\" | \"conflict\" | \"closed\" | \"dirty\" | \"success\" | \"loading\" | \"ready\" | \"submitting\""
+      },
+      "after": {
+        "path": "packages/web-shell/src/dialog-model.ts",
+        "signature": "type DialogPhase = \"error\" | \"conflict\" | \"ready\" | \"closed\" | \"dirty\" | \"success\" | \"loading\" | \"submitting\""
+      },
+      "evidence": {
+        "prs": [],
+        "source": "unknown",
+        "reason": "không có PR gộp nào chạm tệp (commit thẳng?)"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/kpi-strip#kpiValueText",
+      "type": "signature",
+      "before": {
+        "signature": "kpiValueText(it: Pick<KpiStripItem, \"value\" | \"money\">, format?: FormatOptions | undefined): string"
+      },
+      "after": {
+        "path": "packages/web-shell/src/kpi-strip.tsx",
+        "signature": "kpiValueText(it: Pick<KpiStripItem, \"money\" | \"value\">, format?: FormatOptions | undefined): string"
+      },
+      "evidence": {
+        "prs": [],
+        "source": "unknown",
+        "reason": "không có PR gộp nào chạm tệp (commit thẳng?)"
+      }
+    }
+  ]
+}

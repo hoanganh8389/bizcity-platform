@@ -1,0 +1,52 @@
+{
+  "schema": "bizcity_symbol_changes@1",
+  "repo": "open-silk",
+  "visibility": "public",
+  "from": {
+    "release": "0.9.7",
+    "head_sha": "b4ebcacc6d82b427c88f6993f23581bc7361fb2e"
+  },
+  "to": {
+    "release": "0.9.8",
+    "head_sha": "1b920c35333783b5f8e716530073d8d89340cad1"
+  },
+  "generated_at": "2026-12-22T13:21:36Z",
+  "counts": {
+    "removed": 1,
+    "signature": 1
+  },
+  "changes": [
+    {
+      "id": "@bizcity/platform/core/auth-token-actions#sendLater",
+      "type": "removed",
+      "before": {
+        "path": "packages/platform/src/core/auth-token-actions.ts",
+        "kind": "function",
+        "signature": "sendLater(ctx: ActionContext, mailer: Mailer, mail: TransactionalMail): void"
+      },
+      "evidence": {
+        "prs": [
+          853,
+          855
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/dialog-model#DialogPhase",
+      "type": "signature",
+      "before": {
+        "signature": "type DialogPhase = \"error\" | \"conflict\" | \"closed\" | \"success\" | \"loading\" | \"ready\" | \"dirty\" | \"submitting\""
+      },
+      "after": {
+        "path": "packages/web-shell/src/dialog-model.ts",
+        "signature": "type DialogPhase = \"error\" | \"conflict\" | \"closed\" | \"dirty\" | \"success\" | \"loading\" | \"ready\" | \"submitting\""
+      },
+      "evidence": {
+        "prs": [],
+        "source": "unknown",
+        "reason": "không có PR gộp nào chạm tệp (commit thẳng?)"
+      }
+    }
+  ]
+}
