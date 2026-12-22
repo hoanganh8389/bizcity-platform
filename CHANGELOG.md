@@ -7,6 +7,11 @@
 - Khối AGENTS chung (`templates/loi-truoc/AGENTS-khoi.md`) và mẫu Starter: bước tra thứ hai là Open BA (thêm `npm run search` ở open-ba). Repo app nhận khi chạy lại `agents-block.write`.
 - Chuẩn OPEN-NEURALESE, SILK-THREAD, canon Silk Thread, bản đồ chuẩn, skill library-first: tên hiển thị.
 
+## [Chưa phát hành] — ADR-0008 đề xuất: open-ba là nơi công bố thư viện có ký <!-- [2026-12-22 01:52 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-CUTOVER -->
+
+- Chủ chốt hướng 2026-12-22: tách Open BA khỏi bizcity-platform kể cả nơi ký. ADR-0008 (đề xuất, K2): open-ba công bố `library/`, Platform giữ chuẩn và công cụ; công cụ nhận `--publisher` / `--root`; khoá riêng cho open-ba; một bộ đếm thế hệ chung trong lúc song song; plugin đổi nguồn bằng bản phát hành mới; đợt C0–C6, đường lùi từng đợt, Q-OBA-1…3.
+- Chưa đổi mã, khuôn, khoá hay dữ liệu `library/`.
+
 ## [Chưa phát hành] — PHASE-011 trách nhiệm nghiệp vụ và chốt ngày (G0) <!-- [2026-12-21 09:52 PM Johnny Chu - Chu Hoàng Anh] BA-13 — G0 -->
 
 - Canon BA-01…BA-13 (`docs/canon/BUSINESS-ACCOUNTABILITY-CANON.md`), chủ duyệt 2026-12-21. Chưa repo nào bật phép kiểm.
