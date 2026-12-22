@@ -25,7 +25,7 @@ Câu định vị là **đích hướng tới**. Chuẩn này vẫn là **bản 
 | OpenSilk | framework; dự án công bố Open Neuralese |
 | Open Neuralese | chuẩn này: phép chiếu có cấu trúc, trạng thái tin cậy, ngân sách |
 | Business Silk | loại tài sản đầu tiên (`business-silk`) |
-| Open Library | Thư viện tri thức và năng lực cho AI: đánh chỉ mục và phục vụ tài sản (dữ liệu ở `library/`, trang và API ở tracking-open-library) |
+| Open BA (tên cũ Open Library) <!-- [2026-12-22 01:45 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA — chủ 2026-12-22: Open Library đổi tên hiển thị thành Open BA (Open Business Analysis), repo hoanganh8389/open-ba; tên cũ là tên gọi khác, đường dẫn / định danh / khuôn / API giữ nguyên --> | Thư viện BA mã nguồn mở: đánh chỉ mục và phục vụ tài sản (repo [open-ba](https://github.com/hoanganh8389/open-ba): bản đồ nghiệp vụ, tra theo ý định, scoreboard; dữ liệu có ký ở `library/` — đang ở repo này, dời sang open-ba theo đợt, xem ADR riêng; trang và API ở tracking-open-library) |
 | AgentLess Skill | skill độc lập chọn đường; trong dự án OpenSilk nó đưa agent tới thư viện trước khi viết |
 
 ## 1. Ba lớp, một nguồn
@@ -103,7 +103,7 @@ Agent tìm tài sản qua **một** sổ cái chuẩn và các chỉ mục dẫn
 | R-ON-8 | Một tài sản, một nguồn: chỉ mục dẫn xuất không giữ bản sao có thẩm quyền; sửa ở nguồn rồi dựng lại chỉ mục. Hai chỉ mục mâu thuẫn ⇒ tin nguồn ở commit ghim, báo lệch. |
 | R-ON-9 | Loại tài sản mới chỉ được gọi là "có" khi có (a) adapter chiếu khớp schema, (b) chỉ mục nằm trong `library/manifest.json`, (c) ca kiểm trong `npm test`. Thiếu một ⇒ "một phần" hoặc "kế hoạch". |
 
-**Thứ tự tra của agent** (trước khi nghiên cứu hay viết mới): (1) repo hiện tại `silk.mjs find` · (2) Open Library `library-agent.mjs search` / `GET /agent/search`, `/agent/silks` · (3) chiếu đúng mức cần (`project … --budget`) · (4) không thấy mới nghiên cứu, và ghi điều học được thành tài sản ở repo nguồn.
+**Thứ tự tra của agent** (trước khi nghiên cứu hay viết mới): (1) repo hiện tại `silk.mjs find` · (2) Open BA (`npm run search` ở open-ba) / `library-agent.mjs search` / `GET /agent/search`, `/agent/silks` · (3) chiếu đúng mức cần (`project … --budget`) · (4) không thấy mới nghiên cứu, và ghi điều học được thành tài sản ở repo nguồn.
 
 **Website không trả lời** <!-- [2026-12-16 12:14 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-C12 -->: đọc cùng phép chiếu từ thư viện đã ký trong bản sao bizcity-platform: `silk.mjs library <owner/repo:id> [--keys <trusted.json>]`. Tệp phải khớp sha256 trong `library/manifest.json` (lệch ⇒ `LIBRARY_MISMATCH`, không trả nội dung); có khoá thì kiểm chữ ký (không đạt ⇒ `UNTRUSTED`); không khoá ⇒ `signature_state: NOT_CHECKED`. `trust` giữ nguyên như lúc phát, kèm `library.generation`, `generated_at`, `age_days` để biết bản đang đọc cũ tới đâu. Mức và ngân sách như website (cùng `selectLevel`).
 

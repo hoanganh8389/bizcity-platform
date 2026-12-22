@@ -1,6 +1,6 @@
 ---
 name: library-first
-description: Dùng trước khi viết một hàm, kiểu, action, sự kiện, hook hay component mới trong repo Bizcity Open (open-silk, open-ketoan, open-cake, open-kiot…), và khi soạn PR có symbol mới / đổi hợp đồng — để tra Bizcity Open Library theo phiên bản lõi đang ghim, dùng lại thay vì viết lại, và ghi dòng "Tra thư viện" / "Tài sản đổi" / "Ghi công" đúng luật
+description: Dùng trước khi viết một hàm, kiểu, action, sự kiện, hook hay component mới trong repo Bizcity Open (open-silk, open-ketoan, open-cake, open-kiot…), và khi soạn PR có symbol mới / đổi hợp đồng — để tra Bizcity Open BA (tên cũ Open Library) theo phiên bản lõi đang ghim, dùng lại thay vì viết lại, và ghi dòng "Tra thư viện" / "Tài sản đổi" / "Ghi công" đúng luật
 ---
 
 <!-- [2026-12-10 11:49 PM Johnny Chu - Chu Hoàng Anh] LCQ-03 — skill Library First (bizcity_code_quality@1 §10, R-STD-LCQ-11…16; PHASE-005 · 30 lát V2-3). Cài vào repo: chép thư mục này vào skills/ của repo, hoặc trỏ tới bizcity-platform. -->
