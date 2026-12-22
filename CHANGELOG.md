@@ -1,5 +1,12 @@
 # Changelog
 
+## [Chưa phát hành] — Open BA: tên hiển thị mới của Open Library <!-- [2026-12-22 01:45 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA -->
+
+- Chủ chốt 2026-12-22: Open Library đổi tên hiển thị thành **Open BA** (Open Business Analysis), repo độc lập [hoanganh8389/open-ba](https://github.com/hoanganh8389/open-ba) (MIT, public). Tên cũ là tên gọi khác.
+- Chỉ đổi tên hiển thị: khuôn `bizcity_library_*`, `library/`, `repo_id`, định danh, khoá ký, thế hệ, `_silk` / `_neuralese`, API `bizcity-library/v1` giữ nguyên. Dời nơi công bố có ký sang open-ba là ADR riêng.
+- Khối AGENTS chung (`templates/loi-truoc/AGENTS-khoi.md`) và mẫu Starter: bước tra thứ hai là Open BA (thêm `npm run search` ở open-ba). Repo app nhận khi chạy lại `agents-block.write`.
+- Chuẩn OPEN-NEURALESE, SILK-THREAD, canon Silk Thread, bản đồ chuẩn, skill library-first: tên hiển thị.
+
 ## [Chưa phát hành] — PHASE-011 trách nhiệm nghiệp vụ và chốt ngày (G0) <!-- [2026-12-21 09:52 PM Johnny Chu - Chu Hoàng Anh] BA-13 — G0 -->
 
 - Canon BA-01…BA-13 (`docs/canon/BUSINESS-ACCOUNTABILITY-CANON.md`), chủ duyệt 2026-12-21. Chưa repo nào bật phép kiểm.

@@ -22,7 +22,7 @@ Nói theo định vị: Silk là **kinh nghiệm thực tế chuyển giao đư�
 | Capability Learning (`capability_key`, ca, adoption) | Silk **dùng chung khoá** `id` = `capability_key`; chuyện tái sử dụng giữa repo ghi ở sổ đó |
 | Evidence Ledger (`run_id`), Failure Ledger (`L-…`) | chỉ dẫn mã |
 | Open Agent biên nhận, `.bizcity/open-agent.json` | ghi công agent và đồng ý chia sẻ lấy từ đó |
-| Open Library (symbol) | Technical Index vẫn là thư viện; Silk Index là lớp nghiệp vụ (§7) |
+| Open BA (tên cũ Open Library; symbol) <!-- [2026-12-22 01:45 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA — chủ 2026-12-22: Open Library đổi tên hiển thị thành Open BA (Open Business Analysis), repo hoanganh8389/open-ba; tên cũ là tên gọi khác, đường dẫn / định danh / khuôn / API giữ nguyên --> | Technical Index vẫn là thư viện; Silk Index là lớp nghiệp vụ (§7) |
 | `clone_everything_spec@2`, `excel_traceability@1` | giữ nguyên mã `BR-n` / `AT-n` của chúng khi dẫn |
 
 Silk **không** phải runtime, database, ledger, registry, điểm Trust, hay bản sao tài liệu.
@@ -192,7 +192,7 @@ Bộ kiểm chứng minh tham chiếu **có thật**, không chứng minh câu m
 2. Agent đọc **một** tệp Silk hợp nhất.
 3. Chỉ mở tệp nguồn mà việc đang làm cần; chạy `stale` trước khi tin.
 
-Index chung của Open Library (nhiều repo) là bước Publish: chỉ lấy sợi `sharing: library` có đồng ý, qua bộ lọc nội dung của thư viện.
+Index chung của Open BA (tên cũ Open Library; nhiều repo) là bước Publish: chỉ lấy sợi `sharing: library` có đồng ý, qua bộ lọc nội dung của thư viện.
 
 <!-- [2026-12-13 10:03 PM Johnny Chu - Chu Hoàng Anh] MAT-11i -->
 `node tools/silk.mjs publish --repo <repo> --library <bizcity-platform>` ghi `library/_silk/<repo>.json`: chỉ thẻ (ý định, trạng thái, ghi công) và link ghim commit, không chép quy tắc. Từ chối cả lượt nếu `check` không đạt, thiếu tệp đồng ý, có dữ liệu cá nhân hoặc bí mật, hay cây khác `--ref`. Sau đó dựng lại manifest của `library/`. Đồng ý thay cho nghiệp vụ của doanh nghiệp bên ngoài (Q-SILK-3) **chưa quyết**. Repo công khai không đồng nghĩa với đồng ý đưa vào thư viện chung.
