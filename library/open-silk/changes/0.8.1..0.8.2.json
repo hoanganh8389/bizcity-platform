@@ -1,0 +1,1931 @@
+{
+  "schema": "bizcity_symbol_changes@1",
+  "repo": "open-silk",
+  "visibility": "public",
+  "from": {
+    "release": "0.8.1",
+    "head_sha": "d35d02f5362ac6d3c42962bfb7c5a23663db58a6"
+  },
+  "to": {
+    "release": "0.8.2",
+    "head_sha": "eb4560de06d2853a27d911adeecb5faf780ad129"
+  },
+  "generated_at": "2026-12-22T13:19:18Z",
+  "counts": {
+    "added": 114,
+    "doc": 2,
+    "role": 1,
+    "moved": 1,
+    "signature": 7,
+    "visibility": 1
+  },
+  "changes": [
+    {
+      "id": "@bizcity/web-shell/cell-kinds#CellContext",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/cell-kinds.ts",
+        "kind": "interface",
+        "signature": "interface CellContext"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/cell-kinds#CellKind",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/cell-kinds.ts",
+        "kind": "interface",
+        "signature": "interface CellKind"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/cell-kinds#RefKindOptions",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/cell-kinds.ts",
+        "kind": "interface",
+        "signature": "interface RefKindOptions"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/cell-kinds#StatusKindOptions",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/cell-kinds.ts",
+        "kind": "interface",
+        "signature": "interface StatusKindOptions"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/cell-kinds#cellKind",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/cell-kinds.ts",
+        "kind": "function",
+        "signature": "cellKind(name: string | undefined): CellKind | undefined"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/cell-kinds#registerCellKind",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/cell-kinds.ts",
+        "kind": "function",
+        "signature": "registerCellKind(name: string, kind: CellKind): void"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/data-grid#AggregateScope",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/grid-model.ts",
+        "kind": "type",
+        "signature": "type AggregateScope = \"page\" | \"filtered\" | \"selected\""
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/data-grid#AggregateValue",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/grid-model.ts",
+        "kind": "interface",
+        "signature": "interface AggregateValue"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/data-grid#ColType",
+      "type": "doc",
+      "before": {
+        "summary": "Data grid column type controlling formatting, alignment and filtering: text, code, number, money, price, qty, date, datetime or check."
+      },
+      "after": {
+        "path": "packages/web-shell/src/grid-model.ts",
+        "summary": "UNKNOWN"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/data-grid#ColType",
+      "type": "role",
+      "before": {
+        "role": "CTR"
+      },
+      "after": {
+        "path": "packages/web-shell/src/grid-model.ts",
+        "role": "UNKNOWN"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/data-grid#Money",
+      "type": "doc",
+      "before": {
+        "summary": "Ô tiền: số âm tô màu (lớp `bz-neg`), 0 để trống trừ khi showZero."
+      },
+      "after": {
+        "path": "packages/web-shell/src/grid-footer.tsx",
+        "summary": "Money cell: negative values are coloured (`bz-neg`), zero stays blank unless `blankZero` is false."
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/data-grid#Money",
+      "type": "moved",
+      "before": {
+        "path": "packages/web-shell/src/data-grid.tsx"
+      },
+      "after": {
+        "path": "packages/web-shell/src/grid-footer.tsx"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/data-grid#Money",
+      "type": "signature",
+      "before": {
+        "signature": "Money({ value, blankZero, bold, format }: { value: number | null | undefined; blankZero?: boolean | undefined; bold?: boolean | undefined; format?: FormatOptions | undefined; }): any"
+      },
+      "after": {
+        "path": "packages/web-shell/src/grid-footer.tsx",
+        "signature": "Money({ value, blankZero, bold, format }: { value: number | null | undefined; blankZero?: boolean | undefined; bold?: boolean | undefined; format?: FormatOptions | undefined; }): ReactElement"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/data-grid#Money",
+      "type": "visibility",
+      "before": {
+        "public": true
+      },
+      "after": {
+        "path": "packages/web-shell/src/grid-footer.tsx",
+        "public": true
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/dialog-host#AlertOptions",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/dialog-host.tsx",
+        "kind": "interface",
+        "signature": "interface AlertOptions"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/dialog-host#ConfirmOptions",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/dialog-host.tsx",
+        "kind": "interface",
+        "signature": "interface ConfirmOptions"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/dialog-host#DIALOG_CSS",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/dialog-host.tsx",
+        "kind": "const",
+        "signature": "const DIALOG_CSS: \"\\n.bz-dlg-layer{z-index:80}\\n.bz-dlg-layer form{display:contents}\\n.bz-dlg-field{display:flex;flex-direction:column;gap:var(--space-1)}\\n.bz-dlg-field input,.bz-dlg-field textarea{padding:var(--space-1) var(--space-2);border:1px solid var(--input);border-radius:var(--radius-sm);background:var(--card);color:var(--foreground);font:inherit}\\n\""
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/dialog-host#DialogHost",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/dialog-host.tsx",
+        "kind": "function",
+        "signature": "DialogHost(): any"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/dialog-host#DialogRequest",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/dialog-host.tsx",
+        "kind": "type",
+        "signature": "type DialogRequest = { id: number; done: (value: unknown) => void; } & (({ kind: \"confirm\"; } & ConfirmOptions) | ({ kind: \"alert\"; } & AlertOptions) | ({ kind: \"prompt\"; } & PromptOptions))"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/dialog-host#DialogStyles",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/dialog-host.tsx",
+        "kind": "function",
+        "signature": "DialogStyles(): ReactElement"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/dialog-host#DialogView",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/dialog-host.tsx",
+        "kind": "function",
+        "signature": "DialogView({ req, top }: { req: DialogRequest; top: boolean; }): ReactElement"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/dialog-host#PromptOptions",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/dialog-host.tsx",
+        "kind": "interface",
+        "signature": "interface PromptOptions"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/dialog-host#alertDialog",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/dialog-host.tsx",
+        "kind": "function",
+        "signature": "alertDialog(o: AlertOptions): Promise<void>"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/dialog-host#confirmDialog",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/dialog-host.tsx",
+        "kind": "function",
+        "signature": "confirmDialog(o: ConfirmOptions): Promise<boolean>"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/dialog-host#openDialogs",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/dialog-host.tsx",
+        "kind": "function",
+        "signature": "openDialogs(): readonly DialogRequest[]"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/dialog-host#promptDialog",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/dialog-host.tsx",
+        "kind": "function",
+        "signature": "promptDialog(o: PromptOptions): Promise<string | null>"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/dialog-host#settleDialog",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/dialog-host.tsx",
+        "kind": "function",
+        "signature": "settleDialog(id: number, value: unknown): void"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/dialog-host#useDialogFocus",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/dialog-host.tsx",
+        "kind": "function",
+        "signature": "useDialogFocus(open: boolean, root: RefObject<any>): (e: ReactKeyboardEvent) => void"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/dialog-host#useDialogState",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/dialog-host.tsx",
+        "kind": "function",
+        "signature": "useDialogState(opts?: { onClose?: (() => void) | undefined; }): { state: DialogState; error: unknown; send: (e: DialogEvent) => void; submit: <T>(run: () => Promise<T>) => Promise<{ ok: true; value: T; } | { ok: false; }>; requestClose: (via?: CloseVia | undefined) => Promise<boolean>; }"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/dialog-model#CloseVia",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/dialog-model.ts",
+        "kind": "type",
+        "signature": "type CloseVia = \"button\" | \"escape\" | \"backdrop\""
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/dialog-model#DIALOG_CLOSED",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/dialog-model.ts",
+        "kind": "const",
+        "signature": "const DIALOG_CLOSED: DialogState"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/dialog-model#DialogEvent",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/dialog-model.ts",
+        "kind": "type",
+        "signature": "type DialogEvent = { type: \"open\"; load?: boolean | undefined; } | { type: \"loaded\"; } | { type: \"load_failed\"; } | { type: \"edit\"; dirty?: boolean | undefined; } | { type: \"submit\"; } | { type: \"saved\"; } | { type: \"failed\"; error?: unknown; } | { type: \"reload\"; } | { type: \"close\"; }"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/dialog-model#DialogPhase",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/dialog-model.ts",
+        "kind": "type",
+        "signature": "type DialogPhase = \"error\" | \"conflict\" | \"closed\" | \"success\" | \"loading\" | \"ready\" | \"dirty\" | \"submitting\""
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/dialog-model#DialogState",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/dialog-model.ts",
+        "kind": "interface",
+        "signature": "interface DialogState"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/dialog-model#closeDecision",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/dialog-model.ts",
+        "kind": "function",
+        "signature": "closeDecision(s: DialogState, via: CloseVia, opts?: { destructive?: boolean | undefined; }): \"block\" | \"close\" | \"ask\""
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/dialog-model#dialogNext",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/dialog-model.ts",
+        "kind": "function",
+        "signature": "dialogNext(s: DialogState, e: DialogEvent): DialogState"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/dialog-model#isConflictError",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/dialog-model.ts",
+        "kind": "function",
+        "signature": "isConflictError(e: unknown): boolean"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/dialog-model#trapIndex",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/dialog-model.ts",
+        "kind": "function",
+        "signature": "trapIndex(current: number, count: number, back: boolean): number"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/dock-kit#DockProvider",
+      "type": "signature",
+      "before": {
+        "signature": "DockProvider({ store, current, onNavigate, children }: { store?: { snapshot: () => DockWin[]; subscribe(f: () => void): () => void; add(w: Omit<DockWin, \"order\">): void; update(id: string, patch: Partial<Pick<DockWin, \"label\" | \"restore\" | \"tab\" | \"minimized\" | \"dirty\">>): void; remove(id: string): void; restore(key: string): void; yieldTab(id: string, tab: string): void; } | undefined; current: …"
+      },
+      "after": {
+        "path": "packages/web-shell/src/dock-kit.tsx",
+        "signature": "DockProvider({ store, current, onNavigate, children }: { store?: { snapshot: () => DockWin[]; subscribe(f: () => void): () => void; add(w: Omit<DockWin, \"order\">): void; update(id: string, patch: Partial<Pick<DockWin, \"label\" | \"restore\" | \"tab\" | \"dirty\" | \"minimized\">>): void; remove(id: string): void; restore(key: string): void; yieldTab(id: string, tab: string): void; } | undefined; current: …"
+      },
+      "evidence": {
+        "prs": [],
+        "source": "unknown",
+        "reason": "không có PR gộp nào chạm tệp (commit thẳng?)"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/dock-kit#DockStore",
+      "type": "signature",
+      "before": {
+        "signature": "type DockStore = { snapshot: () => DockWin[]; subscribe(f: () => void): () => void; add(w: Omit<DockWin, \"order\">): void; update(id: string, patch: Partial<Pick<DockWin, \"label\" | \"restore\" | \"tab\" | \"minimized\" | \"dirty\">>): void; remove(id: string): void; restore(key: string): void; yieldTab(id: string, tab: string): void; }"
+      },
+      "after": {
+        "path": "packages/web-shell/src/dock-kit.tsx",
+        "signature": "type DockStore = { snapshot: () => DockWin[]; subscribe(f: () => void): () => void; add(w: Omit<DockWin, \"order\">): void; update(id: string, patch: Partial<Pick<DockWin, \"label\" | \"restore\" | \"tab\" | \"dirty\" | \"minimized\">>): void; remove(id: string): void; restore(key: string): void; yieldTab(id: string, tab: string): void; }"
+      },
+      "evidence": {
+        "prs": [],
+        "source": "unknown",
+        "reason": "không có PR gộp nào chạm tệp (commit thẳng?)"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/dock-kit#WindowDock",
+      "type": "signature",
+      "before": {
+        "signature": "WindowDock({ store: store0 }: { store?: { snapshot: () => DockWin[]; subscribe(f: () => void): () => void; add(w: Omit<DockWin, \"order\">): void; update(id: string, patch: Partial<Pick<DockWin, \"label\" | \"restore\" | \"tab\" | \"minimized\" | \"dirty\">>): void; remove(id: string): void; restore(key: string): void; yieldTab(id: string, tab: string): void; } | undefined; }): any"
+      },
+      "after": {
+        "path": "packages/web-shell/src/dock-kit.tsx",
+        "signature": "WindowDock({ store: store0 }: { store?: { snapshot: () => DockWin[]; subscribe(f: () => void): () => void; add(w: Omit<DockWin, \"order\">): void; update(id: string, patch: Partial<Pick<DockWin, \"label\" | \"restore\" | \"tab\" | \"dirty\" | \"minimized\">>): void; remove(id: string): void; restore(key: string): void; yieldTab(id: string, tab: string): void; } | undefined; }): any"
+      },
+      "evidence": {
+        "prs": [],
+        "source": "unknown",
+        "reason": "không có PR gộp nào chạm tệp (commit thẳng?)"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/dock-kit#createDockStore",
+      "type": "signature",
+      "before": {
+        "signature": "createDockStore(): { snapshot: () => DockWin[]; subscribe(f: () => void): () => void; add(w: Omit<DockWin, \"order\">): void; update(id: string, patch: Partial<Pick<DockWin, \"label\" | \"restore\" | \"tab\" | \"minimized\" | \"dirty\">>): void; remove(id: string): void; restore(key: string): void; yieldTab(id: string, tab: string): void; }"
+      },
+      "after": {
+        "path": "packages/web-shell/src/dock-kit.tsx",
+        "signature": "createDockStore(): { snapshot: () => DockWin[]; subscribe(f: () => void): () => void; add(w: Omit<DockWin, \"order\">): void; update(id: string, patch: Partial<Pick<DockWin, \"label\" | \"restore\" | \"tab\" | \"dirty\" | \"minimized\">>): void; remove(id: string): void; restore(key: string): void; yieldTab(id: string, tab: string): void; }"
+      },
+      "evidence": {
+        "prs": [],
+        "source": "unknown",
+        "reason": "không có PR gộp nào chạm tệp (commit thẳng?)"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/dock-kit#dockStore",
+      "type": "signature",
+      "before": {
+        "signature": "const dockStore: { snapshot: () => DockWin[]; subscribe(f: () => void): () => void; add(w: Omit<DockWin, \"order\">): void; update(id: string, patch: Partial<Pick<DockWin, \"label\" | \"restore\" | \"tab\" | \"minimized\" | \"dirty\">>): void; remove(id: string): void; restore(key: string): void; yieldTab(id: string, tab: string): void; }"
+      },
+      "after": {
+        "path": "packages/web-shell/src/dock-kit.tsx",
+        "signature": "const dockStore: { snapshot: () => DockWin[]; subscribe(f: () => void): () => void; add(w: Omit<DockWin, \"order\">): void; update(id: string, patch: Partial<Pick<DockWin, \"label\" | \"restore\" | \"tab\" | \"dirty\" | \"minimized\">>): void; remove(id: string): void; restore(key: string): void; yieldTab(id: string, tab: string): void; }"
+      },
+      "evidence": {
+        "prs": [],
+        "source": "unknown",
+        "reason": "không có PR gộp nào chạm tệp (commit thẳng?)"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/document-kit#Attachment",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/document-kit.tsx",
+        "kind": "interface",
+        "signature": "interface Attachment"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/document-kit#AttachmentPanel",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/document-kit.tsx",
+        "kind": "function",
+        "signature": "AttachmentPanel({ items, onUpload, onRemove, maxBytes, accept }: { items: Attachment[]; onUpload?: ((file: File, progress: (percent: number) => void) => Promise<unknown>) | undefined; onRemove?: ((id: string) => Promise<unknown>) | undefined; maxBytes?: number | undefined; accept?: string[] | undefined; }): ReactElement"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/document-kit#DOCUMENT_CSS",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/document-kit.tsx",
+        "kind": "const",
+        "signature": "const DOCUMENT_CSS: \"\\n.bz-doc-head{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3);padding:var(--space-2) 0;border-bottom:1px solid var(--border)}\\n.bz-doc-title small{color:var(--muted-foreground)}\\n.bz-doc-title h2{margin:0;font-size:var(--fs-2xl)}\\n.bz-doc-status{display:flex;gap:var(--space-1)}\\n.bz-doc-facts{display:flex;flex-wrap:wrap;gap:var(--space-4);margin:0 0 0 auto}…"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/document-kit#DocumentActionBar",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/document-kit.tsx",
+        "kind": "function",
+        "signature": "DocumentActionBar({ actions, can, note }: { actions: readonly ActionDef<void>[]; can?: ((permission: string) => boolean) | undefined; note?: any; }): any"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/document-kit#DocumentHeader",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/document-kit.tsx",
+        "kind": "function",
+        "signature": "DocumentHeader({ type, code, statuses, facts, children }: { type: string; code?: string | null | undefined; statuses?: DocumentStatus[] | undefined; facts?: { label: string; value: ReactNode; }[] | undefined; children?: any; }): ReactElement"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/document-kit#DocumentKitStyles",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/document-kit.tsx",
+        "kind": "function",
+        "signature": "DocumentKitStyles(): ReactElement"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/document-kit#DocumentStatus",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/document-kit.tsx",
+        "kind": "interface",
+        "signature": "interface DocumentStatus"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/document-kit#DocumentSummary",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/document-kit.tsx",
+        "kind": "function",
+        "signature": "DocumentSummary({ lines, currency, note, format }: { lines: SummaryLine[]; currency?: string | undefined; note?: string | undefined; format?: FormatOptions | undefined; }): ReactElement"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/document-kit#DocumentTab",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/document-kit.tsx",
+        "kind": "interface",
+        "signature": "interface DocumentTab"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/document-kit#DocumentTabs",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/document-kit.tsx",
+        "kind": "function",
+        "signature": "DocumentTabs({ tabs, value, onChange, initial }: { tabs: DocumentTab[]; value?: string | undefined; onChange?: ((id: string) => void) | undefined; initial?: string | undefined; }): ReactElement"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/document-kit#FieldGroup",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/document-kit.tsx",
+        "kind": "function",
+        "signature": "FieldGroup({ title, collapsible, defaultOpen, children }: { title: string; collapsible?: boolean | undefined; defaultOpen?: boolean | undefined; children?: any; }): ReactElement"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/document-kit#SummaryLine",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/document-kit.tsx",
+        "kind": "interface",
+        "signature": "interface SummaryLine"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/document-kit#ValidationSummary",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/document-kit.tsx",
+        "kind": "function",
+        "signature": "ValidationSummary({ errors, labels, onShowTab, onJump }: { errors?: Record<string, string> | null | undefined; labels?: ((field: string) => string | undefined) | undefined; onShowTab?: ((id: string) => void) | undefined; onJump?: ((field: string) => void) | undefined; }): any"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/document-kit#fileProblem",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/document-kit.tsx",
+        "kind": "function",
+        "signature": "fileProblem(file: { name: string; size: number; type: string; }, rules: { maxBytes?: number | undefined; accept?: string[] | undefined; }): \"type\" | \"size\" | null"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/document-kit#focusField",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/document-kit.tsx",
+        "kind": "function",
+        "signature": "focusField(field: string, root?: any, showPanel?: ((panelId: string) => void) | undefined): boolean"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/form-kit#ModalKey",
+      "type": "signature",
+      "before": {
+        "signature": "type ModalKey = \"close\" | \"save\" | \"edit\" | null"
+      },
+      "after": {
+        "path": "packages/web-shell/src/form-kit.tsx",
+        "signature": "type ModalKey = \"close\" | \"edit\" | \"save\" | null"
+      },
+      "evidence": {
+        "prs": [],
+        "source": "unknown",
+        "reason": "không có PR gộp nào chạm tệp (commit thẳng?)"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/grid-footer#GridFooter",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/grid-footer.tsx",
+        "kind": "function",
+        "signature": "GridFooter<T>(p: GridFooterProps<T>): any"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/grid-footer#GridFooterProps",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/grid-footer.tsx",
+        "kind": "interface",
+        "signature": "interface GridFooterProps"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/grid-footer#alignClass",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/grid-footer.tsx",
+        "kind": "function",
+        "signature": "alignClass(align: \"left\" | \"center\" | \"right\" | undefined, type?: ColType | undefined): string | undefined"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/grid-footer#isBlankNode",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/grid-footer.tsx",
+        "kind": "function",
+        "signature": "isBlankNode(x: unknown): boolean"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/grid-model#aggregateOf",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/grid-model.ts",
+        "kind": "function",
+        "signature": "aggregateOf(list: readonly AggregateValue[] | undefined, key: string, scope: AggregateScope): AggregateValue | undefined"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/grid-model#kindContext",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/grid-model.ts",
+        "kind": "function",
+        "signature": "kindContext<T>(c: Column<T>, r: T, o?: { value?: unknown; words?: GridWords | undefined; format?: FormatOptions | undefined; }): CellContext"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/line-grid#CellMove",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/line-grid-model.ts",
+        "kind": "type",
+        "signature": "type CellMove = { row: number; col: number; } | \"new-row\" | null"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/line-grid#LINE_GRID_CSS",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/line-grid.tsx",
+        "kind": "const",
+        "signature": "const LINE_GRID_CSS: \"\\n.bz-lines{display:flex;flex-direction:column;gap:var(--space-1);min-width:0}\\n.bz-lines-wrap{overflow:auto;max-height:60vh;border:1px solid var(--border);border-radius:var(--radius)}\\n.bz-lines-table{width:100%;min-width:max-content;border-collapse:separate;border-spacing:0;font-size:var(--fs-sm);background:var(--card)}\\n.bz-lines-table thead th{position:sticky;top:0;z-ind…"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/line-grid#LineCellType",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/line-grid.tsx",
+        "kind": "type",
+        "signature": "type LineCellType = \"number\" | \"qty\" | \"text\" | \"money\" | \"check\" | \"custom\" | \"computed\""
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/line-grid#LineColumn",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/line-grid.tsx",
+        "kind": "interface",
+        "signature": "interface LineColumn"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/line-grid#LineEditArgs",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/line-grid.tsx",
+        "kind": "interface",
+        "signature": "interface LineEditArgs"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/line-grid#LineGrid",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/line-grid.tsx",
+        "kind": "function",
+        "signature": "LineGrid<L>(p: LineGridProps<L>): ReactElement"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/line-grid#LineGridProps",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/line-grid.tsx",
+        "kind": "interface",
+        "signature": "interface LineGridProps"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/line-grid#LineGridStyles",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/line-grid.tsx",
+        "kind": "function",
+        "signature": "LineGridStyles(): ReactElement"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/line-grid#cellError",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/line-grid-model.ts",
+        "kind": "function",
+        "signature": "cellError(fields: Record<string, string> | undefined, name: string, row: number, key: string): string | undefined"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/line-grid#cellPath",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/line-grid-model.ts",
+        "kind": "function",
+        "signature": "cellPath(name: string, row: number, key: string): string"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/line-grid#duplicateKeys",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/line-grid-model.ts",
+        "kind": "function",
+        "signature": "duplicateKeys<L>(lines: readonly L[], rowKey: (l: L) => string): string[]"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/line-grid#nextCell",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/line-grid-model.ts",
+        "kind": "function",
+        "signature": "nextCell(press: { key: string; shift: boolean; }, at: At, size: GridSize): CellMove"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/line-grid#patchLine",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/line-grid-model.ts",
+        "kind": "function",
+        "signature": "patchLine<L>(lines: readonly L[], index: number, patch: Partial<L>): L[]"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/line-grid#removeLine",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/line-grid-model.ts",
+        "kind": "function",
+        "signature": "removeLine<L>(lines: readonly L[], index: number): L[]"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/line-grid#rowError",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/line-grid-model.ts",
+        "kind": "function",
+        "signature": "rowError(fields: Record<string, string> | undefined, name: string, row: number): string | undefined"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/list-actions#ActionConfirm",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/list-actions-model.ts",
+        "kind": "interface",
+        "signature": "interface ActionConfirm"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/list-actions#ActionDef",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/list-actions-model.ts",
+        "kind": "interface",
+        "signature": "interface ActionDef"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/list-actions#ActionGroup",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/list-actions-model.ts",
+        "kind": "type",
+        "signature": "type ActionGroup = \"view\" | \"primary\" | \"secondary\" | \"utility\""
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/list-actions#BulkActionBar",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/list-actions.tsx",
+        "kind": "function",
+        "signature": "BulkActionBar({ ids, actions, can, onSelect }: { ids: string[]; actions: readonly ActionDef<string[]>[]; can?: ((permission: string) => boolean) | undefined; onSelect: (ids: string[]) => void; }): any"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/list-actions#BulkRowResult",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/list-actions-model.ts",
+        "kind": "interface",
+        "signature": "interface BulkRowResult"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/list-actions#LIST_ACTIONS_CSS",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/list-actions.tsx",
+        "kind": "const",
+        "signature": "const LIST_ACTIONS_CSS: \"\\n.bz-actbar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}\\n.bz-actbar-group{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-1)}\\n.bz-actbar-view{margin-left:auto}\\n.bz-act{display:inline-flex}\\n.bz-rowmenu-btn{width:var(--control-sm);height:var(--control-sm);border:0;border-radius:var(--radius-sm);background:none;color:var(--muted-fore…"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/list-actions#ListActionStyles",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/list-actions.tsx",
+        "kind": "function",
+        "signature": "ListActionStyles(): ReactElement"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/list-actions#ListToolbar",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/list-actions.tsx",
+        "kind": "function",
+        "signature": "ListToolbar({ actions, can, children }: { actions: readonly ActionDef<void>[]; can?: ((permission: string) => boolean) | undefined; children?: any; }): ReactElement"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/list-actions#ResolvedAction",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/list-actions-model.ts",
+        "kind": "interface",
+        "signature": "interface ResolvedAction"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/list-actions#RowActionMenu",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/list-actions.tsx",
+        "kind": "function",
+        "signature": "RowActionMenu<R>({ row, actions, can, label, initialOpen }: { row: R; actions: readonly ActionDef<R>[]; can?: ((permission: string) => boolean) | undefined; label?: string | undefined; initialOpen?: boolean | undefined; }): any"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/list-actions#actionFromMeta",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/list-actions-model.ts",
+        "kind": "function",
+        "signature": "actionFromMeta<C>(meta: { id: string; label: string; permission?: string | undefined; risk?: string | undefined; }, run: (ctx: C) => unknown, extra?: Partial<ActionDef<C>>): ActionDef<C>"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/list-actions#bulkReport",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/list-actions-model.ts",
+        "kind": "function",
+        "signature": "bulkReport(results: readonly BulkRowResult[]): { done: number; failed: BulkRowResult[]; keep: string[]; }"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/list-actions#confirmOf",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/list-actions-model.ts",
+        "kind": "function",
+        "signature": "confirmOf<C>(def: ActionDef<C>, ctx: C, fallback: ActionConfirm): ActionConfirm | null"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/list-actions#groupActions",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/list-actions-model.ts",
+        "kind": "function",
+        "signature": "groupActions<C>(list: readonly ResolvedAction<C>[]): { group: ActionGroup; actions: ResolvedAction<C>[]; }[]"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/list-actions#menuMove",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/list-actions-model.ts",
+        "kind": "function",
+        "signature": "menuMove(key: string, at: number, disabled: readonly boolean[]): number"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/list-actions#resolveActions",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/list-actions-model.ts",
+        "kind": "function",
+        "signature": "resolveActions<C>(defs: readonly ActionDef<C>[], ctx: C, opts?: ResolveOptions): ResolvedAction<C>[]"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/list-actions#useActionRunner",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/list-actions.tsx",
+        "kind": "function",
+        "signature": "useActionRunner<C>(): { busy: string | null; run: (def: ActionDef<C>, ctx: C) => Promise<void>; }"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/quick-view#QUICK_VIEW_CSS",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/quick-view.tsx",
+        "kind": "const",
+        "signature": "const QUICK_VIEW_CSS: \"\\n.bz-split{display:grid;min-width:0;min-height:0;height:100%}\\n.bz-split-pane{min-width:0;min-height:0;overflow:auto}\\n.bz-split-bar{background:var(--border);touch-action:none}\\n.bz-split-vertical>.bz-split-bar{height:5px;cursor:row-resize}\\n.bz-split-horizontal>.bz-split-bar{width:5px;cursor:col-resize}\\n.bz-split-bar:hover,.bz-split-bar:focus-visible{background:var(--pri…"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/quick-view#QuickView",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/quick-view.tsx",
+        "kind": "function",
+        "signature": "QuickView<D>({ id, load, render, title, onOpenFull, version, debounce }: { id: string | null; load: (id: string) => Promise<D>; render: (data: D) => ReactNode; title?: ((data: D) => ReactNode) | undefined; onOpenFull?: ((id: string) => void) | undefined; version?: string | number | undefined; debounce?: number | undefined; }): ReactElement"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/quick-view#QuickViewState",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/quick-view.tsx",
+        "kind": "interface",
+        "signature": "interface QuickViewState"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/quick-view#QuickViewStyles",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/quick-view.tsx",
+        "kind": "function",
+        "signature": "QuickViewStyles(): ReactElement"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/quick-view#SplitPane",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/quick-view.tsx",
+        "kind": "function",
+        "signature": "SplitPane({ direction, storageKey, initial, min, max, label, children }: { direction?: \"vertical\" | \"horizontal\" | undefined; storageKey?: string | undefined; initial?: number | undefined; min?: number | undefined; max?: number | undefined; label?: string | undefined; children: [ReactNode, ReactNode]; }): ReactElement"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/quick-view#clampSplit",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/quick-view.tsx",
+        "kind": "function",
+        "signature": "clampSplit(v: number, min?: number, max?: number): number"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/quick-view#loadSplit",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/quick-view.tsx",
+        "kind": "function",
+        "signature": "loadSplit(store: Store | null, key: string | undefined, bounds: { initial: number; min?: number | undefined; max?: number | undefined; }): number"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/quick-view#quickViewFor",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/quick-view.tsx",
+        "kind": "function",
+        "signature": "quickViewFor<D>(held: QuickViewState<D>, active: string | null, cached?: D | undefined): QuickViewState<D>"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/quick-view#saveSplit",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/quick-view.tsx",
+        "kind": "function",
+        "signature": "saveSplit(store: Store | null, key: string | undefined, size: number): void"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/quick-view#splitKey",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/quick-view.tsx",
+        "kind": "function",
+        "signature": "splitKey(key: string, size: number, o?: { vertical?: boolean | undefined; shift?: boolean | undefined; min?: number | undefined; max?: number | undefined; }): number | null"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/scope-model#CheckState",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/scope-model.ts",
+        "kind": "type",
+        "signature": "type CheckState = \"mixed\" | \"off\" | \"on\""
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/scope-model#ScopeNode",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/scope-model.ts",
+        "kind": "interface",
+        "signature": "interface ScopeNode"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/scope-model#ScopeRow",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/scope-model.ts",
+        "kind": "interface",
+        "signature": "interface ScopeRow"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/scope-model#ScopeTree",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/scope-model.ts",
+        "kind": "interface",
+        "signature": "interface ScopeTree"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/scope-model#ScopeValue",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/scope-model.ts",
+        "kind": "interface",
+        "signature": "interface ScopeValue"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/scope-model#buildScopeTree",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/scope-model.ts",
+        "kind": "function",
+        "signature": "buildScopeTree(nodes: readonly ScopeNode[]): ScopeTree"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/scope-model#checkState",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/scope-model.ts",
+        "kind": "function",
+        "signature": "checkState(tree: ScopeTree, selected: ReadonlySet<string>, id: string, includeInactive: boolean): CheckState"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/scope-model#matchesQuery",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/scope-model.ts",
+        "kind": "function",
+        "signature": "matchesQuery(n: ScopeNode, query: string): boolean"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/scope-model#scopeSummary",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/scope-model.ts",
+        "kind": "function",
+        "signature": "scopeSummary(tree: ScopeTree, v: ScopeValue): { all: boolean; root?: string | undefined; branches: number; warehouses: number; }"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/scope-model#selectAll",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/scope-model.ts",
+        "kind": "function",
+        "signature": "selectAll(tree: ScopeTree, selected: ReadonlySet<string>, ids: readonly string[], o: { includeInactive: boolean; on?: boolean | undefined; }): Set<string>"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/scope-model#subtreeIds",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/scope-model.ts",
+        "kind": "function",
+        "signature": "subtreeIds(tree: ScopeTree, id: string): string[]"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/scope-model#toggleNode",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/scope-model.ts",
+        "kind": "function",
+        "signature": "toggleNode(tree: ScopeTree, selected: ReadonlySet<string>, id: string, includeInactive: boolean): Set<string>"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/scope-model#visibleRows",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/scope-model.ts",
+        "kind": "function",
+        "signature": "visibleRows(tree: ScopeTree, o: { expanded: ReadonlySet<string>; query?: string | undefined; includeInactive: boolean; }): ScopeRow[]"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/scope-selector#SCOPE_CSS",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/scope-selector.tsx",
+        "kind": "const",
+        "signature": "const SCOPE_CSS: \"\\n.bz-scope-sel{position:relative;display:inline-block}\\n.bz-scope-panel{position:absolute;z-index:50;top:100%;left:0;display:flex;flex-direction:column;gap:var(--space-2);width:min(420px,92vw);padding:var(--space-2);border:1px solid var(--border);border-radius:var(--radius);background:var(--popover);color:var(--foreground);box-shadow:var(--shadow);text-align:left}\\n.bz-scope-to…"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/scope-selector#ScopeAdapter",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/scope-selector.tsx",
+        "kind": "interface",
+        "signature": "interface ScopeAdapter"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/scope-selector#ScopePanel",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/scope-selector.tsx",
+        "kind": "function",
+        "signature": "ScopePanel({ adapter, value, onApply, onCancel, initialNodes }: ScopePanelProps): ReactElement"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/scope-selector#ScopePanelProps",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/scope-selector.tsx",
+        "kind": "interface",
+        "signature": "interface ScopePanelProps"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/scope-selector#ScopeSelector",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/scope-selector.tsx",
+        "kind": "function",
+        "signature": "ScopeSelector({ adapter, value, onChange, nodes, disabled }: { adapter: ScopeAdapter; value: ScopeValue; onChange: (v: ScopeValue) => void; nodes?: ScopeNode[] | undefined; disabled?: boolean | undefined; }): ReactElement"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    },
+    {
+      "id": "@bizcity/web-shell/scope-selector#ScopeStyles",
+      "type": "added",
+      "after": {
+        "path": "packages/web-shell/src/scope-selector.tsx",
+        "kind": "function",
+        "signature": "ScopeStyles(): ReactElement"
+      },
+      "evidence": {
+        "prs": [
+          712
+        ],
+        "source": "extracted"
+      }
+    }
+  ]
+}

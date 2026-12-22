@@ -4,12 +4,12 @@
 
 What is measured today, what is not, and which run proves it. `UNKNOWN` means nobody has measured it; it never means zero.
 
-## open-silk 0.8.0-beta.22
+## open-silk 0.9.9
 
-- Required claims verified: **47 / 55**
-- Critical gates met: **5 / 12**
+- Required claims verified: **0 / 55**
+- Critical gates met: **0 / 12**
 - Required profile: approved (Q-LCL-26)
-- Run `20261212T163627888Z-34e7fdb0f0f36b1b` PASS 118/118
+- No verification run for this release
 
 ### Required
 
@@ -26,40 +26,88 @@ What is measured today, what is not, and which run proves it. `UNKNOWN` means no
 
 | Capability | Unit | Database | Security | Idempotency | Business oracle | Recovery |
 |---|---|---|---|---|---|---|
-| Formatting | ✅ PASS 4/4 | n/a | n/a | n/a | ? UNKNOWN 0/1 | n/a |
-| User roles | ✅ PASS 2/2 | ✅ PASS 2/2 | ✅ PASS 7/7 | ✅ PASS 1/1 | n/a | n/a |
-| Documents | ✅ PASS 1/1 | ✅ PASS 4/4 | ✅ PASS 3/3 | ✅ PASS 2/2 | ◐ PARTIAL 1/2 | ? UNKNOWN 0/1 |
-| Universal Item Framework | ✅ PASS 2/2 | ✅ PASS 3/3 | ✅ PASS 2/2 | ✅ PASS 2/2 | ◐ PARTIAL 2/3 | ✅ PASS 1/1 |
-| Accounting | ✅ PASS 2/2 | ? UNKNOWN 0/1 | ? UNKNOWN 0/1 | ? UNKNOWN 0/1 | ? UNKNOWN 0/1 | ? UNKNOWN 0/1 |
-| Backup and restore | ✅ PASS 1/1 | ✅ PASS 1/1 | ◐ PARTIAL 1/2 | ? UNKNOWN 0/1 | ✅ PASS 2/2 | ✅ PASS 2/2 |
+| Formatting | ⌛ STALE 0/4 | n/a | n/a | n/a | ? UNKNOWN 0/1 | n/a |
+| User roles | ⌛ STALE 0/2 | ⌛ STALE 0/2 | ⌛ STALE 0/7 | ⌛ STALE 0/1 | n/a | n/a |
+| Documents | ⌛ STALE 0/1 | ⌛ STALE 0/4 | ⌛ STALE 0/3 | ⌛ STALE 0/2 | ⌛ STALE 0/2 | ? UNKNOWN 0/1 |
+| Universal Item Framework | ⌛ STALE 0/2 | ⌛ STALE 0/3 | ⌛ STALE 0/2 | ⌛ STALE 0/2 | ⌛ STALE 0/3 | ⌛ STALE 0/1 |
+| Accounting | ⌛ STALE 0/2 | ? UNKNOWN 0/1 | ? UNKNOWN 0/1 | ? UNKNOWN 0/1 | ? UNKNOWN 0/1 | ? UNKNOWN 0/1 |
+| Backup and restore | ⌛ STALE 0/1 | ⌛ STALE 0/1 | ⌛ STALE 0/2 | ? UNKNOWN 0/1 | ⌛ STALE 0/2 | ⌛ STALE 0/2 |
 
 ### Claims without proof
 
+- `formatting.unit.display` — STALE (evidence_other_release): Money, unit price and quantity are shown with the Vietnamese separators and the declared decimals; empty and invalid values show nothing.
+- `formatting.unit.parse` — STALE (evidence_other_release): Numbers typed or pasted from Excel are read back to the right value.
+- `formatting.unit.date` — STALE (evidence_other_release): Dates keep their day; instants with a zone move to Vietnam time.
+- `formatting.unit.currency` — STALE (evidence_other_release): Currency digits and half-away-from-zero rounding are applied per currency.
 - `formatting.oracle.rounding` — UNKNOWN (no_test): Rounding agrees with an oracle written independently of the implementation.
+- `user-role.unit.declare` — STALE (evidence_other_release): An app can declare roles; a clash or a malformed role is rejected.
+- `user-role.unit.manifest` — STALE (evidence_other_release): The permission manifest is complete and in a stable order.
+- `user-role.db.create` — STALE (evidence_other_release): Custom roles are stored with allow / deny rules and a version; invalid ones are refused.
+- `user-role.db.history` — STALE (evidence_other_release): Every role change leaves a history row with its receipt.
+- `user-role.security.escalation` — STALE (evidence_other_release): Nobody can grant a permission they do not hold.
+- `user-role.security.self` — STALE (evidence_other_release): Nobody can change their own roles, and an API key cannot call the write actions.
+- `user-role.security.step-up` — STALE (evidence_other_release): High-risk roles need a fresh password check.
+- `user-role.security.immediate` — STALE (evidence_other_release): Assigning and revoking take effect on the next request of an existing session.
+- `user-role.security.tenant` — STALE (evidence_other_release): Roles, people and history of another tenant are neither visible nor assignable.
+- `user-role.security.last-owner` — STALE (evidence_other_release): The last administrator cannot be removed.
+- `user-role.security.branch` — STALE (evidence_other_release): A branch-scoped assignment never grants the permission for the whole tenant.
+- `user-role.idempotency.assign` — STALE (evidence_other_release): Repeating an assign or a revoke returns the same row and changes nothing.
+- `document.unit.money` — STALE (evidence_other_release): The server computes the base amount itself; a foreign currency needs a rate.
+- `document.db.number` — STALE (evidence_other_release): Numbers rise per tenant, series and year; each tenant has its own series.
+- `document.db.version` — STALE (evidence_other_release): Versions are append-only and read back as the exact snapshot.
+- `document.db.link` — STALE (evidence_other_release): Links between documents can be followed in both directions.
+- `document.db.no-delete` — STALE (evidence_other_release): Documents are cancelled or archived, never deleted.
+- `document.security.tenant` — STALE (evidence_other_release): Row-level security and the actions hide another tenant's documents.
+- `document.security.scope` — STALE (evidence_other_release): The list is narrowed to the caller's branch scope.
+- `document.security.module` — STALE (evidence_other_release): A module can create and move only its own documents, with the caller's permission.
+- `document.idempotency.key` — STALE (evidence_other_release): A replay key is bound to its tenant and its caller.
+- `document.idempotency.mirror` — STALE (evidence_other_release): Mirroring the same document twice writes nothing more.
+- `document.oracle.total` — STALE (evidence_other_release): A document whose lines do not add up to its total is refused.
 - `document.oracle.trace` — UNKNOWN (no_test): Source document, versions, links and ledger entry reconcile end to end against an independent oracle.
 - `document.recovery.restore` — UNKNOWN (no_test): Documents, versions and links are identical after a restore.
+- `uif.unit.transitions` — STALE (evidence_other_release): Every mandatory transition of the six golden profiles is accepted when declared correctly.
+- `uif.unit.identity` — STALE (evidence_other_release): Missing or surplus identity keys are refused; money and account keys are never accepted.
+- `uif.db.chain` — STALE (evidence_other_release): A seven-step fixed-asset chain is stored with links, versions and events and can be traced back.
+- `uif.db.atomic` — STALE (evidence_other_release): One bad step in a batch means nothing is written.
+- `uif.db.serial` — STALE (evidence_other_release): One hundred units of an item get one hundred distinct serial identities.
+- `uif.security.scope` — STALE (evidence_other_release): Another tenant sees nothing; the caller's branch scope is passed to the app port.
+- `uif.security.gate` — STALE (evidence_other_release): Disabled capabilities, foreign documents and other tenants' steps are blocked with no write.
+- `uif.idempotency.replay` — STALE (evidence_other_release): Replaying an action or a port call does not duplicate links, events or versions.
+- `uif.idempotency.concurrent` — STALE (evidence_other_release): Two sessions selling the same serial: only one succeeds.
+- `uif.oracle.quantity` — STALE (evidence_other_release): Quantities are exact decimals and are conserved when a line is split.
+- `uif.oracle.profiles` — STALE (evidence_other_release): The golden profiles in code are byte-identical to the ones owned by the platform standard.
 - `uif.oracle.stock` — UNKNOWN (no_benchmark_run): On-hand and in-transit stock reconcile with an independent oracle across branches (workload B05).
+- `uif.recovery.rollback` — STALE (evidence_other_release): A failure after the port rolls back links, versions and events in the same transaction.
+- `accounting.unit.balanced` — STALE (evidence_other_release): An entry whose debit and credit differ is refused, with both totals in the error.
+- `accounting.unit.allocate` — STALE (evidence_other_release): An allocated amount adds back to the original to the last cent.
 - `accounting.db.append-only` — UNKNOWN (no_imported_run): The ledger is append-only in the database.
 - `accounting.security.tenant` — UNKNOWN (no_imported_run): No ledger row of another tenant can be read or written.
 - `accounting.idempotency.post-once` — UNKNOWN (no_imported_run): Submitting the same event twice posts it once.
 - `accounting.oracle.reconcile` — UNKNOWN (no_imported_run): Ledger, stock, receivables, payables and cost of goods reconcile with an independent oracle.
 - `accounting.recovery.restore` — UNKNOWN (no_imported_run): The trial balance is identical after a restore.
+- `backup.unit.compare` — STALE (evidence_other_release): Comparing two fingerprints names the exact table that differs.
+- `backup.db.create` — STALE (evidence_other_release): Backups are named by UTC time and the newest N are kept.
+- `backup.security.tamper` — STALE (evidence_other_release): A truncated or altered file is refused before anything is restored.
 - `backup.security.access` — UNKNOWN (no_test): Backup files are encrypted or readable only by the service account.
+- `backup.oracle.mismatch` — STALE (evidence_other_release): A manifest that disagrees with the restored rows is detected.
+- `backup.oracle.fingerprint` — STALE (evidence_other_release): Restored schema and rows match the fingerprint taken in the same snapshot as the dump.
+- `backup.recovery.drill` — STALE (evidence_other_release): A restore drill runs in an isolated database, measures recovery time and recovery point, and leaves the live site untouched.
+- `backup.recovery.newer-data` — STALE (evidence_other_release): A restore that would drop newer data is refused unless the operator says so.
 - `backup.idempotency.retry` — UNKNOWN (no_test): Retrying an interrupted backup or restore leaves one consistent result.
 
 ### Indicators
 
 | Indicator | Catalog metric | Status | Value | Baseline | n | Release |
 |---|---|---|---|---|---|---|
-| Correct function is the first search result | not in catalog | MEASURED | 72.5% | 32.5% | 40 | 0.8.0-beta.22 |
-| Correct function is in the first five results | AD06 | MEASURED | 90% | 35% | 40 | 0.8.0-beta.22 |
-| Correct function is in the first five results, on new questions the search was never adjusted to | AD06 | MEASURED | 79.2% | 16.7% | 24 | 0.8.0-beta.22 |
-| Mean reciprocal rank of search | not in catalog | MEASURED | 0.801 | 0.331 | 40 | 0.8.0-beta.22 |
-| Queries with no answer return nothing wrong | not in catalog | MEASURED | 100% | — | 6 | 0.8.0-beta.22 |
+| Correct function is the first search result | not in catalog | STALE | 72.5% | 32.5% | 40 | 0.8.0-beta.22 |
+| Correct function is in the first five results | AD06 | STALE | 90% | 35% | 40 | 0.8.0-beta.22 |
+| Correct function is in the first five results, on new questions the search was never adjusted to | AD06 | STALE | 79.2% | 16.7% | 24 | 0.8.0-beta.22 |
+| Mean reciprocal rank of search | not in catalog | STALE | 0.801 | 0.331 | 40 | 0.8.0-beta.22 |
+| Queries with no answer return nothing wrong | not in catalog | STALE | 100% | — | 6 | 0.8.0-beta.22 |
 | Time to find and use the right function | ZF01, ZF02 | UNKNOWN (no_published_run) | — | — | — | — |
-| Functions with a description | AD01 | MEASURED | 3488 / 3488 (100%) | — | 3488 | 0.8.0-beta.22 |
-| Functions with a declared role | AD01 | MEASURED | 3488 / 3488 (100%) | — | 3488 | 0.8.0-beta.22 |
-| Functions with a declared layer | AD01 | MEASURED | 3488 / 3488 (100%) | — | 3488 | 0.8.0-beta.22 |
+| Functions with a description | AD01 | MEASURED | 3843 / 3846 (99.9%) | — | 3846 | 0.9.9 |
+| Functions with a declared role | AD01 | MEASURED | 3828 / 3846 (99.5%) | — | 3846 | 0.9.9 |
+| Functions with a declared layer | AD01 | MEASURED | 3839 / 3846 (99.8%) | — | 3846 | 0.9.9 |
 | Functions that say when to use and when to avoid them | AD08 | UNKNOWN (not_collected) | — | — | — | — |
 | Capabilities with an example that runs | BR05 | UNKNOWN (not_collected) | — | — | — | — |
 | Tokens per accepted task compared with the baseline | PE01 | UNKNOWN (no_published_run) | — | — | — | — |
@@ -78,8 +126,8 @@ What is measured today, what is not, and which run proves it. `UNKNOWN` means no
 | Stock, cash, receivables, payables and ledger reconcile | TR01 | UNKNOWN (not_collected) | — | — | — | — |
 | Upgrades that succeed | TR05, TR06, ZF09 | UNKNOWN (not_collected) | — | — | — | — |
 | Measured recovery time and recovery point | OP02, OP03, OP05 | UNKNOWN (not_collected) | — | — | — | — |
-| Required claims with proof on this release | BR02 | MEASURED | 47 / 55 (85.5%) | — | 55 | 0.8.0-beta.22 |
-| Critical gates met on this release | TR09 | MEASURED | 5 / 12 (41.7%) | — | 12 | 0.8.0-beta.22 |
+| Required claims with proof on this release | BR02 | UNKNOWN (no_data) | — | — | — | — |
+| Critical gates met on this release | TR09 | UNKNOWN (no_data) | — | — | — | — |
 
 ## Experiments
 

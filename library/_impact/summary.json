@@ -15,34 +15,35 @@
  ],
  "libraries": {
   "open-silk": {
-   "latest": "0.8.0-beta.22",
+   "latest": "0.9.9",
    "releases": [
     "0.8.0-beta.21",
-    "0.8.0-beta.22"
+    "0.8.0-beta.22",
+    "0.9.9"
    ],
    "totals": {
     "required_claims_verified": {
-     "numerator": 47,
+     "numerator": 0,
      "denominator": 55,
-     "percent": 85.5
+     "percent": 0
     },
     "required_cells_verified": {
-     "numerator": 18,
+     "numerator": 0,
      "denominator": 26,
-     "percent": 69.2
+     "percent": 0
     },
     "critical_gates_met": {
-     "numerator": 5,
+     "numerator": 0,
      "denominator": 12,
-     "percent": 41.7
+     "percent": 0
     },
     "required_cells_by_state": {
-     "PASS": 18,
+     "PASS": 0,
      "FAIL": 0,
-     "PARTIAL": 3,
+     "PARTIAL": 0,
      "BLOCKED": 0,
      "UNKNOWN": 5,
-     "STALE": 0
+     "STALE": 21
     }
    },
    "gates": [
@@ -54,12 +55,15 @@
     {
      "id": "user-role",
      "total": 1,
-     "closed": []
+     "closed": [
+      "security"
+     ]
     },
     {
      "id": "document",
      "total": 2,
      "closed": [
+      "security",
       "oracle"
      ]
     },
@@ -67,6 +71,7 @@
      "id": "uif",
      "total": 2,
      "closed": [
+      "security",
       "oracle"
      ]
     },
@@ -84,7 +89,9 @@
      "id": "backup",
      "total": 3,
      "closed": [
-      "security"
+      "security",
+      "oracle",
+      "recovery"
      ]
     }
    ],
@@ -96,7 +103,7 @@
      "metrics": [],
      "gap": "catalog has Recall@5 only",
      "source": "search_eval",
-     "status": "MEASURED",
+     "status": "STALE",
      "release": "0.8.0-beta.22",
      "n": 40,
      "percent": 72.5,
@@ -110,7 +117,7 @@
       "AD06"
      ],
      "source": "search_eval",
-     "status": "MEASURED",
+     "status": "STALE",
      "release": "0.8.0-beta.22",
      "n": 40,
      "percent": 90,
@@ -124,7 +131,7 @@
       "AD06"
      ],
      "source": "search_holdout",
-     "status": "MEASURED",
+     "status": "STALE",
      "release": "0.8.0-beta.22",
      "n": 24,
      "percent": 79.2,
@@ -137,7 +144,7 @@
      "metrics": [],
      "gap": "not in catalog",
      "source": "search_eval",
-     "status": "MEASURED",
+     "status": "STALE",
      "release": "0.8.0-beta.22",
      "n": 40,
      "value": 0.801,
@@ -150,7 +157,7 @@
      "metrics": [],
      "gap": "catalog has Precision@5 only",
      "source": "search_eval",
-     "status": "MEASURED",
+     "status": "STALE",
      "release": "0.8.0-beta.22",
      "n": 6,
      "percent": 100,
@@ -177,10 +184,10 @@
      ],
      "source": "inventory",
      "status": "MEASURED",
-     "release": "0.8.0-beta.22",
-     "numerator": 3488,
-     "denominator": 3488,
-     "percent": 100
+     "release": "0.9.9",
+     "numerator": 3843,
+     "denominator": 3846,
+     "percent": 99.9
     },
     {
      "id": "metadata.role",
@@ -191,10 +198,10 @@
      ],
      "source": "inventory",
      "status": "MEASURED",
-     "release": "0.8.0-beta.22",
-     "numerator": 3488,
-     "denominator": 3488,
-     "percent": 100
+     "release": "0.9.9",
+     "numerator": 3828,
+     "denominator": 3846,
+     "percent": 99.5
     },
     {
      "id": "metadata.layer",
@@ -205,10 +212,10 @@
      ],
      "source": "inventory",
      "status": "MEASURED",
-     "release": "0.8.0-beta.22",
-     "numerator": 3488,
-     "denominator": 3488,
-     "percent": 100
+     "release": "0.9.9",
+     "numerator": 3839,
+     "denominator": 3846,
+     "percent": 99.8
     },
     {
      "id": "metadata.usage",
@@ -423,11 +430,8 @@
       "BR02"
      ],
      "source": "matrix",
-     "status": "MEASURED",
-     "release": "0.8.0-beta.22",
-     "numerator": 47,
-     "denominator": 55,
-     "percent": 85.5
+     "status": "UNKNOWN",
+     "reason": "no_data"
     },
     {
      "id": "evidence.gates",
@@ -437,11 +441,8 @@
       "TR09"
      ],
      "source": "matrix",
-     "status": "MEASURED",
-     "release": "0.8.0-beta.22",
-     "numerator": 5,
-     "denominator": 12,
-     "percent": 41.7
+     "status": "UNKNOWN",
+     "reason": "no_data"
     }
    ]
   }
