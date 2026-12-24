@@ -22,6 +22,7 @@
 //   node tools/silk.mjs new --id <nhóm.tên> --title "<tên>" --intent "<ý định>" --rule "<quy tắc>|<đường/dẫn#symbol>[;…]" [--rule …] [--keywords a,b] [--related id,..] [--distinct-from id,..] [--task <mã việc>] [--repo-name owner/tên khi repo không có remote] [--language vi|en]   # 2026-12-16 02:16 PM John UIU-AT-20: tạo sợi mới bằng lệnh (không viết tay), nguồn phải có ở HEAD, ghi biên nhận khi có --task
 //   node tools/silk.mjs evolve --id <nhóm.tên> --rule "<quy tắc>|<đường/dẫn#symbol>[;…]" [--rule …] [--kind <loại>] [--origin native|retrospective --contributor gh:x --from <repo>#<PR>@<sha>] [--task <mã>]   # [2026-12-19 05:17 PM Johnny Chu - Chu Hoàng Anh] SCG-9 — EVOLVE bằng lệnh: Rnn kế tiếp, tăng bản phụ, Lịch sử + Ghi công
 //   node tools/silk.mjs project <id> --repo <dir> [--level card|essence|context] [--budget N] [--stale]   # Open Neuralese: phép chiếu JSON (open_neuralese@1)
+//   node tools/silk.mjs loop [<repo:L-nn>] --repo <open-silk> [--with owner/repo=<dir>]… [--evidence [owner/repo=]<sổ>]… [--ledger <tệp json> | (tự chạy kiem-loi-da-gap của --repo)] [--open-ba <dir>] [--all] [--json]   # [2026-12-24 09:04 PM Johnny Chu - Chu Hoàng Anh] EXP-LOOP FL-07: bảy đoạn LL1–LL7 của mỗi bài học (Silk Thread §1c)
 //   node tools/silk.mjs maturity --repo <dir> [--with owner/repo=<dir>]… [--evidence [owner/repo=]<sổ>]… [--library <platform>] [--silk <id>] [--json | --md]   # [2026-12-20 12:25 AM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-10: mức trưởng thành M1–M5 tính từ bằng chứng
 //   node tools/silk.mjs bind --repo <dir> --id <id> --rule R01 --role positive|systematic|negative|limit|check|detects|na-negative|na-check --case "<tệp>::<tên ca | mã phép kiểm>"   # nối quy tắc với ca test / phép kiểm có thật
 //   node tools/silk.mjs --self-test
@@ -54,6 +55,7 @@ import { duplicateIntents, inbound, ledgerSelfTest, RELATIONS, relationFindings,
 import { offlineSelfTest, offlineSilk } from './lib/silk-offline.mjs'; // [2026-12-16 12:08 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-C12
 import { maturity, maturityMarkdown, maturityText, silkBind } from './lib/silk-maturity.mjs'; // [2026-12-20 12:25 AM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-10
 import { maturitySelfTest } from './lib/silk-maturity-test.mjs';
+import { learningLoop, loopSelfTest, loopText } from './lib/silk-loop.mjs'; // [2026-12-24 09:04 PM Johnny Chu - Chu Hoàng Anh] EXP-LOOP FL-07
 import { reconcileSelfTest, reconcileSilk, repinText } from './lib/silk-reconcile.mjs'; // [2026-12-15 11:01 PM Johnny Chu - Chu Hoàng Anh] MAT-16d
 
 const SCHEMA = 'bizcity_silk_thread@1';
@@ -264,6 +266,14 @@ export function stale(repo, ref = 'origin/main', dir = 'docs/silk') {
   });
 }
 
+/** [2026-12-24 09:04 PM Johnny Chu - Chu Hoàng Anh] EXP-LOOP FL-07 — ca của `loop` (thuần, không Git). */
+function loopOnly() {
+  let ran = 0; const fails = [];
+  loopSelfTest((name, ok) => { ran += 1; if (!ok) fails.push(name); });
+  if (fails.length) { console.error('SILK loop self-test HỎNG: ' + fails.join(', ')); process.exit(1); }
+  console.log(`SILK loop self-test ĐẠT (${ran} ca)`);
+}
+
 /** Ca của `maturity` chạy thành bước riêng (`silk.mjs maturity --self-test`): không phụ thuộc phần còn lại nên chạy song song được. */
 function maturityOnly() {
   const fails = []; let ran = 0;
@@ -375,7 +385,7 @@ function selfTest() {
 }
 
 function main(argv) {
-  if (argv.includes('--self-test')) return argv[0] === 'maturity' ? maturityOnly() : selfTest();
+  if (argv.includes('--self-test')) return argv[0] === 'maturity' ? maturityOnly() : argv[0] === 'loop' ? loopOnly() : selfTest();
   const opt = (name, def) => { const i = argv.indexOf(name); return i > -1 ? argv[i + 1] : def; };
   // [2026-12-15 11:14 PM Johnny Chu - Chu Hoàng Anh] MAT-16e — --with owner/repo=<thư mục> (lặp được) ⇒ { 'owner/repo': thư mục }; không có ⇒ null
   const withRepos = () => { const w = {}; argv.forEach((a, i) => { const m = a === '--with' ? /^([\w.-]+\/[\w.-]+)=(.+)$/.exec(argv[i + 1] ?? '') : null; if (m) w[m[1]] = resolve(m[2]); }); return Object.keys(w).length ? w : null; };
@@ -588,6 +598,31 @@ function main(argv) {
       const r = maturity([{ dir: repo, evidence: books[''] ?? books[String(ownRepo(repo)).toLowerCase()] }, ...others], { dir, library: opt('--library', null), only: opt('--silk', null) });
       console.log(argv.includes('--json') ? JSON.stringify(r, null, 2) : argv.includes('--md') ? maturityMarkdown(r) : maturityText(r));
     } catch (e) { console.error(`✘ ${e.message}`); process.exitCode = 2; }
+  } else if (cmd === 'loop') {
+    // [2026-12-24 09:04 PM Johnny Chu - Chu Hoàng Anh] EXP-LOOP FL-07 — chỉ đọc; thoát 0 cả khi chưa bài học nào lên đoạn cao (bảng để xem). Sổ lỗi: --ledger <tệp> hoặc chạy tools/kiem-loi-da-gap.mjs của --repo (kèm --kho cho repo ở --with)
+    const all = (k) => argv.flatMap((x, i) => (x === k && i + 1 < argv.length ? [argv[i + 1]] : []));
+    const books = Object.fromEntries(all('--evidence').map((x) => { const m = /^([\w.-]+\/[\w.-]+)=(.+)$/.exec(x); return m ? [m[1].toLowerCase(), resolve(m[2])] : ['', resolve(x)]; }));
+    const w = withRepos() ?? {};
+    try {
+      let recs;
+      if (opt('--ledger', null)) recs = JSON.parse(readFileSync(resolve(opt('--ledger')), 'utf8'));
+      else {
+        const tool = join(repo, 'tools', 'kiem-loi-da-gap.mjs');
+        if (!existsSync(tool)) throw new Error('--repo không có tools/kiem-loi-da-gap.mjs; đưa --ledger <tệp json>');
+        const kho = Object.entries(w).flatMap(([n, d]) => ['--kho', `${n.split('/').pop()}=${d}`]);
+        let out; try { out = execFileSync(process.execPath, [tool, '--json', ...kho], { cwd: repo, encoding: 'utf8', maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'ignore'] }); } catch (e) { out = String(e.stdout ?? ''); }
+        recs = JSON.parse(out);
+      }
+      const m = maturity([{ dir: repo, evidence: books[''] ?? books[String(ownRepo(repo)).toLowerCase()] }, ...Object.entries(w).map(([name, d]) => ({ dir: d, name, evidence: books[name.toLowerCase()] }))], { dir, library: opt('--library', null) });
+      const silks = m.repos.flatMap((r) => r.silks.map((s) => ({ ...s, repo: r.repo })));
+      const links = [repo, ...Object.values(w)].flatMap((r) => failureLinks(r, dir));
+      let openBa = null;
+      if (opt('--open-ba', null)) { try { openBa = (JSON.parse(execFileSync('git', ['-C', resolve(opt('--open-ba')), 'show', 'HEAD:catalog/upstream-snapshot.json'], { encoding: 'utf8', maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'ignore'] })).experience?.items ?? []).map((x) => x.failure_ref); } catch { openBa = null; } }
+      const commits = Object.fromEntries(m.repos.map((r) => [r.repo, r.commit]));
+      const query = arg && !arg.startsWith('--') ? arg : null;
+      const r = learningLoop(recs, { silks, links, openBa, only: query, all: argv.includes('--all'), commits });
+      console.log(argv.includes('--json') ? JSON.stringify(r, null, 2) : loopText(r));
+    } catch (e) { console.error(`✘ ${e.message}`); process.exitCode = 2; }
   } else if (cmd === 'bind') {
     try {
       const r = silkBind(repo, { id: opt('--id', null), rule: opt('--rule', null), role: opt('--role', null), target: opt('--case', null), dir });
@@ -616,7 +651,7 @@ function main(argv) {
     console.log(JSON.stringify(r, null, 2));
     if (r.status !== 'OK') process.exit(1);
   } else {
-    console.log('dùng: silk.mjs check|index|find "<ý định>"|show <id>|project <id> [--level card|essence|context] [--budget N]|impact|gate|readme|daily|stale|failures [<repo:L-nn>]|kpi|maturity|bind|publish --repo <dir> [--dir docs/silk]; silk.mjs --self-test'); // [2026-12-15 04:23 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-03 — câu dùng có project
+    console.log('dùng: silk.mjs check|index|find "<ý định>"|show <id>|project <id> [--level card|essence|context] [--budget N]|impact|gate|readme|daily|stale|failures [<repo:L-nn>]|loop [<repo:L-nn>]|kpi|maturity|bind|publish --repo <dir> [--dir docs/silk]; silk.mjs --self-test'); // [2026-12-15 04:23 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-03 — câu dùng có project
     process.exit(2);
   }
 }

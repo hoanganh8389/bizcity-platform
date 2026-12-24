@@ -51,7 +51,7 @@ Một bài học trong Failure Ledger đi qua bảy đoạn, cộng dồn (hụt
 | LL6 Reused | việc sau tra Silk trước commit mã, REUSE / EVOLVE, có lượt test PASS | cổng M4 (§7d) |
 | LL7 Adaptive | chạy lại sau ≥ 3 ngày vẫn PASS, có vòng NO-OP, không tái phát | cổng M5 (§7d) |
 
-M1–M5 gắn với một Silk, LL gắn với một bài học; hai thang dùng chung bằng chứng, không quy đổi số. Bản ghi tính ra `learning_loop@1` (chỉ con trỏ, không chép dữ liệu) và bộ ghép `silk.mjs loop`: [PHASE-003 · 60-HOP-DONG-VONG-HOC](../phases/PHASE-003-FAILURE-LEDGER/60-HOP-DONG-VONG-HOC.md) (thiết kế, chưa có mã). Tái dùng chỉ tính bằng biên nhận intake; tái phát trước mắt chỉ đếm bài học "mở lại" trong sổ.
+M1–M5 gắn với một Silk, LL gắn với một bài học; hai thang dùng chung bằng chứng, không quy đổi số. Bản ghi tính ra `learning_loop@1` (chỉ con trỏ, không chép dữ liệu) và bộ ghép `silk.mjs loop`: [PHASE-003 · 60-HOP-DONG-VONG-HOC](../phases/PHASE-003-FAILURE-LEDGER/60-HOP-DONG-VONG-HOC.md) · lệnh `node tools/silk.mjs loop [<repo:L-nn>] --repo <open-silk> [--with owner/repo=<dir>]… [--open-ba <dir>] [--json]`. Tái dùng chỉ tính bằng biên nhận intake; tái phát trước mắt chỉ đếm bài học "mở lại" trong sổ.
 
 ## 2. Tệp và vị trí
 

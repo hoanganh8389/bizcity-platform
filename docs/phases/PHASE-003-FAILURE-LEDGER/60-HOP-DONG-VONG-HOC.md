@@ -3,7 +3,7 @@
 <!-- [2026-12-24 08:41 PM Johnny Chu - Chu Hoàng Anh] EXP-LOOP — đề xuất hợp đồng `learning_loop@1`: chỉ nối ID và bằng chứng, không chép dữ liệu, không khai tay thêm -->
 <!-- [2026-12-24 08:49 PM Johnny Chu - Chu Hoàng Anh] EXP-LOOP FL-07 — chủ duyệt bốn quyết định (mục 11), tài liệu dời từ open-ba về bizcity-platform PHASE-003 -->
 
-**Trạng thái: chủ duyệt hướng 2026-12-24** (mục 11). Chưa có mã, chưa có schema chạy: tên trường và lệnh `silk.mjs loop` ở mục 6–7 là thiết kế, chốt khi viết bộ ghép (gói FL-07 của [PHASE-003](README.md)). Định nghĩa LL1–LL7 đã ghi vào chuẩn [Silk Thread §1c](../../standard/BIZCITY-SILK-THREAD-v1.md).
+**Trạng thái: chủ duyệt hướng 2026-12-24** (mục 11). Bộ ghép `node tools/silk.mjs loop` đã có (`tools/lib/silk-loop.mjs`, tự kiểm `silk.mjs loop --self-test`); kết quả đo thật ở mục 13. Gói FL-07 của [PHASE-003](README.md). Định nghĩa LL1–LL7 đã ghi vào chuẩn [Silk Thread §1c](../../standard/BIZCITY-SILK-THREAD-v1.md).
 
 Đo ngày 2026-12-24 ở các commit main: open-silk `d6a2fa82`, open-ba `1370e7b6`, bizcity-platform `45b4fde3`.
 Tài liệu đi tiếp [open-ba `docs/DANH-GIA-TRUONG-THANH-VONG-HOC.md`](https://github.com/hoanganh8389/open-ba/blob/main/docs/DANH-GIA-TRUONG-THANH-VONG-HOC.md) và trả lời điểm nghẽn N5 (hai thước đo vênh nhau) cùng N6 (tái dùng không để lại biên nhận).
@@ -139,7 +139,7 @@ Hai chỗ đang buộc khai trùng, **chủ chốt bỏ** (Q-LL-3): (1) dòng `S
 ## 10. Lộ trình bốn bước
 
 1. **Hợp đồng** ✔ 2026-12-24: chủ duyệt mục 5 và mục 7; định nghĩa LL1–LL7 ghi vào chuẩn Silk Thread §1c.
-2. **Bộ ghép**: `silk.mjs loop` đọc mười nguồn ở mục 4, in `learning_loop@1`; test với L-233 và L-228 … L-232, L-242 (kỳ vọng LL3, các đoạn trên UNKNOWN / FAIL kèm mã chặn đúng).
+2. **Bộ ghép** ✔ 2026-12-24: `silk.mjs loop` in `learning_loop@1`; đo thật ở mục 13.
 3. **Open BA đổi nhãn**: scoreboard thay "vòng khép kín" bằng cột theo đoạn; thêm BA-REUSE = số bài học đạt LL6.
 4. **Đẩy một bài học lên LL7**: L-233 là ứng viên (đã LL3). Cần: bằng chứng lên main (N1), `silk-review` cho `trust.idempotency` (N2), một việc sau đi qua intake REUSE (N6), chạy lại từ 2026-12-27.
 
@@ -166,6 +166,26 @@ node <bizcity-platform>/tools/silk.mjs maturity --repo <open-silk> --json
 # F7: con trỏ kinh nghiệm của Open BA
 npm run sync -- --local <thư mục bản main> && npm run scoreboard -- --sources <thư mục bản main>
 ```
+
+## 13. Đo thật lần đầu (2026-12-24) <!-- [2026-12-24 09:04 PM Johnny Chu - Chu Hoàng Anh] EXP-LOOP FL-07 — bộ ghép silk.mjs loop đã có, đo thật trên main -->
+
+Lệnh (bản main, cây sạch: open-silk `d6a2fa82`, open-ketoan `9ea0b3b0b`, open-ba `1370e7b6`):
+
+```bash
+node tools/silk.mjs loop --repo <open-silk> --with hoanganh8389/open-ketoan=<open-ketoan> --open-ba <open-ba>   # thêm --json để có bản ghi đủ mười trường
+```
+
+Kết quả: 11 bài học nối Silk · đạt tới **LL1 11 · LL2 11 · LL3 6 · LL4 0 · LL5 0 · LL6 0 · LL7 0**.
+
+| Bài học | Đoạn | Chặn ở đoạn kế |
+|---|---|---|
+| L-228, L-229, L-230, L-231, L-232, L-242 | LL3 | LL4 UNKNOWN `NO_RUN_RECEIPT` (chưa có biên nhận chạy ở commit đo) |
+| L-233 | LL2 | LL3 STALE `CONTROL_STALE` |
+| L-211, L-212, L-213, L-234 | LL2 | LL3 FAIL `NO_CONTROL` (chưa có đối chứng đỏ/xanh) |
+
+**Phát hiện:** scoreboard Open BA ghi "7 vòng khép kín" (ảnh chụp ở open-silk `61f59905`), bộ ghép đo ra 6 ở LL3. Chỗ lệch là L-233: đợt A (open-ketoan `409581c40`, `05d72e68d`) sửa tệp test tính chất sau lượt đối chứng, băm `b63f815e…` thành `1a55c561…`, nên đối chứng đỏ/xanh ở `fl-doi-chung.json` hết hiệu lực. Muốn L-233 về lại LL3: chạy lại đối chứng trên tệp test hiện tại rồi ghi lượt mới. Đây đúng là thứ hợp đồng nhắm tới: con số tính lại ở commit đo, không giữ trạng thái cũ.
+
+Đoạn trên LL3 chưa ai đạt vì các nguyên nhân đã biết ở đánh giá trưởng thành: bằng chứng chạy không ở main (N1), chưa Silk nào có `silk-review` (`SCOPE_NOT_REVIEWED`, N2), chưa việc nào qua intake (`NO_VERIFIED_REUSE`, N6).
 
 Tài liệu này là ảnh chụp ngày 2026-12-24. Khi bộ ghép có, bản ghi sinh tự động mới là nguồn chính.
 
