@@ -37,6 +37,22 @@ Chủ dự án chốt 2026-12-20: Failure Ledger là bộ nhớ kinh nghiệm tr
 - Trước khi lập kế hoạch: `find` và `dupes` cho sợi, `kiem-loi-da-gap --tra` cho bài học. Tra, lập chỉ mục, chép hay thêm liên kết chỉ là **khám phá**; truyền thừa chỉ tính khi repo nhận tự chạy ca liên quan và có bằng chứng.
 - Tăng trưởng: open-silk `node tools/kiem-loi-da-gap.mjs --tang-truong`. Bằng chứng xử lý giao dịch và biên nhận chạy test là hai loại riêng; không đưa bill, khách, nhân sự, sao kê vào sổ hay sợi.
 
+### 1c. Các đoạn của vòng học (LL1–LL7) <!-- [2026-12-24 08:49 PM Johnny Chu - Chu Hoàng Anh] EXP-LOOP FL-07 — chủ duyệt Q-LL-1…4 -->
+
+Một bài học trong Failure Ledger đi qua bảy đoạn, cộng dồn (hụt đoạn dưới thì không có đoạn trên), tính ra từ nguồn sẵn có, không khai. Bảng nào báo "vòng học" phải nói rõ đếm tới đoạn nào; "vòng khép kín" không dùng làm nhãn khi không kèm đoạn.
+
+| Đoạn | Điều kiện | Nguồn |
+|---|---|---|
+| LL1 Recorded | bài học có trong sổ, nguyên nhân khác `unknown` | sổ lỗi |
+| LL2 Guarded | đã sửa, có test nêu ở Cách phòng, tính chất có mã | sổ lỗi, `stability-properties.json` |
+| LL3 Proven | đối chứng đỏ/xanh còn hiệu lực (`controlProof: red-green`) | `fl-doi-chung.json` |
+| LL4 Verified | biên nhận chạy PASS ở commit đo, test không đổi sau lượt (`learningState: verified`) | sổ bằng chứng, `trust-evidence.json` |
+| LL5 Published | Silk nối hai chiều, sợi qua M1, có trong chỉ mục Open BA | §1b, §7d, Open BA |
+| LL6 Reused | việc sau tra Silk trước commit mã, REUSE / EVOLVE, có lượt test PASS | cổng M4 (§7d) |
+| LL7 Adaptive | chạy lại sau ≥ 3 ngày vẫn PASS, có vòng NO-OP, không tái phát | cổng M5 (§7d) |
+
+M1–M5 gắn với một Silk, LL gắn với một bài học; hai thang dùng chung bằng chứng, không quy đổi số. Bản ghi tính ra `learning_loop@1` (chỉ con trỏ, không chép dữ liệu) và bộ ghép `silk.mjs loop`: [PHASE-003 · 60-HOP-DONG-VONG-HOC](../phases/PHASE-003-FAILURE-LEDGER/60-HOP-DONG-VONG-HOC.md) · lệnh `node tools/silk.mjs loop [<repo:L-nn>] --repo <open-silk> [--with owner/repo=<dir>]… [--open-ba <dir>] [--json]`. Tái dùng chỉ tính bằng biên nhận intake; tái phát trước mắt chỉ đếm bài học "mở lại" trong sổ.
+
 ## 2. Tệp và vị trí
 
 `docs/silk/<id>.silk.md`, `id` dạng `nhóm.tên` (vd `inventory.transfer-request`). Index sinh máy: `docs/silk/index.json` (không sửa tay). Khuôn: [`templates/silk-thread/TEMPLATE.silk.md`](../../templates/silk-thread/TEMPLATE.silk.md).
@@ -263,6 +279,7 @@ Chưa có số nào. Thiết kế so sánh bốn nhóm (từ đầu · lõi · l
 
 ## 11. Lịch sử
 
+- **Bổ sung vòng học (2026-12-24):** §1c bảy đoạn LL1–LL7 của một bài học. Chỉ là chữ; không đổi frontmatter, công cụ, index, không bump `bizcity_silk_thread@1`. <!-- [2026-12-24 08:49 PM Johnny Chu - Chu Hoàng Anh] EXP-LOOP FL-07 — chủ duyệt Q-LL-1…4 -->
 - **Bổ sung định vị (2026-12-19):** §0 dẫn tới canon "Silk là kinh nghiệm thực tế chuyển giao được". Chỉ là chữ; không đổi frontmatter, công cụ, index, không bump `bizcity_silk_thread@1`. <!-- [2026-12-19 05:58 PM Johnny Chu - Chu Hoàng Anh] EXP — chủ chốt 2026-12-19: Silk là kinh nghiệm thực tế chuyển giao được (lớp kinh nghiệm); không thêm loại Silk, schema, index, engine hay runtime -->
 - **Bổ sung One Silk Rule (2026-12-16, nháp chờ chủ duyệt):** §3b hồ sơ `kind` (business mặc định) + `property_refs`, SILK-14, `find --kind`. Sợi cũ, index cũ không đổi; không bump `bizcity_silk_thread@1`. <!-- [2026-12-16 10:56 PM Johnny Chu - Chu Hoàng Anh] ONE-SILK lát A -->
 
