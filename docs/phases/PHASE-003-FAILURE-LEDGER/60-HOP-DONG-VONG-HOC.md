@@ -187,6 +187,20 @@ Kết quả: 11 bài học nối Silk · đạt tới **LL1 11 · LL2 11 · LL3 
 
 Đoạn trên LL3 chưa ai đạt vì các nguyên nhân đã biết ở đánh giá trưởng thành: bằng chứng chạy không ở main (N1), chưa Silk nào có `silk-review` (`SCOPE_NOT_REVIEWED`, N2), chưa việc nào qua intake (`NO_VERIFIED_REUSE`, N6).
 
+### 13a. Đo lại sau khi biên nhận được commit (2026-12-24) <!-- [2026-12-24 11:49 PM Johnny Chu - Chu Hoàng Anh] EXP-LOOP LL4 — open-silk ADR-0016 §8 -->
+
+N1 đã gỡ cho LL4: open-silk ADR-0016 §8 cho phép commit **gói biên nhận đã lọc** `docs/trust/bien-nhan/` (chỉ manifest + JUnit của lượt test đạt, cây sạch, gắn `--fl L-xxx`; ghi bằng `tools/cong-bo-bien-nhan.mjs`, `kiem-loi-da-gap` đọc mặc định). Đối chứng L-233 đã chạy lại (open-silk #961).
+
+| PR open-silk | Lượt | Bài học lên LL4 |
+|---|---|---|
+| #970 | hai tệp test BA-1 | L-228, L-229, L-230, L-231 (dùng chung tệp test) |
+| #971 | hai tệp test BA-C4 | L-232, L-242 |
+| #972 | hai tệp test open-ketoan (đọc qua `--kho`) | L-233 |
+
+Cùng lệnh trên main (open-silk `27e501c7`, open-ketoan `b6e0cd1d4`): **LL1 11 · LL2 11 · LL3 7 · LL4 7 · LL5 0 · LL6 0 · LL7 0**. Open BA #6 ghi cùng con số.
+
+Biên nhận khớp theo **tệp test**, không theo mã bài học: một lượt của tệp test nâng mọi bài học dẫn tệp đó. Lượt đo trên máy (`environment.type: local`), CI vẫn khoá. Còn chặn: L-211, L-212, L-213, L-234 ở LL3 (`NO_CONTROL`); LL5 cần `silk-review` của người; LL6 cần việc qua intake; LL7 chạy lại từ 2026-12-27.
+
 Tài liệu này là ảnh chụp ngày 2026-12-24. Khi bộ ghép có, bản ghi sinh tự động mới là nguồn chính.
 
 Lịch sử: bản đề xuất đầu mở ở open-ba #4 (2026-12-24), dời về đây theo Q-LL-2.
