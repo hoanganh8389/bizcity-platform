@@ -18,7 +18,7 @@ Hôm nay vòng học **Failure Ledger → Property Test → Silk → Open BA →
 
 | Câu hỏi | Open BA trả lời | Chuẩn Silk (M4/M5) trả lời | Failure Ledger trả lời |
 |---|---|---|---|
-| L-233 đã "nối Silk" chưa? | có (`silks: [trust.idempotency]`) | chưa có dòng `Lỗi đã biết` / chưa bind | cột "Nối Silk" trống |
+| L-233 đã "nối Silk" chưa? | có (`silks: [trust.idempotency]`) | chưa có dòng `Lỗi đã biết` / chưa bind | cột "Nối Silk" không tính (chỉ đếm chiều sợi) |
 | Vòng của L-233 đã khép chưa? | **khép** (sửa + test + đỏ/xanh) | **mở** (`LEARNING_LOOP_OPEN`) | `learningState: candidate` |
 | Đã ai dùng lại bài học này chưa? | không đo (BA-REUSE UNKNOWN) | `NO_VERIFIED_REUSE` | không đo |
 
@@ -126,7 +126,7 @@ Mỗi thông tin người làm phải nhập, ghi một lần ở một chỗ, p
 | Quyết định trước khi code | `silk.mjs intake start` | biên nhận intake |
 | Lượt rà phạm vi | `docs/silk/REVIEW.md` (người, không agent) | cổng M1 |
 
-Hai chỗ đang buộc khai trùng, **chủ chốt bỏ** (Q-LL-3): (1) dòng `Silk: REUSE …` trong commit **và** biên nhận intake: giữ biên nhận, dòng commit chỉ còn là nhắc; (2) cột "Nối Silk" của Failure Ledger **và** mã `trust.*` trong dòng: cột tính ra từ `silks`, không gõ tay.
+Hai chỗ đang buộc khai trùng, **chủ chốt bỏ** (Q-LL-3): (1) dòng `Silk: REUSE …` trong commit **và** biên nhận intake: giữ biên nhận, dòng commit chỉ còn là nhắc; (2) cột "Nối Silk" của Failure Ledger **và** mã `trust.*` trong dòng: cột tính ra từ `silks`. <!-- [2026-12-24 09:44 PM Johnny Chu - Chu Hoàng Anh] EXP-LOOP Q-LL-3 — sửa sai: cột đã tính bằng máy nhưng một chiều (open-silk #962) --> Sửa sai bản trước: cột này **không** gõ tay mà đã tính bằng máy, nhưng chỉ đếm chiều sợi (mục "Lỗi đã biết"), bỏ qua mã Trust Silk của dòng sổ, nên ra 0/199. open-silk #962 tính từ hai chiều: main 0/199 → 11/199, khớp Open BA.
 
 ## 9. Không làm
 
@@ -151,7 +151,7 @@ Chủ duyệt cả bốn phương án gợi ý ("đồng ý, để về bizcity 
 |---|---|---|
 | Q-LL-1 | Tên các đoạn, nhãn scoreboard | Dùng bảy đoạn LL1–LL7 (mục 5). Scoreboard Open BA đổi "vòng khép kín" thành "đã chứng minh đỏ/xanh (LL3)" và thêm cột LL4–LL7. |
 | Q-LL-2 | Nơi đặt bộ ghép | (A) bizcity-platform `silk.mjs loop`, cạnh `maturity`; Open BA chỉ đọc. Hợp đồng và tài liệu ở PHASE-003 của bizcity-platform. |
-| Q-LL-3 | Hai chỗ khai trùng | Bỏ cả hai: tái dùng chỉ tính bằng biên nhận intake (dòng `Silk: REUSE` trong commit chỉ còn là nhắc); cột "Nối Silk" của Failure Ledger tính từ mã `trust.*`, không gõ tay. |
+| Q-LL-3 | Hai chỗ khai trùng | Bỏ cả hai: tái dùng chỉ tính bằng biên nhận intake (dòng `Silk: REUSE` trong commit chỉ còn là nhắc); cột "Nối Silk" của Failure Ledger tính từ hai chiều (mã `trust.*` của dòng + "Lỗi đã biết" của sợi) — open-silk #962. |
 | Q-LL-4 | Đếm tái phát | Hai bước: trước mắt chỉ đếm bài học chuyển "mở lại" trong sổ (máy đếm từ lịch sử Git); sau đó thêm "lỗi mới trùng nguyên nhân" khi có người gắn liên kết lúc ghi dòng mới. Agent chỉ gợi ý ứng viên, không tự gắn. |
 
 Việc theo sau, mỗi việc ở đúng repo và lane của nó: bộ ghép `silk.mjs loop` (bizcity-platform); đổi nhãn scoreboard, đọc `loop --json` (open-ba); cột "Nối Silk" tính ra và đếm "mở lại" (open-silk `kiem-loi-da-gap`).
