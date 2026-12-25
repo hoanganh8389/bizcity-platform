@@ -1,5 +1,11 @@
 # Changelog
 
+## [Chưa phát hành] — Thư viện về dưới 32 MB: prune lại, giữ bản bộ đánh giá ghim <!-- [2026-12-25 08:40 PM Johnny Chu - Chu Hoàng Anh] LCL-32MB -->
+
+- Thế hệ 42 (nạp bù 13 bản open-silk 0.8.0 → 0.9.9) không prune, `library/` lên 93 MB, vượt giới hạn 32 MB của tracking-open-library: bizcity.vn đứng ở thế hệ 41 từ 2026-12-22.
+- `tools/library-prune.mjs` giữ thêm bản mà `library/_agent/eval/cases.json` ghim (hiện open-silk 0.8.0-beta.22), vì bỏ bản đó thì `library-agent build` gãy. Chủ chọn cách này ngày 2026-12-25.
+- Chạy `prune --keep 2 --write` (bỏ 39 tệp), rồi sinh lại `library/index.json`, `_agent/`, `_impact/`. Còn 44 tệp, 19,1 MB; open-silk giữ 0.8.0-beta.22, 0.9.8, 0.9.9. Điểm bộ đánh giá không đổi.
+
 ## [Chưa phát hành] — ADR-0008 duyệt, C1: công cụ công bố thư viện nhận bên công bố làm tham số <!-- [2026-12-25 08:11 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-CUTOVER C1 -->
 
 - Chủ duyệt ADR-0008 ngày 2026-12-25 (K2). Q-OBA-1: open-ba ký bằng cùng khoá riêng với `key_id` mới `open-ba-library-2026` gắn `hoanganh8389/open-ba`; mục `bizcity-library-2026` của Platform giữ nguyên. Q-OBA-2, Q-OBA-3 theo đề xuất.
