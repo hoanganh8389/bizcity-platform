@@ -1,5 +1,12 @@
 # Changelog
 
+## [Chưa phát hành] — ADR-0008 duyệt, C1: công cụ công bố thư viện nhận bên công bố làm tham số <!-- [2026-12-25 08:11 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-CUTOVER C1 -->
+
+- Chủ duyệt ADR-0008 ngày 2026-12-25 (K2). Q-OBA-1: open-ba ký bằng cùng khoá riêng với `key_id` mới `open-ba-library-2026` gắn `hoanganh8389/open-ba`; mục `bizcity-library-2026` của Platform giữ nguyên. Q-OBA-2, Q-OBA-3 theo đề xuất.
+- `tools/library-activity.mjs`: `LIB_PUBLISHERS` (Platform, open-ba), `libPublisher()`, `nextGeneration()`; `buildManifest` nhận `publisherSlug`; `publish-library` / `check-library` nhận `--publisher <owner/repo>` và `--root <bản sao repo>`, `publish-library` thêm `--after <manifest bên kia>…` (thế hệ = max + 1); `check-library` còn bắt manifest có `publisher.repo_slug` khác bên công bố. `LIB_TRUSTED` có hai mục, chung khoá công khai.
+- SC-LA-7 (trong `--self-test`): ký đúng / nhầm `key_id` giữa hai bên, manifest bên này không qua check của bên kia, thế hệ chung, mỗi bên đúng một khoá tin cậy.
+- Mặc định không đổi: không cờ ⇒ Platform; `library/manifest.json` thế hệ 42 giữ nguyên. Chưa có gì ở open-ba `library/` (C3), plugin chưa đổi (C4).
+
 ## [Chưa phát hành] — Open BA: tên hiển thị mới của Open Library <!-- [2026-12-22 01:45 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA -->
 
 - Chủ chốt 2026-12-22: Open Library đổi tên hiển thị thành **Open BA** (Open Business Analysis), repo độc lập [hoanganh8389/open-ba](https://github.com/hoanganh8389/open-ba) (MIT, public). Tên cũ là tên gọi khác.
