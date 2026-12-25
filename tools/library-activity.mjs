@@ -188,13 +188,13 @@ export function checkFiles(m, dir) {
   return out;
 }
 
-export function buildManifest({ dir, repoSlug, repoId, sourceSha, snapshot, release = null, generation, files, evidence = [], publisherSha, generatedAt = new Date().toISOString().replace(/\.\d+Z$/, 'Z'), templates = ['bizcity_library_index@1', 'bizcity_symbol_changes@1', 'bizcity_symbol_inventory@1'] }) {
+export function buildManifest({ dir, repoSlug, repoId, sourceSha, snapshot, release = null, generation, files, evidence = [], publisherSha, publisherSlug = LIB_DEFAULT_PUBLISHER, generatedAt = new Date().toISOString().replace(/\.\d+Z$/, 'Z'), templates = ['bizcity_library_index@1', 'bizcity_symbol_changes@1', 'bizcity_symbol_inventory@1'] }) {
   const list = [...new Set(files)].sort().map((path) => { const b = readFileSync(join(dir, path)); return { path, size: b.length, sha256: sha256(b) }; });
   return {
     schema_version: 'bizcity_library_manifest@1',
     template_versions: templates,
     repo_id: repoId, repo_slug: repoSlug, snapshot, release, source_sha: sourceSha,
-    publisher: { repo_slug: 'hoanganh8389/bizcity-platform', sha: publisherSha, tool: TOOL, tool_version: TOOL_VERSION },
+    publisher: { repo_slug: publisherSlug, sha: publisherSha, tool: TOOL, tool_version: TOOL_VERSION }, // [2026-12-25 08:05 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-CUTOVER C1
     generation, scope_hash: scopeHashOf(list), files: list,
     evidence_refs: evidence.map((s) => { const i = s.indexOf(':'); return { type: s.slice(0, i), value: s.slice(i + 1) }; }),
     generated_at: generatedAt,
@@ -424,6 +424,42 @@ const dropRule = (rule) => {
 };
 const RULES = ['schema', 'R-LA-2', 'R-LA-3', 'R-LA-4', 'R-LA-5', 'R-LA-6', 'R-LA-7', 'R-LA-8', 'R-LA-9', 'R-LA-10', 'R-LM-2', 'R-LM-3', 'R-LM-4', 'R-LM-6', 'SIG'];
 
+// [2026-12-25 08:06 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-CUTOVER C1 — SC-LA-7: bên công bố khác Platform (ADR-0008). Ký đúng key_id của bên đó ⇒ VERIFIED; ký nhầm key_id bên kia ⇒ WRONG_PUBLISHER;
+//   manifest của bên này không qua check-library của bên kia; thế hệ = max(cũ, các bên) + 1; mỗi bên công bố có đúng một mục khoá tin cậy, chung khoá công khai (Q-OBA-1).
+function selfTestPublishers() {
+  const bad = [];
+  const OBA = libPublisher('hoanganh8389/open-ba'); const PLAT = libPublisher();
+  try { libPublisher('ai-do/khong-co'); bad.push('bên công bố lạ mà libPublisher không từ chối'); } catch { /* đúng */ }
+  for (const p of [OBA, PLAT]) {
+    const ks = LIB_TRUSTED.keys.filter((k) => k.publisher_repo_slug === p.repoSlug);
+    if (ks.length !== 1 || ks[0].key_id !== p.keyId || ks[0].status !== 'active') bad.push(`${p.repoSlug}: cần đúng một khoá tin cậy active ${p.keyId}`);
+  }
+  if (new Set(LIB_TRUSTED.keys.map((k) => k.public_key)).size !== 1) bad.push('Q-OBA-1: các bên phải chung một khoá công khai');
+  if (validate(SCHEMA, SCHEMA.$defs.trustedKeys, LIB_TRUSTED).length) bad.push('LIB_TRUSTED sai khuôn');
+  if (nextGeneration(null) !== 1 || nextGeneration({ generation: 42 }) !== 43 || nextGeneration({ generation: 3 }, [{ generation: 42 }, null]) !== 43 || nextGeneration(null, [{ generation: 42 }]) !== 43) bad.push('nextGeneration sai');
+  const tmp = mkdtempSync(join(tmpdir(), 'lib-pub-'));
+  try {
+    mkdirSync(join(tmp, 'library/_silk'), { recursive: true });
+    writeFileSync(join(tmp, 'library/_silk/demo.json'), '{"items":[]}\n');
+    const build = (pub, publisherSlug = pub.repoSlug) => buildManifest({ dir: tmp, repoSlug: pub.repoSlug, repoId: pub.repoId, sourceSha: '0'.repeat(40), snapshot: 'merged', generation: 43, files: libFiles(tmp), publisherSha: '1'.repeat(40), publisherSlug, generatedAt: '2026-12-25T00:00:00Z', templates: LIB_TEMPLATES });
+    const m = build(OBA);
+    if (m.publisher.repo_slug !== OBA.repoSlug) bad.push('buildManifest bỏ qua publisherSlug');
+    if (checkManifest(m).length) bad.push(`manifest open-ba sai khuôn: ${checkManifest(m)[0].message}`);
+    const { privateKey, publicKey } = generateKeyPairSync('ed25519');
+    const raw = publicKey.export({ format: 'der', type: 'spki' }).subarray(ED25519_SPKI.length).toString('base64');
+    const keys = { ...LIB_TRUSTED, keys: LIB_TRUSTED.keys.map((k) => ({ ...k, public_key: raw })) };
+    if (signatureState(signManifest(m, privateKey, OBA.keyId), keys) !== 'VERIFIED') bad.push('open-ba ký key_id của mình mà không VERIFIED');
+    if (signatureState(signManifest(m, privateKey, PLAT.keyId), keys) !== 'WRONG_PUBLISHER') bad.push('open-ba ký nhầm key_id Platform mà không WRONG_PUBLISHER');
+    if (signatureState(signManifest(build(PLAT), privateKey, OBA.keyId), keys) !== 'WRONG_PUBLISHER') bad.push('Platform ký nhầm key_id open-ba mà không WRONG_PUBLISHER');
+    writeFileSync(join(tmp, LIB_MANIFEST), `${JSON.stringify(m, null, 2)}\n`);
+    if (checkLibManifest(tmp, OBA).errors.length) bad.push(`check-library open-ba báo lỗi: ${checkLibManifest(tmp, OBA).errors[0]}`);
+    if (!checkLibManifest(tmp, PLAT).errors.some((e) => e.includes('phải là merged'))) bad.push('manifest open-ba lọt qua check-library của Platform');
+    writeFileSync(join(tmp, LIB_MANIFEST), `${JSON.stringify(build(OBA, PLAT.repoSlug), null, 2)}\n`);
+    if (!checkLibManifest(tmp, OBA).errors.some((e) => e.includes('phải là merged'))) bad.push('manifest repo open-ba nhưng publisher Platform lọt qua check-library open-ba');
+  } finally { rmSync(tmp, { recursive: true, force: true }); }
+  return bad;
+}
+
 function selfTestRoundTrip() {
   const bad = [];
   const tmp = mkdtempSync(join(tmpdir(), 'lib-act-'));
@@ -515,7 +551,7 @@ function args(argv) {
     if (['self-test', 'allow-unsigned', 'append', 'json', 'write'].includes(k)) { o[k] = true; continue; }
     const vals = [];
     while (i + 1 < argv.length && !argv[i + 1].startsWith('--')) vals.push(argv[++i]);
-    o[k] = ['files', 'evidence'].includes(k) ? vals : vals[0];
+    o[k] = ['files', 'evidence', 'after'].includes(k) ? vals : vals[0];
   }
   return o;
 }
@@ -523,18 +559,36 @@ const readJson = (p) => JSON.parse(readFileSync(p, 'utf8'));
 
 // [2026-12-11 05:26 PM Johnny Chu - Chu Hoàng Anh] LCL-C03 — manifest của library/ (bên đọc ghim tệp theo source_sha: bất biến, không lệch CDN). Commit nền phải đã chứa mọi tệp (cây library/ sạch khi dựng).
 export const LIB_MANIFEST = 'library/manifest.json';
-const LIB_PUBLISHER = { repoSlug: 'hoanganh8389/bizcity-platform', repoId: 1469851272 };
+// [2026-12-25 08:05 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-CUTOVER C1 — ADR-0008 (duyệt 2026-12-25): bên công bố library/ là tham số (--publisher, --root), mặc định bizcity-platform tới C5.
+//   Q-OBA-1 (chủ chọn 2026-12-25): open-ba ký bằng CÙNG khoá riêng, key_id riêng gắn publisher_repo_slug open-ba. Mục khoá cũ giữ nguyên
+//   ⇒ không site nào báo WRONG_PUBLISHER khi chuyển; đổi lại lộ khoá riêng là mất cả hai bên cùng lúc (ADR-0008 §Hệ quả).
+export const LIB_DEFAULT_PUBLISHER = 'hoanganh8389/bizcity-platform';
+export const LIB_PUBLISHERS = {
+  'hoanganh8389/bizcity-platform': { repoSlug: 'hoanganh8389/bizcity-platform', repoId: 1469851272, keyId: 'bizcity-library-2026' },
+  'hoanganh8389/open-ba': { repoSlug: 'hoanganh8389/open-ba', repoId: 1506691737, keyId: 'open-ba-library-2026' },
+};
+export function libPublisher(slug = LIB_DEFAULT_PUBLISHER) {
+  const p = LIB_PUBLISHERS[slug];
+  if (!p) throw new Error(`bên công bố ${slug} không có trong LIB_PUBLISHERS (${Object.keys(LIB_PUBLISHERS).join(', ')})`);
+  return p;
+}
+/** Thế hệ kế tiếp: lớn hơn thế hệ cũ của chính bên công bố VÀ mọi manifest bên kia đưa vào (ADR-0008 quyết định 5: một bộ đếm chung khi song song). */
+export function nextGeneration(old, others = []) {
+  return Math.max(old?.generation ?? 0, ...others.map((m) => m?.generation ?? 0)) + 1;
+}
+const LIB_PUBLISHER = libPublisher();
 // [2026-12-11 09:42 PM Johnny Chu - Chu Hoàng Anh] Q-LCL-12 — khoá xuất bản thật (Q-LCL-12). Chỉ phần CÔNG KHAI ở đây; plugin nhúng cùng khoá (TOL_Config::BUILTIN_TRUSTED_KEYS).
-export const LIB_TRUSTED = { schema_version: 'bizcity_library_trusted_keys@1', keys: [{ key_id: 'bizcity-library-2026', alg: 'ed25519', public_key: 'rsDPfLDGWAUVc4Y6gbo3rP3yoMIfdZ3MVtkKEykhaIg=', status: 'active', publisher_repo_slug: LIB_PUBLISHER.repoSlug }] };
+const LIB_PUBLIC_KEY = 'rsDPfLDGWAUVc4Y6gbo3rP3yoMIfdZ3MVtkKEykhaIg=';
+export const LIB_TRUSTED = { schema_version: 'bizcity_library_trusted_keys@1', keys: Object.values(LIB_PUBLISHERS).map((p) => ({ key_id: p.keyId, alg: 'ed25519', public_key: LIB_PUBLIC_KEY, status: 'active', publisher_repo_slug: p.repoSlug })) };
 const libKeyPath = () => process.env.BIZCITY_LIBRARY_KEY || join(homedir(), '.bizcity-keys', 'library-signing-2026.pem');
 /** Ký manifest library/ nếu máy có khoá riêng (ngoài repo). Trả manifest đã ký, hoặc null khi không có khoá. Ký xong phải kiểm ra VERIFIED bằng khoá công khai. */
-function autoSignLib(m) {
+function autoSignLib(m, pub = LIB_PUBLISHER) {
   const p = resolve(libKeyPath());
   if (!existsSync(p)) return null;
   if (!relative(ROOT, p).startsWith('..') && !isAbsolute(relative(ROOT, p))) throw new Error('khoá riêng nằm trong repo — từ chối');
-  const s = signManifest(unsigned(m), createPrivateKey(readFileSync(p)), LIB_TRUSTED.keys[0].key_id);
+  const s = signManifest(unsigned(m), createPrivateKey(readFileSync(p)), pub.keyId);
   const st = signatureState(s, LIB_TRUSTED);
-  if (st !== 'VERIFIED') throw new Error(`ký xong nhưng kiểm bằng khoá công khai ra ${st} — khoá riêng không khớp bizcity-library-2026`);
+  if (st !== 'VERIFIED') throw new Error(`ký xong nhưng kiểm bằng khoá công khai ra ${st} — khoá riêng không khớp ${pub.keyId}`);
   return s;
 }
 // [2026-12-11 06:37 PM Johnny Chu - Chu Hoàng Anh] LCL-C05 — thêm khuôn của library/_agent/ (góc nhìn agent, đồng nghĩa, đánh giá tra cứu, ứng viên)
@@ -546,13 +600,13 @@ export function libFiles(root = ROOT) {
   return out.sort();
 }
 /** SC-LA-5: library/manifest.json đúng khuôn, phủ ĐÚNG tập tệp library/, cỡ + băm khớp đĩa và khớp blob ở source_sha (nếu clone có commit đó). */
-export function checkLibManifest(root = ROOT) {
+export function checkLibManifest(root = ROOT, pub = LIB_PUBLISHER) {
   const p = join(root, LIB_MANIFEST);
   if (!existsSync(p)) return { errors: ['thiếu library/manifest.json — chạy: node tools/library-activity.mjs publish-library --write'], notes: [] };
   const m = JSON.parse(readFileSync(p, 'utf8')); const errors = []; const notes = [];
   for (const x of checkManifest(m)) errors.push(`${x.rule}: ${x.message}`);
   if (errors.length) return { errors, notes };
-  if (m.repo_slug !== LIB_PUBLISHER.repoSlug || m.repo_id !== LIB_PUBLISHER.repoId || m.snapshot !== 'merged') errors.push('manifest phải là merged của hoanganh8389/bizcity-platform');
+  if (m.repo_slug !== pub.repoSlug || m.repo_id !== pub.repoId || m.publisher?.repo_slug !== pub.repoSlug || m.snapshot !== 'merged') errors.push(`manifest phải là merged của ${pub.repoSlug}, do chính ${pub.repoSlug} công bố`);
   const want = libFiles(root); const got = m.files.map((f) => f.path);
   if (canon(want) !== canon(got)) errors.push(`tập tệp lệch (thêm: ${want.filter((x) => !got.includes(x)).join(', ') || '—'}; bớt: ${got.filter((x) => !want.includes(x)).join(', ') || '—'})`);
   for (const x of checkFiles(m, root)) errors.push(`${x.rule}: ${x.message}`);
@@ -577,12 +631,19 @@ export function main(argv = process.argv.slice(2)) {
     const rt = selfTestRoundTrip();
     for (const b of rt) console.error(`  ✘ ${b}`);
     console.log(`SC-LA-2 manifest dựng / ký / kiểm / tệp trên đĩa: ${rt.length ? 'KHÔNG ĐẠT' : 'ĐẠT'}`);
+    const pb = selfTestPublishers(); // [2026-12-25 08:06 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-CUTOVER C1
+    for (const b of pb) console.error(`  ✘ ${b}`);
+    console.log(`SC-LA-7 bên công bố khác Platform (ADR-0008, ${Object.keys(LIB_PUBLISHERS).length} bên): ${pb.length ? 'KHÔNG ĐẠT' : 'ĐẠT'}`);
     const c2 = selfTestC02();
     for (const b of c2) console.error(`  ✘ ${b}`);
     console.log(`SC-LA-3 chuẩn hoá GitHub (${GH.cases.length} ca) + fixture xuất bản đã ký + replay: ${c2.length ? 'KHÔNG ĐẠT' : 'ĐẠT'}`);
-    return bad.length || survived.length || rt.length || c2.length ? 1 : 0;
+    return bad.length || survived.length || rt.length || c2.length || pb.length ? 1 : 0;
   }
   const cmd = o._[0];
+  // [2026-12-25 08:05 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-CUTOVER C1 — publish-library / check-library chạy được cho bên công bố khác: --publisher <owner/repo> --root <bản sao repo đó>
+  let PUB; try { PUB = libPublisher(o.publisher ?? LIB_DEFAULT_PUBLISHER); } catch (e) { return fail(e.message); }
+  const LROOT = o.root ? resolve(o.root) : ROOT;
+  if (o.root && !existsSync(join(LROOT, 'library'))) return fail(`--root ${o.root}: không có thư mục library/`);
   if (cmd === 'check') {
     if (o._.length < 2) return fail('dùng: check <tệp>…');
     let n = 0;
@@ -601,7 +662,7 @@ export function main(argv = process.argv.slice(2)) {
     for (const k of ['repo-slug', 'repo-id', 'source-sha', 'snapshot', 'generation']) if (!o[k]) return fail(`thiếu --${k}`);
     if (!o.files?.length) return fail('thiếu --files');
     const head = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
-    const m = buildManifest({ dir: ROOT, repoSlug: o['repo-slug'], repoId: Number(o['repo-id']), sourceSha: o['source-sha'], snapshot: o.snapshot, release: o.release ?? null, generation: Number(o.generation), files: o.files.map((f) => relative(ROOT, resolve(f)).replace(/\\/g, '/')), evidence: o.evidence ?? [], publisherSha: head });
+    const m = buildManifest({ dir: ROOT, repoSlug: o['repo-slug'], repoId: Number(o['repo-id']), sourceSha: o['source-sha'], snapshot: o.snapshot, release: o.release ?? null, generation: Number(o.generation), files: o.files.map((f) => relative(ROOT, resolve(f)).replace(/\\/g, '/')), evidence: o.evidence ?? [], publisherSha: head, publisherSlug: PUB.repoSlug });
     const errs = checkManifest(m);
     for (const x of errs) console.error(`  ✘ ${x.rule}: ${x.message}`);
     if (errs.length) return 1;
@@ -636,7 +697,7 @@ export function main(argv = process.argv.slice(2)) {
     return state === 'VERIFIED' || (state === 'UNSIGNED' && o['allow-unsigned']) ? 0 : 1;
   }
   // [2026-12-11 01:20 PM Johnny Chu - Chu Hoàng Anh] LCL-C02 — bên phát + sổ chỉ thêm library/_activity/<repo>.jsonl + projection.json (replay, npm test so lại).
-  const ACT = join(ROOT, 'library/_activity');
+  const ACT = join(LROOT, 'library/_activity');
   const commitTime = (dir, sha) => { if (!dir || !sha) return undefined; const r = spawnSync('git', ['-C', dir, 'show', '-s', '--format=%cI', sha], { encoding: 'utf8' }); return r.status === 0 ? r.stdout.trim() : undefined; };
   const keyOfSlug = (repos, slug) => Object.entries(repos.repos).find(([, r]) => r.repo_slug === slug)?.[0];
   const emit = (events, repos) => {
@@ -697,30 +758,31 @@ export function main(argv = process.argv.slice(2)) {
     return 0;
   }
   if (cmd === 'publish-library') {
-    const dirty = spawnSync('git', ['status', '--porcelain', '--', 'library'], { cwd: ROOT, encoding: 'utf8' }).stdout.split('\n').filter((l) => l.trim() && !l.endsWith(LIB_MANIFEST));
+    const dirty = spawnSync('git', ['status', '--porcelain', '--', 'library'], { cwd: LROOT, encoding: 'utf8' }).stdout.split('\n').filter((l) => l.trim() && !l.endsWith(LIB_MANIFEST));
     if (dirty.length) return fail(`library/ có thay đổi chưa commit (${dirty.length}) — commit dữ liệu trước: bên đọc tải tệp ghim theo commit nền`);
-    const old = existsSync(join(ROOT, LIB_MANIFEST)) ? readJson(join(ROOT, LIB_MANIFEST)) : null;
-    if (old && !checkLibManifest().errors.length) {
+    const old = existsSync(join(LROOT, LIB_MANIFEST)) ? readJson(join(LROOT, LIB_MANIFEST)) : null;
+    let others; try { others = (o.after ?? []).map((f) => readJson(f)); } catch (e) { return fail(`--after: ${e.message}`); }
+    if (old && !checkLibManifest(LROOT, PUB).errors.length) {
       if (old.signature || !o.write) { console.log(`library/manifest.json đã khớp (thế hệ ${old.generation}${old.signature ? ', đã ký' : ', CHƯA KÝ'}) — không đổi`); return 0; }
-      const s = autoSignLib(old);
+      const s = autoSignLib(old, PUB);
       if (!s) { console.error(`library/manifest.json thế hệ ${old.generation} CHƯA KÝ và máy này không có khoá (${libKeyPath()}) — bizcity.vn giữ thế hệ đã ký trước`); return 0; }
-      writeFileSync(join(ROOT, LIB_MANIFEST), `${JSON.stringify(s, null, 2)}\n`); console.log(`đã ký thế hệ ${old.generation} bằng bizcity-library-2026 — commit tệp này`); return 0;
+      writeFileSync(join(LROOT, LIB_MANIFEST), `${JSON.stringify(s, null, 2)}\n`); console.log(`đã ký thế hệ ${old.generation} bằng ${PUB.keyId} — commit tệp này`); return 0;
     }
-    const head = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
-    const m = buildManifest({ dir: ROOT, ...LIB_PUBLISHER, sourceSha: head, snapshot: 'merged', generation: (old?.generation ?? 0) + 1, files: libFiles(), publisherSha: head, templates: LIB_TEMPLATES });
+    const head = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: LROOT, encoding: 'utf8' }).stdout.trim();
+    const m = buildManifest({ dir: LROOT, repoSlug: PUB.repoSlug, repoId: PUB.repoId, sourceSha: head, snapshot: 'merged', generation: nextGeneration(old, others), files: libFiles(LROOT), publisherSha: head, publisherSlug: PUB.repoSlug, templates: LIB_TEMPLATES });
     const errs = checkManifest(m);
     if (errs.length) { for (const x of errs) console.error(`  ✘ ${x.rule}: ${x.message}`); return 1; }
-    console.log(`manifest thế hệ ${m.generation} @ ${head.slice(0, 8)}: ${m.files.length} tệp, ${m.files.reduce((a, f) => a + f.size, 0)} byte — UNSIGNED (ký: Q-LCL-12)`);
+    console.log(`manifest ${PUB.repoSlug} thế hệ ${m.generation} @ ${head.slice(0, 8)}: ${m.files.length} tệp, ${m.files.reduce((a, f) => a + f.size, 0)} byte — UNSIGNED (ký: Q-LCL-12)`);
     if (o.write) {
-      const s = autoSignLib(m);
-      writeFileSync(join(ROOT, LIB_MANIFEST), `${JSON.stringify(s ?? m, null, 2)}\n`);
-      console.log(`đã ghi ${LIB_MANIFEST}${s ? ' — ĐÃ KÝ bằng bizcity-library-2026' : ''} — commit tệp này`);
+      const s = autoSignLib(m, PUB);
+      writeFileSync(join(LROOT, LIB_MANIFEST), `${JSON.stringify(s ?? m, null, 2)}\n`);
+      console.log(`đã ghi ${LIB_MANIFEST}${s ? ` — ĐÃ KÝ bằng ${PUB.keyId}` : ''} — commit tệp này`);
       if (!s) console.error(`  ! CHƯA KÝ: máy này không có khoá (${libKeyPath()}). bizcity.vn chỉ nhận thế hệ đã ký ⇒ nhờ chủ dự án chạy lại publish-library --write trên máy có khoá trước khi merge.`);
     } else console.log('(chạy thử — thêm --write để ghi)');
     return 0;
   }
   if (cmd === 'check-library') {
-    let n = 0; let bad = 0; const repos = loadRepos();
+    let n = 0; let bad = 0; const repos = loadRepos(join(LROOT, 'library/repos.json'));
     for (const { f, list } of libEvents()) {
       const r = checkBatch(list); n += list.length;
       for (const x of [...r.errors, ...r.conflicts]) { console.error(`  ✘ library/_activity/${f}[${x.index}] ${x.rule}: ${x.message}`); bad++; }
@@ -731,10 +793,10 @@ export function main(argv = process.argv.slice(2)) {
     const cur = existsSync(projFile) ? JSON.parse(readFileSync(projFile, 'utf8')) : null;
     if (n && canon(cur) !== canon(pr)) { console.error('  ✘ library/_activity/projection.json lệch sổ — chạy: node tools/library-activity.mjs replay --write'); bad++; }
     console.log(`SC-LA-4 sổ hoạt động library/_activity/: ${n} sự kiện, projection ${pr.hash.slice(0, 19)}… — ${bad ? 'KHÔNG ĐẠT' : 'ĐẠT'}`);
-    const lm = checkLibManifest();
+    const lm = checkLibManifest(LROOT, PUB);
     for (const x of lm.errors) console.error(`  ✘ ${x}`);
     for (const x of lm.notes) console.log(`  · ${x}`);
-    if (lm.manifest?.signature) { const st = signatureState(lm.manifest, LIB_TRUSTED); if (st !== 'VERIFIED') lm.errors.push(`chữ ký manifest: ${st} (khoá công khai bizcity-library-2026) — chạy lại publish-library --write trên máy có khoá`); }
+    if (lm.manifest?.signature) { const st = signatureState(lm.manifest, LIB_TRUSTED); if (st !== 'VERIFIED') lm.errors.push(`chữ ký manifest: ${st} (khoá công khai ${PUB.keyId}) — chạy lại publish-library --write trên máy có khoá`); }
     else if (lm.manifest) console.log(`  ! SC-LA-6 cảnh báo: library/manifest.json thế hệ ${lm.manifest.generation} CHƯA KÝ — bizcity.vn (production) giữ thế hệ đã ký trước; ký: publish-library --write trên máy có khoá (Q-LCL-12)`);
     console.log(`SC-LA-5 manifest library/ (bên đọc: tracking-open-library)${lm.manifest ? `: thế hệ ${lm.manifest.generation} @ ${lm.manifest.source_sha.slice(0, 8)}, ${lm.manifest.files.length} tệp, ${lm.manifest.signature ? 'đã ký' : 'chưa ký'}` : ''} — ${lm.errors.length ? 'KHÔNG ĐẠT' : 'ĐẠT'}`);
     return bad || lm.errors.length ? 1 : 0;
