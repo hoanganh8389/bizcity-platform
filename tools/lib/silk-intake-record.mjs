@@ -54,7 +54,8 @@ function commitsBetween(repo, base, head) {
 
 /** Dựng báo cáo một việc từ Git + công cụ Silk. HEAD của cây làm việc phải đúng `head` (silk.check đọc cây làm việc). */
 export function intakeReport(repo, o = {}) {
-  const { task, base, head, pr, contributor, attribution = 'pr-author', mode, runs = [], compare, required_skipped = [], review = [], manual, body = '', rules_used = [], profile_digest = 'unknown', agent = 'unknown', platform_commit = 'unknown', dir = 'docs/silk' } = o;
+  // [2026-12-26 11:05 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 G9 — `library` (mục thư viện đã ký, như silk.gate): REUSE xuyên repo giải được mới vào báo cáo
+  const { task, base, head, pr, contributor, attribution = 'pr-author', mode, runs = [], compare, required_skipped = [], review = [], manual, body = '', rules_used = [], profile_digest = 'unknown', agent = 'unknown', platform_commit = 'unknown', dir = 'docs/silk', library = null } = o;
   for (const [k, v] of Object.entries({ task, base, head, pr, contributor, mode, compare })) if (v === undefined || v === null || v === '') throw new Error(`thiếu --${k}`);
   if (!manual || !['routine_silk_authoring', 'approvals', 'clarifications'].every((k) => Number.isInteger(manual[k]) && manual[k] >= 0)) throw new Error('thiếu --manual <viết sợi tay>,<lần duyệt>,<lần hỏi lại> (khai thật, kể cả 0)');
   const headSha = tryGit(repo, ['rev-parse', `${head}^{commit}`])?.trim(), baseSha = tryGit(repo, ['rev-parse', `${base}^{commit}`])?.trim();
@@ -75,7 +76,7 @@ export function intakeReport(repo, o = {}) {
   const discovery = (rec?.discovery ?? []).map((d) => ({ op: d.op, query: d.query, status: d.status, ids: d.ids, result_digest: d.result_digest, at: precode ? added[1] : (code?.at ?? recAt) }));
   const initial = rec?.initial_decision ?? { decision: 'NO-OP', ids: [] };
   // Quyết định cuối: sợi thêm / sửa trong diff trước, rồi dòng Silk: đã khai
-  const g = gate(repo, { base: baseSha, head: headSha, body, dir });
+  const g = gate(repo, { base: baseSha, head: headSha, body, dir, library });
   const pick = g.decisions.find((d) => d.from === 'diff') ?? g.decisions[0] ?? null;
   const final = pick ? { decision: pick.decision === 'ID' ? 'REUSE' : pick.decision, ids: pick.ids, reason: pick.reason || `${pick.decision} ${pick.ids.join(', ')}`.trim() } : { decision: initial.decision, ids: initial.ids, reason: '' };
   if (final.decision !== initial.decision) final.changed_reason = o.changed_reason || '';
@@ -88,6 +89,8 @@ export function intakeReport(repo, o = {}) {
     for (const id2 of before.keys()) if (!(b?.rules ?? []).some((r) => r.id === id2)) changed.push(id2);
     return { ref: `${b?.meta.repo ?? a?.meta.repo ?? ''}:${id}`, version: String(b?.meta.version ?? ''), before_version: a ? String(a.meta.version ?? '') : null, rules_changed: [...new Set(changed)].sort(), rules_used: final.decision === 'REUSE' ? [...rules_used].sort() : [] };
   });
+  // [2026-12-26 11:05 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 G9 — REUSE xuyên repo (`owner/repo:id@x.y.z R01`) vào `knowledge.silks` với version + quy tắc đã khai (trước đây bị lọc bỏ ⇒ M4 xuyên repo không bao giờ "proven"); không ghim version ⇒ version rỗng, không được tính
+  const cross = [...new Map(g.decisions.filter((d) => d.decision === 'REUSE').flatMap((d) => d.ids.filter((id) => id.includes(':')).map((id) => [id, { ref: id, version: String(d.versions?.[id] ?? ''), before_version: null, rules_changed: [], rules_used: [...new Set(d.rules ?? [])].sort() }]))).values()];
   const findings = check(repo, dir).findings;
   const order = ['FRESH', 'REPIN', 'REVIEW'];
   const ids = silks.map((s) => s.ref.split(':').pop());
@@ -105,7 +108,7 @@ export function intakeReport(repo, o = {}) {
     initial_decision: { decision: initial.decision, ids: initial.ids, at: recAt, recorded_in: added?.[0] ?? '0'.repeat(40), ancestor_of_code: precode },
     first_code: { commit: code?.sha ?? headSha, at: code?.at ?? recAt },
     final_decision: final,
-    knowledge: { silks, gate: { state: g.status, rules_touched: g.rules_touched.flatMap((r) => r.rules.map((x) => `${r.id} ${x}`)) }, check_findings: findings.length, reconcile: verdicts.length ? order[Math.max(...verdicts.map((v) => order.indexOf(v)))] ?? 'UNKNOWN' : 'NOT_APPLICABLE', duplicates: !dupes ? 'UNKNOWN' : dupes.ids.length ? 'DUPLICATES' : 'NONE', unresolved_required: findings.filter((f) => /^SILK-[67]$/.test(f.code)).length },
+    knowledge: { silks: [...silks, ...cross], gate: { state: g.status, rules_touched: g.rules_touched.flatMap((r) => r.rules.map((x) => `${r.id} ${x}`)) }, check_findings: findings.length, reconcile: verdicts.length ? order[Math.max(...verdicts.map((v) => order.indexOf(v)))] ?? 'UNKNOWN' : 'NOT_APPLICABLE', duplicates: !dupes ? 'UNKNOWN' : dupes.ids.length ? 'DUPLICATES' : 'NONE', unresolved_required: findings.filter((f) => /^SILK-[67]$/.test(f.code)).length },
     tests: { runs, compare, required_skipped },
     review,
     manual: manualOut,
@@ -148,6 +151,12 @@ export function intakeRecordSelfTest(want, { evaluateTask, SCHEMA }) {
     const ev = (name, r) => evaluateTask(task(name), r, { owners: ['hoanganh8389'], ledger: led });
     const h1 = flow('t1', 'start-first'); const r1 = rep('t1', h1); const e1 = ev('t1', r1);
     want('UIU-05b intake: start trước mã ⇒ report dựng từ Git đủ khuôn, EVOLVE đúng bản, việc QUALIFIED', e1.state === 'QUALIFIED' && r1.final_decision.decision === 'EVOLVE' && r1.knowledge.silks[0]?.before_version === '0.1.0' && r1.knowledge.silks[0]?.rules_changed.join() === 'R01' && r1.task.repo === 'o/r');
+    // [2026-12-26 11:05 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 G9 — việc EVOLVE sợi của mình + REUSE sợi repo khác (`o/other:shared.money@0.3.0 R02`): báo cáo giữ sợi xuyên repo kèm version + quy tắc, việc vẫn QUALIFIED; không ghim version ⇒ version rỗng (M4 không tính)
+    const lib = [{ repo: 'o/other', id: 'shared.money', version: '0.3.0' }], crossOf = (r) => r.knowledge.silks.find((s) => s.ref === 'o/other:shared.money');
+    const hx = flow('x1', 'start-first'), rx = rep('x1', hx, { body: 'Silk: REUSE o/other:shared.money@0.3.0 R02', library: lib }), ex = ev('x1', rx);
+    want('G9 REUSE xuyên repo có ghim ⇒ knowledge.silks giữ version + quy tắc, EVOLVE sợi riêng vẫn QUALIFIED', crossOf(rx)?.version === '0.3.0' && crossOf(rx)?.rules_used.join() === 'R02' && crossOf(rx)?.before_version === null && ex.state === 'QUALIFIED');
+    const ry = rep('x1', hx, { body: 'Silk: REUSE o/other:shared.money R02', library: lib });
+    want('G9 REUSE xuyên repo không ghim version ⇒ version rỗng; không nạp thư viện ⇒ không vào báo cáo', crossOf(ry)?.version === '' && !crossOf(rep('x1', hx, { body: 'Silk: REUSE o/other:shared.money@0.3.0 R02' })));
     const pre = (h, name) => ev(name, rep(name, h)).reasons.some((x) => x.code === 'PRE_CODE_MISSING');
     want('UIU-05b intake: biên nhận cùng commit mã / sau mã / không có ⇒ PRE_CODE_MISSING', pre(flow('t2', 'same-commit'), 't2') && pre(flow('t3', 'start-after'), 't3') && pre(flow('t4', 'no-start'), 't4'));
     want('UIU-05b intake: biên nhận ghi tra cứu thật (find thấy sợi; dupes gần ý định), không tự commit', r1.discovery.some((d) => d.op === 'silk.find' && d.ids.includes('inventory.transfer-request')) && JSON.parse(run('show', `${h1}:docs/silk/intake/t1.json`)).schema_version === START_SCHEMA);
