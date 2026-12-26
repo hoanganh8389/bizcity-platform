@@ -31,6 +31,7 @@
 - Mã xác nhận: mỗi lần xác nhận có định danh duy nhất là `evidenceId` + `hash` của biên nhận EVIDENCE; không phải chữ ký số.
 - Chuẩn nháp `bizcity_accountability@1` và `tools/accountability-check.mjs`: `score` chấm 20 ca BA-13 và sinh `BA-SCOREBOARD.md`, `day` đếm một ngày trên tập điểm dự kiến, `steps` nêu trường thiếu của bảng bước. Điểm giả lập không ghi được vào lịch sử.
 - PHASE-011: ma trận AC01–AC20 so với Workspace Framework v1 của open-silk, bảy chỗ hở BA-C1…BA-C7. BA-C1…BA-C3 đã sửa ở open-silk #890, chưa phát hành; còn BA-C4…BA-C7. <!-- [2026-12-21 11:16 PM Johnny Chu - Chu Hoàng Anh] BA-1 -->
+- PHASE-011: BA-C4…BA-C7 đã sửa ở open-silk #893 (ngày kinh doanh theo nơi), #900 (một tài khoản hai nhân sự), #918 (đếm chốt một ngày), #919 (mã xác nhận). Cả bảy chỗ hở đã đóng trong lõi, chưa phát hành; tiếp G2 kiểm gói, G3 nối open-ketoan. <!-- [2026-12-22 09:08 PM Johnny Chu - Chu Hoàng Anh] BA-C7 — G1 xong -->
 
 ## [Chưa phát hành] — PHASE-003 FL-SILK: bài học trong One Silk <!-- [2026-12-20 09:55 PM Johnny Chu - Chu Hoàng Anh] PHASE-003 FL-SILK -->
 
