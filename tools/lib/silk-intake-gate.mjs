@@ -117,7 +117,11 @@ export function evaluateTask(task, report, { owners = [], ledger = null } = {}) 
   if (fd.decision !== report.initial_decision.decision && !fd.changed_reason) unk.push(['DECISION_CHANGED', 'đổi quyết định mà không ghi lý do']);
   if (!str(fd.reason)) unk.push(['DECISION_REASON', 'thiếu lý do quyết định']);
   // Bảng quyết định (§3.3)
-  const touched = kn.gate.rules_touched.length > 0, changed = kn.silks.some((s) => s.rules_changed.length);
+  // [2026-12-26 11:05 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 G9 — báo cáo nay có cả sợi repo khác (REUSE xuyên repo): CREATE / EVOLVE chỉ xét sợi của chính repo; REUSE xét mọi sợi (xuyên repo phải ghim version + quy tắc)
+  // mục xuyên repo do bộ ghi dựng có dạng cố định: repo khác, before_version null, không quy tắc nào đổi (sợi repo khác không sửa được ở đây)
+  const crossRepo = (s) => { const r = String(s.ref).split(':')[0]; return !!r && r.toLowerCase() !== String(report.task.repo).toLowerCase() && s.before_version === null && !s.rules_changed.length; };
+  const ownSilks = kn.silks.filter((s) => !crossRepo(s));
+  const touched = kn.gate.rules_touched.length > 0, changed = ownSilks.some((s) => s.rules_changed.length);
   const confirmedMeaning = report.review.some((v) => v.reviewer !== k.contributor && v.rules_meaning_reviewed === true);
   if (fd.decision === 'NO-OP') {
     if (changed) fail.push(['FALSE_NOOP', 'khai NO-OP nhưng quy tắc của sợi đổi']);
@@ -126,9 +130,9 @@ export function evaluateTask(task, report, { owners = [], ledger = null } = {}) 
   if (fd.decision === 'CREATE') {
     if (!before.some((d) => d.op === 'silk.dupes')) nq.push(['DUPES_MISSING', 'CREATE không có silk.dupes trước mã']);
     if (kn.duplicates !== 'NONE') fail.push(['DUPLICATE_INTENT', `kiểm trùng: ${kn.duplicates}`]);
-    if (!kn.silks.length || kn.silks.some((s) => s.before_version !== null)) fail.push(['CREATE_NOT_NEW', 'CREATE phải là sợi mới']);
+    if (!ownSilks.length || ownSilks.some((s) => s.before_version !== null)) fail.push(['CREATE_NOT_NEW', 'CREATE phải là sợi mới']);
   }
-  if (fd.decision === 'EVOLVE' && (!kn.silks.length || kn.silks.some((s) => !s.before_version || s.before_version === s.version || !s.rules_changed.length))) fail.push(['EVOLVE_EMPTY', 'EVOLVE phải cùng id, tăng phiên bản và đổi quy tắc']);
+  if (fd.decision === 'EVOLVE' && (!ownSilks.length || ownSilks.some((s) => !s.before_version || s.before_version === s.version || !s.rules_changed.length))) fail.push(['EVOLVE_EMPTY', 'EVOLVE phải cùng id, tăng phiên bản và đổi quy tắc']);
   if (fd.decision === 'REUSE' && (!kn.silks.length || kn.silks.some((s) => !s.version || !s.rules_used.length))) fail.push(['REUSE_UNPROVEN', 'REUSE phải ghi đúng bản và quy tắc đã dùng']);
   // Toàn vẹn tri thức
   if (['MISSING', 'INVALID'].includes(kn.gate.state)) fail.push(['GATE', `silk.gate ${kn.gate.state}`]);

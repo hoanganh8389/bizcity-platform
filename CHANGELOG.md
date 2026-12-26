@@ -1,5 +1,13 @@
 # Changelog
 
+## [Chưa phát hành] — G9: dùng lại Silk xuyên repo tính được ở M4 <!-- [2026-12-26 11:05 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 G9 -->
+
+- Lỗi (open-kiot R0, Q-R0-13): `intake report` lọc bỏ id có `:` khỏi `knowledge.silks`, còn M4 xuyên repo lấy version từ đúng trường đó (`silk-maturity.mjs` `taskFor`) ⇒ `proven_cross_repo` luôn 0 dù việc tra trước mã và có lượt PASS. Thêm hai lỗ trên cùng đường: `silk.gate` bỏ `versions` / `rules` khi chấp nhận REUSE xuyên repo; `intake report` gọi gate không có thư viện ⇒ REUSE xuyên repo luôn `REUSE_UNRESOLVED`.
+- Sửa: gate giữ version + quy tắc đã khai; `intakeReport` nhận `library` và ghi REUSE xuyên repo vào `knowledge.silks` (`before_version: null`, không ghim version ⇒ version rỗng, M4 không tính); CLI `intake report` nạp thư viện đã ký như `gate`; `intake start` tra thư viện mặc định như `find` (trước đây thiếu `--library` thì không tra).
+- `evaluateTask` (UIU-05b): CREATE / EVOLVE chỉ xét sợi của chính repo; REUSE xét mọi sợi. Biên nhận và báo cáo cũ giữ nguyên.
+- Test: G9 ×2 (`silk --self-test`, đỏ trên mã cũ), SM-40, SM-41 (`silk maturity --self-test`). K1 — công cụ đo, không đổi chuẩn hay khuôn.
+- App nhận khi open-silk dời ghim Platform (bản 0.9.15 ghim `70f8f376`); scoreboard Open BA gọi Platform trực tiếp nên nhận ngay sau merge.
+
 ## [Chưa phát hành] — Thư viện về dưới 32 MB: prune lại, giữ bản bộ đánh giá ghim <!-- [2026-12-25 08:40 PM Johnny Chu - Chu Hoàng Anh] LCL-32MB -->
 
 - Thế hệ 42 (nạp bù 13 bản open-silk 0.8.0 → 0.9.9) không prune, `library/` lên 93 MB, vượt giới hạn 32 MB của tracking-open-library: bizcity.vn đứng ở thế hệ 41 từ 2026-12-22.

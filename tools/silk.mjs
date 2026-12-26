@@ -441,7 +441,7 @@ function main(argv) {
     const csv = (k) => (opt(k, '') ?? '').split(',').map((x) => x.trim()).filter(Boolean);
     try {
       if (arg === 'start') {
-        const r = intakeStart(repo, { task: opt('--task', null), ref: opt('--ref', null), target: opt('--target', null), query: opt('--query', null), decision: opt('--decision', null), ids: csv('--ids'), assets: parseAssetArgs(csv('--assets')), dir, library: opt('--library', null) });
+        const r = intakeStart(repo, { task: opt('--task', null), ref: opt('--ref', null), target: opt('--target', null), query: opt('--query', null), decision: opt('--decision', null), ids: csv('--ids'), assets: parseAssetArgs(csv('--assets')), dir, library: resolve(opt('--library', join(fileURLToPath(import.meta.url), '..', '..'))) });
         for (const d of r.receipt.discovery) console.log(`${d.op} ${d.status}${d.ids.length ? ': ' + d.ids.join(', ') : ''}`);
         console.log(`đã ghi ${r.path} — commit tệp này TRƯỚC khi sửa mã (git add ${r.path} && git commit -m "intake: ${r.receipt.task_id}")`);
       } else if (arg === 'assets') {
@@ -464,7 +464,8 @@ function main(argv) {
         };
         const m = csv('--manual').map(Number);
         const review = opt('--review', null) ? JSON.parse(readFileSync(resolve(opt('--review', null)), 'utf8')) : [];
-        const rep = intakeReport(repo, { task: opt('--task', null), base: opt('--base', null), head: opt('--head', 'HEAD'), pr: opt('--pr', null), contributor: opt('--contributor', null), attribution: opt('--attribution', 'pr-author'), mode: opt('--mode', null), runs: csv('--runs'), compare: opt('--compare', null), required_skipped: csv('--required-skipped'), review, manual: m.length === 3 ? { routine_silk_authoring: m[0], approvals: m[1], clarifications: m[2] } : null, body: opt('--body', ''), rules_used: csv('--rules-used'), changed_reason: opt('--changed-reason', ''), profile_digest: opt('--profile', 'unknown'), agent: opt('--agent', 'unknown'), platform_commit: platformCommit(opt('--platform-commit', process.env.BIZCITY_PLATFORM_COMMIT ?? '')), dir });
+        // [2026-12-26 11:05 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 G9 — report nạp thư viện đã ký (như gate) để REUSE xuyên repo giải được; start tra thư viện mặc định (như find) — trước đây thiếu --library thì start không tra thư viện
+        const rep = intakeReport(repo, { task: opt('--task', null), base: opt('--base', null), head: opt('--head', 'HEAD'), pr: opt('--pr', null), contributor: opt('--contributor', null), attribution: opt('--attribution', 'pr-author'), mode: opt('--mode', null), runs: csv('--runs'), compare: opt('--compare', null), required_skipped: csv('--required-skipped'), review, manual: m.length === 3 ? { routine_silk_authoring: m[0], approvals: m[1], clarifications: m[2] } : null, body: opt('--body', ''), rules_used: csv('--rules-used'), changed_reason: opt('--changed-reason', ''), profile_digest: opt('--profile', 'unknown'), agent: opt('--agent', 'unknown'), platform_commit: platformCommit(opt('--platform-commit', process.env.BIZCITY_PLATFORM_COMMIT ?? '')), dir, library: loadLibrary(resolve(opt('--library', join(fileURLToPath(import.meta.url), '..', '..')))) });
         const out = opt('--out', null);
         if (out) { writeFileSync(resolve(out), JSON.stringify(rep, null, 2) + '\n'); console.log(`đã ghi ${out} — lưu làm artifact native-intake-report.json của một lượt kind=acceptance trong sổ bằng chứng`); } else console.log(JSON.stringify(rep, null, 2));
       }

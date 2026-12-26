@@ -168,6 +168,20 @@ function reuseCases(want, { l, root, c0, one }) {
   l.reset(); l.book({ commit: base, at: at(1) });
   const said = maturity([{ dir: l.repo, evidence: l.ledger }, { dir: o.repo, evidence: o.ledger }]).repos[0].silks[0];
   want('SM-39 derived_from chỉ là tự khai: hiện ra, không tính M4', said.level === 3 && said.gates.M4.declared.join() === 'o/shop:debt.pay' && said.gates.M4.proven === 0);
+  // [2026-12-26 11:05 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-10 G9 — dùng lại xuyên repo: repo khác tra trước mã, REUSE `o/app:debt.pay@0.1.0`, có báo cáo + lượt PASS ⇒ proven_cross_repo; bản báo cáo cũ bỏ id có `:` ⇒ không có version ⇒ không tính
+  const K1 = { task: 'K1', decision: 'REUSE', ids: ['o/app:debt.pay'] };
+  o.put(`docs/silk/intake/${K1.task}.json`, startFor({ base: oc, ...K1 })); const ok1 = o.commit('intake K1');
+  const crossRef = { ref: 'o/app:debt.pay', version: '0.1.0', before_version: null, rules_changed: [], rules_used: ['R01'] };
+  const across = (silks) => {
+    l.reset(); l.book({ commit: base, at: at(1) }); o.reset();
+    const run = o.book({ commit: ok1, at: at(2) }), rep = reportFor(o, { ...K1, base: ok1, runs: [run] });
+    o.book({ commit: ok1, at: at(3), report: { ...rep, knowledge: { ...rep.knowledge, silks } } });
+    return maturity([{ dir: l.repo, evidence: l.ledger }, { dir: o.repo, evidence: o.ledger }]).repos[0].silks[0];
+  };
+  const crossOk = across([crossRef]);
+  want('SM-40 repo khác tra trước mã, REUSE có version + lượt PASS ⇒ M4 proven_cross_repo', crossOk.gates.M4.proven_cross_repo === 1 && crossOk.level === 4);
+  const crossNoVer = across([{ ...crossRef, version: '' }]);
+  want('SM-41 dùng lại xuyên repo không ghim version ⇒ không tính', crossNoVer.gates.M4.proven_cross_repo === 0 && crossNoVer.level === 3);
 }
 /** Trust Silk gốc: ca lấy từ catalog, phiếu rà là ô `review`; đổi mã của gói ⇒ bằng chứng cũ. */
 function catalogCases(want, l) {

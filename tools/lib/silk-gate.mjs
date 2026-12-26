@@ -143,7 +143,8 @@ function declared(d, { own, touched, library, business, dir }) {
     else if (!t) {
       const x = reuseProblems(id, { version: d.versions?.[id], rules: d.rules ?? [] }, own, library);
       out.problems.push(...x.problems); out.unknowns.push(...x.unknowns); out.warnings.push(...x.warnings);
-      if (!x.problems.length && !x.unknowns.length) out.decisions.push({ decision: 'REUSE', ids: [id], from: 'khai' });
+      // [2026-12-26 11:05 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 G9 — giữ version + quy tắc đã khai của REUSE: báo cáo intake ghi `knowledge.silks` từ đây, M4 xuyên repo đọc version từ báo cáo
+      if (!x.problems.length && !x.unknowns.length) out.decisions.push({ decision: 'REUSE', ids: [id], from: 'khai', versions: d.versions?.[id] ? { [id]: d.versions[id] } : {}, rules: d.rules ?? [] });
     }
   }
   return out;
