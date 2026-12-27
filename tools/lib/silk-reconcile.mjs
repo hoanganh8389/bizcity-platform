@@ -28,6 +28,17 @@ export function symbolRegion(text, symbol) {
     while (end - 1 > start && !lines[end - 1].trim()) end--;
     return [start + 1, end];
   }
+  // [2026-12-27 10:55 AM Johnny Chu - Chu Hoàng Anh] PHASE-009 G12 — JSON có mục `"id": "<ký hiệu>"` ⇒ vùng = khối { … } bao mục đó (theo thụt lề của JSON in đẹp).
+  //   Trước: rơi xuống nhánh "câu chứa tên tới dòng trống"; JSON không có dòng trống ⇒ vùng kéo tới hết tệp, mọi sửa catalog thành REVIEW cho mọi sợi.
+  const key = new RegExp(`^(\\s*)"(?:id|key|code)"\\s*:\\s*"${escapeRe(symbol)}"\\s*,?\\s*$`);
+  const at = lines.findIndex((l) => key.test(l));
+  if (at >= 0) {
+    const inner = key.exec(lines[at])[1].length;
+    let open = at; while (open > 0 && !(/\{\s*$/.test(lines[open]) && lines[open].search(/\S/) < inner)) open--;
+    const ind = lines[open].search(/\S/);
+    let close = at; while (close + 1 < lines.length && !(/^\s*\}/.test(lines[close]) && lines[close].search(/\S/) === ind)) close++;
+    if (/\{\s*$/.test(lines[open]) && /^\s*\}/.test(lines[close])) return [open + 1, close + 1];
+  }
   const word = new RegExp(`(^|[^\\w$])${name}($|[^\\w$])`);
   start = lines.findIndex((l) => word.test(l));
   if (start < 0) return null;
@@ -82,6 +93,9 @@ export function repinText(text, { commit, date, stamp }) {
 export function reconcileSelfTest(want) {
   const code = ['import x from "y";', '', 'export function a(n) {', '  return n + 1;', '}', '', 'export async function availableLots(db, d, boQuaHan = false) {', '  const q = 1;', '  return q;', '}', '', 'export const b = 2;', ''].join('\n');
   want('RC-1 vùng ký hiệu: từ dòng định nghĩa tới trước định nghĩa kế tiếp (bỏ dòng trống cuối)', JSON.stringify(symbolRegion(code, 'availableLots')) === '[7,10]' && JSON.stringify(symbolRegion(code, 'a')) === '[3,5]');
+  // [2026-12-27 10:53 AM Johnny Chu - Chu Hoàng Anh] PHASE-009 G12 — mục JSON có "id" (catalog thuộc tính) chỉ là khối {…} của mục đó, không phải từ dòng nhắc đầu tiên tới hết tệp
+  const cat = JSON.stringify({ rubric: 'x', properties: [{ id: 'A-01', note: 'liên quan B-02', n: 1 }, { id: 'B-02', n: 2 }, { id: 'C-03', n: 3 }] }, null, 2);
+  want('RC-G12 JSON: ký hiệu = giá trị "id" ⇒ đúng khối của mục; mục khác nhắc tên không kéo vùng; không có ⇒ null', JSON.stringify(symbolRegion(cat, 'B-02')) === '[9,12]' && JSON.stringify(symbolRegion(cat, 'A-01')) === '[4,8]' && symbolRegion(cat, 'D-04') === null);
   want('RC-2 ký hiệu không có cú pháp định nghĩa ⇒ câu chứa tên tới dòng trống; không có ⇒ null; tên lạ ⇒ null', JSON.stringify(symbolRegion('CREATE UNIQUE INDEX mot_bang ON t (x)\n  WHERE y;\n\nz', 'mot_bang')) === '[1,2]' && symbolRegion(code, 'khongCo') === null && symbolRegion(code, 'a b') === null);
   want('RC-3 diff -U0: khoảng phía mới, count mặc định 1, xoá là count 0', JSON.stringify(hunksOf('@@ -3 +3 @@\n-x\n+y\n@@ -10,2 +11,0 @@\n@@ -20,0 +21,3 @@')) === '[{"start":3,"count":1},{"start":11,"count":0},{"start":21,"count":3}]');
   const meta = { id: 't.x', repo: 'o/r', commit: '1'.repeat(40) };
