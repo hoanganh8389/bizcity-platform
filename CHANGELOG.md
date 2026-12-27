@@ -1,5 +1,10 @@
 # Changelog
 
+## [Chưa phát hành] — OBM-G5: ghim lõi nhận cả `open-backend` <!-- [2026-12-27 10:30 PM Johnny Chu - Chu Hoàng Anh] OBM-G5 -->
+
+- Chủ quyết 2026-12-27 đổi tên repo `hoanganh8389/open-silk` thành `open-backend` (opensilk-growth `docs/OPEN-BACKEND-MIGRATION.md`, cổng G5). `capability-check` và `lib/utilization.mjs` nay nhận URL tệp phát hành của cả `open-core`, `open-silk` và `open-backend` qua một khuôn chung `CORE_RELEASE_RE`; repo lạ vẫn không được nhận.
+- Ghim, lock và sha256 hiện có không đổi. Self-test khai thác thêm 6 ca (3 tên lõi nhận, 3 repo lạ từ chối); bỏ `open-backend` khỏi khuôn thì self-test đỏ. K1 — công cụ đo.
+
 ## [Chưa phát hành] — D2A-P1-1: `silk.mjs find` tra được chữ Hán <!-- [2026-12-27 07:27 PM Johnny Chu - Chu Hoàng Anh] D2A-P1-1 -->
 
 - Trước đây mọi chữ ngoài `a-z0-9` (sau khi bỏ dấu) bị bỏ, nên câu tra tiếng Trung luôn trả rỗng. Nay mỗi đoạn chữ Hán tách thành cặp hai chữ liền nhau (bigram): `库存调拨` ⇒ `库存 · 存调 · 调拨`; sợi có keyword `库存` và `调拨` khớp. Chữ Latin và tiếng Việt tách như cũ; index không đổi.

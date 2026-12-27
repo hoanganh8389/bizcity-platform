@@ -8,7 +8,10 @@ import { join } from 'node:path';
 import { diskIo, slotStatus } from './khung.mjs';
 
 const RUN_ID = /\b\d{8}T\d{9}Z-[0-9a-f]{16}\b/g;
-const PIN = /github\.com\/hoanganh8389\/(?:open-silk|open-core)\/releases\/download\/v([^/"]+)\//g;
+// [2026-12-27 10:30 PM Johnny Chu - Chu Hoàng Anh] OBM-G5 — repo lõi đổi tên open-silk → open-backend (chủ 2026-12-27): ghim lõi nhận cả open-core (cũ), open-silk, open-backend; một khuôn dùng chung.
+/** URL tệp phát hành lõi: `github.com/hoanganh8389/<open-silk|open-core|open-backend>/releases/download/` (cùng một repo, GitHub chuyển hướng tên cũ). */
+export const CORE_RELEASE_RE = /github\.com\/hoanganh8389\/(?:open-silk|open-core|open-backend)\/releases\/download\//;
+const PIN = /github\.com\/hoanganh8389\/(?:open-silk|open-core|open-backend)\/releases\/download\/v([^/"]+)\//g;
 
 /** Khoá năng lực để đếm một lần: "(khoa-kebab)" ở cuối tên thắng, không có thì tên đã chuẩn hoá. */
 export function capabilityKey(name) {
@@ -136,5 +139,9 @@ export function selfTest() {
   for (const [name, md] of [['chưa quyết', row({ d: 'chưa quyết' })], ['BLOCKED', row({ w: 'BLOCKED chờ duyệt' })], ['NOT_APPLICABLE không lý do', row({ d: 'NOT_APPLICABLE', w: '' })], ['cùng khoá quyết khác nhau', row() + row({ d: 'C' })]]) { const r = u(md); if (r.complete || r.numerator) bad.push(`"${name}": phải là chưa phân loại và không vào tử số`); }
   if (u(row({ d: 'NOT_APPLICABLE', w: 'app không giữ kho' })).excluded.length !== 1) bad.push('NOT_APPLICABLE có lý do phải được công bố ở mục loại');
   if (mapRows('# không có bảng') !== null) bad.push('map không có bảng phải là null');
-  return { bad, counts: `${C.length + 7} ca khai thác` };
+  // [2026-12-27 10:30 PM Johnny Chu - Chu Hoàng Anh] OBM-G5 — open-silk, open-backend, open-core cùng được nhận; repo lạ thì không
+  const rel = (r) => `https://github.com/${r}/releases/download/v0.9.17/bizcity-platform-0.9.17.tgz`;
+  for (const r of ['hoanganh8389/open-silk', 'hoanganh8389/open-backend', 'hoanganh8389/open-core']) if (!CORE_RELEASE_RE.test(rel(r)) || [...rel(r).matchAll(PIN)].map((m) => m[1]).join() !== '0.9.17') bad.push(`ghim lõi ${r} phải được nhận`);
+  for (const r of ['someone/open-backend', 'hoanganh8389/open-backend-fork', 'hoanganh8389/open-silky']) if (CORE_RELEASE_RE.test(rel(r)) || [...rel(r).matchAll(PIN)].length) bad.push(`repo lạ ${r} không được nhận là ghim lõi`);
+  return { bad, counts: `${C.length + 13} ca khai thác` };
 }
