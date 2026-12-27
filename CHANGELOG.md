@@ -1,5 +1,10 @@
 # Changelog
 
+## [Chưa phát hành] — G10: intake luôn tra thư viện, kể cả khi sợi tại chỗ đã khớp <!-- [2026-12-27 09:42 AM Johnny Chu - Chu Hoàng Anh] PHASE-009 G10 -->
+
+- `intake start` trước đây chỉ tra thư viện đã ký khi repo không có sợi nào khớp. App có sợi riêng (open-kiot `retail.line-money`) vì vậy không bao giờ thấy sợi gốc ở repo khác (open-ketoan `sales.pos-line-money`): 6 biên nhận intake của open-kiot không có dòng `library.search` nào. Nay luôn tra; có cả hai thì trạng thái `ALSO_IN_LIBRARY`, dòng lệnh nhắc cách khai `Silk: REUSE <owner/repo:id>@<version> R<nn>`.
+- Self-test G10 (đỏ với điều kiện cũ). Schema biên nhận không đổi (`library.search` vốn hợp lệ).
+
 ## [Chưa phát hành] — G9: dùng lại Silk xuyên repo tính được ở M4 <!-- [2026-12-26 11:05 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 G9 -->
 
 - Lỗi (open-kiot R0, Q-R0-13): `intake report` lọc bỏ id có `:` khỏi `knowledge.silks`, còn M4 xuyên repo lấy version từ đúng trường đó (`silk-maturity.mjs` `taskFor`) ⇒ `proven_cross_repo` luôn 0 dù việc tra trước mã và có lượt PASS. Thêm hai lỗ trên cùng đường: `silk.gate` bỏ `versions` / `rules` khi chấp nhận REUSE xuyên repo; `intake report` gọi gate không có thư viện ⇒ REUSE xuyên repo luôn `REUSE_UNRESOLVED`.
