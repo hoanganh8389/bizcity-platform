@@ -1,5 +1,11 @@
 # Changelog
 
+## [Chưa phát hành] — D2A-P1-1: `silk.mjs find` tra được chữ Hán <!-- [2026-12-27 07:27 PM Johnny Chu - Chu Hoàng Anh] D2A-P1-1 -->
+
+- Trước đây mọi chữ ngoài `a-z0-9` (sau khi bỏ dấu) bị bỏ, nên câu tra tiếng Trung luôn trả rỗng. Nay mỗi đoạn chữ Hán tách thành cặp hai chữ liền nhau (bigram): `库存调拨` ⇒ `库存 · 存调 · 调拨`; sợi có keyword `库存` và `调拨` khớp. Chữ Latin và tiếng Việt tách như cũ; index không đổi.
+- Hàm `terms()` xuất ra để công cụ khác dùng chung. Self-test thêm bốn ca (bigram, tra liền không cách, tra trượt, tiếng Việt không đổi).
+- Lane 4 (China growth) của Discovery to Adoption, opensilk-growth PR #73. Tra thư viện (`library-agent.mjs`, `bol_search@2`) cần đổi cùng bản PHP trên web nên tách PR riêng.
+
 ## [Chưa phát hành] — G10: intake luôn tra thư viện, kể cả khi sợi tại chỗ đã khớp <!-- [2026-12-27 09:42 AM Johnny Chu - Chu Hoàng Anh] PHASE-009 G10 -->
 
 - `intake start` trước đây chỉ tra thư viện đã ký khi repo không có sợi nào khớp. App có sợi riêng (open-kiot `retail.line-money`) vì vậy không bao giờ thấy sợi gốc ở repo khác (open-ketoan `sales.pos-line-money`): 6 biên nhận intake của open-kiot không có dòng `library.search` nào. Nay luôn tra; có cả hai thì trạng thái `ALSO_IN_LIBRARY`, dòng lệnh nhắc cách khai `Silk: REUSE <owner/repo:id>@<version> R<nn>`.
