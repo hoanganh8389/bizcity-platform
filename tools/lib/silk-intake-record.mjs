@@ -39,7 +39,8 @@ export function intakeStart(repo, { task, ref, target, query, decision, ids = []
     { op: 'silk.find', query, status: hits.length ? 'OK' : 'NOT_FOUND', ids: hits, result_digest: digest(hits), at: now },
     { op: 'silk.dupes', query, status: dupes.length ? 'DUPLICATES' : 'OK', ids: dupes, result_digest: digest(dupes), at: now },
   ];
-  if (library && !hits.length) { const lib = findLibrary(library, query, ownRepo(repo)).map((h) => `${h.repo}:${h.id}`); discovery.push({ op: 'library.search', query, status: lib.length ? 'LIBRARY_ONLY' : 'NOT_FOUND', ids: lib, result_digest: digest(lib), at: now }); }
+  // [2026-12-27 09:38 AM Johnny Chu - Chu Hoàng Anh] PHASE-009 G10 — luôn tra thư viện đã ký, kể cả khi sợi của mình đã khớp: trước đây chỉ tra khi không có kết quả tại chỗ, nên app có sợi riêng (open-kiot retail.line-money) không bao giờ thấy sợi gốc ở repo khác (open-ketoan sales.pos-line-money) ⇒ Less Rediscovery không xảy ra, M4 xuyên repo không có đường vào. Có cả hai ⇒ ALSO_IN_LIBRARY
+  if (library) { const lib = findLibrary(library, query, ownRepo(repo)).map((h) => `${h.repo}:${h.id}`); discovery.push({ op: 'library.search', query, status: lib.length ? (hits.length ? 'ALSO_IN_LIBRARY' : 'LIBRARY_ONLY') : 'NOT_FOUND', ids: lib, result_digest: digest(lib), at: now }); }
   // [2026-12-17 09:26 AM Johnny Chu - Chu Hoàng Anh] ONE-SILK B — quyết định đầu theo từng tài sản (Business / Trust Silk); khoá thêm, vắng khi không khai: biên nhận cũ giữ nguyên từng byte
   const receipt = { schema_version: START_SCHEMA, task_id: task, ref, target_branch: target, base_sha: base, discovery, initial_decision: { decision, ids }, ...(assets.length ? { asset_decisions: assets } : {}) };
   const path = receiptPath(task, dir);
@@ -157,6 +158,19 @@ export function intakeRecordSelfTest(want, { evaluateTask, SCHEMA }) {
     want('G9 REUSE xuyên repo có ghim ⇒ knowledge.silks giữ version + quy tắc, EVOLVE sợi riêng vẫn QUALIFIED', crossOf(rx)?.version === '0.3.0' && crossOf(rx)?.rules_used.join() === 'R02' && crossOf(rx)?.before_version === null && ex.state === 'QUALIFIED');
     const ry = rep('x1', hx, { body: 'Silk: REUSE o/other:shared.money R02', library: lib });
     want('G9 REUSE xuyên repo không ghim version ⇒ version rỗng; không nạp thư viện ⇒ không vào báo cáo', crossOf(ry)?.version === '' && !crossOf(rep('x1', hx, { body: 'Silk: REUSE o/other:shared.money@0.3.0 R02' })));
+    // [2026-12-27 09:38 AM Johnny Chu - Chu Hoàng Anh] PHASE-009 G10 — sợi tại chỗ đã khớp vẫn phải tra thư viện; không nạp thư viện ⇒ không có dòng library.search (biên nhận cũ giữ nguyên)
+    const libRoot = mkdtempSync(join(tmpdir(), 'silk-rec-lib-'));
+    try {
+      mkdirSync(join(libRoot, 'library', '_silk'), { recursive: true });
+      writeFileSync(join(libRoot, 'library', '_silk', 'other.json'), JSON.stringify({ items: [{ id: 'shared.transfer', version: '0.4.0', title: 'Đề nghị điều chuyển', intent: 'cửa hàng xin chuyển hàng', url: `https://github.com/o/other/blob/${'a'.repeat(40)}/docs/silk/shared.transfer.silk.md` }] }));
+      run('checkout', '-q', '-B', 'g10', 'base');
+      const both = intakeStart(dir, { task: 'g10', ref: 'NT-g10', target: 'dev', query: 'cửa hàng xin chuyển hàng', decision: 'EVOLVE', ids: ['inventory.transfer-request'], library: libRoot }).receipt.discovery;
+      const lib = both.find((d) => d.op === 'library.search');
+      const none = intakeStart(dir, { task: 'g10', ref: 'NT-g10', target: 'dev', query: 'cửa hàng xin chuyển hàng', decision: 'EVOLVE', ids: ['inventory.transfer-request'] }).receipt.discovery;
+      want('G10 sợi tại chỗ khớp vẫn tra thư viện ⇒ library.search ALSO_IN_LIBRARY với sợi repo khác; không nạp thư viện ⇒ không có dòng đó',
+        both.find((d) => d.op === 'silk.find')?.ids.includes('inventory.transfer-request') && lib?.status === 'ALSO_IN_LIBRARY' && lib.ids.join() === 'o/other:shared.transfer' && !none.some((d) => d.op === 'library.search'));
+      run('checkout', '-q', '--', '.'); run('clean', '-qfd');
+    } finally { rmSync(libRoot, { recursive: true, force: true }); }
     const pre = (h, name) => ev(name, rep(name, h)).reasons.some((x) => x.code === 'PRE_CODE_MISSING');
     want('UIU-05b intake: biên nhận cùng commit mã / sau mã / không có ⇒ PRE_CODE_MISSING', pre(flow('t2', 'same-commit'), 't2') && pre(flow('t3', 'start-after'), 't3') && pre(flow('t4', 'no-start'), 't4'));
     want('UIU-05b intake: biên nhận ghi tra cứu thật (find thấy sợi; dupes gần ý định), không tự commit', r1.discovery.some((d) => d.op === 'silk.find' && d.ids.includes('inventory.transfer-request')) && JSON.parse(run('show', `${h1}:docs/silk/intake/t1.json`)).schema_version === START_SCHEMA);

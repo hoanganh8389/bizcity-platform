@@ -301,7 +301,7 @@ Chứng minh contributor nhận việc nghiệp vụ thật, cùng agent tra Sil
 |---|---|
 | `task` | `task_id`, repo, mã việc, PR, nhánh đích, `base_sha`, `reviewed_head_sha`, contributor, cơ sở ghi công, `mode` = `native-contributor` · `owner-retrospective` · `fixture` · `manual-assisted` |
 | `environment` | commit Platform, băm profile, băm khối chỉ dẫn, agent (`unknown` nếu không biết) |
-| `discovery` | từng lần tra: `op` (`silk.find` · `silk.dupes` · `silk.project` · `silk.show` · `silk.impact` · `library.search` · `doctor`), câu tra, trạng thái, id, băm kết quả, giờ; `fallback` nếu dùng nguồn ghim thay cho trạng thái chưa đủ |
+| `discovery` | từng lần tra: `op` (`silk.find` · `silk.dupes` · `silk.project` · `silk.show` · `silk.impact` · `library.search` · `doctor`), câu tra, trạng thái, id, băm kết quả, giờ; `fallback` nếu dùng nguồn ghim thay cho trạng thái chưa đủ. <!-- [2026-12-27 09:42 AM Johnny Chu - Chu Hoàng Anh] PHASE-009 G10 --> `intake start` có thư viện thì luôn tra `library.search`, kể cả khi sợi của repo đã khớp: `ALSO_IN_LIBRARY` (có cả hai) · `LIBRARY_ONLY` · `NOT_FOUND`. Biên nhận cũ giữ nguyên |
 | `initial_decision` · `first_code` · `final_decision` | quyết định trước mã (giờ + commit ghi + `ancestor_of_code`: commit ghi biên nhận là tổ tiên thật của commit mã đầu tiên — giờ commit chỉ đến giây nên thứ tự lấy theo Git), commit mã đầu tiên, quyết định cuối + lý do (+ lý do đổi) |
 | `knowledge` | sợi (`ref`, bản trước / sau, quy tắc đổi / dùng), `gate` (trạng thái + quy tắc bị chạm), số phát hiện `check`, `reconcile`, kết quả kiểm trùng, số tham chiếu / bất biến bắt buộc chưa giải |
 | `tests` | `run_id` các lượt kiểm thử, kết quả so ca (`CLEAR` · `REGRESSION` · …), ca bắt buộc bị bỏ qua |
