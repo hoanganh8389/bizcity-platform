@@ -206,11 +206,21 @@ export function buildIndex(repo, dir = 'docs/silk') {
 const indexText = (repo, dir) => JSON.stringify(buildIndex(repo, dir), null, 2) + '\n';
 
 export const fold = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[đĐ]/g, 'd').toLowerCase();
+// [2026-12-27 07:17 PM Johnny Chu - Chu Hoàng Anh] D2A-P1-1 — chữ Hán không còn bị bỏ: mỗi đoạn Hán tách thành cặp hai chữ liền nhau (bigram), chữ Latin / Việt
+//   giữ nguyên như cũ. "库存调拨" ⇒ 库存 · 存调 · 调拨; sợi có keyword "库存" và "调拨" khớp 2/3. Không cần từ điển, không đổi index.
+const HAN = /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]+/g;
+export function terms(s) {
+  const out = fold(s ?? '').split(/[^a-z0-9]+/).filter(Boolean);
+  for (const run of String(s ?? '').match(HAN) ?? []) {
+    if (run.length === 1) out.push(run); else for (let i = 0; i < run.length - 1; i++) out.push(run.slice(i, i + 2));
+  }
+  return out;
+}
 export function find(index, query, limit = 5, kind = null) {
-  const words = [...new Set(fold(query).split(/[^a-z0-9]+/).filter((w) => w.length > 1))];
+  const words = [...new Set(terms(query).filter((w) => w.length > 1))];
   return index.items.filter((it) => !kind || (it.kind ?? 'business') === kind).map((it) => { // [2026-12-16 10:56 PM Johnny Chu - Chu Hoàng Anh] ONE-SILK lát A — --kind lọc hồ sơ
-    const strong = fold([it.id, it.title, ...it.keywords, ...(it.property_refs ?? [])].join(' ')).split(/[^a-z0-9]+/);
-    const weak = fold(it.intent).split(/[^a-z0-9]+/);
+    const strong = terms([it.id, it.title, ...it.keywords, ...(it.property_refs ?? [])].join(' '));
+    const weak = terms(it.intent);
     const hit = words.filter((w) => strong.includes(w) || weak.includes(w));
     return { it, hit: hit.length, score: hit.reduce((n, w) => n + (strong.includes(w) ? 2 : 1), 0) };
   }).filter((x) => x.hit && x.hit * 2 >= words.length).sort((a, b) => b.score - a.score).slice(0, limit).map((x) => x.it);
@@ -362,6 +372,12 @@ function selfTest() {
     want('index', index.items.length === 1 && index.items[0].id === 'inventory.transfer-request');
     want('tra không dấu', find(index, 'de nghi dieu chuyen').length === 1);
     want('tra trượt', find(index, 'tính lương tháng').length === 0);
+    // [2026-12-27 07:17 PM Johnny Chu - Chu Hoàng Anh] D2A-P1-1 — tra bằng chữ Hán
+    want('terms: Hán thành bigram, Latin / Việt như cũ', terms('库存调拨 stock').join() === 'stock,库存,存调,调拨' && terms('đề nghị').join() === 'de,nghi');
+    const zhIdx = { items: [{ id: 'inventory.transfer-request', title: 'Đề nghị điều chuyển', intent: 'chuyển hàng giữa hai kho', keywords: ['库存', '调拨'] }, { id: 'payroll.month', title: 'Lương tháng', intent: 'tính lương', keywords: ['工资'] }] };
+    want('tra chữ Hán liền không cách: 库存调拨', find(zhIdx, '库存调拨').map((x) => x.id).join() === 'inventory.transfer-request');
+    want('tra chữ Hán trượt không bắt nhầm', find(zhIdx, '销售订单').length === 0);
+    want('tra tiếng Việt không đổi khi có chữ Hán', find(zhIdx, 'đề nghị điều chuyển').map((x) => x.id).join() === 'inventory.transfer-request');
     want('nguồn chưa đổi', stale(dir, 'HEAD')[0].changed.length === 0);
     writeFileSync(join(dir, 'src/a.ts'), 'export function canChange() { return 1; }\n'); run('add', '-A'); run('commit', '-qm', 'doi');
     want('nguồn đã đổi', stale(dir, 'HEAD')[0].changed.some((c) => c.path === 'src/a.ts' && c.state === 'CHANGED'));
