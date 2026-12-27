@@ -16,6 +16,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { ASSET_KINDS, assetItem, checkAssetFile, pickSources } from './lib/neuralese-assets.mjs';
+import { canonicalSlug } from './lib/repo-alias.mjs'; // [2026-12-27 10:32 PM Johnny Chu - Chu Hoàng Anh] OBM-G4
 
 const git = (dir, a) => execFileSync('git', ['-C', dir, ...a], { encoding: 'utf8', maxBuffer: 64 << 20 });
 
@@ -36,7 +37,7 @@ export function buildAssets(kind, repo, sha, sources) {
 export const buildContracts = (repo, sha, sources) => buildAssets('contract', repo, sha, sources);
 export function main(argv = process.argv.slice(2)) {
   const opt = (k, d) => { const i = argv.indexOf(k); return i >= 0 && argv[i + 1] !== undefined ? argv[i + 1] : d; };
-  const repo = opt('--repo', ''), dir = opt('--dir', '');
+  const repo = canonicalSlug(opt('--repo', '')), dir = opt('--dir', ''); // [2026-12-27 10:32 PM Johnny Chu - Chu Hoàng Anh] OBM-G4 — --repo …/open-backend ghi vào tệp *-open-silk.json, không tệp thứ hai
   const KIND = { contracts: 'contract', evidence: 'evidence', failure: 'failure' }[argv[0]];
   if (!KIND || !/^[\w.-]+\/[\w.-]+$/.test(repo) || !dir) { console.error('dùng: neuralese-publish.mjs contracts|evidence|failure --repo <owner/repo> --dir <thư mục clone> [--ref origin/main] [--out <tệp>]'); return 2; }
   const ref = opt('--ref', 'origin/main'); const d = resolve(dir);

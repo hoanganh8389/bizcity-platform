@@ -10,6 +10,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { checkLibrary } from './silk-neuralese.mjs';
 import { checkReuse } from './silk-content.mjs';
+import { sameRepo } from './repo-alias.mjs'; // [2026-12-27 10:32 PM Johnny Chu - Chu Hoàng Anh] OBM-G4
 
 export const RECEIPT_SCHEMA = 'bizcity_silk_reuse_receipt@1';
 const HEADS = ['## Bất biến kế thừa (tự nạp từ sợi được dẫn)', '## Inherited invariants (loaded from referenced silks)'];
@@ -38,7 +39,7 @@ export function inheritedLines(essence, ownRepo) {
   for (const l of body) {
     if (l.startsWith('## ')) break;
     const m = LINE.exec(l);
-    if (m && m[1].toLowerCase() !== String(ownRepo).toLowerCase()) out.push({ uses: `${m[1]}:${m[2]}`, rule: m[3] });
+    if (m && !sameRepo(m[1], String(ownRepo))) /* [2026-12-27 10:32 PM Johnny Chu - Chu Hoàng Anh] OBM-G4 — dòng của chính repo (dù ghi open-backend) không phải dùng lại xuyên repo */ out.push({ uses: `${m[1]}:${m[2]}`, rule: m[3] });
   }
   return out;
 }

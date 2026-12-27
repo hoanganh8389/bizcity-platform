@@ -10,6 +10,7 @@ import { sections } from './silk-report.mjs';
 import { checkIndex, checkPeople, checkReuse, contentOf, GH_RE, SCOPE_MARK } from './silk-content.mjs';
 // [2026-12-15 03:26 PM Johnny Chu - Chu Hoàng Anh] ON-05
 import { checkLibrary, libraryItem, LIBRARY_SCHEMA, LIBRARY_SCHEMA_2 } from './silk-neuralese.mjs';
+import { canonicalSlug } from './repo-alias.mjs'; // [2026-12-27 10:32 PM Johnny Chu - Chu Hoàng Anh] OBM-G4
 
 const git = (repo, args) => execFileSync('git', ['-C', repo, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 * 1024 * 1024 });
 const tryShow = (repo, sha, path) => { try { return git(repo, ['show', `${sha}:${path}`]); } catch { return null; } };
@@ -37,14 +38,15 @@ export function passingRun(repo, sha, id) {
 export function foreignResolver(withRepos = {}, { ref = 'origin/main', dir = 'docs/silk' } = {}) {
   const shas = new Map();
   const shaOf = (p) => { if (!shas.has(p)) { try { shas.set(p, git(p, ['rev-parse', `${ref}^{commit}`]).trim()); } catch { shas.set(p, null); } } return shas.get(p); };
-  const map = new Map(Object.entries(withRepos).map(([k, v]) => [k.toLowerCase(), v]));
+  // [2026-12-27 10:32 PM Johnny Chu - Chu Hoàng Anh] OBM-G4 — khoá owner/repo theo tên chuẩn: tham chiếu open-backend:… và open-silk:… cùng ra một sợi
+  const map = new Map(Object.entries(withRepos).map(([k, v]) => [canonicalSlug(k).toLowerCase(), v]));
   return (key) => {
     const i = String(key).lastIndexOf(':'); if (i <= 0) return null;
-    const slug = key.slice(0, i).toLowerCase(); const id = key.slice(i + 1); const p = map.get(slug);
+    const slug = canonicalSlug(key.slice(0, i)).toLowerCase(); const id = key.slice(i + 1); const p = map.get(slug);
     if (!p || !/^[a-z0-9][a-z0-9.-]*$/.test(id)) return null;
     const sha = shaOf(p); if (!sha) return null;
     const t = tryShow(p, sha, `${dir}/${id}.silk.md`); const mm = t === null ? null : parse(t)?.meta;
-    if (!mm || mm.id !== id || mm.sharing !== 'library' || String(mm.repo ?? '').toLowerCase() !== slug) return null;
+    if (!mm || mm.id !== id || mm.sharing !== 'library' || String(canonicalSlug(mm.repo ?? '')).toLowerCase() !== slug) return null;
     return contentConsented(p, sha, mm) ? t : null;
   };
 }

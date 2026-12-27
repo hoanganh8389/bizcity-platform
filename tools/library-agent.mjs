@@ -19,6 +19,7 @@ import { dirname, join } from 'node:path';
 import { ROOT } from './lib/json-schema.mjs';
 import { canon } from './code-quality-check.mjs';
 import { findSymbols, verCmp } from './symbol-inventory.mjs';
+import { canonicalName } from './lib/repo-alias.mjs'; // [2026-12-27 10:32 PM Johnny Chu - Chu Hoàng Anh] OBM-G4
 import { projectSymbol } from './lib/silk-neuralese.mjs'; // [2026-12-15 04:48 PM Johnny Chu - Chu Hoàng Anh] ON-08a — project <id>
 
 export const VIEW = 'bizcity_library_agent@1';
@@ -382,7 +383,7 @@ export function selfTest() {
 function args(argv) { const o = { _: [] }; for (let i = 0; i < argv.length; i++) { const a = argv[i]; if (a.startsWith('--')) { const k = a.slice(2); const n = argv[i + 1]; if (n === undefined || n.startsWith('--')) o[k] = true; else { o[k] = n; i++; } } else o._.push(a); } return o; }
 /** [2026-12-15 04:48 PM Johnny Chu - Chu Hoàng Anh] ON-08a — nạp view agent của bản ghim (tách từ search để project dùng chung). Trả { repo, rel, view } hoặc mã thoát (2 dùng sai · 3 INDEX_STALE). */
 function openRelease(o) {
-  const idx = readJson(join(LIB, 'index.json')); const repo = o.repo ?? 'open-silk'; const r = idx.repos[repo];
+  const idx = readJson(join(LIB, 'index.json')); const repo = canonicalName(o.repo ?? 'open-silk'); const r = idx.repos[repo]; // [2026-12-27 10:32 PM Johnny Chu - Chu Hoàng Anh] OBM-G4 — --repo open-backend tra đúng thư viện open-silk
   if (!r) return (console.error(`không có thư viện ${repo}`), 2);
   if (!o.release) console.error(`(không ghi --release ⇒ dùng bản mới nhất trong chỉ mục: ${repo}@${r.latest} — ghi bản app đang ghim để tra đúng)`);
   const rel = o.release ?? r.latest; const p = join(OUT, repo, `${rel}.json`);

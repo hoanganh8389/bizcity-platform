@@ -18,6 +18,7 @@ import { ROOT, print, validate } from './lib/json-schema.mjs';
 import { diskIo, slotStatus } from './lib/khung.mjs';
 import { CORE_RELEASE_RE, describe, matrixMarkdown, measureRepo, selfTest as utilizationSelfTest } from './lib/utilization.mjs';
 import { checkRun } from './verification-run-check.mjs';
+import { canonicalName } from './lib/repo-alias.mjs'; // [2026-12-27 10:32 PM Johnny Chu - Chu Hoàng Anh] OBM-G4
 
 const DIR = join(ROOT, 'schema/capability-learning');
 const SCHEMA = JSON.parse(readFileSync(join(DIR, 'capability-learning.schema.json'), 'utf8'));
@@ -28,7 +29,7 @@ export const check = (def, v) => validate(SCHEMA, { $ref: `#/$defs/${def}` }, v)
 /** Tên repo chuẩn hoá: open-silk khai id cũ "open-core". */
 // [2026-12-12 06:43 PM Johnny Chu - Chu Hoàng Anh] BAS-05 — repo pilot đổi tên gọn (chủ 2026-12-12): opensilk-pilot-dieu-chuyen ⇒ opensilk-pilot. Mã quan sát đã cấp KHÔNG viết lại; tên cũ được nhận là cùng repo.
 const REPO_ALIAS = { 'open-core': 'open-silk', 'opensilk-pilot-dieu-chuyen': 'opensilk-pilot' };
-const repoNow = (n) => REPO_ALIAS[n] ?? n;
+const repoNow = (n) => canonicalName(REPO_ALIAS[n] ?? n); // [2026-12-27 10:41 PM Johnny Chu - Chu Hoàng Anh] OBM-G4 — id khai open-backend cũng là open-silk
 const RANK = { triaged: 1, decided: 2, verified: 3, published: 4, reused: 5, institutionalized: 6 };
 const rank = (s) => RANK[s] ?? 0;
 const CLOSED = new Set(['closed_no_action', 'merged', 'superseded']);
@@ -118,7 +119,7 @@ export function loadRepo(dir) {
     if (r.error || (r.data && 'capability_learning' in r.data)) rec.receipts.push({ file: `docs/receipts/${f}`, error: r.error, data: r.data?.capability_learning });
   }
   // Repo ngoài phạm vi có thể khai trùng id với repo thật (vd bản PHP cũ cũng là "open-kiot") ⇒ gọi theo tên remote cho khỏi lẫn.
-  if (scope.kind === 'out') { const url = git(dir, ['remote', 'get-url', 'origin']); if (url) rec.name = basename(url).replace(/\.git$/, ''); }
+  if (scope.kind === 'out') { const url = git(dir, ['remote', 'get-url', 'origin']); if (url) rec.name = canonicalName(basename(url).replace(/\.git$/, '')); } // [2026-12-27 10:32 PM Johnny Chu - Chu Hoàng Anh] OBM-G4
   rec.head = git(dir, ['rev-parse', 'HEAD']);
   rec.originMain = git(dir, ['rev-parse', '--verify', '-q', 'origin/main']);
   return rec;
@@ -467,7 +468,7 @@ const platformCasesFrom = (dir) => loadRepo(dir).cases;
   if (flag('utilization')) {
     const list = (arg('repos') ?? arg('repo') ?? '').split(',').map((s) => s.trim()).filter(Boolean);
     if (!list.length || list.some((d) => !isDir(d))) { console.error('--utilization cần --repos <thư mục,…> có thật'); process.exit(2); }
-    const all = list.map((d) => ({ repo: basename(git(d, ['remote', 'get-url', 'origin']) ?? resolve(d)).replace(/\.git$/, ''), ...measureRepo(d, checkRun) }));
+    const all = list.map((d) => ({ repo: canonicalName(basename(git(d, ['remote', 'get-url', 'origin']) ?? resolve(d)).replace(/\.git$/, '')), /* [2026-12-27 10:32 PM Johnny Chu - Chu Hoàng Anh] OBM-G4 */ ...measureRepo(d, checkRun) }));
     if (arg('out')) writeFileSync(arg('out'), matrixMarkdown(all) + '\n');
     console.log(asJson ? JSON.stringify({ schema: 'bizcity_framework_utilization@0', standard: 'bizcity_capability_learning@1', ran_at: new Date().toISOString(), repos: all }, null, 2) : [...all.map(describe), '', matrixMarkdown(all)].join('\n'));
   } else if (flag('collect')) {

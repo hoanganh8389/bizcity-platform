@@ -13,6 +13,7 @@ import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSyn
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { checkFrameworks, FRAMEWORKS_SCHEMA, frameworkItem } from './lib/neuralese-assets.mjs';
+import { canonicalSlug } from './lib/repo-alias.mjs'; // [2026-12-27 10:32 PM Johnny Chu - Chu Hoàng Anh] OBM-G4
 
 const semver = (v) => v.split('.').map(Number);
 const newer = (a, b) => { const x = semver(a.version), y = semver(b.version); for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return y[i] - x[i]; return 0; };
@@ -49,7 +50,7 @@ export function main(argv = process.argv.slice(2)) {
   const opt = (k, d) => { const i = argv.indexOf(k); return i >= 0 && argv[i + 1] !== undefined ? argv[i + 1] : d; };
   if (argv.includes('--self-test')) return 0;
   if (argv[0] !== 'publish' || !/^[\w.-]+\/[\w.-]+$/.test(opt('--repo', ''))) { console.error('dùng: neuralese-releases.mjs publish --repo <owner/repo> [--out <tệp>] [--from <thư mục có <tag>.json>]'); return 2; }
-  const repo = opt('--repo');
+  const repo = canonicalSlug(opt('--repo')); // [2026-12-27 10:32 PM Johnny Chu - Chu Hoàng Anh] OBM-G4 — frameworks-open-silk.json dù gọi bằng open-backend
   let releases, skipped = [];
   const from = opt('--from', null);
   if (from) releases = readdirSync(resolve(from)).filter((f) => /^v\d.*\.json$/.test(f)).map((f) => ({ tag: f.replace(/\.json$/, ''), text: readFileSync(join(resolve(from), f), 'utf8') }));

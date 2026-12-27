@@ -13,6 +13,7 @@ import { dirname, join } from 'node:path';
 import { buildIndex, check } from '../silk.mjs';
 import { similarSilks } from './silk-ledger.mjs';
 import { ownRepo } from './silk-library.mjs';
+import { canonicalSlug } from './repo-alias.mjs'; // [2026-12-27 10:32 PM Johnny Chu - Chu Hoàng Anh] OBM-G4
 import { GH_RE } from './silk-content.mjs';
 
 // [2026-12-18 03:46 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05c SCG-3 — ghi công và nguồn gốc: `--contributor gh:<login>` (lặp), `--from [owner/repo]#<PR>[@<sha>]` hoặc `@<sha>` (lặp).
@@ -71,8 +72,8 @@ export function silkNew(repo, { id, title, intent, keywords = [], rules = [], re
   // [2026-12-16 03:08 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-AT-20 — chủ sợi: owner/repo đọc từ remote origin; repo không có remote thì phải khai --repo-name, không ghi chủ "unknown" vào index
   const remote = ownRepo(repo);
   if (repo_name !== null && !/^[\w.-]+\/[\w.-]+$/.test(String(repo_name))) throw new Error('--repo-name phải dạng owner/tên');
-  if (remote && repo_name && remote.toLowerCase() !== String(repo_name).toLowerCase()) throw new Error(`--repo-name ${repo_name} khác remote origin ${remote}`);
-  const owner = remote ?? repo_name;
+  if (remote && repo_name && remote.toLowerCase() !== String(canonicalSlug(repo_name)).toLowerCase()) /* [2026-12-27 10:32 PM Johnny Chu - Chu Hoàng Anh] OBM-G4 — bí danh = cùng repo */ throw new Error(`--repo-name ${repo_name} khác remote origin ${remote}`);
+  const owner = remote ?? canonicalSlug(repo_name); // [2026-12-27 10:32 PM Johnny Chu - Chu Hoàng Anh] OBM-G4 — sợi mới luôn đứng tên khoá chuẩn (open-silk), không tạo Silk ID thứ hai
   if (!owner) throw new Error('không đọc được owner/repo từ remote origin — khai --repo-name owner/tên');
   const refs = credits(repo, owner, origin, contributors, from);
   const path = `${dir}/${id}.silk.md`;

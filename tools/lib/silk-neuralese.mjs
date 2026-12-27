@@ -10,6 +10,7 @@ import { ROOT, validate } from './json-schema.mjs';
 import { parse } from '../silk.mjs';
 import { ESSENCE, sections } from './silk-report.mjs';
 import { contentOf, plain } from './silk-content.mjs';
+import { sameRepo } from './repo-alias.mjs'; // [2026-12-27 10:32 PM Johnny Chu - Chu Hoàng Anh] OBM-G4
 
 export const SCHEMA = 'open_neuralese@1';
 export const PROJECTION_VERSION = '0.1.0';
@@ -127,7 +128,7 @@ export function composeInvariants(meta, related) {
       const foreign = n.key.includes(':');
       if (seen.has(n.key) || (foreign && !related.crossRepo)) continue; seen.add(n.key);
       const text = related(n.key); const s = text ? parse(lf(text)) : null;
-      if (!s || s.meta.id !== n.id || (foreign && String(s.meta.repo ?? '').toLowerCase() !== n.repo.toLowerCase())) { missing.push(n.key); continue; }
+      if (!s || s.meta.id !== n.id || (foreign && !sameRepo(String(s.meta.repo ?? ''), n.repo)) /* [2026-12-27 10:32 PM Johnny Chu - Chu Hoàng Anh] OBM-G4 — bí danh = cùng repo */) { missing.push(n.key); continue; }
       for (const r of contentOf(s.meta, s.body).rules) if (r.type === 'invariant') inherited.push({ from: n.key, id: r.id, text: r.text });
       next.push(...COMPOSE.flatMap((k) => list(s.meta[k])).map((x) => node(x, s.meta.repo)));
     }
