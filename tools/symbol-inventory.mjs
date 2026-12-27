@@ -35,6 +35,7 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { ROOT, validate } from './lib/json-schema.mjs';
 import { canon, expandPaths, globToRe, scopeHash } from './code-quality-check.mjs';
 import { LEAKS } from './verification-run-check.mjs';
+import { canonicalName } from './lib/repo-alias.mjs'; // [2026-12-27 10:32 PM Johnny Chu - Chu Hoàng Anh] OBM-G4
 
 const DIR = join(ROOT, 'schema/symbol-inventory');
 export const SCHEMA = JSON.parse(readFileSync(join(DIR, 'symbol-inventory.schema.json'), 'utf8'));
@@ -731,7 +732,7 @@ export function main(argv = process.argv.slice(2)) {
   if (cmd === 'find') {
     const q = argv[1] && !argv[1].startsWith('--') ? argv[1] : null;
     if (!q) { console.error('Dùng: find "<từ khoá>" [--repo <repo>] [--release <v>] [--limit n] [--json]'); return 2; }
-    const idx = buildIndex(); const want = arg(argv, '--repo'); const limit = Number(arg(argv, '--limit') ?? 20);
+    const idx = buildIndex(); const want = canonicalName(arg(argv, '--repo')); /* [2026-12-27 10:32 PM Johnny Chu - Chu Hoàng Anh] OBM-G4 — find --repo open-backend = open-silk */ const limit = Number(arg(argv, '--limit') ?? 20);
     const out = [];
     for (const [repo, r] of Object.entries(idx.repos)) {
       if (want && repo !== want) continue;
@@ -803,7 +804,7 @@ export function main(argv = process.argv.slice(2)) {
     const repo = arg(argv, '--repo') && resolve(arg(argv, '--repo'));
     if (!repo) { console.error('Dùng: uses --repo <dir> [--name <tên>] [--ts <dir>] [--write]'); return 2; }
     const pf = join(repo, 'bizcity.code-quality.json'); const policy = existsSync(pf) ? readJson(pf) : null;
-    const name = arg(argv, '--name') ?? policy?.repo;
+    const name = canonicalName(arg(argv, '--name') ?? policy?.repo); // [2026-12-27 10:32 PM Johnny Chu - Chu Hoàng Anh] OBM-G4 — _uses/<tên> theo khoá chuẩn
     if (!name || !/^[a-z][a-z0-9-]{1,49}$/.test(name)) { console.error('✘ cần --name <tên repo dùng> (chưa có bizcity.code-quality.json)'); return 2; }
     const tsDir = arg(argv, '--ts') ?? (policy && join(repo, policy.tools_dir));
     let ts; try { ts = loadTs(tsDir); } catch { console.error(`✘ không nạp được typescript từ ${tsDir ?? '(chưa có --ts)'}`); return 1; }

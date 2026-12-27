@@ -1,5 +1,13 @@
 # Changelog
 
+## [Chưa phát hành] — OBM-G4: bí danh repo open-backend → open-silk cho Silk và thư viện <!-- [2026-12-27 10:34 PM Johnny Chu - Chu Hoàng Anh] OBM-G4 -->
+
+- Chủ quyết 2026-12-27 đổi tên GitHub `hoanganh8389/open-silk` thành `open-backend` (opensilk-growth `docs/OPEN-BACKEND-MIGRATION.md` §4, cổng G4). Sau khi đổi, remote của bản checkout, `full_name` của GitHub và link mới mang tên `open-backend`; công cụ trước đây coi đó là repo khác (`library-agent --repo open-backend` báo "không có thư viện", `loadLibrary` gán sợi cho `hoanganh8389/open-backend`, `silk new` sẽ sinh Silk ID thứ hai, `publish` sẽ ghi `library/_silk/open-backend.json`, sổ hoạt động từ chối PR).
+- Một bảng bí danh: `schema/repo-alias/repo-aliases.json` (`bizcity_repo_aliases@1`), đọc qua `tools/lib/repo-alias.mjs` (`canonicalSlug` · `canonicalName` · `canonicalRef` · `sameRepo`). Khoá chuẩn giữ `open-silk`: Silk ID, `library/_agent/open-silk/<bản>.json`, tên tệp thư viện và lịch sử không đổi.
+- Nối vào: `ownRepo`, `loadLibrary`, `findLibrary`, `silk publish` (tên tệp `_silk/`), `silk new`, `--with`, `foreignResolver`, kế thừa bất biến (`silk-neuralese`), `inheritedLines`, `neuralese.mjs`, `neuralese-publish` / `neuralese-releases` (tên tệp `_neuralese/`), `library-activity fromGithub`, `library-agent --repo`, `symbol-inventory find --repo` / `uses --name`, `capability-check`.
+- Test: `node tools/lib/repo-alias.mjs --self-test` (tra bằng hai tên ra cùng kết quả trên thư viện thật, remote mới không tự thấy mình là repo khác, publish không sinh tệp trùng, PR sau đổi tên cùng event_id) và `node tools/lib/repo-alias.mjs check` (library/ không có tệp mang tên bí danh); cả hai vào `npm test`. K1 — công cụ, không đổi chuẩn hay khuôn dữ liệu.
+- Open BA giữ bản sao byte-giống `config/repo-aliases.json` (PR riêng ở open-ba).
+
 ## [Chưa phát hành] — OBM-G5: ghim lõi nhận cả `open-backend` <!-- [2026-12-27 10:30 PM Johnny Chu - Chu Hoàng Anh] OBM-G5 -->
 
 - Chủ quyết 2026-12-27 đổi tên repo `hoanganh8389/open-silk` thành `open-backend` (opensilk-growth `docs/OPEN-BACKEND-MIGRATION.md`, cổng G5). `capability-check` và `lib/utilization.mjs` nay nhận URL tệp phát hành của cả `open-core`, `open-silk` và `open-backend` qua một khuôn chung `CORE_RELEASE_RE`; repo lạ vẫn không được nhận.

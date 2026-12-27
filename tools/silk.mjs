@@ -37,7 +37,8 @@ import { join, resolve } from 'node:path';
 import { daily, diffSnapshots, impact, readmeBlock, reportSelfTest, show, syncReadme } from './lib/silk-report.mjs';
 import { foreignResolver, publishIndex, publishSelfTest } from './lib/silk-publish.mjs';
 import { kpi, kpiSelfTest } from './lib/silk-kpi.mjs';
-import { findLibrary, libraryCard, librarySelfTest, loadLibrary, ownRepo, queryEval } from './lib/silk-library.mjs';
+import { findLibrary, libraryCard, librarySelfTest, loadLibrary, ownRepo, queryEval, silkLibraryName } from './lib/silk-library.mjs';
+import { canonicalSlug } from './lib/repo-alias.mjs'; // [2026-12-27 10:32 PM Johnny Chu - Chu Hoàng Anh] OBM-G4
 import { reuseReceipts, receiptSelfTest } from './lib/silk-receipt.mjs'; // [2026-12-16 12:32 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-C14
 import { checkReport, collectReports, evaluateTask, intakeGate, intakeGateSelfTest } from './lib/silk-intake-gate.mjs'; // [2026-12-16 01:06 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05b
 import { intakeRecordSelfTest, intakeReport, intakeStart, receiptPath } from './lib/silk-intake-record.mjs';
@@ -404,7 +405,7 @@ function main(argv) {
   if (argv.includes('--self-test')) return argv[0] === 'maturity' ? maturityOnly() : argv[0] === 'loop' ? loopOnly() : selfTest();
   const opt = (name, def) => { const i = argv.indexOf(name); return i > -1 ? argv[i + 1] : def; };
   // [2026-12-15 11:14 PM Johnny Chu - Chu Hoàng Anh] MAT-16e — --with owner/repo=<thư mục> (lặp được) ⇒ { 'owner/repo': thư mục }; không có ⇒ null
-  const withRepos = () => { const w = {}; argv.forEach((a, i) => { const m = a === '--with' ? /^([\w.-]+\/[\w.-]+)=(.+)$/.exec(argv[i + 1] ?? '') : null; if (m) w[m[1]] = resolve(m[2]); }); return Object.keys(w).length ? w : null; };
+  const withRepos = () => { const w = {}; argv.forEach((a, i) => { const m = a === '--with' ? /^([\w.-]+\/[\w.-]+)=(.+)$/.exec(argv[i + 1] ?? '') : null; if (m) w[canonicalSlug(m[1])] = resolve(m[2]); }); /* [2026-12-27 10:32 PM Johnny Chu - Chu Hoàng Anh] OBM-G4 — --with open-backend=… nạp dưới khoá chuẩn */ return Object.keys(w).length ? w : null; };
   const [cmd, arg] = argv;
   const repo = resolve(opt('--repo', '.'));
   const dir = opt('--dir', 'docs/silk');
@@ -597,7 +598,7 @@ function main(argv) {
     if (!r.ok) { for (const e of r.errors) console.error(`✘ ${e}`); process.exit(1); }
     const lib = opt('--library', null);
     if (!lib) return console.log(JSON.stringify(r.index, null, 2));
-    const name = opt('--name', r.index.items[0]?.url.split('/')[4]);
+    const name = silkLibraryName(r.index.items, opt('--name', null)); // [2026-12-27 10:32 PM Johnny Chu - Chu Hoàng Anh] OBM-G4 — không ghi _silk/open-backend.json trùng open-silk.json
     if (!/^[a-z0-9][a-z0-9-]*$/.test(name ?? '')) { console.error('✘ không có sợi nào được chia sẻ, hoặc --name không hợp lệ'); process.exit(1); }
     mkdirSync(join(lib, 'library', '_silk'), { recursive: true });
     writeFileSync(join(lib, 'library', '_silk', `${name}.json`), JSON.stringify(r.index, null, 2) + '\n');

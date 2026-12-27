@@ -6,6 +6,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, 
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { find } from '../silk.mjs';
+import { canonicalName, canonicalSlug } from './repo-alias.mjs'; // [2026-12-27 10:32 PM Johnny Chu - Chu Hoàng Anh] OBM-G4 — open-backend ⇒ khoá chuẩn open-silk
 
 const oneLine = (s) => String(s ?? '').replace(/[\x00-\x1f\x7f]+/g, ' ');
 
@@ -16,17 +17,23 @@ export function loadLibrary(root) {
   return readdirSync(dir).filter((f) => f.endsWith('.json') && !f.startsWith('_')).sort().flatMap((f) => {
     try { return JSON.parse(readFileSync(join(dir, f), 'utf8')).items; } catch { return []; }
   }).flatMap((it) => {
-    const repo = /^https:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/blob\/[0-9a-f]{40}\/[\w./-]+$/.exec(it?.url ?? '')?.[1];
+    // [2026-12-27 10:32 PM Johnny Chu - Chu Hoàng Anh] OBM-G4 — link ghim dưới tên mới (open-backend) vẫn là repo chuẩn open-silk: một khoá, không hai
+    const repo = canonicalSlug(/^https:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/blob\/[0-9a-f]{40}\/[\w./-]+$/.exec(it?.url ?? '')?.[1]);
     return repo && /^[a-z0-9.-]+$/.test(it.id ?? '') ? [{ ...it, repo, keywords: Array.isArray(it.keywords) ? it.keywords : [] }] : [];
   });
 }
 
 /** Tên `owner/repo` của repo đang làm, để không trả lại sợi của chính nó. */
 export function ownRepo(repo) {
-  try { return /github\.com[:/]([\w.-]+\/[\w.-]+?)(?:\.git)?\s*$/.exec(execFileSync('git', ['-C', repo, 'remote', 'get-url', 'origin'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }))?.[1] ?? null; } catch { return null; }
+  // [2026-12-27 10:32 PM Johnny Chu - Chu Hoàng Anh] OBM-G4 — remote đã đổi sang open-backend vẫn trả khoá chuẩn hoanganh8389/open-silk (Silk ID, thư viện không đổi)
+  try { return canonicalSlug(/github\.com[:/]([\w.-]+\/[\w.-]+?)(?:\.git)?\s*$/.exec(execFileSync('git', ['-C', repo, 'remote', 'get-url', 'origin'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }))?.[1] ?? null); } catch { return null; }
 }
 
-export const findLibrary = (root, query, own = null, limit = 3) => find({ items: loadLibrary(root).filter((it) => it.repo !== own) }, query, limit);
+/** [2026-12-27 10:32 PM Johnny Chu - Chu Hoàng Anh] OBM-G4 — tên tệp library/_silk/<tên>.json: --name hoặc repo trong link của mục đầu, luôn theo khoá chuẩn (không sinh open-backend.json). */
+export const silkLibraryName = (items, explicit = null) => canonicalName(explicit ?? items?.[0]?.url?.split('/')[4]);
+
+// [2026-12-27 10:32 PM Johnny Chu - Chu Hoàng Anh] OBM-G4 — own gọi bằng tên nào (open-silk / open-backend) cũng bỏ đúng sợi của mình
+export const findLibrary = (root, query, own = null, limit = 3) => { const me = canonicalSlug(own); return find({ items: loadLibrary(root).filter((it) => it.repo !== me) }, query, limit); };
 
 export const libraryCard = (h) => oneLine(`[Open Library] ${h.repo}:${h.id} — ${h.title}`) + '\n  ' + oneLine(h.intent)
   + '\n  ' + oneLine(`mã: ${h.implementation} · kiểm: ${h.verification} · nghiệm thu: ${h.acceptance}`) + '\n  ' + h.url

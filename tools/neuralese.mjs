@@ -12,9 +12,10 @@ import { existsSync, readFileSync } from 'node:fs';
 import { isAbsolute, join, relative, resolve } from 'node:path';
 import { projectSilk, projectWorkflow } from './lib/silk-neuralese.mjs';
 import { assetsSelfTest, projectFile } from './lib/neuralese-assets.mjs';
+import { canonicalSlug } from './lib/repo-alias.mjs'; // [2026-12-27 10:32 PM Johnny Chu - Chu Hoàng Anh] OBM-G4
 
 const git = (dir, a) => { try { return execFileSync('git', ['-C', dir, ...a], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { return ''; } };
-const repoSlug = (dir) => { const u = git(dir, ['remote', 'get-url', 'origin']); const m = /github\.com[:/]([\w.-]+\/[\w.-]+?)(?:\.git)?$/.exec(u); return m ? m[1] : null; };
+const repoSlug = (dir) => { const u = git(dir, ['remote', 'get-url', 'origin']); const m = /github\.com[:/]([\w.-]+\/[\w.-]+?)(?:\.git)?$/.exec(u); return m ? canonicalSlug(m[1]) : null; }; // [2026-12-27 10:32 PM Johnny Chu - Chu Hoàng Anh] OBM-G4 — remote open-backend ⇒ khoá chuẩn
 
 export function main(argv = process.argv.slice(2)) {
   const opt = (k, d) => { const i = argv.indexOf(k); return i >= 0 && argv[i + 1] !== undefined ? argv[i + 1] : d; };

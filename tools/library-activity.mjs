@@ -31,6 +31,7 @@ import { ROOT, validate } from './lib/json-schema.mjs';
 import { canon } from './code-quality-check.mjs';
 import { LEAKS } from './verification-run-check.mjs';
 import { verCmp } from './symbol-inventory.mjs';
+import { canonicalSlug } from './lib/repo-alias.mjs'; // [2026-12-27 10:32 PM Johnny Chu - Chu Hoàng Anh] OBM-G4
 
 const DIR = join(ROOT, 'schema/library-activity');
 export const SCHEMA = JSON.parse(readFileSync(join(DIR, 'library-activity.schema.json'), 'utf8'));
@@ -244,7 +245,8 @@ export function fromGithub(payload, { event, via = 'webhook', repos, receivedAt 
   if (via === 'webhook' && !['pull_request', 'pull_request_review'].includes(event)) return rej(`loại sự kiện ${event ?? '(thiếu header)'} không nhận`);
   if (!pr || !Number.isInteger(pr.number) || pr.number < 1) return rej('thiếu pull_request.number');
   const entry = Object.values(repos.repos).find((r) => r.repo_id === repo?.id);
-  if (!entry || entry.repo_slug !== repo?.full_name) return rej(`repo ${Number.isInteger(repo?.id) ? repo.id : '?'} ngoài library/repos.json`);
+  // [2026-12-27 10:32 PM Johnny Chu - Chu Hoàng Anh] OBM-G4 — GitHub trả full_name mới (open-backend) sau khi đổi tên; repo_id không đổi ⇒ so theo khoá chuẩn
+  if (!entry || entry.repo_slug !== canonicalSlug(repo?.full_name)) return rej(`repo ${Number.isInteger(repo?.id) ? repo.id : '?'} ngoài library/repos.json`);
   if (pr.base?.ref !== entry.default_branch) return rej('PR không vào nhánh mặc định');
   const n = pr.number; const slug = entry.repo_slug;
   const gh = (u) => (Number.isInteger(u?.id) && u.id > 0 ? `gh:${u.id}` : null);
