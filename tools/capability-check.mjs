@@ -16,7 +16,7 @@ import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from '
 import { basename, join, relative, resolve } from 'node:path';
 import { ROOT, print, validate } from './lib/json-schema.mjs';
 import { diskIo, slotStatus } from './lib/khung.mjs';
-import { describe, matrixMarkdown, measureRepo, selfTest as utilizationSelfTest } from './lib/utilization.mjs';
+import { CORE_RELEASE_RE, describe, matrixMarkdown, measureRepo, selfTest as utilizationSelfTest } from './lib/utilization.mjs';
 import { checkRun } from './verification-run-check.mjs';
 
 const DIR = join(ROOT, 'schema/capability-learning');
@@ -32,7 +32,8 @@ const repoNow = (n) => REPO_ALIAS[n] ?? n;
 const RANK = { triaged: 1, decided: 2, verified: 3, published: 4, reused: 5, institutionalized: 6 };
 const rank = (s) => RANK[s] ?? 0;
 const CLOSED = new Set(['closed_no_action', 'merged', 'superseded']);
-const PIN_RE = /github\.com\/hoanganh8389\/(open-silk|open-core)\/releases\/download\//;
+// [2026-12-27 10:30 PM Johnny Chu - Chu Hoàng Anh] OBM-G5 — dùng chung khuôn ghim lõi của utilization (nhận cả open-backend)
+const PIN_RE = CORE_RELEASE_RE;
 const isFile = (p) => existsSync(p) && statSync(p).isFile();
 const isDir = (p) => existsSync(p) && statSync(p).isDirectory();
 
