@@ -2,7 +2,7 @@
 
 <!-- [2026-12-27 12:06 AM Johnny Chu - Chu Hoàng Anh] CONFIGURE-ONCE — đề xuất theo brief "BIZCITY — CONFIGURE ONCE, USE EVERYWHERE" của chủ 2026-12-27; hiện trạng từ bản audit có ghim SHA (mục Nguồn) -->
 
-**Trạng thái:** **Đề xuất — chờ chủ duyệt** · **Ngày:** 2026-12-27 · **Mức:** K2 (đổi chủ cấp quyền và chủ tổ chức của mọi app đã nối Open Kế toán; sửa câu chữ của `bizcity_identity@1` R-IDENT-4 và `bizcity_spine@1` §2) · **Liên quan:** [ADR-0001 spine xuyên app](ADR-0001-spine-xuyen-app.md), chuẩn [IDENTITY](../standard/BIZCITY-IDENTITY-v1.md), [USERS-ROLES](../standard/BIZCITY-USERS-ROLES-v1.md), [VERIFICATION-RUN](../standard/BIZCITY-VERIFICATION-RUN-v1.md); open-silk issue #1007 (SSO dùng chung, lane R)
+**Trạng thái:** **Đã duyệt** (chủ 2026-12-27, đồng ý Q-CO-1…4) · **Ngày:** 2026-12-27 · **Mức:** K2 (đổi chủ cấp quyền và chủ tổ chức của mọi app đã nối Open Kế toán; sửa câu chữ của `bizcity_identity@1` R-IDENT-4 và `bizcity_spine@1` §2) · **Liên quan:** [ADR-0001 spine xuyên app](ADR-0001-spine-xuyen-app.md), chuẩn [IDENTITY](../standard/BIZCITY-IDENTITY-v1.md), [USERS-ROLES](../standard/BIZCITY-USERS-ROLES-v1.md), [VERIFICATION-RUN](../standard/BIZCITY-VERIFICATION-RUN-v1.md); open-silk issue #1007 (SSO dùng chung, lane R)
 
 ## Bối cảnh
 
@@ -16,7 +16,9 @@ Hiện trạng đọc ở origin/main (open-silk 29d8207f, open-ketoan 905ddad0f
 4. **Hai mô hình đơn vị tổ chức**: DM16 `branches` (bigint, `uid` dạng `cn_…`) ở open-ketoan và `cc_org_units` (ULID) ở lõi; `user_role_assignments.scope_id` là bigint. Lõi chỉ đọc `auth.branchScope`, chỉ open-ketoan điền.
 5. **Chưa có cờ Connected cho trục quản trị**: `data_authority` mới áp cho danh mục.
 
-## Quyết định (đề xuất)
+<!-- [2026-12-27 09:35 AM Johnny Chu - Chu Hoàng Anh] CONFIGURE-ONCE — chủ duyệt bốn đề xuất Q-CO-1…4 và yêu cầu phương án app chạy được một mình hoặc nối WP + Kế toán -->
+
+## Quyết định
 
 1. **Hai chế độ cho mỗi app, khai theo trục.** *Standalone*: app là chủ mọi trục (như hôm nay). *Connected ERP*: với từng trục trong bảng dưới, app ghi chủ = Open Kế toán vào `data_authority` (mở rộng từ danh mục sang trục quản trị). Đổi chế độ là một lần chuyển có biên nhận, đối soát và đường lùi (mục 8), không phải sửa cấu hình rải rác.
 2. **Tách "ai là bạn" khỏi "bạn được làm gì".** WordPress (hoặc nhà cấp danh tính sau này) vẫn **xác thực** và giữ khoá `sub` (spine §2 giữ nguyên). Ở Connected ERP, Open Kế toán là **chủ quản trị**: trạng thái tài khoản nghiệp vụ, quyền vào app, gán vai, phạm vi dữ liệu, workspace. Sửa R-IDENT-4: "cấp thêm quyền là việc của **chủ quản trị của trục** (app khi Standalone, Open Kế toán khi Connected)".
@@ -43,6 +45,20 @@ Hiện trạng đọc ở origin/main (open-silk 29d8207f, open-ketoan 905ddad0f
 | Dữ liệu chủ | app (`local`) | Open Kế toán | `data_authority` + changefeed | giá, kho |
 | Store Day, ghi sổ | không ghi sổ | Accounting Kernel của Open Kế toán | cổng Store Day | phía app gửi chứng từ (open-kiot K1–K11) |
 
+## Một app, hai cách cài (chủ 2026-12-27)
+
+Chủ yêu cầu: app (Open Kiot đầu tiên) **cài một mình vẫn chạy đủ**, và khi nối WordPress thì **quyền theo API đồng bộ vào Open Kế toán**. Hai cách cài dùng chung một mã, khác nhau ở cấu hình `bizcity.<app>.connection` (một khoá cài đặt của lõi, không bảng riêng):
+
+| Việc | Cài một mình (Standalone) | Nối WP + Open Kế toán (Connected ERP) |
+|---|---|---|
+| Đăng nhập | email + mật khẩu của app (`core.auth.*`), màn đăng nhập của lõi | vé WordPress qua handler SSO của lõi (#1007); màn đăng nhập hiện nút "Đăng nhập bằng WordPress"; mật khẩu cục bộ chỉ còn cho tài khoản cứu hộ |
+| Tạo người dùng, gán vai | quản trị app (`core.users.*`, `core.roles.*`) | Open Kế toán cấp qua API đồng bộ; app **từ chối** ghi tay vào trục đã giao (409 `AXIS_MANAGED_BY_ERP`) |
+| Nhận quyền | — | app nhận lệnh cấp quyền (`sub`, `authz_version`, vai, phạm vi `uid` chi nhánh) qua cửa nhận có chữ ký; áp idempotent theo `(sub, version)`, bỏ bản cũ hơn |
+| Người dùng chưa từng được cấp | — | không có quyền (fail-closed), dù vé WP hợp lệ |
+| Chuyển chế độ | — | theo khuôn cắt chuyển SR-K4: ánh xạ `sub`, báo lệch vai, bật theo trục, lùi được |
+
+Trục chưa giao cho Open Kế toán vẫn do app quản (bật theo trục, Q-CO-4). Cửa nhận quyền phía app là bản tạm cho tới khi lõi có bộ nghe sự kiện quản trị (CO-3); khi lõi có, app chuyển sang bộ nghe của lõi, không giữ hai đường.
+
 ## Hệ quả
 
 - Sửa câu chữ `bizcity_identity@1` (R-IDENT-4, bảng vai trò dòng 19) và thêm khuôn `bizcity_authz_manifest@1` tách tệp; chốt `bizcity_authorization@1` (đang draft) trước khi Open Kế toán làm chủ cấp quyền.
@@ -53,7 +69,7 @@ Hiện trạng đọc ở origin/main (open-silk 29d8207f, open-ketoan 905ddad0f
 
 | Đợt | Việc | Repo / lane | Phụ thuộc |
 |---|---|---|---|
-| CO-0 | Duyệt ADR này + sửa IDENTITY / chốt AUTHORIZATION | bizcity-platform | chủ |
+| CO-0 | ✅ Duyệt ADR này (2026-12-27) + sửa IDENTITY / chốt AUTHORIZATION | bizcity-platform | chủ |
 | CO-1 | Handler SSO dùng chung, quyền vé ∩ ma trận | open-silk, lane R (#1007) | CO-0 |
 | CO-2 | Một mô hình đơn vị + lõi điền `branchScope` | open-silk, lane R × T | CO-0 |
 | CO-3 | Sự kiện quản trị mang `sub` + `authz_version`; bộ nghe mẫu; `data_authority` cho trục quản trị | open-silk, lane T | CO-2 |
@@ -61,7 +77,7 @@ Hiện trạng đọc ở origin/main (open-silk 29d8207f, open-ketoan 905ddad0f
 | CO-5 | App gắn: Kiot, Cake (lên lõi mới, bỏ SSO riêng), POS qua bridge | open-kiot, open-cake, open-pos | CO-1…CO-4 |
 | CO-6 | Test xuyên app UC-01…UC-10 + điểm Configure Once | open-ba + từng app | CO-5 |
 
-## Câu hỏi cho chủ
+## Câu hỏi cho chủ (đã trả lời 2026-12-27: đồng ý cả bốn đề xuất)
 
 | Mã | Câu hỏi | Đề xuất |
 |---|---|---|
