@@ -444,8 +444,9 @@ function main(argv) {
         const r = intakeStart(repo, { task: opt('--task', null), ref: opt('--ref', null), target: opt('--target', null), query: opt('--query', null), decision: opt('--decision', null), ids: csv('--ids'), assets: parseAssetArgs(csv('--assets')), dir, library: resolve(opt('--library', join(fileURLToPath(import.meta.url), '..', '..'))) });
         for (const d of r.receipt.discovery) console.log(`${d.op} ${d.status}${d.ids.length ? ': ' + d.ids.join(', ') : ''}`);
         // [2026-12-27 09:42 AM Johnny Chu - Chu Hoàng Anh] PHASE-009 G10 — thư viện có sợi repo khác ⇒ nhắc đọc trước và cách khai REUSE (ghim version + quy tắc) để M4 đếm được
+        // [2026-12-27 10:02 AM Johnny Chu - Chu Hoàng Anh] PHASE-009 G10 — sửa lệnh gợi ý: đọc sợi thư viện là `silk.mjs library <owner/repo:id>`, không phải `project` (project chỉ đọc sợi của repo)
         const libHit = r.receipt.discovery.find((d) => d.op === 'library.search' && d.ids.length);
-        if (libHit) console.log(`thư viện đã có: ${libHit.ids.join(', ')} — đọc trước (silk.mjs project <id> --library …); dùng lại thì ghi trong PR: Silk: REUSE <owner/repo:id>@<version> R<nn>`);
+        if (libHit) console.log(`thư viện đã có: ${libHit.ids.join(', ')} — đọc trước (silk.mjs library <owner/repo:id> --library <bizcity-platform>); dùng lại thì ghi trong PR: Silk: REUSE <owner/repo:id>@<version> R<nn>`);
         console.log(`đã ghi ${r.path} — commit tệp này TRƯỚC khi sửa mã (git add ${r.path} && git commit -m "intake: ${r.receipt.task_id}")`);
       } else if (arg === 'assets') {
         // [2026-12-17 09:26 AM Johnny Chu - Chu Hoàng Anh] ONE-SILK B — biên nhận nhiều tài sản: đọc biên nhận start đã commit ở --head (nếu có), quyết định cuối từ diff; thoát 1 khi có vấn đề theo tài sản
