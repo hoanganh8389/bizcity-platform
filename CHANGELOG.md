@@ -1,5 +1,9 @@
 # Changelog
 
+## [Chưa phát hành] — CER-L1 mục 3: `bizcity_release@1` 1.1.0, §5b bản phát hành lõi và gói module di động <!-- [2026-12-28 11:34 PM Johnny Chu - Chu Hoàng Anh] CER-L1 mục 3 -->
+
+- RELEASE 1.1.0 thêm §5b (đề xuất, chủ duyệt khi merge): ghi bằng chữ `bizcity_release_manifest@1` (trước đây chỉ có mã), biên nhận gói module `bizcity_module_artifact@1` (digest D = băm thư mục mã = `build_hash`), khai báo cài đọc từ manifest (`requires.core`, năng lực / cổng, thư viện, `degradation`) theo host dẫn xuất, khoá `bizcity_module_artifacts@1`, luật R-REL-MOD-1…6. Không khuôn mới, không đổi nghĩa @1. Nguồn: open-backend PHASE-009 doc 62 §7 mục 3, doc 63 A3–A5 (bằng chứng A5 chỉ trong host tham chiếu H2). Đóng băng phát hành 0.9.18: mở PR, không tự merge.
+
 ## [Chưa phát hành] — CER-A1: `bizcity_module@1` 1.8.0-draft, trường manifest additive <!-- [2026-12-28 05:45 PM Johnny Chu - Chu Hoàng Anh] CER-A1 -->
 
 - MODULE 1.8.0-draft thêm trường tuỳ chọn: `requires.core` (đọc từ manifest), `artifact { file, sha256, integrity?, sourceCommit? }`, `owns.paths[]`, `ports { provides[], requires[] }`, `degradation { <năng lực / cổng>: block | hide | readonly }`, `libraries[].version` / `contentHash`. Manifest cũ hợp lệ y như trước. Nguồn: open-backend PHASE-009 doc 62 §7 + doc 63 §6 A1 (quyết định Q009-22…26). K1 — chỉ chuẩn; mã ở open-backend (`manifestFieldErrors`). Tự merge theo Q009-12.
