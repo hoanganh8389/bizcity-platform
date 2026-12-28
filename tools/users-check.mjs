@@ -216,6 +216,10 @@ const MUTANTS = {
   'lộ "đã khoá" khi sai mật khẩu': { loginOutcome: (a) => (!a.isActive && a.userExists ? { http: 401, code: 'UNAUTHORIZED', reason: 'AUTH_ACCOUNT_DISABLED', failuresAfter: a.failuresBefore } : AUTH.loginOutcome(a)) },
   'email không có không bị đếm': { loginOutcome: (a) => (!a.userExists ? { http: 401, code: 'UNAUTHORIZED', reason: 'AUTH_INVALID_CREDENTIALS', failuresAfter: a.failuresBefore } : AUTH.loginOutcome(a)) },
   'dùng lại vé đã xoay chỉ bị từ chối': { refreshDecision: (row, now) => (row?.revokedReason === 'rotated' ? { outcome: 'reject', reason: 'AUTH_SESSION_REVOKED' } : AUTH.refreshDecision(row, now)) },
+  // [2026-12-28 11:41 PM Johnny Chu - Chu Hoàng Anh] USERS-1.3 — khoảng cho phép (R-USER-39)
+  'vé vừa xoay được cấp vé làm mới': { refreshDecision: (row, now) => { const d = AUTH.refreshDecision(row, now); return d.outcome === 'access_only' ? { outcome: 'rotate', newExpiresAt: AUTH.refreshExpiresAt(row.familyStart, now) } : d; } },
+  'khoảng cho phép không hết': { refreshDecision: (row, now) => AUTH.refreshDecision(row?.rotatedAgoSec != null ? { ...row, rotatedAgoSec: 0 } : row, now) },
+  'khoảng cho phép bỏ qua đăng xuất': { refreshDecision: (row, now) => AUTH.refreshDecision(row && 'familyLive' in row ? { ...row, familyLive: true } : row, now) },
   'mã một lần báo hết hạn riêng': { oneTimeTokenDecision: (row, k, now) => (row && row.expiresAt <= now ? { ok: false, reason: 'AUTH_TOKEN_EXPIRED' } : AUTH.oneTimeTokenDecision(row, k, now)) },
   'dò mật khẩu: sai không đếm': { guessOutcome: (a) => (!a.passwordOk && !(a.lockedUntil != null && a.lockedUntil > a.nowSec) ? { http: 401, code: 'UNAUTHORIZED', reason: 'AUTH_INVALID_CREDENTIALS', failuresAfter: a.failuresBefore } : AUTH.guessOutcome(a)) },
   'dò mật khẩu: đang khoá vẫn kiểm mật khẩu': { guessOutcome: (a) => (a.passwordOk && a.lockedUntil != null && a.lockedUntil > a.nowSec ? { http: 200, failuresAfter: 0 } : AUTH.guessOutcome(a)) },

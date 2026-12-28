@@ -13,6 +13,7 @@ export const POLICY = Object.freeze({
   accessTokenSeconds: 30 * 60,
   refreshIdleSeconds: 14 * 86400,
   refreshAbsoluteSeconds: 30 * 86400,
+  refreshGraceSeconds: 30, // [2026-12-28 11:41 PM Johnny Chu - Chu Hoàng Anh] USERS-1.3 — R-USER-39
   lockoutThreshold: 5,
   lockoutBaseSeconds: 15 * 60,
   lockoutMaxSeconds: 24 * 3600,
@@ -163,16 +164,18 @@ export const refreshExpiresAt = (familyStartSec, nowSec) => Math.min(familyStart
 
 /**
  * Dòng user_sessions tìm theo băm vé gửi lên (null = không có). row = { revokedReason: null | 'rotated' | 'logout' | 'refresh_reused' | …,
- * expiresAt, familyStart, userActive, sessionVersionOk }.
- * Trả { outcome: 'rotate', newExpiresAt } | { outcome: 'revoke_family', reason: 'AUTH_REFRESH_REUSED' } | { outcome: 'reject', reason: 'AUTH_SESSION_REVOKED', revoke? }.
+ * expiresAt, familyStart, userActive, sessionVersionOk, rotatedAgoSec?, familyLive? }.
+ * [2026-12-28 11:41 PM Johnny Chu - Chu Hoàng Anh] USERS-1.3 — rotatedAgoSec = giây từ lúc xoay (rỗng ⇒ không có khoảng cho phép); familyLive = họ còn dòng chưa thu hồi, chưa hết hạn.
+ * Trả { outcome: 'rotate', newExpiresAt } | { outcome: 'access_only' } (chỉ một vé truy cập, R-USER-39) | { outcome: 'revoke_family', reason: 'AUTH_REFRESH_REUSED' } | { outcome: 'reject', reason: 'AUTH_SESSION_REVOKED', revoke? }.
  */
 export function refreshDecision(row, nowSec) {
   if (!row) return { outcome: 'reject', reason: 'AUTH_SESSION_REVOKED' };
-  if (row.revokedReason === 'rotated') return { outcome: 'revoke_family', reason: 'AUTH_REFRESH_REUSED' };
-  if (row.revokedReason) return { outcome: 'reject', reason: 'AUTH_SESSION_REVOKED' };
+  const grace = row.revokedReason === 'rotated' && row.rotatedAgoSec != null && row.rotatedAgoSec <= POLICY.refreshGraceSeconds;
+  if (row.revokedReason === 'rotated' && !grace) return { outcome: 'revoke_family', reason: 'AUTH_REFRESH_REUSED' };
+  if (grace ? !row.familyLive : row.revokedReason) return { outcome: 'reject', reason: 'AUTH_SESSION_REVOKED' };
   if (row.expiresAt <= nowSec) return { outcome: 'reject', reason: 'AUTH_SESSION_REVOKED', revoke: 'expired' };
   if (!row.userActive || !row.sessionVersionOk) return { outcome: 'reject', reason: 'AUTH_SESSION_REVOKED', revoke: 'user_state' };
-  return { outcome: 'rotate', newExpiresAt: refreshExpiresAt(row.familyStart, nowSec) };
+  return grace ? { outcome: 'access_only' } : { outcome: 'rotate', newExpiresAt: refreshExpiresAt(row.familyStart, nowSec) };
 }
 
 /* ── 7. Mã một lần (§12) ── */

@@ -1,5 +1,12 @@
 # Changelog
 
+## [Chưa phát hành] — USERS-1.3: `bizcity_users@1` 1.3.0, khoảng cho phép 30 giây của vé làm mới <!-- [2026-12-28 11:42 PM Johnny Chu - Chu Hoàng Anh] USERS-1.3 -->
+
+- Chủ duyệt 2026-12-28, chốt lại Q-USER-4: vé làm mới vừa được thay còn đổi được trong 30 giây, nhưng chỉ lấy **một vé truy cập** (≤ 30 phút, gắn với phiên đang sống của họ); không vé làm mới, không phiên mới, không chạm cookie (R-USER-39). Sau 30 giây vẫn thu hồi cả họ như 1.2.x. Lý do: mọi tab của một trình duyệt dùng chung một cookie, nên hai tab làm mới cùng lúc hoặc mất một trả lời làm người dùng bị đăng xuất.
+- Làm mới ở một cửa sổ không cắt vé truy cập cửa sổ khác đang dùng (R-USER-19). Đăng xuất / thu hồi một phiên là cả họ, xếp hàng với làm mới (R-USER-21, R-USER-40).
+- `tools/lib/users-auth.mjs`: `POLICY.refreshGraceSeconds`, `refreshDecision` thêm `rotatedAgoSec`, `familyLive` và kết quả `access_only`; bỏ trống hai trường ⇒ như 1.2.1. Vector: 9 ca cũ giữ nguyên, thêm 10 ca; SC-USER-10 thêm 3 đột biến (13/13 bị bắt). Schema `LoginResult` không đổi.
+- K1 — chuẩn, vector, bộ kiểm. Hiện thực: open-backend PR #1098 (ADR-0027). Máy khách giữ vé ở thân phải bỏ vé cũ khi trả lời không kèm vé làm mới. Hiện thực PHP, nếu có, theo cùng vector.
+
 ## [Chưa phát hành] — CER-A1: `bizcity_module@1` 1.8.0-draft, trường manifest additive <!-- [2026-12-28 05:45 PM Johnny Chu - Chu Hoàng Anh] CER-A1 -->
 
 - MODULE 1.8.0-draft thêm trường tuỳ chọn: `requires.core` (đọc từ manifest), `artifact { file, sha256, integrity?, sourceCommit? }`, `owns.paths[]`, `ports { provides[], requires[] }`, `degradation { <năng lực / cổng>: block | hide | readonly }`, `libraries[].version` / `contentHash`. Manifest cũ hợp lệ y như trước. Nguồn: open-backend PHASE-009 doc 62 §7 + doc 63 §6 A1 (quyết định Q009-22…26). K1 — chỉ chuẩn; mã ở open-backend (`manifestFieldErrors`). Tự merge theo Q009-12.
