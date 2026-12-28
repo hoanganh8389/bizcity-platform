@@ -1,5 +1,9 @@
 # Changelog
 
+## [Chưa phát hành] — CER-A1: `bizcity_module@1` 1.8.0-draft, trường manifest additive <!-- [2026-12-28 05:45 PM Johnny Chu - Chu Hoàng Anh] CER-A1 -->
+
+- MODULE 1.8.0-draft thêm trường tuỳ chọn: `requires.core` (đọc từ manifest), `artifact { file, sha256, integrity?, sourceCommit? }`, `owns.paths[]`, `ports { provides[], requires[] }`, `degradation { <năng lực / cổng>: block | hide | readonly }`, `libraries[].version` / `contentHash`. Manifest cũ hợp lệ y như trước. Nguồn: open-backend PHASE-009 doc 62 §7 + doc 63 §6 A1 (quyết định Q009-22…26). K1 — chỉ chuẩn; mã ở open-backend (`manifestFieldErrors`). Tự merge theo Q009-12.
+
 ## [Chưa phát hành] — OBM-G4: bí danh repo open-backend → open-silk cho Silk và thư viện <!-- [2026-12-27 10:34 PM Johnny Chu - Chu Hoàng Anh] OBM-G4 -->
 
 - Chủ quyết 2026-12-27 đổi tên GitHub `hoanganh8389/open-silk` thành `open-backend` (opensilk-growth `docs/OPEN-BACKEND-MIGRATION.md` §4, cổng G4). Sau khi đổi, remote của bản checkout, `full_name` của GitHub và link mới mang tên `open-backend`; công cụ trước đây coi đó là repo khác (`library-agent --repo open-backend` báo "không có thư viện", `loadLibrary` gán sợi cho `hoanganh8389/open-backend`, `silk new` sẽ sinh Silk ID thứ hai, `publish` sẽ ghi `library/_silk/open-backend.json`, sổ hoạt động từ chối PR).
