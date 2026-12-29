@@ -2,7 +2,7 @@
 
 <!-- [2026-11-24 11:48 PM Johnny Chu - Chu Hoàng Anh] STD-1 — trụ cột T8: một cách đánh phiên bản, một cách đổi CSDL, một trình tự nâng cấp cho mọi app. Rút từ open-ketoan VERSIONING, RULE-RELEASE, RULE-DATABASE, R-BAK và cách phát hành gói nền ở repo này. -->
 
-> **Phiên bản:** 1.0.0 · 2026-11-25 · **Trạng thái:** **Chấp nhận** — chủ dự án duyệt 2026-11-25 <!-- [2026-11-25 10:30 AM Johnny Chu - Chu Hoàng Anh] STD-4 — chủ duyệt 2026-11-25 -->
+> **Phiên bản:** 1.1.0 · 2026-12-28 · **Trạng thái:** **Chấp nhận** — chủ dự án duyệt 2026-11-25 (1.0.0); §5b là bổ sung 1.1.0, chủ duyệt khi merge PR <!-- [2026-12-28 11:34 PM Johnny Chu - Chu Hoàng Anh] CER-L1 mục 3 --> <!-- [2026-11-25 10:30 AM Johnny Chu - Chu Hoàng Anh] STD-4 — chủ duyệt 2026-11-25 -->
 > **Luật gốc:** open-ketoan `docs/standard/VERSIONING.md` (VER-1..5), `docs/rules/RULE-RELEASE.md` (R-REL-1..11), `RULE-DATABASE.md` (R-DB-*), `RULE-INFRASTRUCTURE.md` (R-BAK-1..6), `docs/ops/{RELEASE,DEPLOY,SAO-LUU-KHOI-PHUC}.md`.
 
 ## 0. Một câu
@@ -74,6 +74,76 @@ CI thử nâng cấp **từ bản phát hành trước** lên bản hiện tại
 | App Node | ảnh Docker (`docker/api.Dockerfile`, `web.Dockerfile`), tài liệu đọc lúc chạy phải nằm trong ảnh (SC-REL-3) | đang chạy ở open-ketoan |
 | Plugin WordPress | tệp zip theo tag; `Version:` trong tiêu đề plugin khớp tag | mỗi repo tự làm |
 | Nhãn OCI, SBOM, checksum, tag có chữ ký (R-REL-8) | — | **mới trên giấy**: open-ketoan chưa có `release.yml`, chưa có tag |
+
+## 5b. Bản phát hành lõi và gói module di động (đề xuất 1.1.0 — chờ chủ duyệt khi merge) <!-- [2026-12-28 11:34 PM Johnny Chu - Chu Hoàng Anh] CER-L1 mục 3 -->
+
+Phần này ghi bằng chữ các hình dạng đã có trong mã open-backend (trước đây chỉ có mã). Không thêm khuôn mới, không đổi nghĩa `bizcity_release_manifest@1`. Nguồn: open-backend PHASE-009 doc 62 §7 mục 3, doc 63 A3–A5. Mã đọc / ghi: `tools/dong-goi.mjs`, `packages/cli/src/release-check.mjs` (lõi); `packages/cli/src/module-pack.mjs`, `module-install-artifact.mjs`, `@bizcity/module-sdk/artifacts` (module).
+
+### 5b.1 Bản phát hành lõi — `release-manifest.json` (`bizcity_release_manifest@1`)
+
+| Trường | Nghĩa |
+|---|---|
+| `schema` | `bizcity_release_manifest@1` |
+| `version` | SemVer của bộ phát hành (mọi gói `@bizcity/*` chung một số) |
+| `source` | `{ repo, commit (40 hex), dirty }` — commit nguồn; `dirty: true` là cây có sửa chưa commit |
+| `install` | `{ base }` — URL gốc để tải các `.tgz` |
+| `packages[]` | `{ name, file, bytes, sha256, integrity (sha512 kiểu npm), bizcityDeps[] }` cho từng gói |
+| `apiSurface` | `{ file, sha256 }` của vân bề mặt API, hoặc `null` |
+| `migrations` | sổ migration lõi: tên + checksum như bộ chạy migration |
+| `sbom` | `{ file: "sbom.cdx.json", format: "CycloneDX 1.5", sha256 }` |
+| `inheritance`? | tuỳ chọn (ADR-0019 D2): hồ sơ kế thừa; có thì phải hợp lệ, bộ đọc cũ bỏ qua |
+
+`SHA256SUMS` (khuôn `sha256sum`) phủ mọi `.tgz`, SBOM và chính manifest. Không ghi giờ: cùng nguồn + cùng cây phụ thuộc ⇒ cùng tệp. Kiểm: `bizcity release check` (SC-UC-1…7).
+
+**Phần module của bản phát hành lõi:** không có. Bản phát hành lõi không liệt kê module của app. Mỗi module phát hành riêng bằng biên nhận ở 5b.2. Đó là chỗ duy nhất ghi digest của module.
+
+### 5b.2 Gói module — `bizcity module pack <thư mục>` ⇒ biên nhận `module-artifact.json` (`bizcity_module_artifact@1`)
+
+Thư mục đầu ra có bốn tệp: `<key>-<version>.tgz` (ustar + gzip tất định, không giờ), `sbom.cdx.json`, `module-artifact.json`, `SHA256SUMS` (phủ ba tệp kia).
+
+| Trường biên nhận | Nghĩa |
+|---|---|
+| `schema` | `bizcity_module_artifact@1` |
+| `module` | `{ id?, key, version }` — đọc từ manifest trong gói |
+| `artifact.file` | tên tệp `.tgz` (không thư mục) |
+| `artifact.sha256` | **digest D** = `sha256:<64 hex>` của thư mục mã sau khi giải nén — cùng phép băm với `module_registry.build_hash` (`hashModuleDir`), không phải băm tệp tgz |
+| `artifact.integrity` | `sha512-<base64>` của chính tệp `.tgz` |
+| `artifact.sourceCommit`? | commit git 40 hex của mã nguồn |
+| `files`, `sbom` | số tệp trong gói; `{ file, format, sha256 }` của SBOM |
+| `signed` | `false` — chưa ký (Q009-24), chưa có lệnh đăng |
+
+Luật nội dung gói (pack và verify cùng một luật): chỉ tệp thường. Không được có liên kết, mục tar lạ, đường dẫn thoát ra ngoài (`..`, tuyệt đối), `node_modules`, hay script cài trong `package.json` (`preinstall`, `install`, `postinstall`, `prepare`…). Manifest trong gói **không** mang `artifact`: một tệp không thể chứa băm của chính nó. `artifact` (bizcity_module@1 §3) chỉ nằm ở biên nhận và ở khoá của host. Kiểm: `bizcity module verify <thư mục|.tgz>`.
+
+### 5b.3 Khai báo cài đặt — đọc từ manifest trong gói (bizcity_module@1 1.8)
+
+| Trường manifest | Dùng lúc cài |
+|---|---|
+| `requires.core` | dải SemVer của lõi; lõi ngoài dải ⇒ từ chối |
+| `requires.capabilities[]`, `ports.requires[]` | năng lực / cổng phải có ở host. Một nhu cầu khai ở cả hai chỗ chỉ báo **một** lần |
+| `ports.provides[]` | cổng module cấp cho host |
+| `libraries[]` (`version`, `contentHash`) | thư viện bắt buộc phải có và khớp ghim |
+| `degradation` | `{ <năng lực / cổng>: block \| hide \| readonly }` — chỉ cứu đúng nhu cầu được khai |
+
+**Host dẫn xuất, không danh sách viết tay:** host là `hostDescription()` = cổng đã đăng ký + thư viện đã nạp ở tiến trình cài. Thiếu nhu cầu mà không khai `degradation` ⇒ từ chối **trước khi ghi gì** (không thư mục, không khoá, không dòng `module_registry`). Có khai thì cài và báo `degraded: [{ key, reasons: [{ need, mode }] }]`.
+
+### 5b.4 Bản ghi cài — khoá `module-artifacts.lock.json` (`bizcity_module_artifacts@1`)
+
+`modules[]`: `{ key, id?, version, dir, file, sha256, integrity?, sourceCommit?, installedBy, installedAt, previous? { version, sha256 } }`. Sổ `module_registry`: `build_hash` = D; dòng `history` của lần cài có `source { kind: "artifact", file, sha256, integrity?, sourceCommit? }`.
+
+### 5b.5 Luật
+
+| Mã | Luật |
+|---|---|
+| R-REL-MOD-1 | Một gói, một digest: `artifact.sha256` của biên nhận = `build_hash` = `sha256` trong khoá = băm thư mục đã cài. Tính di động là cùng D trên mọi host, không chép mã |
+| R-REL-MOD-2 | Gói bị sửa (SHA256SUMS, integrity, digest hay manifest lệch biên nhận) ⇒ từ chối ở bước verify, không ghi gì |
+| R-REL-MOD-3 | Production: cùng `version`, khác D ⇒ `MODULE_IMMUTABLE`. Muốn đổi mã thì nâng phiên bản module |
+| R-REL-MOD-4 | Gói không đè module mã nguồn của app (cùng `key` trong danh sách tĩnh, hay thư mục `modules/<key>` có sẵn không phải gói đã cài) |
+| R-REL-MOD-5 | Lúc chạy chỉ nạp gói có băm thư mục khớp khoá. Mã bị sửa sau khi cài ⇒ không nạp, kèm lý do |
+| R-REL-MOD-6 | Cài lỗi ⇒ trả lại thư mục và khoá cũ. Cài lại cùng D ⇒ `unchanged` |
+
+**Đã kiểm ở đâu:** open-backend `packages/cli/test/module-pack.test.mjs` (A3), `module-install-artifact.test.mjs` (A4), `packages/platform/test/cer-a2-plan-checks.test.mjs` (A2), `cer-l1-purchase-contract.test.mjs`, `packages/cli/test/cer-a5-h2-host.test.mjs` (A5). A5 chỉ chứng minh cùng D **trong một host tham chiếu (H2)**, với module thử dạng Mua hàng. Cài cùng D ở open-ketoan (H1) và open-kiot (H3) chưa chạy.
+
+**Chưa có:** chữ ký gói, nơi đăng / tải gói, liệt kê module trong bản phát hành lõi, schema JSON của ba khuôn trên.
 
 ## 6. Kiểm
 
