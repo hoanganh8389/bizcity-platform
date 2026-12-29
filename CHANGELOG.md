@@ -1,5 +1,12 @@
 # Changelog
 
+## [Chưa phát hành] — USERS-1.3: `bizcity_users@1` 1.3.0, khoảng cho phép 30 giây của vé làm mới <!-- [2026-12-28 11:42 PM Johnny Chu - Chu Hoàng Anh] USERS-1.3 -->
+
+- Chủ duyệt 2026-12-28, chốt lại Q-USER-4: vé làm mới vừa được thay còn đổi được trong 30 giây, nhưng chỉ lấy **một vé truy cập** (≤ 30 phút, gắn với phiên đang sống của họ); không vé làm mới, không phiên mới, không chạm cookie (R-USER-39). Sau 30 giây vẫn thu hồi cả họ như 1.2.x. Lý do: mọi tab của một trình duyệt dùng chung một cookie, nên hai tab làm mới cùng lúc hoặc mất một trả lời làm người dùng bị đăng xuất.
+- Làm mới ở một cửa sổ không cắt vé truy cập cửa sổ khác đang dùng (R-USER-19). Đăng xuất / thu hồi một phiên là cả họ, xếp hàng với làm mới (R-USER-21, R-USER-40).
+- `tools/lib/users-auth.mjs`: `POLICY.refreshGraceSeconds`, `refreshDecision` thêm `rotatedAgoSec`, `familyLive` và kết quả `access_only`; bỏ trống hai trường ⇒ như 1.2.1. Vector: 9 ca cũ giữ nguyên, thêm 10 ca; SC-USER-10 thêm 3 đột biến (13/13 bị bắt). Schema `LoginResult` không đổi.
+- K1 — chuẩn, vector, bộ kiểm. Hiện thực: open-backend PR #1098 (ADR-0027). Máy khách giữ vé ở thân phải bỏ vé cũ khi trả lời không kèm vé làm mới. Hiện thực PHP, nếu có, theo cùng vector.
+
 ## [Chưa phát hành] — CER-L1 mục 3: `bizcity_release@1` 1.1.0, §5b bản phát hành lõi và gói module di động <!-- [2026-12-28 11:34 PM Johnny Chu - Chu Hoàng Anh] CER-L1 mục 3 -->
 
 - RELEASE 1.1.0 thêm §5b (đề xuất, chủ duyệt khi merge): ghi bằng chữ `bizcity_release_manifest@1` (trước đây chỉ có mã), biên nhận gói module `bizcity_module_artifact@1` (digest D = băm thư mục mã = `build_hash`), khai báo cài đọc từ manifest (`requires.core`, năng lực / cổng, thư viện, `degradation`) theo host dẫn xuất, khoá `bizcity_module_artifacts@1`, luật R-REL-MOD-1…6. Không khuôn mới, không đổi nghĩa @1. Nguồn: open-backend PHASE-009 doc 62 §7 mục 3, doc 63 A3–A5 (bằng chứng A5 chỉ trong host tham chiếu H2). Đóng băng phát hành 0.9.18: mở PR, không tự merge.

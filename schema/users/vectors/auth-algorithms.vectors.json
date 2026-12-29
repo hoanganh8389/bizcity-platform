@@ -6,6 +6,7 @@
     "accessTokenSeconds": 1800,
     "refreshIdleSeconds": 1209600,
     "refreshAbsoluteSeconds": 2592000,
+    "refreshGraceSeconds": 30,
     "lockoutThreshold": 5,
     "lockoutBaseSeconds": 900,
     "lockoutMaxSeconds": 86400,
@@ -976,6 +977,176 @@
         "outcome": "reject",
         "reason": "AUTH_SESSION_REVOKED",
         "revoke": "user_state"
+      }
+    },
+    {
+      "name": "vừa được thay, họ còn sống ⇒ chỉ vé truy cập",
+      "row": {
+        "revokedReason": "rotated",
+        "expiresAt": 1796403600,
+        "familyStart": 1796396400,
+        "userActive": true,
+        "sessionVersionOk": true,
+        "rotatedAgoSec": 5,
+        "familyLive": true
+      },
+      "nowSec": 1796400000,
+      "expect": {
+        "outcome": "access_only"
+      }
+    },
+    {
+      "name": "đúng 30 giây ⇒ còn trong khoảng cho phép",
+      "row": {
+        "revokedReason": "rotated",
+        "expiresAt": 1796403600,
+        "familyStart": 1796396400,
+        "userActive": true,
+        "sessionVersionOk": true,
+        "rotatedAgoSec": 30,
+        "familyLive": true
+      },
+      "nowSec": 1796400000,
+      "expect": {
+        "outcome": "access_only"
+      }
+    },
+    {
+      "name": "quá 30 giây ⇒ thu hồi cả họ",
+      "row": {
+        "revokedReason": "rotated",
+        "expiresAt": 1796403600,
+        "familyStart": 1796396400,
+        "userActive": true,
+        "sessionVersionOk": true,
+        "rotatedAgoSec": 30.001,
+        "familyLive": true
+      },
+      "nowSec": 1796400000,
+      "expect": {
+        "outcome": "revoke_family",
+        "reason": "AUTH_REFRESH_REUSED"
+      }
+    },
+    {
+      "name": "vừa được thay, họ đã đăng xuất ⇒ từ chối, không phải dùng lại",
+      "row": {
+        "revokedReason": "rotated",
+        "expiresAt": 1796403600,
+        "familyStart": 1796396400,
+        "userActive": true,
+        "sessionVersionOk": true,
+        "rotatedAgoSec": 5,
+        "familyLive": false
+      },
+      "nowSec": 1796400000,
+      "expect": {
+        "outcome": "reject",
+        "reason": "AUTH_SESSION_REVOKED"
+      }
+    },
+    {
+      "name": "vừa được thay, không biết họ còn sống ⇒ từ chối",
+      "row": {
+        "revokedReason": "rotated",
+        "expiresAt": 1796403600,
+        "familyStart": 1796396400,
+        "userActive": true,
+        "sessionVersionOk": true,
+        "rotatedAgoSec": 5
+      },
+      "nowSec": 1796400000,
+      "expect": {
+        "outcome": "reject",
+        "reason": "AUTH_SESSION_REVOKED"
+      }
+    },
+    {
+      "name": "không biết lúc xoay ⇒ như quá hạn",
+      "row": {
+        "revokedReason": "rotated",
+        "expiresAt": 1796403600,
+        "familyStart": 1796396400,
+        "userActive": true,
+        "sessionVersionOk": true,
+        "rotatedAgoSec": null,
+        "familyLive": true
+      },
+      "nowSec": 1796400000,
+      "expect": {
+        "outcome": "revoke_family",
+        "reason": "AUTH_REFRESH_REUSED"
+      }
+    },
+    {
+      "name": "vừa được thay, vé đã tới hạn của chính nó",
+      "row": {
+        "revokedReason": "rotated",
+        "expiresAt": 1796400000,
+        "familyStart": 1796396400,
+        "userActive": true,
+        "sessionVersionOk": true,
+        "rotatedAgoSec": 5,
+        "familyLive": true
+      },
+      "nowSec": 1796400000,
+      "expect": {
+        "outcome": "reject",
+        "reason": "AUTH_SESSION_REVOKED",
+        "revoke": "expired"
+      }
+    },
+    {
+      "name": "vừa được thay, người dùng đã khoá",
+      "row": {
+        "revokedReason": "rotated",
+        "expiresAt": 1796403600,
+        "familyStart": 1796396400,
+        "userActive": false,
+        "sessionVersionOk": true,
+        "rotatedAgoSec": 5,
+        "familyLive": true
+      },
+      "nowSec": 1796400000,
+      "expect": {
+        "outcome": "reject",
+        "reason": "AUTH_SESSION_REVOKED",
+        "revoke": "user_state"
+      }
+    },
+    {
+      "name": "vừa được thay, session_version đã tăng",
+      "row": {
+        "revokedReason": "rotated",
+        "expiresAt": 1796403600,
+        "familyStart": 1796396400,
+        "userActive": true,
+        "sessionVersionOk": false,
+        "rotatedAgoSec": 5,
+        "familyLive": true
+      },
+      "nowSec": 1796400000,
+      "expect": {
+        "outcome": "reject",
+        "reason": "AUTH_SESSION_REVOKED",
+        "revoke": "user_state"
+      }
+    },
+    {
+      "name": "đăng xuất cách đây 5 giây: khoảng cho phép chỉ cho vé đã xoay",
+      "row": {
+        "revokedReason": "logout",
+        "expiresAt": 1796403600,
+        "familyStart": 1796396400,
+        "userActive": true,
+        "sessionVersionOk": true,
+        "rotatedAgoSec": 5,
+        "familyLive": true
+      },
+      "nowSec": 1796400000,
+      "expect": {
+        "outcome": "reject",
+        "reason": "AUTH_SESSION_REVOKED"
       }
     }
   ],
