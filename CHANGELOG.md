@@ -1,5 +1,10 @@
 # Changelog
 
+## [Chưa phát hành] — LCQ 0.6.0-draft: ghim lại sổ nợ khi chỉ nới phạm vi đo <!-- [2027-01-01 02:07 AM Johnny Chu - Chu Hoàng Anh] LCQ-REPIN -->
+
+- `code-quality-check debt --repin --base-policy <tệp>`: thêm phạm vi / định dạng đo mà không phải lập lại sổ; giữ nguyên danh sách nợ; từ chối mọi thay đổi ngưỡng, thu hẹp phạm vi hoặc phát hiện khác đi.
+- K1 — chuẩn §4b, SC-LCQ-4 (14 ca). Lệnh cũ không đổi. Nguồn: audit Lean Code open-backend (PR #1387).
+
 ## [Chưa phát hành] — USERS-1.3: `bizcity_users@1` 1.3.0, khoảng cho phép 30 giây của vé làm mới <!-- [2026-12-28 11:42 PM Johnny Chu - Chu Hoàng Anh] USERS-1.3 -->
 
 - Chủ duyệt 2026-12-28, chốt lại Q-USER-4: vé làm mới vừa được thay còn đổi được trong 30 giây, nhưng chỉ lấy **một vé truy cập** (≤ 30 phút, gắn với phiên đang sống của họ); không vé làm mới, không phiên mới, không chạm cookie (R-USER-39). Sau 30 giây vẫn thu hồi cả họ như 1.2.x. Lý do: mọi tab của một trình duyệt dùng chung một cookie, nên hai tab làm mới cùng lúc hoặc mất một trả lời làm người dùng bị đăng xuất.

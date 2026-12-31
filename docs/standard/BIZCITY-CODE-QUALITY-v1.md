@@ -8,7 +8,7 @@
 <!-- [2026-12-10 10:19 PM Johnny Chu - Chu Hoàng Anh] LCQ-02b — 0.4.0-draft: §5a chế độ chỉ tệp đổi (scope trong báo cáo, "skipped" cho jscpd / depcruise, cổng so phần sổ nợ của tệp đổi); vector 35 ca, 10 đột biến; thử thật open-ketoan: 0,9 s không đổi, 7,6 s một tệp mới (quét đủ 4 phút 49 giây). -->
 <!-- [2026-12-10 10:51 PM Johnny Chu - Chu Hoàng Anh] LCQ-05 — 0.5.0-draft: §5b sổ tập trung (chủ chốt 2026-12-10: lưu tập trung ở bizcity-platform để xây thư viện chung) — mỗi lượt quét đủ = một bizcity_verification_run@1 ở ledger/code-quality/<repo>/, bảng điểm sinh lại được (SC-LCQ-3). -->
 
-> **Phiên bản:** 0.5.0-draft · 2026-12-10 · **Trạng thái:** Nháp — bộ so nợ chạy được (SC-LCQ-1, SC-LCQ-2), có chế độ tệp đổi, có sổ tập trung (SC-LCQ-3); §10 là luật cho người và agent, chưa có máy kiểm; chưa repo nào áp dụng · **Trụ cột:** T7
+> **Phiên bản:** 0.6.0-draft · 2027-01-01 · **Trạng thái:** Nháp — bộ so nợ chạy được (SC-LCQ-1, SC-LCQ-2), có chế độ tệp đổi, có sổ tập trung (SC-LCQ-3), ghim lại khi nới phạm vi đo (SC-LCQ-4, §4b); §10 là luật cho người và agent, chưa có máy kiểm; chưa repo nào áp dụng · **Trụ cột:** T7
 > **Đứng dưới:** [Lean Dual Trust](../canon/LEAN-DUAL-TRUST-CANON.md) (LDT-01, LDT-02, LDT-07) · **Đứng cạnh:** [TESTING](BIZCITY-TESTING-v1.md) · [VERIFICATION-RUN](BIZCITY-VERIFICATION-RUN-v1.md) (Evidence Ledger) · [Failure Ledger](../canon/FAILURE-LEDGER-CANON.md)
 > **Phase:** [PHASE-005](../phases/PHASE-005-LEAN-CODE/README.md) · **Máy đọc:** [`schema/code-quality/code-quality.schema.json`](../../schema/code-quality/code-quality.schema.json) + [vector](../../schema/code-quality/vectors/code-quality.vectors.json) · **Kiểm:** `node tools/code-quality-check.mjs` (`--self-test` · `scan` · `check` · `debt --init | --shrink`) · **Phụ thuộc analyzer:** [ADR-0002](../adr/ADR-0002-cong-cu-phan-tich-ma-chi-dev-ci.md) (chấp nhận 2026-12-10)
 
@@ -65,6 +65,16 @@ Khuôn máy đọc: `$defs` `policy` (`bizcity.code-quality.json` ở gốc repo
 Phát hiện có dấu vân lạ được ghép 1–1 với mục nợ cũ đã biến mất, cùng mã luật: trước theo **cùng mốc** (dời tệp), sau theo **cùng tệp** (đổi tên / sửa dòng khai báo). Đã ghép ⇒ mang nợ theo (`moved`), không tính nợ mới cũng không tính đã trả; số đo vẫn so với mục cũ (tăng ⇒ R-STD-LCQ-2). Không ghép được ⇒ nợ mới. `debt --shrink` cập nhật dấu vân mới cho mục đã ghép, bỏ mục đã trả, hạ số đo đã giảm; không bao giờ thêm mục.
 
 Đã chạy thật trên một bản xuất open-ketoan (2026-12-10): chèn 5 dòng đầu một tệp đang nợ ⇒ 0 mới; dời một tệp đang nợ ⇒ 3 mục `moved`, 0 `retired`; thêm một hàm phức tạp ⇒ 2 mới, KHÔNG ĐẠT.
+
+### 4b. Ghim lại khi chỉ nới phạm vi đo <!-- [2027-01-01 02:07 AM Johnny Chu - Chu Hoàng Anh] LCQ-REPIN -->
+
+Đổi chính sách làm `policy_hash` lệch sổ ⇒ cổng BỊ CHẶN (R-STD-LCQ-7). Khi thay đổi chỉ làm **đo thêm** và hiện không sinh phát hiện nào, dùng `debt --repin --base-policy <chính sách cũ>` thay vì lập lại sổ (lập lại sẽ nhận luôn nợ mới). Công cụ tự quét cả hai chính sách trên cùng cây mã và chỉ ghi khi đủ cả ba điều:
+
+1. Sổ đang ghim đúng chính sách cũ đưa vào.
+2. Chỉ có thể khác ở: thêm `paths`, bớt `exclude`, thêm `analyzers.jscpd.formats`, `policy_version`, `$comment`. Ngưỡng, luật, công cụ, đường sổ giữ nguyên.
+3. Hai lượt quét đủ cho **đúng cùng** tập phát hiện (dấu vân và số đo).
+
+Kết quả giữ nguyên từng mục nợ và `sha`, chỉ đổi `policy_hash` / `scope_hash`; vẫn cần PR có người duyệt. Phạm vi mới sinh phát hiện ⇒ lệnh từ chối: trả nợ trước, hoặc đổi sổ theo §4. Phép kiểm: SC-LCQ-4 trong `--self-test`.
 
 ## 5. Phạm vi so trong một PR
 
