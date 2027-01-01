@@ -1,5 +1,10 @@
 # Changelog
 
+## [Chưa phát hành] — OBM-NAME: khối AGENTS và mẫu PR gọi lõi là open-backend <!-- [2027-01-01 10:09 PM Johnny Chu - Chu Hoàng Anh] OBM-NAME -->
+
+- `templates/loi-truoc/AGENTS-khoi.md`, `templates/loi-truoc/pull_request_template.md` (và bản đồng bộ `AGENTS.md`, `.github/pull_request_template.md`): tên hiển thị và đường dẫn repo lõi đổi `open-silk` → `open-backend`, "OpenSilk Lint" → "Open Backend Lint". Định danh ổn định giữ nguyên (`OPENSILK_*`, `opensilk:*`, Silk ID `hoanganh8389/open-silk:…`); `symbol-inventory find --repo open-backend` đã có bí danh (OBM-G4).
+- Sau merge: khối trong mỗi app lệch mẫu (cảnh báo, không chặn) tới khi app chạy `bizcity tool run agents-block.write` với lõi ghim commit này. Nguồn: open-backend #1407 (`kiem-ten-cu` chặn starter tarball-app), PHASE-009 · 64.
+
 ## [Chưa phát hành] — ONE-SILK-LANES: khối AGENTS dạy việc cha / con cho agent con <!-- [2027-01-01 07:07 PM Johnny Chu - Chu Hoàng Anh] ONE-SILK-LANES -->
 
 - `templates/loi-truoc/AGENTS-khoi.md`: mục mới **Việc chia cho agent con (lane)** — `intake.start --parent`, `intake.close` (test kèm mã thoát, lỗi theo mã sổ), chỉ khi việc được chia cho agent con: `silk.lanes` phải PASS trước khi mở PR có việc con (PR một agent không có luật chặn mới); nên ghi dòng `Silk:` cả trong commit (`DECISION_NOT_IN_GIT` chỉ nhắc). Agent con nhận cơ chế qua khối chung, không cần prompt tay. AGENTS.md của repo này đồng bộ lại.
