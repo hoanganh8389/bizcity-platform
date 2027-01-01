@@ -1,5 +1,10 @@
 # Changelog
 
+## [Chưa phát hành] — LCQ 0.7.0-draft: đoạn trùng và vòng import ở chế độ tệp đổi <!-- [2027-01-01 10:45 AM Johnny Chu - Chu Hoàng Anh] LCQ-CROSS -->
+
+- `code-quality-check scan|check --changed <base> --cross-file`: jscpd / dependency-cruiser quét cả kho, chỉ giữ phát hiện dính tới tệp đổi (đoạn trùng: cả hai tệp; cạnh vòng: cả tệp đi lẫn tệp đến).
+- Chuẩn §5a, SC-LCQ-5 (5 ca). Mặc định không đổi. Nguồn: audit Lean Code open-backend (SW-3).
+
 ## [Chưa phát hành] — LCQ 0.6.0-draft: ghim lại sổ nợ khi chỉ nới phạm vi đo <!-- [2027-01-01 02:07 AM Johnny Chu - Chu Hoàng Anh] LCQ-REPIN -->
 
 - `code-quality-check debt --repin --base-policy <tệp>`: thêm phạm vi / định dạng đo mà không phải lập lại sổ; giữ nguyên danh sách nợ; từ chối mọi thay đổi ngưỡng, thu hẹp phạm vi hoặc phát hiện khác đi.
