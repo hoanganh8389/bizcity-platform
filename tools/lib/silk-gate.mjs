@@ -10,6 +10,7 @@ import { dirname, join } from 'node:path';
 import { parse, refsOf } from '../silk.mjs';
 import { reconcileSilk } from './silk-reconcile.mjs';
 import { businessPaths, diffDecisions, noopProblems, ownSilks, reuseProblems } from './silk-gate-check.mjs';
+import { lanes as laneReport } from './silk-lanes.mjs'; // [2027-01-01 06:26 PM Johnny Chu - Chu Hoàng Anh] ONE-SILK-LANES — cổng đọc biên nhận việc cha / con (L-401)
 
 const git = (repo, args) => execFileSync('git', ['-C', repo, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 * 1024 * 1024 });
 const tryGit = (repo, args) => { try { return git(repo, args); } catch { return null; } };
@@ -61,7 +62,7 @@ const silkFiles = (repo, ref, dir) => lines(tryGit(repo, ['ls-tree', '--name-onl
  * Xét thay đổi base...head. status: NOT_BUSINESS | COVERED | MISSING | INVALID | UNKNOWN (không đọc được Git).
  * `body` là mô tả PR nếu có; thông điệp commit luôn được đọc.
  */
-export function gate(repo, { base = 'origin/main', head = 'HEAD', body = '', dir = 'docs/silk', library = null, paths = [] } = {}) {
+export function gate(repo, { base = 'origin/main', head = 'HEAD', body = '', dir = 'docs/silk', library = null, paths = [], platform_commit = null, with: others = {} } = {}) {
   const from = tryGit(repo, ['merge-base', base, head])?.trim();
   const names = from && tryGit(repo, ['diff', '--name-status', '--no-renames', from, head, '--']);
   if (names === null || names === undefined) return { status: 'UNKNOWN', signals: [], decisions: [], problems: [`không đọc được ${base}...${head}`], codes: ['GIT_UNREADABLE'] };
@@ -119,8 +120,23 @@ export function gate(repo, { base = 'origin/main', head = 'HEAD', body = '', dir
   // Viết "Silk NO-OP" mà thiếu dấu hai chấm thì máy không đọc được
   if (!decisions.length && /(^|[^\p{L}])Silk\s+(NO-?OP|CREATE|EVOLVE|REUSE)\b/imu.test(text)) warnings.push('có chữ "Silk NO-OP / EVOLVE…" nhưng không đúng dòng máy đọc — viết một dòng riêng: Silk: NO-OP — <lý do> (hoặc Silk: EVOLVE <Silk ID>)');
   // MISSING / INVALID / UNKNOWN không bao giờ là COVERED: quyết định ngoài repo không giải được ⇒ UNKNOWN
-  const status = problems.length ? 'INVALID' : unknowns.length ? 'UNKNOWN' : decisions.length ? 'COVERED' : signals.size ? 'MISSING' : 'NOT_BUSINESS';
-  return { status, business: signals.size > 0, signals: [...signals].map(([path, why]) => ({ path, why })), decisions, problems: [...new Set(problems)], unknowns: [...new Set(unknowns)], warnings: [...new Set(warnings)], codes: [...new Set(codes)].sort(), rules_touched: rulesTouched };
+  const ownStatus = problems.length ? 'INVALID' : unknowns.length ? 'UNKNOWN' : decisions.length ? 'COVERED' : signals.size ? 'MISSING' : 'NOT_BUSINESS';
+  // [2027-01-01 06:26 PM Johnny Chu - Chu Hoàng Anh] ONE-SILK-LANES — việc con / cha của PR (biên nhận intake có lane, có con hoặc có biên nhận đóng) chưa khép đúng thì dòng "Silk:" của PR không che được:
+  //   lanes MISSING / INVALID / UNKNOWN thắng COVERED / NOT_BUSINESS. Không có cây việc (NO_TASKS) hoặc cây đã khép (PASS) ⇒ trạng thái cũ giữ nguyên (tương thích mọi biên nhận cũ).
+  const ln = laneReport(repo, { base: from, head, dir, platform_commit, with: others });
+  const open = !['NO_TASKS', 'PASS'].includes(ln.status);
+  const status = mergeLaneStatus(ownStatus, ln.status);
+  if (open) for (const p of ln.problems) { problems.push(`việc ${p.task ?? '?'}: ${p.msg}`); codes.push(`LANE_${p.code}`); }
+  return { lanes: { status: ln.status, counts: ln.counts, problems: ln.problems, warnings: ln.warnings }, status, business: signals.size > 0, signals: [...signals].map(([path, why]) => ({ path, why })), decisions, problems: [...new Set(problems)], unknowns: [...new Set(unknowns)], warnings: [...new Set(warnings)], codes: [...new Set(codes)].sort(), rules_touched: rulesTouched };
+}
+
+// [2027-01-01 06:35 PM Johnny Chu - Chu Hoàng Anh] ONE-SILK-LANES — gộp trạng thái cổng với trạng thái cây việc. Trạng thái lạ (ngoài danh sách) của bất kỳ bên nào ⇒ UNKNOWN, không bao giờ undefined / COVERED.
+const RANK = ['INVALID', 'MISSING', 'UNKNOWN', 'COVERED', 'NOT_BUSINESS'];
+/** `own`: trạng thái cổng theo dòng Silk / diff; `lane`: trạng thái báo cáo lanes. NO_TASKS / PASS ⇒ giữ `own`. */
+export function mergeLaneStatus(own, lane) {
+  if (lane === 'NO_TASKS' || lane === 'PASS') return RANK.includes(own) ? own : 'UNKNOWN';
+  const rank = (x) => { const i = RANK.indexOf(x); return i < 0 ? RANK.indexOf('UNKNOWN') : i; };
+  return RANK[Math.min(rank(own), rank(lane))];
 }
 
 /** Một dòng `Silk:` đã khai, kiểm theo loại. `touched`: id → quyết định suy từ diff. */

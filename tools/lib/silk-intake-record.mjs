@@ -24,9 +24,24 @@ const git = (repo, args) => execFileSync('git', ['-C', repo, ...args], { encodin
 const tryGit = (repo, args) => { try { return git(repo, args); } catch { return null; } };
 const digest = (v) => 'sha256:' + createHash('sha256').update(JSON.stringify(v)).digest('hex');
 export const receiptPath = (task, dir = 'docs/silk') => `${dir}/intake/${task}.json`;
+// [2027-01-01 06:19 PM Johnny Chu - Chu Hoàng Anh] ONE-SILK-LANES — phần lane của biên nhận mở việc: cha phải có biên nhận trong cây làm việc; tổ tiên = tổ tiên của cha + cha; không vòng
+const LANE_TEXT = /^[A-Za-z0-9][\w.:@/-]{0,79}$/;
+function laneOf(repo, task, { parent, lane, owner, module, dir }) {
+  if (!parent && !lane && !owner && !module) return null;
+  for (const [k, v] of Object.entries({ parent, lane, owner, module })) if (v && !LANE_TEXT.test(String(v))) throw new Error(`--${k} không hợp lệ`);
+  let ancestry = [];
+  if (parent) {
+    if (!TASK_RE.test(String(parent))) throw new Error('--parent phải là mã việc (chữ, số, . _ -)');
+    let p = null; try { p = JSON.parse(readFileSync(join(repo, receiptPath(parent, dir)), 'utf8')); } catch { p = null; }
+    if (!p || p.schema_version !== START_SCHEMA || p.task_id !== parent) throw new Error(`PARENT_NOT_FOUND: chưa có biên nhận mở việc cha ${parent} (${receiptPath(parent, dir)}) — mở việc cha trước`);
+    ancestry = [...(Array.isArray(p.lane?.ancestry) ? p.lane.ancestry : []), parent];
+    if (ancestry.includes(task)) throw new Error(`việc ${task} đã là tổ tiên của chính nó`);
+  }
+  return { parent_task_id: parent ?? null, ancestry, ...(lane ? { lane } : {}), ...(owner ? { owner } : {}), ...(module ? { module } : {}) };
+}
 
 /** Tra trước mã. Ghi biên nhận (không commit). Trả { path, receipt }. */
-export function intakeStart(repo, { task, ref, target, query, decision, ids = [], assets = [], dir = 'docs/silk', library = null, now = new Date().toISOString() } = {}) {
+export function intakeStart(repo, { task, ref, target, query, decision, ids = [], assets = [], dir = 'docs/silk', library = null, now = new Date().toISOString(), parent = null, lane = null, owner = null, module = null } = {}) {
   if (!TASK_RE.test(String(task))) throw new Error('--task phải là mã việc (chữ, số, . _ -)');
   if (!ref || !target || !query) throw new Error('cần --ref (mã việc / phiếu), --target (nhánh đích), --query (ý định)');
   if (!DECISIONS.includes(decision)) throw new Error(`--decision phải là ${DECISIONS.join(' | ')}`);
@@ -42,7 +57,9 @@ export function intakeStart(repo, { task, ref, target, query, decision, ids = []
   // [2026-12-27 09:38 AM Johnny Chu - Chu Hoàng Anh] PHASE-009 G10 — luôn tra thư viện đã ký, kể cả khi sợi của mình đã khớp: trước đây chỉ tra khi không có kết quả tại chỗ, nên app có sợi riêng (open-kiot retail.line-money) không bao giờ thấy sợi gốc ở repo khác (open-ketoan sales.pos-line-money) ⇒ Less Rediscovery không xảy ra, M4 xuyên repo không có đường vào. Có cả hai ⇒ ALSO_IN_LIBRARY
   if (library) { const lib = findLibrary(library, query, ownRepo(repo)).map((h) => `${h.repo}:${h.id}`); discovery.push({ op: 'library.search', query, status: lib.length ? (hits.length ? 'ALSO_IN_LIBRARY' : 'LIBRARY_ONLY') : 'NOT_FOUND', ids: lib, result_digest: digest(lib), at: now }); }
   // [2026-12-17 09:26 AM Johnny Chu - Chu Hoàng Anh] ONE-SILK B — quyết định đầu theo từng tài sản (Business / Trust Silk); khoá thêm, vắng khi không khai: biên nhận cũ giữ nguyên từng byte
-  const receipt = { schema_version: START_SCHEMA, task_id: task, ref, target_branch: target, base_sha: base, discovery, initial_decision: { decision, ids }, ...(assets.length ? { asset_decisions: assets } : {}) };
+  // [2027-01-01 06:19 PM Johnny Chu - Chu Hoàng Anh] ONE-SILK-LANES — việc con: cha + tổ tiên (L-401); khoá thêm, vắng khi không khai (không cha = việc gốc; biên nhận cũ giữ nguyên từng byte)
+  const laneRec = laneOf(repo, task, { parent, lane, owner, module, dir });
+  const receipt = { schema_version: START_SCHEMA, task_id: task, ref, target_branch: target, base_sha: base, discovery, initial_decision: { decision, ids }, ...(assets.length ? { asset_decisions: assets } : {}), ...(laneRec ? { lane: laneRec } : {}) };
   const path = receiptPath(task, dir);
   mkdirSync(dirname(join(repo, path)), { recursive: true });
   writeFileSync(join(repo, path), JSON.stringify(receipt, null, 2) + '\n');

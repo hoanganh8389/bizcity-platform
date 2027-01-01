@@ -17,6 +17,9 @@
 //   node tools/silk.mjs receipts [--library <bizcity-platform>] [--json]   # 2026-12-16 12:32 PM Johnny Chu - Chu Hoàng Anh] ON-C14: biên nhận dùng lại tính từ thư viện đã ký
 //   node tools/silk.mjs intake-gate --cohort <cohort.json> --evidence <sổ>   # 2026-12-16 01:06 PM Johnny Chu - Chu Hoàng Anh] UIU-05b: chấm cohort Native Contributor Intake, thoát 0 chỉ khi PASS
 //   node tools/silk.mjs intake start --task <mã> --ref <phiếu> --target <nhánh> --query "<ý định>" --decision CREATE|EVOLVE|REUSE|NO-OP [--ids a,b] [--assets id=EVOLVE,id2=NO-OP] [--library <platform>]   # 2026-12-16 01:24 PM Johnny Chu - Chu Hoàng Anh] UIU-05b: tra trước mã, ghi biên nhận
+//   node tools/silk.mjs intake start … [--parent <mã việc cha>] [--lane <tên lane>] [--owner gh:<người>] [--module <đường>]   # [2027-01-01 06:28 PM Johnny Chu - Chu Hoàng Anh] ONE-SILK-LANES: việc con ghi cha + tổ tiên
+//   node tools/silk.mjs intake close --task <mã> --outcome DONE|NO-OP|BLOCKED [--reason "<lý do>"] [--assets id=REUSE,..] [--failure owner/repo:L-n=opened|linked|verified|closed|reopened[@tệp test]]… [--test "<lệnh>=<mã thoát>"]… [--runs id,..] [--platform-commit <sha>] [--profile <digest>]   # [2027-01-01 06:28 PM Johnny Chu - Chu Hoàng Anh] ONE-SILK-LANES: biên nhận đóng việc
+//   node tools/silk.mjs lanes --repo <dir> [--base <ref>] [--head HEAD] [--root <mã>] [--require-close] [--platform-commit <sha>] [--with owner/repo=<dir>]… [--json]   # [2027-01-01 06:28 PM Johnny Chu - Chu Hoàng Anh] ONE-SILK-LANES: gộp cây việc, thoát 1 khi MISSING / INVALID / UNKNOWN
 //   node tools/silk.mjs intake assets --task <mã> --base <ref> [--head HEAD] [--body <mô tả PR>] [--changed-reason id=lý do,..] [--out f]   # [2026-12-17 09:26 AM Johnny Chu - Chu Hoàng Anh] ONE-SILK B: một biên nhận, nhiều quyết định theo từng Business / Trust Silk (native-intake-assets.json)
 //   node tools/silk.mjs intake report --task <mã> --base <ref> [--head HEAD] --pr N --contributor <gh> --mode native-contributor --runs id,.. --compare CLEAR --manual 0,1,0 [--review r.json] [--platform-commit <sha>|env BIZCITY_PLATFORM_COMMIT] [--profile <digest>] [--out f]   # dựng native-intake-report.json
 //   node tools/silk.mjs new --id <nhóm.tên> --title "<tên>" --intent "<ý định>" --rule "<quy tắc>|<đường/dẫn#symbol>[;…]" [--rule …] [--keywords a,b] [--related id,..] [--distinct-from id,..] [--task <mã việc>] [--repo-name owner/tên khi repo không có remote] [--language vi|en]   # 2026-12-16 02:16 PM John UIU-AT-20: tạo sợi mới bằng lệnh (không viết tay), nguồn phải có ở HEAD, ghi biên nhận khi có --task
@@ -48,6 +51,8 @@ import { silkNew } from './lib/silk-new.mjs'; // [2026-12-16 02:16 PM Johnny Chu
 import { fileURLToPath } from 'node:url';
 // [2026-12-14 05:05 PM Johnny Chu - Chu Hoàng Anh] MAT-12 — cổng Silk mức nhắc và bảng đo tiếp nhận nghiệp vụ
 import { gate, gateReport, gateSelfTest, intake, quality, shadow } from './lib/silk-gate.mjs';
+import { lanesSelfTest } from './lib/silk-lanes-test.mjs';
+import { intakeClose, lanes, lanesReport, parseFailureArg, parseTestArg } from './lib/silk-lanes.mjs'; // [2027-01-01 06:28 PM Johnny Chu - Chu Hoàng Anh] ONE-SILK-LANES // [2027-01-01 06:19 PM Johnny Chu - Chu Hoàng Anh] ONE-SILK-LANES
 // [2026-12-15 03:14 PM Johnny Chu - Chu Hoàng Anh] ON-02 — Open Neuralese: khối mô tả tuỳ chọn + phép chiếu có ngân sách (tools/lib/silk-neuralese.mjs)
 import { checkDescriptor, checkEnvelope, ENVELOPE_SCHEMA, neuraleseSelfTest, projectSilk } from './lib/silk-neuralese.mjs';
 import { validate } from './lib/json-schema.mjs'; // [2026-12-16 10:56 PM Johnny Chu - Chu Hoàng Anh] ONE-SILK lát A
@@ -285,6 +290,14 @@ function loopOnly() {
   console.log(`SILK loop self-test ĐẠT (${ran} ca)`);
 }
 
+// [2027-01-01 06:19 PM Johnny Chu - Chu Hoàng Anh] ONE-SILK-LANES — ca cha / con của intake chạy thành bước riêng (`silk.mjs lanes --self-test`)
+function lanesOnly() {
+  let ran = 0; const fails = [];
+  try { lanesSelfTest((name, ok) => { ran += 1; if (!ok) fails.push(name); }); } catch (e) { fails.push(`bộ tự kiểm dừng giữa chừng: ${e.message}`); }
+  if (fails.length) { console.error('SILK lanes self-test HỎNG: ' + fails.join(', ')); process.exit(1); }
+  console.log(`SILK lanes self-test ĐẠT (${ran} ca)`);
+}
+
 /** Ca của `maturity` chạy thành bước riêng (`silk.mjs maturity --self-test`): không phụ thuộc phần còn lại nên chạy song song được. */
 function maturityOnly() {
   const fails = []; let ran = 0;
@@ -402,7 +415,7 @@ function selfTest() {
 }
 
 function main(argv) {
-  if (argv.includes('--self-test')) return argv[0] === 'maturity' ? maturityOnly() : argv[0] === 'loop' ? loopOnly() : selfTest();
+  if (argv.includes('--self-test')) return argv[0] === 'maturity' ? maturityOnly() : argv[0] === 'loop' ? loopOnly() : argv[0] === 'lanes' ? lanesOnly() : selfTest();
   const opt = (name, def) => { const i = argv.indexOf(name); return i > -1 ? argv[i + 1] : def; };
   // [2026-12-15 11:14 PM Johnny Chu - Chu Hoàng Anh] MAT-16e — --with owner/repo=<thư mục> (lặp được) ⇒ { 'owner/repo': thư mục }; không có ⇒ null
   const withRepos = () => { const w = {}; argv.forEach((a, i) => { const m = a === '--with' ? /^([\w.-]+\/[\w.-]+)=(.+)$/.exec(argv[i + 1] ?? '') : null; if (m) w[canonicalSlug(m[1])] = resolve(m[2]); }); /* [2026-12-27 10:32 PM Johnny Chu - Chu Hoàng Anh] OBM-G4 — --with open-backend=… nạp dưới khoá chuẩn */ return Object.keys(w).length ? w : null; };
@@ -453,18 +466,27 @@ function main(argv) {
       if (r.receipt_path) console.log(`biên nhận ${r.receipt_path} — commit cùng sợi`);
       process.exitCode = 0;
     } catch (e) { console.error(`✘ ${e.message}`); process.exitCode = 2; }
-  } else if (cmd === 'intake' && (arg === 'start' || arg === 'report' || arg === 'assets')) {
+  } else if (cmd === 'intake' && (arg === 'start' || arg === 'report' || arg === 'assets' || arg === 'close')) {
     // [2026-12-16 01:24 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05b — ghi bằng chứng Native Intake: start trước mã (ghi biên nhận, không commit), report dựng native-intake-report.json từ Git
     const csv = (k) => (opt(k, '') ?? '').split(',').map((x) => x.trim()).filter(Boolean);
     try {
       if (arg === 'start') {
-        const r = intakeStart(repo, { task: opt('--task', null), ref: opt('--ref', null), target: opt('--target', null), query: opt('--query', null), decision: opt('--decision', null), ids: csv('--ids'), assets: parseAssetArgs(csv('--assets')), dir, library: resolve(opt('--library', join(fileURLToPath(import.meta.url), '..', '..'))) });
+        const r = intakeStart(repo, { task: opt('--task', null), ref: opt('--ref', null), target: opt('--target', null), query: opt('--query', null), decision: opt('--decision', null), ids: csv('--ids'), assets: parseAssetArgs(csv('--assets')), dir, library: resolve(opt('--library', join(fileURLToPath(import.meta.url), '..', '..'))), parent: opt('--parent', null), lane: opt('--lane', null), owner: opt('--owner', null), module: opt('--module', null) }); // [2027-01-01 06:28 PM Johnny Chu - Chu Hoàng Anh] ONE-SILK-LANES
         for (const d of r.receipt.discovery) console.log(`${d.op} ${d.status}${d.ids.length ? ': ' + d.ids.join(', ') : ''}`);
         // [2026-12-27 09:42 AM Johnny Chu - Chu Hoàng Anh] PHASE-009 G10 — thư viện có sợi repo khác ⇒ nhắc đọc trước và cách khai REUSE (ghim version + quy tắc) để M4 đếm được
         // [2026-12-27 10:02 AM Johnny Chu - Chu Hoàng Anh] PHASE-009 G10 — sửa lệnh gợi ý: đọc sợi thư viện là `silk.mjs library <owner/repo:id>`, không phải `project` (project chỉ đọc sợi của repo)
         const libHit = r.receipt.discovery.find((d) => d.op === 'library.search' && d.ids.length);
         if (libHit) console.log(`thư viện đã có: ${libHit.ids.join(', ')} — đọc trước (silk.mjs library <owner/repo:id> --library <bizcity-platform>); dùng lại thì ghi trong PR: Silk: REUSE <owner/repo:id>@<version> R<nn>`);
         console.log(`đã ghi ${r.path} — commit tệp này TRƯỚC khi sửa mã (git add ${r.path} && git commit -m "intake: ${r.receipt.task_id}")`);
+      } else if (arg === 'close') {
+        // [2027-01-01 06:28 PM Johnny Chu - Chu Hoàng Anh] ONE-SILK-LANES — đóng việc: --failure / --test lặp được; test chưa chạy thì không khai (không có mã thoát ⇒ từ chối). Commit Platform như report.
+        const all = (k) => argv.flatMap((x, i) => (x === k && i + 1 < argv.length ? [argv[i + 1]] : []));
+        const given = opt('--platform-commit', process.env.BIZCITY_PLATFORM_COMMIT ?? '');
+        if (given && !/^[0-9a-f]{40}$/.test(given)) throw new Error('--platform-commit phải là sha 40 ký tự');
+        let pc = given; if (!pc) { try { pc = execFileSync('git', ['-C', join(fileURLToPath(import.meta.url), '..', '..'), 'rev-parse', 'HEAD'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { pc = 'unknown'; } }
+        const r = intakeClose(repo, { task: opt('--task', null), outcome: opt('--outcome', null), reason: opt('--reason', ''), assets: parseAssetArgs(csv('--assets')), failures: all('--failure').map(parseFailureArg), tests: all('--test').map(parseTestArg), runs: csv('--runs'), platform_commit: pc, profile_digest: opt('--profile', 'unknown'), dir });
+        if (r.receipt.children.length) console.log(`gộp ${r.receipt.children.length} việc con: ${r.receipt.children.join(', ')}`);
+        console.log(`đã ghi ${r.path} — commit tệp này cùng thay đổi (git add ${r.path})`);
       } else if (arg === 'assets') {
         // [2026-12-17 09:26 AM Johnny Chu - Chu Hoàng Anh] ONE-SILK B — biên nhận nhiều tài sản: đọc biên nhận start đã commit ở --head (nếu có), quyết định cuối từ diff; thoát 1 khi có vấn đề theo tài sản
         const task = opt('--task', null), head = opt('--head', 'HEAD');
@@ -665,15 +687,20 @@ function main(argv) {
     // [2026-12-18 02:41 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05c SCG-2 — --shadow <prs.json>: chạy bóng trên PR đã merge (`gh pr list --state merged --json number,title,body,author,headRefName,baseRefName,mergeCommit`), chỉ báo cáo, luôn thoát 0
     // --business-path <glob> (lặp được): đo thử đường nghiệp vụ trước khi repo khai docs/silk/gate.json — chỉ khi chạy bóng
     if (opt('--shadow', null)) return console.log(JSON.stringify(shadow(repo, JSON.parse(readFileSync(opt('--shadow'), 'utf8')), { dir, library, paths: argv.flatMap((a, i) => (a === '--business-path' ? [argv[i + 1]] : [])) }), null, 2));
-    const r = gate(repo, { base: opt('--base', 'origin/main'), head: opt('--head', 'HEAD'), body: file ? readFileSync(file, 'utf8') : '', dir, library });
+    const r = gate(repo, { base: opt('--base', 'origin/main'), head: opt('--head', 'HEAD'), body: file ? readFileSync(file, 'utf8') : '', dir, library, platform_commit: opt('--platform-commit', null), with: withRepos() ?? {} }); // [2027-01-01 06:28 PM Johnny Chu - Chu Hoàng Anh] ONE-SILK-LANES — cây việc của PR đi cùng cổng
     console.log(argv.includes('--json') ? JSON.stringify(r, null, 2) : gateReport(r));
     if (argv.includes('--strict') && ['MISSING', 'INVALID', 'UNKNOWN'].includes(r.status)) process.exit(1);
+  } else if (cmd === 'lanes') {
+    // [2027-01-01 06:28 PM Johnny Chu - Chu Hoàng Anh] ONE-SILK-LANES — gộp biên nhận việc cha / con (chỉ đọc); thoát 1 khi MISSING / INVALID / UNKNOWN, 0 khi PASS hoặc NO_TASKS (không có việc nào không phải ĐẠT: in rõ)
+    const r = lanes(repo, { base: opt('--base', null), head: opt('--head', 'HEAD'), dir, root: opt('--root', null), require_close: argv.includes('--require-close'), platform_commit: opt('--platform-commit', null), with: withRepos() ?? {} });
+    console.log(argv.includes('--json') ? JSON.stringify(r, null, 2) : lanesReport(r));
+    if (['MISSING', 'INVALID', 'UNKNOWN'].includes(r.status)) process.exit(1);
   } else if (cmd === 'daily') {
     const r = argv.includes('--base') ? diffSnapshots(repo, opt('--base'), opt('--head', 'HEAD'), dir) : daily(repo, opt('--date', new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10)), opt('--ref', 'origin/main'), dir);
     console.log(JSON.stringify(r, null, 2));
     if (r.status !== 'OK') process.exit(1);
   } else {
-    console.log('dùng: silk.mjs check|index|find "<ý định>"|show <id>|project <id> [--level card|essence|context] [--budget N]|impact|gate|readme|daily|stale|failures [<repo:L-nn>]|loop [<repo:L-nn>]|kpi|maturity|bind|publish --repo <dir> [--dir docs/silk]; silk.mjs --self-test'); // [2026-12-15 04:23 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-03 — câu dùng có project
+    console.log('dùng: silk.mjs check|index|find "<ý định>"|show <id>|project <id> [--level card|essence|context] [--budget N]|impact|gate|readme|daily|lanes|stale|failures [<repo:L-nn>]|loop [<repo:L-nn>]|kpi|maturity|bind|publish --repo <dir> [--dir docs/silk]; silk.mjs --self-test'); // [2026-12-15 04:23 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-03 — câu dùng có project
     process.exit(2);
   }
 }
