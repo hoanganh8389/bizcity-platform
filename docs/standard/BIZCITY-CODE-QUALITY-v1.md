@@ -8,7 +8,7 @@
 <!-- [2026-12-10 10:19 PM Johnny Chu - Chu Hoàng Anh] LCQ-02b — 0.4.0-draft: §5a chế độ chỉ tệp đổi (scope trong báo cáo, "skipped" cho jscpd / depcruise, cổng so phần sổ nợ của tệp đổi); vector 35 ca, 10 đột biến; thử thật open-ketoan: 0,9 s không đổi, 7,6 s một tệp mới (quét đủ 4 phút 49 giây). -->
 <!-- [2026-12-10 10:51 PM Johnny Chu - Chu Hoàng Anh] LCQ-05 — 0.5.0-draft: §5b sổ tập trung (chủ chốt 2026-12-10: lưu tập trung ở bizcity-platform để xây thư viện chung) — mỗi lượt quét đủ = một bizcity_verification_run@1 ở ledger/code-quality/<repo>/, bảng điểm sinh lại được (SC-LCQ-3). -->
 
-> **Phiên bản:** 0.6.0-draft · 2027-01-01 · **Trạng thái:** Nháp — bộ so nợ chạy được (SC-LCQ-1, SC-LCQ-2), có chế độ tệp đổi, có sổ tập trung (SC-LCQ-3), ghim lại khi nới phạm vi đo (SC-LCQ-4, §4b); §10 là luật cho người và agent, chưa có máy kiểm; chưa repo nào áp dụng · **Trụ cột:** T7
+> **Phiên bản:** 0.7.0-draft · 2027-01-01 · **Trạng thái:** Nháp — bộ so nợ chạy được (SC-LCQ-1, SC-LCQ-2), có chế độ tệp đổi, có sổ tập trung (SC-LCQ-3), ghim lại khi nới phạm vi đo (SC-LCQ-4, §4b); §10 là luật cho người và agent, chưa có máy kiểm; chưa repo nào áp dụng · **Trụ cột:** T7
 > **Đứng dưới:** [Lean Dual Trust](../canon/LEAN-DUAL-TRUST-CANON.md) (LDT-01, LDT-02, LDT-07) · **Đứng cạnh:** [TESTING](BIZCITY-TESTING-v1.md) · [VERIFICATION-RUN](BIZCITY-VERIFICATION-RUN-v1.md) (Evidence Ledger) · [Failure Ledger](../canon/FAILURE-LEDGER-CANON.md)
 > **Phase:** [PHASE-005](../phases/PHASE-005-LEAN-CODE/README.md) · **Máy đọc:** [`schema/code-quality/code-quality.schema.json`](../../schema/code-quality/code-quality.schema.json) + [vector](../../schema/code-quality/vectors/code-quality.vectors.json) · **Kiểm:** `node tools/code-quality-check.mjs` (`--self-test` · `scan` · `check` · `debt --init | --shrink`) · **Phụ thuộc analyzer:** [ADR-0002](../adr/ADR-0002-cong-cu-phan-tich-ma-chi-dev-ci.md) (chấp nhận 2026-12-10)
 
@@ -87,6 +87,8 @@ Quét base và head cùng chính sách / công cụ / phạm vi; xác định sy
 - Cổng chỉ so **phần sổ nợ của các tệp trong `files`** với **công cụ `ok`**: nợ ở tệp khác không bị tính "đã trả"; nợ mới / tăng trong tệp đổi vẫn KHÔNG ĐẠT.
 - `skipped` ngoài chế độ này, hay phát hiện nằm ngoài `files` = BỊ CHẶN (R-STD-LCQ-8).
 - Báo cáo chỉ tệp đổi **không** được dùng để lập hay thu nhỏ sổ nợ.
+<!-- [2027-01-01 10:45 AM Johnny Chu - Chu Hoàng Anh] LCQ-CROSS -->
+- **`--cross-file`** (mặc định tắt): jscpd và dependency-cruiser vẫn quét cả kho, báo cáo chỉ giữ phát hiện **dính tới** tệp đổi. Một đoạn trùng dính cả hai tệp, một cạnh vòng dính cả tệp đi lẫn tệp đến; cổng so sổ nợ theo cùng cách đó. Dùng cho cổng PR muốn chặn đoạn trùng / vòng import mới; chậm hơn (phải quét cả kho). Vector: SC-LCQ-5.
 - ĐẠT ở chế độ này **không thay** quét đủ: trùng lặp xuyên tệp, vòng phụ thuộc và nợ bắc cầu chỉ thấy ở quét đủ (CI / theo lịch), là nguồn chính.
 
 ### 5b. Sổ tập trung (bizcity-platform `ledger/code-quality/`)

@@ -96,6 +96,15 @@ export function fromDepcruise(out, repo) {
   return (out.summary?.violations ?? []).map((v) => ({ rule: `depcruise:${v.rule?.name ?? 'unknown'}`, path: relTo(repo, v.from), anchor: `${relTo(repo, v.from)} -> ${relTo(repo, v.to)}`, measure: null }));
 }
 
+// [2027-01-01 10:45 AM Johnny Chu - Chu Hoàng Anh] LCQ-CROSS — phát hiện liên tệp (đoạn trùng, cạnh vòng) thuộc CẢ HAI tệp: sửa phía nào cũng tính.
+/** Các tệp một phát hiện (hoặc một dòng sổ nợ) dính tới. */
+export function filesOf(f) {
+  if (f.rule.startsWith('jscpd:')) return f.anchor.split(' #')[0].split(' ~ ');
+  if (f.rule.startsWith('depcruise:')) return f.anchor.split(' -> ');
+  return [f.path];
+}
+const touches = (f, files) => filesOf(f).some((x) => files.has(x));
+
 // ── cổng ─────────────────────────────────────────────────────────────────────────────────────
 const AGENT = /\b(claude|copilot|codex|cursor|gpt|gemini|assistant|agent|bot)\b/i;
 const worse = (f, d) => f.measure != null && d.measure != null && f.measure > d.measure;
@@ -168,7 +177,7 @@ export function checkGate({ policy, report, debt, exceptions, now }) {
     else if (a.status !== 'ok') add('R-STD-LCQ-8', 'blocked', `${name}: ${a.status}${a.detail ? ` — ${a.detail}` : ''}`);
   }
   const ran = new Set(report.analyzers.filter((a) => a.status === 'ok').map((a) => a.name));
-  const inScope = (f) => !changed || (changed.has(f.path) && ran.has(f.rule.split(':')[0]));
+  const inScope = (f) => !changed || (touches(f, changed) && ran.has(f.rule.split(':')[0]));
   if (changed) for (const f of report.findings) if (!inScope(f)) { add('R-STD-LCQ-8', 'blocked', `báo cáo tệp đổi có phát hiện ngoài phạm vi (${f.rule} ${f.path}) — báo cáo hỏng`); break; }
   const fps = report.findings.map((f) => f.fp);
   if (new Set(fps).size !== fps.length) add('R-STD-LCQ-8', 'blocked', 'báo cáo có dấu vân trùng — báo cáo hỏng');
@@ -245,7 +254,7 @@ export function inPolicy(policy, dirs, files) {
   return files.filter((f) => dirs.some((d) => f === d || f.startsWith(`${d}/`)) && !ex.some((r) => r.test(f)) && /\.(ts|tsx|mts|cts|js|jsx|mjs|cjs)$/.test(f));
 }
 
-export async function scan(repo, policy, { changed } = {}) {
+export async function scan(repo, policy, { changed, crossFile = false } = {}) {
   const t0 = Date.now();
   const tools = resolve(repo, policy.tools_dir);
   const pkgVersion = (name) => { try { return JSON.parse(readFileSync(join(tools, 'node_modules', name, 'package.json'), 'utf8')).version; } catch { return null; } };
@@ -302,14 +311,21 @@ export async function scan(repo, policy, { changed } = {}) {
       try { raw.push(...parse(JSON.parse(readFileSync(outFile, 'utf8')))); a.status = 'ok'; } catch (e) { a.status = 'error'; a.detail = `không đọc được kết quả: ${e.message}`.slice(0, 300); }
     };
     const skip = (name, version) => { analyzers.push({ name, version, status: 'skipped', detail: 'chế độ tệp đổi — cần cả kho, chạy ở quét đủ (CI)' }); };
-    if (changed) { if (policy.analyzers.jscpd) skip('jscpd', pkgVersion('jscpd')); if (policy.analyzers.depcruise) skip('depcruise', pkgVersion('dependency-cruiser')); }
-    if (policy.analyzers.jscpd && !changed) {
+    // [2027-01-01 10:45 AM Johnny Chu - Chu Hoàng Anh] LCQ-CROSS — `crossFile`: ở chế độ tệp đổi vẫn quét cả kho bằng jscpd / depcruise rồi chỉ giữ phát hiện dính tới tệp đổi (§5a).
+    const whole = !changed || crossFile;
+    // Không tệp đổi nào còn trên đĩa trong phạm vi ⇒ không thể có đoạn trùng / vòng dính tới nó: khỏi quét cả kho.
+    const idle = changed && crossFile && !targets.length;
+    const none = (name, version) => { analyzers.push({ name, version, status: version ? 'ok' : 'missing', files: 0 }); };
+    if (idle) { if (policy.analyzers.jscpd) none('jscpd', pkgVersion('jscpd')); if (policy.analyzers.depcruise) none('depcruise', pkgVersion('dependency-cruiser')); }
+    if (!whole) { if (policy.analyzers.jscpd) skip('jscpd', pkgVersion('jscpd')); if (policy.analyzers.depcruise) skip('depcruise', pkgVersion('dependency-cruiser')); }
+    const own = raw.length;
+    if (policy.analyzers.jscpd && whole && !idle) {
       const c = policy.analyzers.jscpd; const a = { name: 'jscpd', version: pkgVersion('jscpd') }; analyzers.push(a);
       const out = join(tmp, 'jscpd');
       runBin(a, 'jscpd', [...dirs, '--min-tokens', String(c.min_tokens), '--format', c.formats.join(','), '--ignore', [...policy.exclude, '**/node_modules/**'].join(','), '--reporters', 'json', '--output', out, '--silent'],
         join(out, 'jscpd-report.json'), (j) => fromJscpd(j, repo));
     }
-    if (policy.analyzers.depcruise && !changed) {
+    if (policy.analyzers.depcruise && whole && !idle) {
       const c = policy.analyzers.depcruise; const a = { name: 'depcruise', version: pkgVersion('dependency-cruiser') }; analyzers.push(a);
       const cfg = join(tmp, 'depcruise.cjs'); const out = join(tmp, 'depcruise.json');
       writeFileSync(cfg, `module.exports = ${JSON.stringify({
@@ -318,6 +334,7 @@ export async function scan(repo, policy, { changed } = {}) {
       })};\n`);
       runBin(a, 'dependency-cruiser', ['-c', cfg, '-T', 'json', '--output-to', out, ...dirs], out, (j) => fromDepcruise(j, repo));
     }
+    if (changed) { const set = new Set(scope.files); raw.push(...raw.splice(own).filter((f) => touches(f, set))); }
   } finally { rmSync(tmp, { recursive: true, force: true }); }
   const head = git(repo, ['rev-parse', 'HEAD']);
   const status = git(repo, ['status', '--porcelain']);
@@ -436,6 +453,28 @@ function selfTestRepin() {
     try { run(o); bad.push(`ghim lại phải từ chối: ${name}`); } catch { /* đúng */ }
   }
   return { bad, n: 1 + Object.keys(refused).length };
+}
+
+/** [2027-01-01 10:45 AM Johnny Chu - Chu Hoàng Anh] LCQ-CROSS — vector của phát hiện liên tệp ở chế độ tệp đổi. */
+function selfTestCross() {
+  const policy = { schema: 'bizcity_code_quality_policy@1', repo: 'demo', policy_version: '1', paths: ['src'], exclude: [], tools_dir: 't', debt: 't/no.json',
+    analyzers: { jscpd: { min_tokens: 70, formats: ['typescript'] }, depcruise: {} } };
+  const [clone, cycle] = fingerprint([
+    { rule: 'jscpd:clone', path: 'src/a.ts', line: 1, anchor: 'src/a.ts ~ src/b.ts #0123456789ab', measure: 20 },
+    { rule: 'depcruise:no-circular', path: 'src/a.ts', anchor: 'src/a.ts -> src/b.ts', measure: null },
+  ]);
+  const gate = (finding, files, known = []) => checkGate({ policy, now: '2027-01-01T00:00:00Z', debt: debtDoc(policy, 'unknown', known.map(entry)),
+    report: { schema: 'bizcity_code_quality_report@1', repo: 'demo', head_sha: 'unknown', dirty: false, policy_version: '1', policy_hash: policyHash(policy), scope_hash: scopeHash(policy),
+      generated_at: '2027-01-01T00:00:00Z', duration_ms: 1, analyzers: [{ name: 'jscpd', version: '1', status: 'ok' }, { name: 'depcruise', version: '1', status: 'ok' }],
+      findings: [finding], scope: { mode: 'changed', base: 'b', files } } });
+  const cases = [
+    ['trùng mới, sửa tệp thứ hai', gate(clone, ['src/b.ts']), 'FAIL'],
+    ['trùng cũ trong sổ, sửa tệp thứ hai', gate(clone, ['src/b.ts'], [clone]), 'PASS'],
+    ['vòng mới, sửa tệp đích', gate(cycle, ['src/b.ts']), 'FAIL'],
+    ['vòng cũ trong sổ, sửa tệp đích', gate(cycle, ['src/b.ts'], [cycle]), 'PASS'],
+    ['phát hiện không dính tệp đổi', gate(clone, ['src/c.ts']), 'BLOCKED'],
+  ];
+  return { bad: cases.filter(([, g, want]) => g.verdict !== want).map(([name, g, want]) => `${name}: cần ${want}, được ${g.verdict} ${g.errors.map((e) => e.message).join(' · ')}`), n: cases.length };
 }
 
 // ── sổ tập trung (LCQ-05) ───────────────────────────────────────────────────────────────────
@@ -651,7 +690,10 @@ async function main(argv) {
     const rp = selfTestRepin();
     for (const b of rp.bad) console.log(`  ✗ ${b}`);
     console.log(`SC-LCQ-4 ghim lại sổ nợ khi chỉ nới phạm vi đo: ${rp.n} ca — ${rp.bad.length ? 'KHÔNG ĐẠT' : 'ĐẠT'}`);
-    return bad.length || survived.length || nb.length || rp.bad.length ? 1 : 0;
+    const cf = selfTestCross();
+    for (const b of cf.bad) console.log(`  ✗ ${b}`);
+    console.log(`SC-LCQ-5 đoạn trùng / vòng import ở chế độ tệp đổi: ${cf.n} ca — ${cf.bad.length ? 'KHÔNG ĐẠT' : 'ĐẠT'}`);
+    return bad.length || survived.length || nb.length || rp.bad.length || cf.bad.length ? 1 : 0;
   }
   const [cmd] = argv; const repoArg = arg(argv, '--repo');
   if (cmd === 'board') {
@@ -670,20 +712,20 @@ async function main(argv) {
     mkdirSync(dir, { recursive: true }); writeFileSync(file, text);
     console.log(`đã ghi ${relative(process.cwd(), file)}: ${runs.length} lượt`); return 0;
   }
-  if (!['scan', 'check', 'debt', 'record'].includes(cmd) || !repoArg) { console.error('Dùng: node tools/code-quality-check.mjs --self-test | board [--check] | scan|check|debt|record --repo <dir> [--changed <base>] [--report r.json] [--out r.json] [--now ISO] [--json] [--init|--shrink] [--env local|ci]'); return 2; }
+  if (!['scan', 'check', 'debt', 'record'].includes(cmd) || !repoArg) { console.error('Dùng: node tools/code-quality-check.mjs --self-test | board [--check] | scan|check|debt|record --repo <dir> [--changed <base> [--cross-file]] [--report r.json] [--out r.json] [--now ISO] [--json] [--init|--shrink] [--env local|ci]'); return 2; }
   const repo = resolve(repoArg);
   const policy = readJson(join(repo, POLICY_FILE));
   if (!policy) { console.error(`thiếu ${POLICY_FILE} ở ${repoArg}`); return cmd === 'check' ? 1 : 2; }
   const pErr = validate(SCHEMA, SCHEMA.$defs.policy, policy);
   if (pErr.length) { for (const e of pErr) console.error(`  ✗ chính sách: ${e}`); return cmd === 'check' ? 1 : 2; }
   if (cmd === 'scan') {
-    const report = await scan(repo, policy, { changed: arg(argv, '--changed') });
+    const report = await scan(repo, policy, { changed: arg(argv, '--changed'), crossFile: argv.includes('--cross-file') });
     const out = arg(argv, '--out') ?? join(repo, 'lcq-report.json');
     writeFileSync(out, `${JSON.stringify(report, null, 2)}\n`);
     console.log(`đã ghi ${out}: ${report.findings.length} phát hiện${report.scope ? ` · ${report.scope.files.length} tệp đổi so với ${report.scope.base.slice(0, 8)}` : ''} · ${report.analyzers.map((a) => `${a.name} ${a.version ?? '-'} ${a.status}`).join(' · ')} · ${report.duration_ms} ms`);
     return report.analyzers.every((a) => a.status === 'ok' || (report.scope && a.status === 'skipped')) ? 0 : 1;
   }
-  const report = arg(argv, '--report') ? readJson(resolve(arg(argv, '--report'))) : cmd === 'check' ? await scan(repo, policy, { changed: arg(argv, '--changed') }) : undefined;
+  const report = arg(argv, '--report') ? readJson(resolve(arg(argv, '--report'))) : cmd === 'check' ? await scan(repo, policy, { changed: arg(argv, '--changed'), crossFile: argv.includes('--cross-file') }) : undefined;
   const debtPath = join(repo, policy.debt);
   const debt = readJson(debtPath);
   const exceptions = policy.exceptions ? readJson(join(repo, policy.exceptions)) : undefined;
