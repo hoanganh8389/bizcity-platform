@@ -7,6 +7,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { intakeStart, receiptPath } from './silk-intake-record.mjs';
 import { closePath, intakeClose, lanes, LANES_SCHEMA } from './silk-lanes.mjs';
 import { gate, mergeLaneStatus } from './silk-gate.mjs';
@@ -39,6 +40,14 @@ export function lanesSelfTest(want) {
     want('LN-28 gộp trạng thái: lane lạ ⇒ UNKNOWN; lane thắng COVERED; NO_TASKS / PASS giữ trạng thái cổng; INVALID của cổng vẫn thắng',
       mergeLaneStatus('COVERED', 'WEIRD') === 'UNKNOWN' && mergeLaneStatus('NOT_BUSINESS', undefined) === 'UNKNOWN' && mergeLaneStatus('COVERED', 'MISSING') === 'MISSING'
       && mergeLaneStatus('COVERED', 'PASS') === 'COVERED' && mergeLaneStatus('MISSING', 'NO_TASKS') === 'MISSING' && mergeLaneStatus('INVALID', 'UNKNOWN') === 'INVALID' && mergeLaneStatus('WEIRD', 'PASS') === 'UNKNOWN');
+    // [2027-01-01 07:05 PM Johnny Chu - Chu Hoàng Anh] ONE-SILK-LANES — khối AGENTS dùng chung dạy agent con dùng cơ chế (không cần prompt tay): start --parent, close, lanes, dòng Silk nằm trong commit
+    {
+      const tpl = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'templates', 'loi-truoc', 'AGENTS-khoi.md'), 'utf8');
+      want('LN-29 khối AGENTS dạy việc cha / con: intake.start --parent, intake.close (kèm --test có mã thoát, --failure mã sổ), silk.lanes trước khi mở PR, dòng Silk trong commit',
+        /intake\.start[^\n]*--parent/.test(tpl) && /intake\.close[^\n]*--test/.test(tpl) && /intake\.close[^\n]*--failure/.test(tpl) && /silk\.lanes/.test(tpl) && /DECISION_NOT_IN_GIT|trong commit/.test(tpl)
+        // phạm vi: chỉ áp khi có việc con; PR một agent không có luật chặn mới
+        && /Chỉ khi việc được chia cho agent con/.test(tpl) && /PR một agent không có thêm bước hay luật chặn/.test(tpl) && /mở PR có việc con \(biên nhận intake mang `--parent`\)/.test(tpl));
+    }
     // 1. Biên nhận cũ (không có trường lane, không có con) giữ nguyên từng byte và không bị đòi biên nhận đóng
     {
       const L = lab(join(root, 'old'));
