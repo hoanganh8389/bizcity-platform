@@ -10,6 +10,8 @@
 //   "skipped" ngoài chế độ này = BỊ CHẶN; báo cáo từng phần không lập / thu sổ nợ. ĐẠT ở chế độ này KHÔNG thay quét đủ ở CI (chuẩn §5).
 //   node tools/code-quality-check.mjs check --repo <dir> [--report r.json] [--now ISO] [--json]   # không --report ⇒ quét rồi so
 //   node tools/code-quality-check.mjs debt  --repo <dir> --report r.json (--init | --shrink)       # sổ nợ ban đầu (cần PR duyệt) / chỉ giảm
+//   node tools/code-quality-check.mjs debt  --repo <dir> --repin --base-policy <chính-sách-cũ.json>   # nới phạm vi đo mà không đổi danh sách nợ (§4b)
+// [2027-01-01 02:07 AM Johnny Chu - Chu Hoàng Anh] LCQ-REPIN — ghim lại sổ nợ khi chính sách chỉ NỚI phạm vi đo và không làm đổi phát hiện nào; trước đây mọi đổi chính sách chỉ có --init (nuốt nợ mới)
 //   node tools/code-quality-check.mjs record --repo <dir> --report r.json [--env local|ci] [--ledger <dir>]   # một lượt quét ĐỦ → bizcity_verification_run@1 ở sổ tập trung
 //   node tools/code-quality-check.mjs board [--check] [--ledger <dir>]                           # sinh / kiểm ledger/code-quality/BANG-DIEM.md từ mọi bản ghi
 // [2026-12-10 10:51 PM Johnny Chu - Chu Hoàng Anh] LCQ-05 — sổ tập trung (chủ chốt 2026-12-10: "lưu về bizcity-core hoặc bizcity-platform để xây thư viện tập trung"): mỗi lượt quét đủ của một repo
@@ -356,6 +358,86 @@ export function updateDebt(mode, { policy, report, debt, exceptions, now }) {
   return debtDoc(policy, report.head_sha, known);
 }
 
+// ── ghim lại chính sách (§4b) ───────────────────────────────────────────────────────────────
+// [2027-01-01 02:07 AM Johnny Chu - Chu Hoàng Anh] LCQ-REPIN
+/** Phần của chính sách được phép đổi khi ghim lại — chỉ theo chiều đo THÊM. */
+const WIDENABLE = [
+  { name: 'paths', get: (p) => p.paths, grows: true },
+  { name: 'exclude', get: (p) => p.exclude, grows: false },
+  { name: 'analyzers.jscpd.formats', get: (p) => p.analyzers.jscpd?.formats, grows: true },
+];
+const fixedPart = (p) => {
+  const { $comment, policy_version, paths, exclude, analyzers, ...rest } = p;
+  const { jscpd, ...others } = analyzers;
+  const { formats, ...jscpdRest } = jscpd ?? {};
+  return canon({ ...rest, ...others, jscpd: jscpd ? jscpdRest : null });
+};
+/** Lý do chính sách mới không chỉ là nới phạm vi đo so với chính sách cũ (rỗng ⇒ được ghim lại). */
+export function narrowing(base, policy) {
+  const bad = fixedPart(base) === fixedPart(policy) ? [] : ['đổi ngưỡng / luật / công cụ / đường sổ — không ghim lại được'];
+  for (const w of WIDENABLE) {
+    const before = w.get(base) ?? []; const after = w.get(policy) ?? [];
+    const [small, big] = w.grows ? [before, after] : [after, before];
+    if (small.some((x) => !big.includes(x))) bad.push(`${w.name} thu hẹp phạm vi đo`);
+  }
+  return bad;
+}
+function fullScanOf(report, policy, label) {
+  if (report.scope) return `${label}: báo cáo chỉ tệp đổi`;
+  if (report.policy_hash !== policyHash(policy)) return `${label}: báo cáo không quét bằng chính sách này`;
+  const bad = report.analyzers.filter((a) => a.status !== 'ok');
+  return bad.length ? `${label}: quét chưa đủ (${bad.map((a) => `${a.name} ${a.status}`).join(', ')})` : null;
+}
+function findingDiff(before, after) {
+  const index = (list) => new Map(list.map((f) => [f.fp, f]));
+  const a = index(before); const b = index(after);
+  const added = after.filter((f) => !a.has(f.fp)).map((f) => `thêm ${f.rule} ${f.path}`);
+  const changed = before.filter((f) => b.get(f.fp)?.measure !== f.measure).map((f) => `${b.has(f.fp) ? 'đổi số đo' : 'mất'} ${f.rule} ${f.path}`);
+  return [...added, ...changed];
+}
+/**
+ * Ghim sổ nợ sang chính sách mới mà KHÔNG đổi một mục nợ nào: sổ khớp chính sách cũ, chính sách mới chỉ nới phạm vi đo,
+ * và hai lượt quét đủ trên cùng commit cho đúng cùng một tập phát hiện (dấu vân + số đo). Sai bất kỳ điều nào ⇒ ném lỗi.
+ */
+export function repinDebt({ policy, basePolicy, report, baseReport, debt }) {
+  if (!debt) throw new Error('chưa có sổ nợ — dùng --init');
+  if (debt.policy_hash !== policyHash(basePolicy) || debt.scope_hash !== scopeHash(basePolicy)) throw new Error('chính sách cũ đưa vào không phải chính sách sổ nợ đang ghim');
+  const bad = [...narrowing(basePolicy, policy), fullScanOf(baseReport, basePolicy, 'lượt cũ'), fullScanOf(report, policy, 'lượt mới')].filter(Boolean);
+  if (report.head_sha !== baseReport.head_sha) bad.push('hai lượt quét khác commit');
+  if (bad.length) throw new Error(bad.join(' · '));
+  const diff = findingDiff(baseReport.findings, report.findings);
+  if (diff.length) throw new Error(`phát hiện đổi theo chính sách mới (${diff.length}): ${diff.slice(0, 5).join(' · ')}`);
+  return debtDoc(policy, debt.sha, debt.known);
+}
+
+/** Vector của repinDebt: một ca đúng và mỗi đường che nợ một ca phải bị từ chối. */
+function selfTestRepin() {
+  const basePolicy = { schema: 'bizcity_code_quality_policy@1', repo: 'demo', policy_version: '1', paths: ['src'], exclude: ['**/test/**'], tools_dir: 't', debt: 't/no.json',
+    analyzers: { eslint: { rules: { complexity: ['warn', 10] } }, jscpd: { min_tokens: 70, formats: ['typescript'] } } };
+  const policy = { ...basePolicy, policy_version: '2', paths: ['src', 'tools'], analyzers: { ...basePolicy.analyzers, jscpd: { min_tokens: 70, formats: ['typescript', 'javascript'] } } };
+  const finding = { fp: 'a1', rule: 'eslint:complexity', path: 'src/a.ts', anchor: 'function a() {', measure: 12 };
+  const rep = (p, findings = [finding]) => ({ policy_hash: policyHash(p), head_sha: 'h', analyzers: [{ name: 'eslint', status: 'ok' }], findings });
+  const debt = debtDoc(basePolicy, 'old', [finding, { ...finding, fp: 'paid' }]);
+  const run = (o) => repinDebt({ policy, basePolicy, baseReport: rep(basePolicy), report: rep(o.policy ?? policy), debt, ...o });
+  const bad = [];
+  const ok = run({});
+  if (ok.policy_hash !== policyHash(policy) || ok.scope_hash !== scopeHash(policy) || ok.sha !== 'old' || canon(ok.known) !== canon(debt.known)) bad.push('ghim đúng: phải chỉ đổi băm, giữ nguyên danh sách nợ và sha');
+  const looser = { ...policy, analyzers: { ...policy.analyzers, eslint: { rules: { complexity: ['warn', 20] } } } };
+  const refused = {
+    'nâng ngưỡng': { policy: looser }, 'bớt paths': { policy: { ...policy, paths: ['tools'] } }, 'thêm exclude': { policy: { ...policy, exclude: ['**/test/**', 'src/**'] } },
+    'bớt format': { policy: { ...policy, analyzers: { ...policy.analyzers, jscpd: { min_tokens: 70, formats: ['javascript'] } } } },
+    'sổ không khớp chính sách cũ': { basePolicy: policy, baseReport: rep(policy) },
+    'thêm phát hiện': { report: rep(policy, [finding, { ...finding, fp: 'b2' }]) }, 'mất phát hiện': { report: rep(policy, []) },
+    'số đo tăng': { report: rep(policy, [{ ...finding, measure: 13 }]) }, 'quét chưa đủ': { report: { ...rep(policy), analyzers: [{ name: 'eslint', status: 'partial' }] } },
+    'báo cáo chính sách khác': { report: rep(basePolicy) }, 'khác commit': { report: { ...rep(policy), head_sha: 'x' } },
+    'chỉ tệp đổi': { report: { ...rep(policy), scope: { mode: 'changed', files: [] } } }, 'chưa có sổ': { debt: undefined },
+  };
+  for (const [name, o] of Object.entries(refused)) {
+    try { run(o); bad.push(`ghim lại phải từ chối: ${name}`); } catch { /* đúng */ }
+  }
+  return { bad, n: 1 + Object.keys(refused).length };
+}
+
 // ── sổ tập trung (LCQ-05) ───────────────────────────────────────────────────────────────────
 export const LEDGER = join(ROOT, 'ledger/code-quality');
 export const RUNNER = 'bizcity-platform/code-quality-check';
@@ -542,6 +624,19 @@ function printGate(g, report, debt, json) {
   console.log(`code-quality-check: ${report?.findings.length ?? 0} phát hiện · sổ nợ ${debt?.known.length ?? 0} · mới ${g.delta.new.length} · tăng ${g.delta.worsened.length} · dời ${g.delta.moved.length} · trả ${g.delta.retired.length} · miễn tạm ${g.delta.excepted.length} — ${label}`);
 }
 
+/** `debt --repin`: công cụ tự quét cả hai chính sách trên cùng cây mã — không nhận báo cáo đưa từ ngoài vào. */
+async function repinCommand({ repo, policy, debt, debtPath, basePolicy }) {
+  if (!basePolicy) { console.error('debt --repin cần --base-policy <chính sách đang ghim trong sổ>'); return 2; }
+  try {
+    const invalid = [policy, basePolicy].flatMap((p) => validate(SCHEMA, SCHEMA.$defs.policy, p));
+    if (invalid.length) throw new Error(`chính sách sai khuôn: ${invalid.slice(0, 3).join(' · ')}`);
+    const doc = repinDebt({ policy, basePolicy, debt, baseReport: await scan(repo, basePolicy), report: await scan(repo, policy) });
+    writeFileSync(debtPath, `${JSON.stringify(doc, null, 2)}\n`);
+    console.log(`đã ghim lại ${policy.debt}: ${doc.known.length} mục giữ nguyên, chỉ đổi policy_hash / scope_hash — cần PR có người duyệt`);
+    return 0;
+  } catch (e) { console.error(`không ghim lại: ${e.message}`); return 1; }
+}
+
 async function main(argv) {
   if (argv.includes('--self-test')) {
     const bad = runVectors(checkGate);
@@ -553,7 +648,10 @@ async function main(argv) {
     const nb = selfTestNormalize();
     for (const b of nb) console.log(`  ✗ ${b}`);
     console.log(`SC-LCQ-2 chuẩn hoá ESLint / jscpd / dependency-cruiser + dấu vân — ${nb.length ? 'KHÔNG ĐẠT' : 'ĐẠT'}`);
-    return bad.length || survived.length || nb.length ? 1 : 0;
+    const rp = selfTestRepin();
+    for (const b of rp.bad) console.log(`  ✗ ${b}`);
+    console.log(`SC-LCQ-4 ghim lại sổ nợ khi chỉ nới phạm vi đo: ${rp.n} ca — ${rp.bad.length ? 'KHÔNG ĐẠT' : 'ĐẠT'}`);
+    return bad.length || survived.length || nb.length || rp.bad.length ? 1 : 0;
   }
   const [cmd] = argv; const repoArg = arg(argv, '--repo');
   if (cmd === 'board') {
@@ -607,8 +705,9 @@ async function main(argv) {
     console.log(`đã ghi ${relative(process.cwd(), file)}: ${run.status} · ${report.findings.length} phát hiện — chạy "board" rồi mở PR vào bizcity-platform`);
     return 0;
   }
+  if (argv.includes('--repin')) return repinCommand({ repo, policy, debt, debtPath, basePolicy: readJson(arg(argv, '--base-policy') && resolve(arg(argv, '--base-policy'))) });
   const mode = argv.includes('--init') ? 'init' : argv.includes('--shrink') ? 'shrink' : null;
-  if (!mode || !report) { console.error('debt cần --report <r.json> và --init hoặc --shrink'); return 2; }
+  if (!mode || !report) { console.error('debt cần --repin --base-policy <tệp>, hoặc --report <r.json> và --init / --shrink'); return 2; }
   try {
     const doc = updateDebt(mode, { policy, report, debt, exceptions, now });
     writeFileSync(debtPath, `${JSON.stringify(doc, null, 2)}\n`);
