@@ -52,6 +52,7 @@ import { fileURLToPath } from 'node:url';
 // [2026-12-14 05:05 PM Johnny Chu - Chu Hoàng Anh] MAT-12 — cổng Silk mức nhắc và bảng đo tiếp nhận nghiệp vụ
 import { gate, gateReport, gateSelfTest, intake, quality, shadow } from './lib/silk-gate.mjs';
 import { lanesSelfTest } from './lib/silk-lanes-test.mjs';
+import { gateGitSelfTest } from './lib/silk-gate-git-test.mjs'; // [2027-01-01 06:37 PM Johnny Chu - Chu Hoàng Anh] ONE-SILK-GIT
 import { intakeClose, lanes, lanesReport, parseFailureArg, parseTestArg } from './lib/silk-lanes.mjs'; // [2027-01-01 06:28 PM Johnny Chu - Chu Hoàng Anh] ONE-SILK-LANES // [2027-01-01 06:19 PM Johnny Chu - Chu Hoàng Anh] ONE-SILK-LANES
 // [2026-12-15 03:14 PM Johnny Chu - Chu Hoàng Anh] ON-02 — Open Neuralese: khối mô tả tuỳ chọn + phép chiếu có ngân sách (tools/lib/silk-neuralese.mjs)
 import { checkDescriptor, checkEnvelope, ENVELOPE_SCHEMA, neuraleseSelfTest, projectSilk } from './lib/silk-neuralese.mjs';
@@ -410,6 +411,7 @@ function selfTest() {
   receiptSelfTest(want); // [2026-12-16 12:32 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-C14
   offlineSelfTest(want); // [2026-12-16 12:08 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-C12
   reconcileSelfTest(want); // [2026-12-15 11:01 PM Johnny Chu - Chu Hoàng Anh] MAT-16d
+  gateGitSelfTest(want); // [2027-01-01 06:37 PM Johnny Chu - Chu Hoàng Anh] ONE-SILK-GIT — squash là PR, DECISION_NOT_IN_GIT
   if (fails.length) { console.error('SILK self-test HỎNG: ' + fails.join(', ')); process.exit(1); }
   console.log(`SILK self-test ĐẠT (${ran} ca)`);
 }

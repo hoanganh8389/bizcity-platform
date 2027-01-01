@@ -108,7 +108,8 @@ export function gate(repo, { base = 'origin/main', head = 'HEAD', body = '', dir
   const own = ownSilks(repo, head, dir);
   const touched = new Map(decisions.map((d) => [d.ids[0], d.decision]));
   // [2026-12-18 02:41 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05c SCG-2 — chỉ commit của chính nhánh (--first-parent): dòng Silk của PR khác mà nhánh nhận về từ main không phải quyết định của PR này (ca thật #1943)
-  const text = `${tryGit(repo, ['log', '--first-parent', '--format=%B', `${from}..${head}`]) ?? ''}\n${body}`;
+  const gitText = tryGit(repo, ['log', '--first-parent', '--format=%B', `${from}..${head}`]) ?? '';
+  const text = `${gitText}\n${body}`;
   for (const d of parseDecisions(text)) {
     const x = declared(d, { own, touched, library, business: signals.size > 0, dir });
     take(problems, x.problems); take(unknowns, x.unknowns); take(warnings, x.warnings); decisions.push(...x.decisions);
@@ -117,6 +118,8 @@ export function gate(repo, { base = 'origin/main', head = 'HEAD', body = '', dir
   // [2026-12-16 11:51 AM Johnny Chu - Chu Hoàng Anh] MAT-12 — NO-OP mà chạm quy tắc của sợi không được sửa ⇒ nhắc đọc lại (không đổi trạng thái: đổi mã không đổi luật vẫn là NO-OP đúng)
   // [2026-12-20 12:13 AM Johnny Chu - Chu Hoàng Anh] SCG-8 — NO-OP chạm quy tắc có mã NOOP_TOUCHES_RULES: chạy bóng đếm được, không đổi trạng thái (ca thật open-ketoan #2050, #2062)
   if (decisions.some((d) => d.decision === 'NO-OP')) for (const r of rulesTouched) if (!kept.has(r.id)) take(warnings, [{ code: 'NOOP_TOUCHES_RULES', msg: `khai NO-OP nhưng thay đổi chạm ${r.rules.join(', ')} của sợi ${r.id} — luật đổi thì sửa sợi (EVOLVE), không đổi thì ghi rõ trong lý do` }]);
+  // [2027-01-01 06:37 PM Johnny Chu - Chu Hoàng Anh] ONE-SILK-GIT — L-403: quyết định chỉ có ở mô tả PR (merge commit không mang mô tả) ⇒ Git không giữ được; vẫn COVERED, gắn mã để chạy bóng / kpi đếm
+  if (signals.size && decisions.length && decisions.every((d) => d.from === 'khai') && !parseDecisions(gitText).length && parseDecisions(body).length) take(warnings, [{ code: 'DECISION_NOT_IN_GIT', msg: 'quyết định Silk chỉ nằm ở mô tả PR, không có trong commit nào — ghi thêm dòng "Silk: …" vào commit (hoặc tin nhắn merge) để Git giữ được' }]);
   // Viết "Silk NO-OP" mà thiếu dấu hai chấm thì máy không đọc được
   if (!decisions.length && /(^|[^\p{L}])Silk\s+(NO-?OP|CREATE|EVOLVE|REUSE)\b/imu.test(text)) warnings.push('có chữ "Silk NO-OP / EVOLVE…" nhưng không đúng dòng máy đọc — viết một dòng riêng: Silk: NO-OP — <lý do> (hoặc Silk: EVOLVE <Silk ID>)');
   // MISSING / INVALID / UNKNOWN không bao giờ là COVERED: quyết định ngoài repo không giải được ⇒ UNKNOWN
@@ -185,21 +188,30 @@ export function gateReport(r) {
 export function intake(repo, { ref = 'origin/main', since, dir = 'docs/silk', match = 'Merge pull request', skip = /from [^\s/]+\/((dev|main|master)$|sync\/)/, library = null } = {}) {
   const raw = tryGit(repo, ['log', '--merges', `--grep=${match}`, ...(since ? [`--since=${since}`] : []), '--format=%H%x09%P%x09%s', ref]);
   if (raw === null) return { status: 'UNKNOWN' };
-  const sum = { merges: 0, business: 0, covered: 0, invalid: 0, create: 0, evolve: 0, reuse: 0, no_op: 0 };
+  const sum = { merges: 0, squash: 0, business: 0, covered: 0, invalid: 0, create: 0, evolve: 0, reuse: 0, no_op: 0 };
   const missing = []; const seen = new Set();
+  const tally = (sha, subject, r) => {
+    sum.merges++;
+    const kinds = new Set(r.decisions.map((d) => d.decision));
+    for (const [k, f] of [['CREATE', 'create'], ['EVOLVE', 'evolve'], ['REUSE', 'reuse'], ['NO-OP', 'no_op']]) if (kinds.has(k)) sum[f]++;
+    if (!r.business) return;
+    sum.business++;
+    if (r.status === 'COVERED') sum.covered++;
+    else { if (r.status === 'INVALID') sum.invalid++; missing.push({ commit: sha.slice(0, 9), subject, why: r.signals.slice(0, 3).map((s) => `${s.path} (${s.why})`) }); }
+  };
   for (const row of lines(raw)) {
     const [sha, parents, subject] = row.split('\t');
     const [p1, p2] = parents.split(' ');
     if (!p2 || skip.test(subject)) continue;
     for (const c of lines(tryGit(repo, ['rev-list', `${p1}..${p2}`]))) seen.add(c);
-    const r = gate(repo, { base: p1, head: p2, dir, library });
-    sum.merges++;
-    const kinds = new Set(r.decisions.map((d) => d.decision));
-    for (const [k, f] of [['CREATE', 'create'], ['EVOLVE', 'evolve'], ['REUSE', 'reuse'], ['NO-OP', 'no_op']]) if (kinds.has(k)) sum[f]++;
-    if (!r.business) continue;
-    sum.business++;
-    if (r.status === 'COVERED') sum.covered++;
-    else { if (r.status === 'INVALID') sum.invalid++; missing.push({ commit: sha.slice(0, 9), subject, why: r.signals.slice(0, 3).map((s) => `${s.path} (${s.why})`) }); }
+    tally(sha, subject, gate(repo, { base: p1, head: p2, dir, library }));
+  }
+  // [2027-01-01 06:37 PM Johnny Chu - Chu Hoàng Anh] ONE-SILK-GIT — L-403: PR squash (một commit trên nhánh chính, tiêu đề kết thúc "(#n)") là một PR, không phải "đẩy thẳng" (open-backend: 50 / 285 PR của cửa sổ 0.9.19)
+  for (const row of lines(tryGit(repo, ['log', '--first-parent', '--no-merges', ...(since ? [`--since=${since}`] : []), '--format=%H%x09%P%x09%s', ref]))) {
+    const [sha, parents, subject] = row.split('\t');
+    if (!/\(#\d+\)\s*$/.test(subject ?? '') || !parents || parents.includes(' ')) continue;
+    seen.add(sha); sum.squash++;
+    tally(sha, subject, gate(repo, { base: parents, head: sha, dir, library }));
   }
   // Commit nghiệp vụ không nằm trong PR nào ở trên (đẩy thẳng lên nhánh chung): báo riêng, không trộn vào tỉ lệ theo PR
   const direct = { business_commits: 0, covered: 0 };
