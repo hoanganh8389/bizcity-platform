@@ -89,8 +89,9 @@ export function readmeBlock(repo, { lang, dir = 'docs/silk', linkBase = '' } = {
   return out.join('\n');
 }
 
-/** Trả { status: 'ok' | 'stale' | 'written' | 'no-marker', text }. Không có dấu ⇒ --write thêm khối vào cuối, trước khối liên hệ nếu có. */
-export function syncReadme(repo, { write = false, file = 'README.md', ...opts } = {}) {
+/** Trả { status: 'ok' | 'stale' | 'written' | 'no-marker' | 'no-block' }. Không có dấu ⇒ không ghi; `init` mới thêm khối, trước khối liên hệ nếu có.
+ *  [2027-01-01 05:51 PM Johnny Chu - Chu Hoàng Anh] OSFL-A — trước đây --write tự chèn bảng vào README của repo Owner First (open-kiot, open-cake, open-ketoan đã bỏ khối này có chủ đích). */
+export function syncReadme(repo, { write = false, init = false, file = 'README.md', ...opts } = {}) {
   const path = join(repo, file);
   const raw = readFileSync(path, 'utf8');
   const nl = raw.includes('\r\n') ? '\r\n' : '\n';
@@ -99,6 +100,7 @@ export function syncReadme(repo, { write = false, file = 'README.md', ...opts } 
   const a = text.indexOf(START);
   const b = text.indexOf(END);
   if ((a < 0) !== (b < 0) || b < a) return { status: 'no-marker' };
+  if (a < 0 && write && !init) return { status: 'no-block' };
   let next;
   if (a >= 0) next = text.slice(0, a) + block + text.slice(b + END.length);
   else {
@@ -220,7 +222,8 @@ export function reportSelfTest(want) {
     want('impact khi đổi tên', impact(dir, moved).impacted[0]?.files.some((f) => f.state === 'RENAMED'));
     run(['mv', 'src/b.ts', 'src/a.ts']);
     want('thiếu dấu ⇒ stale', syncReadme(dir).status === 'stale');
-    syncReadme(dir, { write: true });
+    want('OSFL-A chưa có khối ⇒ --write không tự chèn vào README', syncReadme(dir, { write: true }).status === 'no-block' && !readFileSync(join(dir, 'README.md'), 'utf8').includes(START));
+    syncReadme(dir, { write: true, init: true });
     const readme = readFileSync(join(dir, 'README.md'), 'utf8');
     want('giữ chữ riêng, chèn trước liên hệ', readme.includes('chữ riêng') && readme.indexOf(START) < readme.indexOf('opensilk:contact:start'));
     want('chạy lần hai không đổi', syncReadme(dir, { write: true }).status === 'ok');

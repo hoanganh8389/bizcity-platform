@@ -5,7 +5,7 @@
 //   REUSE: id có thật (ngoài repo: phải giải được qua thư viện ở commit ghim, không thì UNKNOWN), version khai phải khớp, quy tắc dẫn phải có.
 //   NO-OP: lý do thật, không phải câu mẫu. Dùng lại compareVersion / contentOf / similarSilks đã có, không viết lần hai. Chỉ đọc Git.
 import { execFileSync } from 'node:child_process';
-import { parse, refsOf } from '../silk.mjs';
+import { exists, parse, prefetch, refsOf, textAt } from '../silk.mjs';
 import { contentOf, plain } from './silk-content.mjs';
 import { similarSilks } from './silk-ledger.mjs';
 
@@ -26,7 +26,7 @@ export function compareVersion(a, b) {
 const VOLATILE = new Set(['commit', 'updated', 'version', 'runs', 'verification', 'acceptance', 'acceptance_ref', 'sharing', 'consent_ref', 'implementation', 'spec']);
 /** Sợi ở một ref: meta, khoá tri thức (KHÔNG gồm commit / ngày / version / trạng thái, vì ghim lại hay đổi trạng thái không đổi luật) và mã quy tắc. */
 export function silkAt(repo, ref, path) {
-  const text = ref ? tryGit(repo, ['show', `${ref}:${path}`]) : null;
+  const text = ref ? textAt(repo, ref, path) : null;
   const s = text && parse(text);
   if (!s) return null;
   const c = contentOf(s.meta, s.body);
@@ -37,7 +37,9 @@ const rulesKey = (c, body) => (c.rules.length ? c.rules.map((x) => [x.id, x.type
 
 /** Nguồn sợi dẫn mà không có ở `ref` (tệp hay thư mục). */
 function missingSources(repo, ref, body) {
-  return refsOf(body).map((r) => r.split('#')[0]).filter((p) => p && (p.endsWith('/') ? !(tryGit(repo, ['ls-tree', '--name-only', ref, p]) ?? '').trim() : tryGit(repo, ['cat-file', '-e', `${ref}:${p}`]) === null));
+  const paths = refsOf(body).map((r) => r.split('#')[0]).filter(Boolean);
+  prefetch(repo, paths.map((p) => [ref, p]));
+  return paths.filter((p) => !exists(repo, ref, p));
 }
 
 /** Id trong chỉ mục ở `ref`; null = repo không có chỉ mục (không bắt buộc). */
@@ -84,13 +86,20 @@ function createProblems(id, after, ids, others) {
 
 // Câu mẫu không phải lý do. Lý do chỉ nói về kỹ thuật (không đụng lõi / migration) không nói gì về tri thức: nhắc, chưa chặn (Q-SCG-3).
 const PLACEHOLDER = /^(<[^>]*>|lý do|ly do|reason|\.{3}|…|n\/a|na|none|không có|-+)$/i;
-const TECHNICAL = /^(?:[\s,.;—–-]|không|đụng|chạm|lõi|core|migration|schema|no|touch|thay đổi|đổi)*$/iu;
+// [2027-01-01 05:54 PM Johnny Chu - Chu Hoàng Anh] OSFL-A — thêm "chỉ sửa mã", "chỉ tài liệu kế hoạch, chưa có hành vi mới": vẫn chỉ nhắc (Q-SCG-3)
+const TECHNICAL = /^(?:[\s,.;—–-]|không|đụng|chạm|lõi|core|migration|schema|no|touch|thay đổi|đổi|chỉ|sửa|mã|code|tài liệu|kế hoạch|chưa|có|hành vi|mới|only|docs?)*$/iu;
+// [2027-01-01 05:54 PM Johnny Chu - Chu Hoàng Anh] OSFL-A — hoãn tri thức không phải "không có tri thức": lý do tự nhận là còn phải ghi (ca thật open-kiot #337, #340 "… cập nhật khi có mã"). Chỉ khớp câu hứa ghi sau, không khớp chữ "sau" nói về thời gian khác.
+const DEFERRED = new RegExp([
+  String.raw`(?<!\p{L})(?:cập nhật|bổ sung|ghi|tạo|viết|làm|thêm|sửa|update|add|capture|create|write|evolve)(?!\p{L})[^.;]{0,40}?(?<!\p{L})(?:khi (?:đã )?(?:có|làm|viết|xong) (?:mã|code)|ở (?:PR|lần|lượt|đợt) (?:sau|khác|kế)|sau khi (?:có|xong) (?:mã|code)|sau(?=\s*(?:[.;,)]|$))|later|in a follow-?up|when (?:the )?code|once (?:the )?code)`,
+  String.raw`(?<!\p{L})(?:chờ|đợi) (?:có )?(?:mã|code)(?!\p{L})`, String.raw`(?<!\p{L})để (?:PR |lần |lượt |đợt )?sau(?=\s*(?:[.;,)]|$))`, String.raw`(?:không|chưa) (?:có|đủ) thời gian`, 'no time',
+].join('|'), 'iu');
 
 /** Kiểm một dòng NO-OP. `business`: thay đổi có dấu hiệu nghiệp vụ. */
 export function noopProblems(reason, business) {
   const r = String(reason ?? '').trim();
   if (r.length < 8) return { problems: [{ code: 'NOOP_NO_REASON', msg: 'NO-OP phải kèm lý do' }], warnings: [] };
   if (PLACEHOLDER.test(r)) return { problems: [{ code: 'NOOP_PLACEHOLDER', msg: `NO-OP: "${r}" là câu mẫu, không phải lý do` }], warnings: [] };
+  if (DEFERRED.test(r)) return { problems: [{ code: 'NOOP_DEFERRED', msg: `NO-OP: "${r}" là hoãn ghi, không phải không có tri thức — điều đã chốt thì sửa sợi ngay ở mức đặc tả (implementation: spec-only), chưa chốt thì ghi rõ là chưa chốt` }], warnings: [] };
   const warnings = business && TECHNICAL.test(r) ? [{ code: 'NOOP_REASON_TECHNICAL', msg: `NO-OP: "${r}" chỉ nói về kỹ thuật — ghi vì sao không có tri thức nghiệp vụ mới (đã có trong <Silk ID>? chỉ giao diện?)` }] : [];
   return { problems: [], warnings };
 }
@@ -131,8 +140,12 @@ export const globRe = (g) => new RegExp(`^${String(g).replace(/[.+^${}()|[\]\\]/
 
 /** Đường nghiệp vụ riêng của repo (`<dir>/gate.json`, đọc ở BASE: PR không tự nới cổng của mình) cộng `extra` (chỉ để đo thử khi chạy bóng). */
 export function businessPaths(repo, base, dir, extra = []) {
+  return gateConfig(repo, base, dir, extra).paths;
+}
+/** Như trên kèm trạng thái cấu hình: 'ok' · 'absent' (chưa khai) · 'invalid' (tệp hỏng — không được coi như rỗng). */
+export function gateConfig(repo, base, dir, extra = []) {
   const raw = tryGit(repo, ['show', `${base}:${dir}/gate.json`]);
-  let own = [];
-  try { own = raw === null ? [] : list(JSON.parse(raw).business_paths); } catch { own = []; }
-  return [...own, ...list(extra)].map(globRe);
+  let own = [], state = raw === null ? 'absent' : 'ok';
+  try { if (raw !== null) own = list(JSON.parse(raw).business_paths); } catch { state = 'invalid'; }
+  return { state, paths: [...own, ...list(extra)].map(globRe) };
 }
