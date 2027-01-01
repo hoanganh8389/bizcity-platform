@@ -119,6 +119,10 @@ function selfTest() {
     // mẫu thật của platform phải tách được
     templateBlock(readFileSync(join(ROOT, 'templates/loi-truoc/AGENTS-khoi.md'), 'utf8'));
     if (!prSection(readFileSync(join(ROOT, 'templates/loi-truoc/pull_request_template.md'), 'utf8'))) bad.push('mẫu PR thật thiếu mục "Lõi hay app?"');
+    // [2027-01-01 05:56 PM Johnny Chu - Chu Hoàng Anh] OSFL-A — bản sinh trong chính repo này (AGENTS.md, bộ mẫu Starter) phải khớp nguồn: Starter từng đứng ở bản 16/12, app dựng mới nhận chỉ dẫn cũ
+    for (const d of ['.', 'templates/business-app-starter']) for (const r of syncRepo(join(ROOT, d))) if (r.status !== 'ok') bad.push(`${d}/${r.file}: ${r.status} — chạy agents-block.mjs --repo ${d} --write`);
+    const real = templateBlock(readFileSync(join(ROOT, 'templates/loi-truoc/AGENTS-khoi.md'), 'utf8'));
+    for (const w of ['Ba mốc học', 'Giao việc cho sub-agent', 'KNOWLEDGE_INCOMPLETE']) if (!real.includes(w)) bad.push(`khối AGENTS thiếu "${w}"`);
   } catch (e) { bad.push(`lỗi: ${e.message}`); } finally { rmSync(dir, { recursive: true, force: true }); }
   return bad;
 }

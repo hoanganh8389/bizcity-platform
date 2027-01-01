@@ -1,5 +1,15 @@
 # Changelog
 
+## [Chưa phát hành] — OSFL-A: cổng Silk thấy được việc hoãn tri thức và quyết định ở nhánh con <!-- [2027-01-01 06:16 PM Johnny Chu - Chu Hoàng Anh] OSFL-A -->
+
+- `silk gate`: NO-OP hoãn ghi ("cập nhật khi có mã", "để PR sau") ⇒ `INVALID NOOP_DEFERRED`; ADR vừa được chốt là dấu hiệu nghiệp vụ. Nhắc thêm, không đổi trạng thái: `NESTED_DECISION`, `RULES_TOUCHED_UNDECLARED`, `NOOP_TOUCHES_DECISION`, `GATE_PATHS_NOT_CONFIGURED`, `GATE_CONFIG_INVALID`. Sợi do nhánh con làm được tính khi mô tả PR khai đích danh.
+- Bớt báo nhầm: liên kết `…md#L-213` tới sổ lỗi và ca e2e không còn là dấu hiệu nghiệp vụ.
+- `silk check` báo `SILK-8` khi `index.json` thiếu sợi, thừa sợi hoặc lệch version: **repo có chỉ mục cũ sẽ chuyển từ ĐẠT sang KHÔNG ĐẠT**, sửa bằng `silk index`. Hết báo sai `SILK-5` ở bảng Kiểm chứng do `silk bind` sinh.
+- `silk readme --write` không tự chèn khối vào tệp chưa có khối; thêm lần đầu bằng `--init`. `silk find` và `intake start` nói rõ thư viện chỉ có sợi đã công bố; `silk failures <chữ tự do>` báo sai cách dùng, thoát 2.
+- `check` và `gate` đọc Git theo lô: open-kiot 50 sợi, `check` 2 phút 42 → 16 giây, `gate` khoảng 45 → 4 giây mỗi PR (máy đang tải).
+- Khối AGENTS, mẫu PR, skill `business-silk-intake`: ba mốc học và khối giao việc cho sub-agent; bộ mẫu Starter đồng bộ lại, self-test kiểm bản sinh khớp nguồn. Chưa đồng bộ sang repo khác.
+- [ADR-0010](docs/adr/ADR-0010-cong-silk-tu-nhac-sang-chan.md) đề xuất chuyển dần từ nhắc sang chặn, chờ chủ duyệt. K1 — cổng vẫn chỉ nhắc.
+
 ## [Chưa phát hành] — LCQ 0.7.0-draft: đoạn trùng và vòng import ở chế độ tệp đổi <!-- [2027-01-01 10:45 AM Johnny Chu - Chu Hoàng Anh] LCQ-CROSS -->
 
 - `code-quality-check scan|check --changed <base> --cross-file`: jscpd / dependency-cruiser quét cả kho, chỉ giữ phát hiện dính tới tệp đổi (đoạn trùng: cả hai tệp; cạnh vòng: cả tệp đi lẫn tệp đến).

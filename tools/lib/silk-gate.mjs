@@ -7,9 +7,9 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { parse, refsOf } from '../silk.mjs';
+import { parse, prefetch, refsOf, textAt } from '../silk.mjs';
 import { reconcileSilk } from './silk-reconcile.mjs';
-import { businessPaths, diffDecisions, noopProblems, ownSilks, reuseProblems } from './silk-gate-check.mjs';
+import { diffDecisions, gateConfig, noopProblems, ownSilks, reuseProblems } from './silk-gate-check.mjs';
 
 const git = (repo, args) => execFileSync('git', ['-C', repo, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 * 1024 * 1024 });
 const tryGit = (repo, args) => { try { return git(repo, args); } catch { return null; } };
@@ -18,11 +18,17 @@ const ID = /^(?:[\w.-]+\/[\w.-]+:)?[a-z][a-z0-9-]*(?:\.[a-z][a-z0-9-]*)+$/;
 const FILE_EXT = /\.(m?js|cjs|tsx?|jsx|md|json|sql|php|ya?ml|css|html?)$/; // [2026-12-18 02:41 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05c SCG-2 — tên tệp (agents-block.mjs) không phải Silk ID (ca thật #1916)
 
 // Dấu hiệu nghiệp vụ theo đường dẫn. Giao diện, kiểm thử, cấu hình, tài liệu khác không phải dấu hiệu.
-const isTest = (f) => /(^|\/)(tests?|__tests__)\/|\.(test|spec)\.[a-z]+$/.test(f);
+const isTest = (f) => /(^|\/)(tests?|__tests__|e2e)\/|\.(test|spec|e2e)\.[a-z]+$/.test(f); // [2027-01-01 06:15 PM Johnny Chu - Chu Hoàng Anh] OSFL-A — e2e cũng là test (báo nhầm thật open-kiot #330)
 const SIGNALS = [
   ['đặc tả', (f) => /(^|\/)BUSINESS-SPEC\.md$/.test(f) || /^docs\/nghiem-thu\/.+\/NT-[^/]+\.md$/.test(f)],
   ['quy tắc domain', (f) => /(^|\/)domain\/.+\.(ts|js|mjs|php)$/.test(f) && !isTest(f)],
 ];
+// [2027-01-01 05:54 PM Johnny Chu - Chu Hoàng Anh] OSFL-A — ADR được chốt (dòng thêm vào có chữ duyệt) là tri thức dù chưa có mã: open-kiot #337, #340. ADR đề xuất, sửa chính tả thì không.
+const ADR = /(^|\/)adr\/[^/]+\.md$/i;
+const DECIDED = /(?<!\p{L})(?:chấp nhận|đã duyệt|đã chốt|chủ dự án (?:duyệt|chốt)|accepted)(?!\p{L})/iu;
+const SOURCE_CODE = (f) => /(^|\/)src\/.+\.(ts|mts|js|mjs|php)$/.test(f) && !/(^|\/)(web|web-shell|ui|ui-kit|tools|scripts)\//.test(f) && !isTest(f);
+// [2027-01-01 05:54 PM Johnny Chu - Chu Hoàng Anh] OSFL-A — lần gộp đồng bộ từ nhánh chung (main, dev…), khác lần gộp nhánh con của chính PR
+const SYNC_MERGE = /(^|[\s'"\/])(main|master|dev|staging)(?=['"\s]|$)/i;
 const SMALL_EDIT = 5;
 /** Migration đổi cấu trúc hay ràng buộc; migration chỉ có chú thích thì không tính. */
 const changesSchema = (sql) => /\b(CREATE\s+(OR\s+REPLACE\s+)?(TABLE|VIEW|FUNCTION|TRIGGER)|ADD\s+COLUMN|ADD\s+CONSTRAINT|CHECK\s*\()/i.test(sql.replace(/--[^\n]*/g, '').replace(/'(?:[^']|'')*'/g, ''));
@@ -49,10 +55,12 @@ export function parseDecisions(text) {
 }
 
 // Sợi theo mã cây docs/silk: nhiều merge dùng chung một cây, chỉ đọc một lần.
+// [2027-01-01 05:54 PM Johnny Chu - Chu Hoàng Anh] OSFL-A — `…LOI-DA-GAP.md#L-213` trong Cảnh báo là liên kết bài học, không phải nguồn quy tắc: trước đây mọi PR thêm một dòng sổ lỗi ở open-backend bị báo MISSING (16/30 PR chạm sổ)
+const LESSON = /\.md#L-\d+$/;
 const citedCache = new Map();
 function citedAt(repo, ref, dir) {
   const key = `${repo}|${tryGit(repo, ['rev-parse', `${ref}:${dir}`])?.trim() ?? 'none'}`;
-  if (!citedCache.has(key)) citedCache.set(key, silkFiles(repo, ref, dir).flatMap((p) => { const s = parse(tryGit(repo, ['show', `${ref}:${p}`]) ?? ''); return s ? refsOf(s.body).map((r) => ({ id: s.meta.id, ref: r.split('#')[0] })) : []; }));
+  if (!citedCache.has(key)) citedCache.set(key, silkFiles(repo, ref, dir).flatMap((p) => { const s = parse(textAt(repo, ref, p) ?? ''); return s ? refsOf(s.body).filter((r) => !LESSON.test(r)).map((r) => ({ id: s.meta.id, ref: r.split('#')[0] })) : []; }));
   return citedCache.get(key);
 }
 const silkFiles = (repo, ref, dir) => lines(tryGit(repo, ['ls-tree', '--name-only', ref, `${dir}/`])).filter((p) => p.endsWith('.silk.md'));
@@ -63,15 +71,17 @@ const silkFiles = (repo, ref, dir) => lines(tryGit(repo, ['ls-tree', '--name-onl
  */
 export function gate(repo, { base = 'origin/main', head = 'HEAD', body = '', dir = 'docs/silk', library = null, paths = [] } = {}) {
   const from = tryGit(repo, ['merge-base', base, head])?.trim();
+  head = tryGit(repo, ['rev-parse', `${head}^{commit}`])?.trim() ?? head;
   const names = from && tryGit(repo, ['diff', '--name-status', '--no-renames', from, head, '--']);
   if (names === null || names === undefined) return { status: 'UNKNOWN', signals: [], decisions: [], problems: [`không đọc được ${base}...${head}`], codes: ['GIT_UNREADABLE'] };
   const changed = lines(names).map((l) => { const [state, path] = l.split('\t'); return { state, path }; });
+  prefetch(repo, [...new Set([from, head])].flatMap((c) => silkFiles(repo, c, dir).map((p) => [c, p, true])));
   const at = (ref, path) => tryGit(repo, ['show', `${ref}:${path}`]) ?? '';
 
   const signals = new Map();
   const mark = (path, why) => { if (!signals.has(path)) signals.set(path, why); };
   const cited = citedAt(repo, from, dir);
-  const extra = businessPaths(repo, from, dir, paths); // [2026-12-18 02:03 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05c SCG-1 — đường nghiệp vụ riêng của repo (đọc ở base)
+  const conf = gateConfig(repo, from, dir, paths); const extra = conf.paths; // [2026-12-18 02:03 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05c SCG-1 — đường nghiệp vụ riêng của repo (đọc ở base)
   for (const { state, path } of changed) {
     if (path.startsWith(`${dir}/`)) continue;
     // Phiếu cũ chỉ sửa vài dòng (đổi trạng thái, giữ chỗ) không phải nghiệp vụ mới
@@ -80,6 +90,7 @@ export function gate(repo, { base = 'origin/main', head = 'HEAD', body = '', dir
     if (!isTest(path) && extra.some((re) => re.test(path))) mark(path, 'đường nghiệp vụ của repo');
     const c = isTest(path) ? null : cited.find((x) => (x.ref.endsWith('/') ? path.startsWith(x.ref) : x.ref === path));
     if (c) mark(path, `sợi ${c.id} đang dẫn`);
+    if (state !== 'D' && ADR.test(path) && lines(tryGit(repo, ['diff', '-U0', from, head, '--', path])).some((l, i, all) => /^\+(?!\+\+)/.test(l) && DECIDED.test(l) && !all.some((o) => /^-(?!--)/.test(o) && DECIDED.test(o) && fold(o) === fold(l)))) mark(path, 'quyết định đã chốt');
     if (state === 'A' && /migrations?\/.+\.sql$/.test(path) && changesSchema(at(head, path))) mark(path, 'migration đổi cấu trúc');
   }
 
@@ -100,27 +111,58 @@ export function gate(repo, { base = 'origin/main', head = 'HEAD', body = '', dir
   const take = (bucket, items) => { for (const x of items) { bucket.push(x.msg); codes.push(x.code); } };
   // [2026-12-18 06:42 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05c SCG-6b — sợi chỉ đổi qua lần gộp nhánh khác (đồng bộ main / dev) không phải quyết định của PR: không INVALID, không COVERED, chỉ nhắc (ca thật open-ketoan #1988)
   const inherited = (id) => { const own = tryGit(repo, ['log', '--first-parent', '--no-merges', '--format=%H', `${from}..${head}`, '--', `${dir}/${id}.silk.md`]); return own !== null && !own.trim(); };
+  const viaMerge = new Map();
   for (const d of diffDecisions(repo, { from, head, dir, changed })) {
-    if (inherited(d.ids[0])) { take(warnings, [{ code: 'INHERITED_VIA_MERGE', msg: `${d.ids[0]}: sợi đổi qua lần gộp nhánh khác, không phải quyết định của PR này — không tính` }]); continue; }
+    if (inherited(d.ids[0])) { viaMerge.set(d.ids[0], d); continue; }
     take(problems, d.problems); decisions.push({ decision: d.decision, ids: d.ids, from: d.from });
   }
   const own = ownSilks(repo, head, dir);
   const touched = new Map(decisions.map((d) => [d.ids[0], d.decision]));
   // [2026-12-18 02:41 PM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-05c SCG-2 — chỉ commit của chính nhánh (--first-parent): dòng Silk của PR khác mà nhánh nhận về từ main không phải quyết định của PR này (ca thật #1943)
   const text = `${tryGit(repo, ['log', '--first-parent', '--format=%B', `${from}..${head}`]) ?? ''}\n${body}`;
-  for (const d of parseDecisions(text)) {
+  const said = parseDecisions(text);
+  // [2027-01-01 05:54 PM Johnny Chu - Chu Hoàng Anh] OSFL-A — sợi do nhánh con của chính PR làm: tính khi mô tả PR khai đích danh (cuốn lên); nhận từ main / dev thì không khai thành của mình được
+  const fromLane = (id) => lines(tryGit(repo, ['log', '--first-parent', '--merges', '--diff-merges=first-parent', '-s', '--format=%s', `${from}..${head}`, '--', `${dir}/${id}.silk.md`])).some((s) => !SYNC_MERGE.test(s));
+  for (const id of new Set(said.flatMap((d) => d.ids))) {
+    const d = viaMerge.get(id);
+    if (d && fromLane(id)) { viaMerge.delete(id); take(problems, d.problems); decisions.push({ decision: d.decision, ids: d.ids, from: d.from }); touched.set(id, d.decision); }
+  }
+  for (const id of viaMerge.keys()) take(warnings, [{ code: 'INHERITED_VIA_MERGE', msg: `${id}: sợi đổi qua lần gộp nhánh khác, không phải quyết định của PR này — không tính (nhánh con của chính PR này làm thì khai "Silk: CREATE|EVOLVE ${id}" ở mô tả PR)` }]);
+  const nested = nestedDecisions(repo, { base, from, head }).filter((d) => (d.decision === 'NO-OP' ? !said.length : d.ids.some((id) => !said.some((s) => s.ids.includes(id)))));
+  if (nested.length) take(warnings, [{ code: 'NESTED_DECISION', msg: `nhánh con đã gộp có quyết định Silk chưa cuốn lên: ${[...new Set(nested.map((d) => `${d.decision} ${d.ids.join(', ') || `— ${d.reason}`}`))].slice(0, 5).join(' · ')} — chép từng dòng vào mô tả PR` }]);
+  for (const d of said) {
     const x = declared(d, { own, touched, library, business: signals.size > 0, dir });
     take(problems, x.problems); take(unknowns, x.unknowns); take(warnings, x.warnings); decisions.push(...x.decisions);
   }
   const kept = new Set(decisions.filter((d) => d.decision !== 'NO-OP').flatMap((d) => d.ids));
   // [2026-12-16 11:51 AM Johnny Chu - Chu Hoàng Anh] MAT-12 — NO-OP mà chạm quy tắc của sợi không được sửa ⇒ nhắc đọc lại (không đổi trạng thái: đổi mã không đổi luật vẫn là NO-OP đúng)
   // [2026-12-20 12:13 AM Johnny Chu - Chu Hoàng Anh] SCG-8 — NO-OP chạm quy tắc có mã NOOP_TOUCHES_RULES: chạy bóng đếm được, không đổi trạng thái (ca thật open-ketoan #2050, #2062)
-  if (decisions.some((d) => d.decision === 'NO-OP')) for (const r of rulesTouched) if (!kept.has(r.id)) take(warnings, [{ code: 'NOOP_TOUCHES_RULES', msg: `khai NO-OP nhưng thay đổi chạm ${r.rules.join(', ')} của sợi ${r.id} — luật đổi thì sửa sợi (EVOLVE), không đổi thì ghi rõ trong lý do` }]);
+  if (decisions.some((d) => d.decision === 'NO-OP')) { for (const r of rulesTouched) if (!kept.has(r.id)) take(warnings, [{ code: 'NOOP_TOUCHES_RULES', msg: `khai NO-OP nhưng thay đổi chạm ${r.rules.join(', ')} của sợi ${r.id} — luật đổi thì sửa sợi (EVOLVE), không đổi thì ghi rõ trong lý do` }]); }
+  // [2027-01-01 05:54 PM Johnny Chu - Chu Hoàng Anh] OSFL-A — nhiều ý định mà chỉ khai một: nêu đúng sợi còn sót; NO-OP trên ADR đã chốt thì nhắc đọc lại
+  else if (kept.size) { // một dòng cho cả PR, không mỗi sợi một dòng
+    const left = rulesTouched.filter((r) => !kept.has(r.id));
+    if (left.length) take(warnings, [{ code: 'RULES_TOUCHED_UNDECLARED', msg: `thay đổi còn chạm ${left.slice(0, 5).map((r) => `${r.id} ${r.rules.join(', ')}`).join(' · ')}${left.length > 5 ? ` … (${left.length} sợi)` : ''} mà chưa khai — mỗi sợi một dòng Silk: (REUSE nếu luật giữ nguyên, EVOLVE nếu đổi)` }]);
+  }
+  const adrs = [...signals].filter(([, why]) => why === 'quyết định đã chốt').map(([p]) => p);
+  if (adrs.length && !kept.size && decisions.length) take(warnings, [{ code: 'NOOP_TOUCHES_DECISION', msg: `khai NO-OP nhưng ${adrs.slice(0, 3).join(', ')} vừa được chốt — có luật nghiệp vụ hay bất biến thì ghi vào sợi ngay, không chờ mã` }]);
+  if (conf.state === 'invalid') take(warnings, [{ code: 'GATE_CONFIG_INVALID', msg: `${dir}/gate.json không đọc được — đường nghiệp vụ của repo chưa được xét` }]);
+  // Repo chưa khai đường nghiệp vụ mà mã nguồn đổi: nói rõ là chưa đủ để kết luận, không đổi trạng thái (không đoán thay repo)
+  if (conf.state === 'absent' && !signals.size && !decisions.length && silkFiles(repo, from, dir).length && changed.some((c) => SOURCE_CODE(c.path))) take(warnings, [{ code: 'GATE_PATHS_NOT_CONFIGURED', msg: `mã nguồn đổi nhưng repo chưa khai đường nghiệp vụ (${dir}/gate.json) — "không thấy dấu hiệu" ở đây chưa phải là đã xét` }]);
   // Viết "Silk NO-OP" mà thiếu dấu hai chấm thì máy không đọc được
   if (!decisions.length && /(^|[^\p{L}])Silk\s+(NO-?OP|CREATE|EVOLVE|REUSE)\b/imu.test(text)) warnings.push('có chữ "Silk NO-OP / EVOLVE…" nhưng không đúng dòng máy đọc — viết một dòng riêng: Silk: NO-OP — <lý do> (hoặc Silk: EVOLVE <Silk ID>)');
   // MISSING / INVALID / UNKNOWN không bao giờ là COVERED: quyết định ngoài repo không giải được ⇒ UNKNOWN
   const status = problems.length ? 'INVALID' : unknowns.length ? 'UNKNOWN' : decisions.length ? 'COVERED' : signals.size ? 'MISSING' : 'NOT_BUSINESS';
   return { status, business: signals.size > 0, signals: [...signals].map(([path, why]) => ({ path, why })), decisions, problems: [...new Set(problems)], unknowns: [...new Set(unknowns)], warnings: [...new Set(warnings)], codes: [...new Set(codes)].sort(), rules_touched: rulesTouched };
+}
+
+const fold = (l) => l.slice(1).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[đĐ]/g, 'd').toLowerCase().trim();
+/** Dòng `Silk:` trong nhánh con đã gộp (trừ lần đồng bộ từ main / dev và mọi commit base đã có). Chỉ để nhắc, không tính là quyết định của PR. */
+function nestedDecisions(repo, { base, from, head }) {
+  const tip = tryGit(repo, ['rev-parse', `${base}^{commit}`])?.trim();
+  return lines(tryGit(repo, ['log', '--first-parent', '--merges', '--format=%P%x09%s', `${from}..${head}`])).flatMap((l) => {
+    const [parents, subject] = l.split('\t'); const [p1, ...others] = parents.split(' ');
+    return SYNC_MERGE.test(subject ?? '') ? [] : parseDecisions(tryGit(repo, ['log', '--format=%B', ...others, `^${p1}`, ...(tip ? [`^${tip}`] : [])]) ?? '');
+  });
 }
 
 /** Một dòng `Silk:` đã khai, kiểm theo loại. `touched`: id → quyết định suy từ diff. */
@@ -367,6 +409,43 @@ export function gateSelfTest(want) {
     const iz = gate(dir, { base: 'base', head: 'pr-z', body: 'Silk: NO-OP — chỉ đổi tên, luật giữ nguyên' }); const iz0 = gate(dir, { base: 'base', head: 'pr-z' });
     want('SCG-6b sợi nhận qua gộp nhánh: không INDEX_STALE của PR, nhắc INHERITED_VIA_MERGE; thiếu quyết định vẫn MISSING', iz.status === 'COVERED' && (iz.codes ?? []).includes('INHERITED_VIA_MERGE') && !(iz.codes ?? []).includes('INDEX_STALE') && !iz.decisions.some((d) => d.ids?.includes('a.inh')) && iz0.status === 'MISSING');
     want('SCG-6b sợi PR tự thêm trong commit của mình vẫn bị kiểm chỉ mục', gate(dir, { base: 'base', head: 'side' }).status === 'INVALID');
+    // [2027-01-01 05:48 PM Johnny Chu - Chu Hoàng Anh] OSFL-A — ca thử phá: hoãn tri thức, ADR đã chốt, nhánh con đã gộp, nhiều ý định mà khai một, repo chưa khai đường nghiệp vụ; kèm ca đối chứng
+    const adr = (d) => ({ 'docs/adr/ADR-0013-gia.md': `| Trạng thái | ${d} |\n` });
+    for (const [i, why] of ['`a.one` cập nhật khi có mã', 'chỉ tài liệu kế hoạch; ứng viên a.two tạo khi có mã', 'sẽ cập nhật sau', 'để PR sau', 'will update later', 'chưa có thời gian ghi'].entries()) {
+      const x = on(`f-d${i}`, adr('**Chấp nhận** — chủ dự án duyệt'), `x\n\nSilk: NO-OP — ${why}`);
+      want(`OSFL-A NO-OP hoãn tri thức ("${why}") ⇒ INVALID NOOP_DEFERRED (open-kiot #337, #340)`, x.status === 'INVALID' && codes(x).includes('NOOP_DEFERRED'));
+    }
+    for (const [i, why] of ['gộp hàm trùng, luật giữ nguyên sau khi tách tệp', 'sửa chính tả', 'giãn cách nút ở màn bán, không đổi luật', 'kế hoạch chờ duyệt, chưa có quyết định nào được chốt', 'trả chỗ sau #3003, không có tri thức nghiệp vụ mới', 'chuyển dữ liệu đã có sang hợp đồng đã định nghĩa'].entries()) {
+      const x = on(`f-k${i}`, rule, `x\n\nSilk: NO-OP — ${why}`);
+      want(`OSFL-A đối chứng: NO-OP "${why}" vẫn COVERED, không nhắc`, x.status === 'COVERED' && !codes(x).length);
+    }
+    want('OSFL-A ADR đã chốt mà chưa có quyết định ⇒ MISSING', on('f-a1', adr('**Đã duyệt** 01/01/2027')).status === 'MISSING');
+    want('OSFL-A đối chứng: ADR còn chờ duyệt, hoặc ADR cũ chỉ sửa chính tả ⇒ không nhắc', on('f-a2', adr('Đề xuất, chờ duyệt')).status === 'NOT_BUSINESS' && (() => { run('checkout', '-q', '-B', 'f-ab', 'base'); put('docs/adr/ADR-1.md', '| Trạng thái | Chấp nhận |\nchinh ta\n'); run('add', '-A'); run('commit', '-qm', 'adr'); return p1('f-a3', { 'docs/adr/ADR-1.md': '| Trạng thái | Chấp nhận |\nchính tả\n' }, 'f-ab').status === 'NOT_BUSINESS'; })());
+    const a4 = on('f-a4', adr('**Chấp nhận**'), 'x\n\nSilk: NO-OP — chọn thư viện ghi log, không có luật nghiệp vụ');
+    want('OSFL-A NO-OP trên ADR đã chốt ⇒ COVERED, nhắc NOOP_TOUCHES_DECISION', a4.status === 'COVERED' && codes(a4).includes('NOOP_TOUCHES_DECISION'));
+    const s1 = on('f-s1', { 'apps/api/src/sales/returns.ts': 'x' });
+    want('OSFL-A đường nghiệp vụ nhỏ, repo chưa có gate.json ⇒ nói rõ GATE_PATHS_NOT_CONFIGURED, không im lặng', s1.status === 'NOT_BUSINESS' && codes(s1).includes('GATE_PATHS_NOT_CONFIGURED') && gateReport(s1).includes('gate.json'));
+    want('OSFL-A có gate.json khớp ⇒ MISSING; khai rồi mà đường khác đổi ⇒ không nhắc cấu hình', p1('f-s2', { 'apps/api/src/phan-he/returns.ts': 'x' }).status === 'MISSING' && !codes(p1('f-s3', { 'apps/api/src/khac/a.ts': 'x' })).length);
+    want('OSFL-A đối chứng: giao diện, công cụ, test ⇒ không nhắc cấu hình', !codes(on('f-s4', { 'apps/web/src/a.tsx': 'x', 'apps/web/src/b.ts': 'x', 'tools/src/a.mjs': 'x', 'apps/api/src/sales/a.test.ts': 'x' })).length);
+    run('checkout', '-q', '-B', 'f-gb', 'base'); put('docs/silk/gate.json', '{hỏng'); run('add', '-A'); run('commit', '-qm', 'x');
+    want('OSFL-A đối chứng: chỉ sửa ca e2e mà sợi dẫn ⇒ không nhắc (open-kiot #330)', (() => { run('checkout', '-q', '-B', 'f-eb', 'base'); put('apps/web/e2e/a.e2e.ts', '1\n'); put('docs/silk/a.e2e.silk.md', silk('a.e2e', '0.1.0', 'duyệt đơn lập lúc mất mạng', 'apps/web/e2e/a.e2e.ts#a')); run('add', '-A'); run('commit', '-qm', 'x'); return p1('f-e1', { 'apps/web/e2e/a.e2e.ts': '2\n' }, 'f-eb').status === 'NOT_BUSINESS'; })());
+    const led = '- Lỗi đã gặp `docs/LOI.md#L-213`\n';
+    want('OSFL-A đối chứng: thêm dòng sổ lỗi mà sợi chỉ liên kết bài học ⇒ không nhắc (16/30 PR open-backend)', (() => { run('checkout', '-q', '-B', 'f-lb', 'base'); put('docs/LOI.md', '| L-213 |\n'); put('docs/silk/a.one.silk.md', silk('a.one') + '\n## Cảnh báo\n\n' + led); run('add', '-A'); run('commit', '-qm', 'x'); return p1('f-l1', { 'docs/LOI.md': '| L-213 |\n| L-214 |\n' }, 'f-lb').status === 'NOT_BUSINESS'; })());
+    want('OSFL-A gate.json hỏng ⇒ nhắc GATE_CONFIG_INVALID, không coi như rỗng', codes(p1('f-s5', { 'apps/api/src/phan-he/x.ts': 'x' }, 'f-gb')).includes('GATE_CONFIG_INVALID'));
+    // nhánh con: sợi và dòng Silk nằm ở nhánh con đã gộp vào nhánh điều phối (open-cake #75 gộp mười nhánh con)
+    run('checkout', '-q', '-B', 'lane-a', 'base'); put('docs/silk/a.two.silk.md', silk('a.two', '0.1.0', 'tính khấu hao tài sản cố định hằng tháng')); put('modules/x/domain/rules.ts', 'x'); run('add', '-A'); run('commit', '-qm', 'luật\n\nSilk: REUSE a.one@0.1.0 R01');
+    run('checkout', '-q', '-B', 'dieu-phoi', 'base'); run('merge', '-q', '--no-ff', '-m', "Merge branch 'lane-a' into dieu-phoi", 'lane-a');
+    const nest = (body) => gate(dir, { base: 'base', head: 'dieu-phoi', body }); const k0 = nest(''), k1 = nest('Silk: CREATE a.two\nSilk: REUSE a.one@0.1.0 R01');
+    want('OSFL-A quyết định ở nhánh con chưa cuốn lên ⇒ vẫn MISSING, chỉ đúng dòng phải chép (NESTED_DECISION)', k0.status === 'MISSING' && codes(k0).includes('NESTED_DECISION') && k0.warnings.some((w) => w.includes('REUSE a.one')));
+    want('OSFL-A mô tả PR cuốn quyết định nhánh con lên ⇒ COVERED, không nhắc', k1.status === 'COVERED' && !codes(k1).length && k1.decisions.some((d) => d.decision === 'CREATE' && d.ids[0] === 'a.two'));
+    run('checkout', '-q', '-B', 'dong-bo', 'base'); put('modules/q/domain/r.ts', 'q'); run('add', '-A'); run('commit', '-qm', 'luật'); run('merge', '-q', '--no-ff', '-m', "Merge remote-tracking branch 'origin/main' into dong-bo", 'lane-a');
+    const k2 = gate(dir, { base: 'base', head: 'dong-bo', body: 'Silk: CREATE a.two' });
+    want('OSFL-A đối chứng: sợi nhận từ main không khai thành của mình được, không nhắc NESTED_DECISION', k2.status === 'INVALID' && codes(k2).includes('DECLARED_NOT_IN_DIFF') && !codes(k2).includes('NESTED_DECISION'));
+    // nhiều ý định: chạm quy tắc hai sợi mà chỉ khai một
+    run('checkout', '-q', '-B', 'base6', 'base3'); put('src/mb.ts', code2); put('docs/silk/a.hai.silk.md', ruled.replace('id: a.gia', 'id: a.hai').replace('src/ma.ts', 'src/mb.ts')); run('add', '-A'); run('commit', '-qm', 'sợi hai');
+    const two = (name, msg) => { run('checkout', '-q', '-B', name, 'base6'); for (const f of ['src/ma.ts', 'src/mb.ts']) put(f, code2.replace('n + 1', 'n + 2')); run('add', '-A'); run('commit', '-qm', msg); return gate(dir, { base: 'base6', head: name }); };
+    const w1 = two('f-m1', 'x\n\nSilk: REUSE a.gia R01'), w2 = two('f-m2', 'x\n\nSilk: REUSE a.gia R01\nSilk: REUSE a.hai R01');
+    want('OSFL-A chạm quy tắc hai sợi mà khai một ⇒ nhắc RULES_TOUCHED_UNDECLARED đúng sợi sót; khai đủ thì thôi', codes(w1).includes('RULES_TOUCHED_UNDECLARED') && w1.warnings.some((w) => w.includes('a.hai R01')) && !codes(w2).includes('RULES_TOUCHED_UNDECLARED'));
     want('gate: gộp theo merge, bỏ PR dồn nhánh', k.merges === 4 && k.business === 3 && k.covered === 1 && k.invalid === 1 && k.missing.length === 2);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 }

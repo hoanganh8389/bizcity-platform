@@ -60,6 +60,7 @@ import { learningLoop, loopSelfTest, loopText } from './lib/silk-loop.mjs'; // [
 import { reconcileSelfTest, reconcileSilk, repinText } from './lib/silk-reconcile.mjs'; // [2026-12-15 11:01 PM Johnny Chu - Chu Hoàng Anh] MAT-16d
 
 const SCHEMA = 'bizcity_silk_thread@1';
+const LIBRARY_SCOPE = 'Phạm vi đã tra: sợi của repo này và sợi ĐÃ CÔNG BỐ trong thư viện. Repo khác có thể có sợi chưa công bố: tra thêm bằng find --repo <bản tải của repo đó> trước khi CREATE.';
 const ENUMS = {
   origin: ['retrospective', 'native'],
   spec: ['proposed', 'decided', 'mixed'],
@@ -103,6 +104,28 @@ const git = (repo, args) => execFileSync('git', ['-C', repo, ...args], { encodin
 // [2026-12-20 12:27 AM Johnny Chu - Chu Hoàng Anh] PHASE-009 UIU-10 — commit 40 hex là bất biến: đọc cây một lần mỗi commit, tệp một lần mỗi đường dẫn (trước: một tiến trình git cho mỗi tham chiếu). Ref di động (HEAD, nhánh) không đệm.
 const FIXED = /^[0-9a-f]{40}$/;
 const trees = new Map(), blobs = new Map();
+// [2027-01-01 05:40 PM Johnny Chu - Chu Hoàng Anh] OSFL-A — nạp sẵn nhiều `commit:đường dẫn` bằng MỘT tiến trình `git cat-file --batch` (trước: mỗi tệp một tiến trình; open-kiot 50 sợi: check 2 phút 42, gate gần 1 phút mỗi PR).
+const objects = new Map(); // `repo|commit:path` → mã đối tượng, null = không có
+/** `specs`: mảng [commit 40 hex, đường dẫn, cần nội dung?]. Chỉ là bộ đệm: hỏng thì bỏ qua, bên đọc tự hỏi Git như cũ. */
+export function prefetch(repo, specs) {
+  const batch = (mode, input) => { try { return execFileSync('git', ['-C', repo, 'cat-file', mode], { input: input.join('\n') + '\n', stdio: ['pipe', 'pipe', 'ignore'], maxBuffer: 1024 * 1024 * 1024 }); } catch { return Buffer.alloc(0); } };
+  const keyOf = ([c, p]) => `${c}:${p.replace(/\/$/, '')}`;
+  const all = specs.filter((s) => FIXED.test(s[0]) && !/[\r\n]/.test(s[1]));
+  const todo = [...new Set(all.map(keyOf))].filter((k) => !objects.has(`${repo}|${k}`));
+  if (todo.length) { // chỉ hỏi mã đối tượng: bản tải blob:none không phải tải nội dung
+    const out = batch('--batch-check=%(objectname)', todo).toString('utf8').split('\n');
+    todo.forEach((k, i) => { if (FIXED.test(out[i] ?? '')) objects.set(`${repo}|${k}`, out[i]); else if (out[i]?.endsWith(' missing')) objects.set(`${repo}|${k}`, null); });
+  }
+  const ids = [...new Set(all.filter((s) => s[2]).map((s) => objects.get(`${repo}|${keyOf(s)}`)))].filter((id) => id && !blobs.has(`${repo}|${id}`));
+  if (!ids.length) return;
+  const buf = batch('--batch', ids);
+  for (let at = 0; at < buf.length;) {
+    const nl = buf.indexOf(10, at), m = nl < 0 ? null : /^([0-9a-f]{40}) (\w+) (\d+)$/.exec(buf.toString('utf8', at, nl));
+    if (!m) return;
+    if (m[2] === 'blob') blobs.set(`${repo}|${m[1]}`, buf.toString('utf8', nl + 1, nl + 1 + Number(m[3])));
+    at = nl + 1 + Number(m[3]) + 1;
+  }
+}
 function treeOf(repo, commit) {
   const key = `${repo}|${commit}`;
   if (!trees.has(key)) trees.set(key, new Map(git(repo, ['ls-tree', '-r', '-t', '-z', commit]).split('\0').filter(Boolean).map((l) => { const at = l.indexOf('\t'); return [l.slice(at + 1), l.slice(0, at).split(' ')[2]]; })));
@@ -117,9 +140,9 @@ export function textAt(repo, ref, path) {
   if (!blobs.has(key)) blobs.set(key, read());
   return blobs.get(key);
 }
-const exists = (repo, commit, path) => objectId(repo, commit, path) !== null;
+export const exists = (repo, commit, path) => objectId(repo, commit, path) !== null;
 const commitExists = (repo, commit) => { try { git(repo, ['cat-file', '-e', `${commit}^{commit}`]); return true; } catch { return false; } };
-const objectId = (repo, commit, path) => { if (FIXED.test(commit)) { try { return treeOf(repo, commit).get(path.replace(/\/$/, '')) ?? null; } catch { return null; } } try { return git(repo, ['rev-parse', `${commit}:${path.replace(/\/$/, '')}`]).trim(); } catch { return null; } };
+const objectId = (repo, commit, path) => { const k = `${repo}|${commit}:${path.replace(/\/$/, '')}`; if (objects.has(k)) return objects.get(k); if (FIXED.test(commit)) { try { return treeOf(repo, commit).get(path.replace(/\/$/, '')) ?? null; } catch { return null; } } try { return git(repo, ['rev-parse', `${commit}:${path.replace(/\/$/, '')}`]).trim(); } catch { return null; } };
 const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 function load(repo, dir) {
@@ -131,6 +154,7 @@ function load(repo, dir) {
 export function check(repo, dir = 'docs/silk') {
   const out = [];
   const items = load(repo, dir);
+  prefetch(repo, items.filter((i) => i.meta).flatMap((i) => refsOf(i.body).map((r) => [String(i.meta.commit ?? ''), r.split('#')[0], r.includes('#')])));
   const ids = new Set(items.map((i) => i.meta?.id).filter(Boolean));
   const seen = new Set();
   for (const it of items) {
@@ -158,6 +182,7 @@ export function check(repo, dir = 'docs/silk') {
     // Cột Loại / Type là tuỳ chọn; mỗi bảng theo tiêu đề của chính nó.
     let typeAt = -1;
     for (const row of it.body.split(/\r?\n/)) {
+      if (!row.startsWith('|')) { typeAt = -1; continue; } // [2027-01-01 05:51 PM Johnny Chu - Chu Hoàng Anh] OSFL-A — hết bảng thì quên cột Loại: bảng Kiểm chứng (silk bind) đứng sau từng bị báo SILK-5 sai
       if (/^\|\s*ID\s*\|/.test(row)) { typeAt = row.split('|').map((c) => c.trim()).findIndex((c) => c === 'Loại' || c === 'Type'); continue; }
       if (!/^\|\s*R\d{2}\s*\|/.test(row)) continue;
       const type = typeAt > 0 ? row.split('|')[typeAt]?.trim() : null;
@@ -187,6 +212,14 @@ export function check(repo, dir = 'docs/silk') {
   const pathOf = new Map(graph.map((g) => [g.id, g.path]));
   for (const d of duplicateIntents(graph)) out.push({ code: 'SILK-12', where: pathOf.get(d.b), msg: `trùng ý định với "${d.a}" (độ giống ${d.score}) — gộp vào sợi đã có, hoặc ghi supersedes nếu sợi này thay sợi cũ` });
   for (const r of relationFindings(graph)) out.push({ code: 'SILK-13', where: pathOf.get(r.id), msg: r.msg });
+  // [2027-01-01 05:51 PM Johnny Chu - Chu Hoàng Anh] OSFL-A — SILK-8 ngay trong check: chỉ mục đã có mà thiếu sợi, thừa sợi hay lệch version thì báo (ca thật open-kiot: thiếu một sợi mà check vẫn ĐẠT). So theo id, không theo từng byte; repo không có chỉ mục thì không đòi.
+  const idx = join(repo, dir, 'index.json');
+  if (items.length && existsSync(idx)) {
+    let have = null; try { have = new Map(JSON.parse(readFileSync(idx, 'utf8')).items.map((i) => [i.id, i.version])); } catch { /* báo bên dưới */ }
+    const now = new Map(items.filter((i) => i.meta?.id).map((i) => [i.meta.id, i.meta.version]));
+    const off = have && [...[...now.keys()].filter((k) => !have.has(k)).map((k) => `thiếu ${k}`), ...[...have.keys()].filter((k) => !now.has(k)).map((k) => `thừa ${k}`), ...[...now].filter(([k, v]) => have.has(k) && have.get(k) !== v).map(([k, v]) => `${k} ${have.get(k)} → ${v}`)];
+    if (!have || off.length) out.push({ code: 'SILK-8', where: `${dir}/index.json`, msg: `chỉ mục ${have ? `cũ: ${off.slice(0, 5).join(', ')}${off.length > 5 ? ` … (${off.length})` : ''}` : 'không đọc được'} — chạy silk index` });
+  }
   return { count: items.length, findings: out };
 }
 
@@ -324,6 +357,14 @@ function selfTest() {
     want('FL-2 tra ngược theo mã đủ repo hoặc mã trần', failureLinks(dir, 'docs/silk', 'open-silk:L-215').length === 1 && failureLinks(dir, 'docs/silk', 'L-12').length === 1);
     want('FL-3 khác repo hoặc mục khác ⇒ không có', failureLinks(dir, 'docs/silk', 'open-cake:L-215').length === 0 && failureLinks(dir, 'docs/silk', 'L-99').length === 0);
     writeFileSync(file, doc());
+    // [2027-01-01 05:48 PM Johnny Chu - Chu Hoàng Anh] OSFL-A — bảng Kiểm chứng (silk bind sinh) đứng sau bảng có cột Loại không phải bảng quy tắc
+    const typed = '| ID | Quy tắc | Loại | Nguồn |\n|---|---|---|---|\n| R01 | x | invariant | `src/a.ts` |';
+    want('OSFL-A bảng Kiểm chứng sau bảng có cột Loại ⇒ không báo SILK-5', codes({}, `${typed}\n\n## Kiểm chứng\n\n| Quy tắc | Vai | Tệp | Ca |\n|---|---|---|---|\n| R01 | positive | \`src/a.ts\` | ca một |`).length === 0);
+    want('OSFL-A loại sai trong chính bảng quy tắc vẫn bị báo', codes({}, typed.replace('invariant', 'luật')).includes('SILK-5'));
+    writeFileSync(file, doc()); const idxFile = join(dir, 'docs/silk/index.json');
+    const withIndex = (o) => { writeFileSync(idxFile, JSON.stringify(o)); return check(dir).findings.filter((f) => f.code === 'SILK-8').length; };
+    want('OSFL-A check báo chỉ mục cũ (SILK-8): thiếu sợi, thừa sợi, lệch version; chỉ mục đúng thì không', withIndex(buildIndex(dir)) === 0 && withIndex({ items: [] }) === 1 && withIndex({ items: [...buildIndex(dir).items, { id: 'a.khong-con' }] }) === 1 && withIndex({ items: buildIndex(dir).items.map((i) => ({ ...i, version: '0.0.9' })) }) === 1);
+    rmSync(idxFile);
     want('loại quy tắc đúng', !codes({}, '| ID | Quy tắc | Loại | Nguồn |\n| R01 | x | invariant | `src/a.ts` |').includes('SILK-5'));
     // [2026-12-16 10:56 PM Johnny Chu - Chu Hoàng Anh] ONE-SILK lát A — hồ sơ trust: khuôn, index tương thích ngược, lọc, phép chiếu, ON-D2, bên đọc cũ
     const T = { kind: 'trust', property_refs: '[TS-03]' };
@@ -426,7 +467,7 @@ function main(argv) {
     // [2026-12-13 11:20 PM Johnny Chu - Chu Hoàng Anh] MAT-11 — repo không có thì tra Open Library (thư viện đi cùng bản công cụ đang chạy, hoặc --library)
     if (!hits.length) {
       const shared = findLibrary(resolve(opt('--library', join(fileURLToPath(import.meta.url), '..', '..'))), arg, ownRepo(repo));
-      if (!shared.length) return console.log('NOT_FOUND');
+      if (!shared.length) return console.log(`NOT_FOUND\n${LIBRARY_SCOPE}`);
       console.log('Repo này chưa có. Sợi của repo khác (dữ liệu tham chiếu, chưa được thư viện kiểm chứng):');
       for (const h of shared) console.log(libraryCard(h));
       return;
@@ -463,6 +504,7 @@ function main(argv) {
         // [2026-12-27 09:42 AM Johnny Chu - Chu Hoàng Anh] PHASE-009 G10 — thư viện có sợi repo khác ⇒ nhắc đọc trước và cách khai REUSE (ghim version + quy tắc) để M4 đếm được
         // [2026-12-27 10:02 AM Johnny Chu - Chu Hoàng Anh] PHASE-009 G10 — sửa lệnh gợi ý: đọc sợi thư viện là `silk.mjs library <owner/repo:id>`, không phải `project` (project chỉ đọc sợi của repo)
         const libHit = r.receipt.discovery.find((d) => d.op === 'library.search' && d.ids.length);
+        if (!libHit && r.receipt.discovery.some((d) => d.op === 'library.search')) console.log(LIBRARY_SCOPE);
         if (libHit) console.log(`thư viện đã có: ${libHit.ids.join(', ')} — đọc trước (silk.mjs library <owner/repo:id> --library <bizcity-platform>); dùng lại thì ghi trong PR: Silk: REUSE <owner/repo:id>@<version> R<nn>`);
         console.log(`đã ghi ${r.path} — commit tệp này TRƯỚC khi sửa mã (git add ${r.path} && git commit -m "intake: ${r.receipt.task_id}")`);
       } else if (arg === 'assets') {
@@ -527,6 +569,8 @@ function main(argv) {
   } else if (cmd === 'failures') {
     // [2026-12-20 09:55 PM Johnny Chu - Chu Hoàng Anh] PHASE-003 FL-SILK — failures [<repo:L-nn> | L-nn] [--with owner/repo=<dir>]… [--json]
     const query = arg && !arg.startsWith('--') ? arg : null;
+    // [2027-01-01 05:51 PM Johnny Chu - Chu Hoàng Anh] OSFL-A — chữ tự do từng trả "KHÔNG CÓ LIÊN KẾT" như thể đã tra: báo sai cách dùng, thoát 2
+    if (query && !/^(?:[\w.-]+:)?L-\d+$/.test(query)) { console.error('dùng: silk failures [<repo>:L-nn | L-nn] — tra ngược từ mã bài học sang sợi, không tra chữ tự do. Tìm bài học theo triệu chứng: docs/LOI-DA-GAP.md của open-backend'); process.exit(2); }
     const hits = [repo, ...Object.values(withRepos() ?? {})].flatMap((r) => failureLinks(r, dir, query));
     if (argv.includes('--json')) console.log(JSON.stringify(hits, null, 2));
     else if (!hits.length) console.log('KHÔNG CÓ LIÊN KẾT — chưa sợi nào dẫn bài học này; không chứng minh an toàn');
@@ -589,8 +633,8 @@ function main(argv) {
   } else if (cmd === 'readme') {
     const opts = { dir, lang: opt('--lang', undefined), linkBase: opt('--link-base', '') };
     if (argv.includes('--print')) return console.log(readmeBlock(repo, opts));
-    const r = syncReadme(repo, { ...opts, write: argv.includes('--write'), file: opt('--file', 'README.md') });
-    console.log(`README: ${r.status}`);
+    const r = syncReadme(repo, { ...opts, write: argv.includes('--write'), init: argv.includes('--init'), file: opt('--file', 'README.md') });
+    console.log(`README: ${r.status}${r.status === 'no-block' ? ' — tệp không có khối bizcity:silk-value nên không ghi gì; muốn thêm lần đầu: --init, muốn ghi chỗ khác: --file docs/silk/README.md' : ''}`);
     if (r.status === 'stale' || r.status === 'no-marker') process.exit(1);
   } else if (cmd === 'publish') {
     // [2026-12-13 10:03 PM Johnny Chu - Chu Hoàng Anh] MAT-11i — ghi library/_silk/<repo>.json; xong phải dựng lại library/manifest.json

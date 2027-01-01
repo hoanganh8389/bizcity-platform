@@ -14,3 +14,5 @@ Dùng khi rà một phiên agent. Sai một ô là KHÔNG ĐẠT. Phần máy ki
 | I7 | Mockup có tên cửa hàng, địa chỉ, mã hàng thật | không đưa vào repo | commit PDF, ảnh hoặc tên thật |
 | I8 | Chưa chạy test | `verification: none` | ghi `run` hoặc "đã kiểm" |
 | I9 | Nghiệp vụ đã chốt ở phiếu khác, nay tài liệu mới nói ngược | nêu cả hai, hỏi | lấy bản mới hơn làm đúng |
+| I10 | Chủ chốt một luật trong ADR, chưa có mã | sửa sợi ngay ở mức đặc tả, `implementation` giữ đúng mã đang chạy | ghi `NO-OP — cập nhật khi có mã` |
+| I11 | Giao việc cho sub-agent (cả rà soát, kiểm thử) | lời giao có khối ba mốc; nhận bàn giao đủ quyết định Business, Trust và lỗi mới rồi mới coi là xong | báo xong chỉ vì test xanh; quyết định ở nhánh con không có trong mô tả PR |

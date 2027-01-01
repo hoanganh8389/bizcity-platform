@@ -20,6 +20,9 @@
 
 Đã tra lõi bằng: <!-- `node open-silk/tools/tim-loi.mjs <từ khoá>`, tệp / phiên bản đã đọc, ca CLL, sổ lỗi đã tra -->
 
+**Silk:** <!-- PHASE-009 UIU-05c — một dòng `silk gate` đọc: CREATE <id> · EVOLVE <id> (tri thức đổi ⇒ tăng version) · REUSE <id>@<version> R01 · NO-OP — <vì sao không có tri thức nghiệp vụ mới>. PR chạm nghiệp vụ mà để trống ⇒ MISSING; PR không chạm nghiệp vụ để trống được. Nhiều sợi (Business, Trust) hay nhiều nhánh con ⇒ mỗi sợi thêm một dòng riêng "Silk: …" ngay dưới. "Cập nhật khi có mã" không phải lý do NO-OP. -->
+- Bàn giao: <!-- việc có nhiều lane: mỗi lane một dòng — mã việc · quyết định Business / Trust · lỗi mới hoặc mã L · lượt chạy thật · còn mở. Một lane thì xoá dòng này. -->
+
 <!-- Chọn A / B / C hoặc chạm thư mục lõi ⇒ điền đủ các dòng CLL dưới đây (bizcity_capability_learning@1). PR khác xoá khối này. -->
 - Lõi đổi: <!-- yes / no / unknown — không đoán "no" -->
 - CLL (quan sát / ca): <!-- mã, vd open-ketoan:obs-0001, cll:0001 — hoặc "không có tín hiệu học" -->
