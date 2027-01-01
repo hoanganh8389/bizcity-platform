@@ -125,10 +125,18 @@ export function gate(repo, { base = 'origin/main', head = 'HEAD', body = '', dir
   //   lanes MISSING / INVALID / UNKNOWN thắng COVERED / NOT_BUSINESS. Không có cây việc (NO_TASKS) hoặc cây đã khép (PASS) ⇒ trạng thái cũ giữ nguyên (tương thích mọi biên nhận cũ).
   const ln = laneReport(repo, { base: from, head, dir, platform_commit, with: others });
   const open = !['NO_TASKS', 'PASS'].includes(ln.status);
-  const RANK = ['INVALID', 'MISSING', 'UNKNOWN', 'COVERED', 'NOT_BUSINESS'];
-  const status = open ? RANK[Math.min(RANK.indexOf(ownStatus), RANK.indexOf(ln.status))] : ownStatus;
+  const status = mergeLaneStatus(ownStatus, ln.status);
   if (open) for (const p of ln.problems) { problems.push(`việc ${p.task ?? '?'}: ${p.msg}`); codes.push(`LANE_${p.code}`); }
   return { lanes: { status: ln.status, counts: ln.counts, problems: ln.problems, warnings: ln.warnings }, status, business: signals.size > 0, signals: [...signals].map(([path, why]) => ({ path, why })), decisions, problems: [...new Set(problems)], unknowns: [...new Set(unknowns)], warnings: [...new Set(warnings)], codes: [...new Set(codes)].sort(), rules_touched: rulesTouched };
+}
+
+// [2027-01-01 06:35 PM Johnny Chu - Chu Hoàng Anh] ONE-SILK-LANES — gộp trạng thái cổng với trạng thái cây việc. Trạng thái lạ (ngoài danh sách) của bất kỳ bên nào ⇒ UNKNOWN, không bao giờ undefined / COVERED.
+const RANK = ['INVALID', 'MISSING', 'UNKNOWN', 'COVERED', 'NOT_BUSINESS'];
+/** `own`: trạng thái cổng theo dòng Silk / diff; `lane`: trạng thái báo cáo lanes. NO_TASKS / PASS ⇒ giữ `own`. */
+export function mergeLaneStatus(own, lane) {
+  if (lane === 'NO_TASKS' || lane === 'PASS') return RANK.includes(own) ? own : 'UNKNOWN';
+  const rank = (x) => { const i = RANK.indexOf(x); return i < 0 ? RANK.indexOf('UNKNOWN') : i; };
+  return RANK[Math.min(rank(own), rank(lane))];
 }
 
 /** Một dòng `Silk:` đã khai, kiểm theo loại. `touched`: id → quyết định suy từ diff. */

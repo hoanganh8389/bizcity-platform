@@ -6,7 +6,7 @@
 - `intake close` ghi `docs/silk/intake/<mã>.close.json` (`bizcity_task_close@1`): kết quả DONE / NO-OP / BLOCKED, tài sản, lỗi theo mã sổ `owner/repo:L-n`, test kèm mã thoát, commit Platform; việc cha tự ghi danh sách con. Mỗi việc một tệp ⇒ nhiều agent ghi song song không đè nhau.
 - `silk.mjs lanes` (`bizcity_lane_report@1`, chỉ đọc Git): con chưa đóng, cha bỏ sót con, mồ côi, lệch tổ tiên, đóng sai ref / sai bản công cụ, test hỏng, lỗi không có trong sổ, cùng lỗi mở hai lần (đếm một), cùng CREATE hai lần. Thoát 1 khi MISSING / INVALID / UNKNOWN; không có việc ⇒ NO_TASKS, không phải ĐẠT.
 - `gate` trả thêm `lanes`; cây việc của PR chưa khép thì dòng `Silk:` không che được (MISSING / INVALID / UNKNOWN thắng COVERED / NOT_BUSINESS). Không có cây việc ⇒ trạng thái cũ giữ nguyên.
-- Tự kiểm `node tools/silk.mjs lanes --self-test` (27 ca, có trong `npm test`). Nguồn: audit open-backend PHASE-009 · 64, L-401 (origin: bootstrap).
+- Tự kiểm `node tools/silk.mjs lanes --self-test` (28 ca, có trong `npm test`). Nguồn: audit open-backend PHASE-009 · 64, L-401 (origin: bootstrap).
 
 ## [Chưa phát hành] — LCQ 0.7.0-draft: đoạn trùng và vòng import ở chế độ tệp đổi <!-- [2027-01-01 10:45 AM Johnny Chu - Chu Hoàng Anh] LCQ-CROSS -->
 

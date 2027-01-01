@@ -9,7 +9,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { intakeStart, receiptPath } from './silk-intake-record.mjs';
 import { closePath, intakeClose, lanes, LANES_SCHEMA } from './silk-lanes.mjs';
-import { gate } from './silk-gate.mjs';
+import { gate, mergeLaneStatus } from './silk-gate.mjs';
 
 const PIN = 'a'.repeat(40);
 const LEDGER = '# Sổ\n\n| Mã | Loại | Triệu chứng | Nguyên nhân | Đã làm | Cách phòng | Trạng thái |\n|---|---|---|---|---|---|---|\n| L-7 | QT · P0 | x | y | z | w | mở |\n';
@@ -35,6 +35,10 @@ export function lanesSelfTest(want) {
   const root = mkdtempSync(join(tmpdir(), 'silk-lanes-'));
   const codes = (r) => r.problems.map((p) => p.code);
   try {
+    // 0. [2027-01-01 06:35 PM Johnny Chu - Chu Hoàng Anh] ONE-SILK-LANES — gộp trạng thái: trạng thái lạ ⇒ UNKNOWN (không RANK[-1] = undefined)
+    want('LN-28 gộp trạng thái: lane lạ ⇒ UNKNOWN; lane thắng COVERED; NO_TASKS / PASS giữ trạng thái cổng; INVALID của cổng vẫn thắng',
+      mergeLaneStatus('COVERED', 'WEIRD') === 'UNKNOWN' && mergeLaneStatus('NOT_BUSINESS', undefined) === 'UNKNOWN' && mergeLaneStatus('COVERED', 'MISSING') === 'MISSING'
+      && mergeLaneStatus('COVERED', 'PASS') === 'COVERED' && mergeLaneStatus('MISSING', 'NO_TASKS') === 'MISSING' && mergeLaneStatus('INVALID', 'UNKNOWN') === 'INVALID' && mergeLaneStatus('WEIRD', 'PASS') === 'UNKNOWN');
     // 1. Biên nhận cũ (không có trường lane, không có con) giữ nguyên từng byte và không bị đòi biên nhận đóng
     {
       const L = lab(join(root, 'old'));
