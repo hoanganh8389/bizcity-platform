@@ -5,12 +5,12 @@
 
 ## Lõi hay app?
 
-- [ ] **A — đề xuất vào lõi:** đã / sẽ mở PR ở open-silk: <!-- link; chỉ sửa lõi khi ca CLL đã duyệt -->
+- [ ] **A — đề xuất vào lõi:** đã / sẽ mở PR ở open-backend: <!-- link; chỉ sửa lõi khi ca CLL đã duyệt -->
 - [ ] **B — ứng viên lõi:** viết ở `src/core-candidate/`, có dấu `@bizcity-core-candidate`
 - [ ] **C — nghiệp vụ riêng của app** — lý do: <!-- vì sao chỉ app này cần -->
 - [ ] Không thêm thứ phổ thông (danh sách, form, nhập / xuất, cài đặt, quyền, chứng từ, sự kiện, đồng bộ, thông báo, báo cáo…)
 
-Đã tra lõi bằng: <!-- `node open-silk/tools/tim-loi.mjs <từ khoá>`, tệp / phiên bản đã đọc, ca CLL, sổ lỗi đã tra -->
+Đã tra lõi bằng: <!-- `node open-backend/tools/tim-loi.mjs <từ khoá>`, tệp / phiên bản đã đọc, ca CLL, sổ lỗi đã tra -->
 
 **Silk:** <!-- PHASE-009 UIU-05c — một dòng `silk gate` đọc: CREATE <id> · EVOLVE <id> (tri thức đổi ⇒ tăng version) · REUSE <id>@<version> R01 · NO-OP — <vì sao không có tri thức nghiệp vụ mới>. PR chạm nghiệp vụ mà để trống ⇒ MISSING; PR không chạm nghiệp vụ để trống được. -->
 
