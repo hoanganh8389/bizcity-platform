@@ -313,15 +313,19 @@ export async function scan(repo, policy, { changed, crossFile = false } = {}) {
     const skip = (name, version) => { analyzers.push({ name, version, status: 'skipped', detail: 'chế độ tệp đổi — cần cả kho, chạy ở quét đủ (CI)' }); };
     // [2027-01-01 10:45 AM Johnny Chu - Chu Hoàng Anh] LCQ-CROSS — `crossFile`: ở chế độ tệp đổi vẫn quét cả kho bằng jscpd / depcruise rồi chỉ giữ phát hiện dính tới tệp đổi (§5a).
     const whole = !changed || crossFile;
+    // Không tệp đổi nào còn trên đĩa trong phạm vi ⇒ không thể có đoạn trùng / vòng dính tới nó: khỏi quét cả kho.
+    const idle = changed && crossFile && !targets.length;
+    const none = (name, version) => { analyzers.push({ name, version, status: version ? 'ok' : 'missing', files: 0 }); };
+    if (idle) { if (policy.analyzers.jscpd) none('jscpd', pkgVersion('jscpd')); if (policy.analyzers.depcruise) none('depcruise', pkgVersion('dependency-cruiser')); }
     if (!whole) { if (policy.analyzers.jscpd) skip('jscpd', pkgVersion('jscpd')); if (policy.analyzers.depcruise) skip('depcruise', pkgVersion('dependency-cruiser')); }
     const own = raw.length;
-    if (policy.analyzers.jscpd && whole) {
+    if (policy.analyzers.jscpd && whole && !idle) {
       const c = policy.analyzers.jscpd; const a = { name: 'jscpd', version: pkgVersion('jscpd') }; analyzers.push(a);
       const out = join(tmp, 'jscpd');
       runBin(a, 'jscpd', [...dirs, '--min-tokens', String(c.min_tokens), '--format', c.formats.join(','), '--ignore', [...policy.exclude, '**/node_modules/**'].join(','), '--reporters', 'json', '--output', out, '--silent'],
         join(out, 'jscpd-report.json'), (j) => fromJscpd(j, repo));
     }
-    if (policy.analyzers.depcruise && whole) {
+    if (policy.analyzers.depcruise && whole && !idle) {
       const c = policy.analyzers.depcruise; const a = { name: 'depcruise', version: pkgVersion('dependency-cruiser') }; analyzers.push(a);
       const cfg = join(tmp, 'depcruise.cjs'); const out = join(tmp, 'depcruise.json');
       writeFileSync(cfg, `module.exports = ${JSON.stringify({
