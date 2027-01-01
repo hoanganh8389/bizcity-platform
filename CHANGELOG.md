@@ -2,7 +2,7 @@
 
 ## [Chưa phát hành] — ONE-SILK-LANES: khối AGENTS dạy việc cha / con cho agent con <!-- [2027-01-01 07:07 PM Johnny Chu - Chu Hoàng Anh] ONE-SILK-LANES -->
 
-- `templates/loi-truoc/AGENTS-khoi.md`: mục mới **Việc chia cho agent con (lane)** — `intake.start --parent`, `intake.close` (test kèm mã thoát, lỗi theo mã sổ), `silk.lanes` phải PASS trước khi mở PR; dòng `Silk:` ghi trong commit (`DECISION_NOT_IN_GIT`). Agent con nhận cơ chế qua khối chung, không cần prompt tay. AGENTS.md của repo này đồng bộ lại.
+- `templates/loi-truoc/AGENTS-khoi.md`: mục mới **Việc chia cho agent con (lane)** — `intake.start --parent`, `intake.close` (test kèm mã thoát, lỗi theo mã sổ), chỉ khi việc được chia cho agent con: `silk.lanes` phải PASS trước khi mở PR có việc con (PR một agent không có luật chặn mới); nên ghi dòng `Silk:` cả trong commit (`DECISION_NOT_IN_GIT` chỉ nhắc). Agent con nhận cơ chế qua khối chung, không cần prompt tay. AGENTS.md của repo này đồng bộ lại.
 - Tự kiểm LN-29 (lanes, 29 ca). Sau merge: app đồng bộ bằng `bizcity tool run agents-block.write` khi lõi ghim commit này. Nguồn: open-backend PHASE-009 · 64, L-401.
 
 ## [Chưa phát hành] — ONE-SILK-GIT: PR squash được đếm, quyết định chỉ ở mô tả PR có mã riêng <!-- [2027-01-01 06:37 PM Johnny Chu - Chu Hoàng Anh] ONE-SILK-GIT -->

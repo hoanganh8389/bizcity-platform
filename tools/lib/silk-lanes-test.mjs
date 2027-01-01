@@ -44,7 +44,9 @@ export function lanesSelfTest(want) {
     {
       const tpl = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'templates', 'loi-truoc', 'AGENTS-khoi.md'), 'utf8');
       want('LN-29 khối AGENTS dạy việc cha / con: intake.start --parent, intake.close (kèm --test có mã thoát, --failure mã sổ), silk.lanes trước khi mở PR, dòng Silk trong commit',
-        /intake\.start[^\n]*--parent/.test(tpl) && /intake\.close[^\n]*--test/.test(tpl) && /intake\.close[^\n]*--failure/.test(tpl) && /silk\.lanes/.test(tpl) && /DECISION_NOT_IN_GIT|trong commit/.test(tpl));
+        /intake\.start[^\n]*--parent/.test(tpl) && /intake\.close[^\n]*--test/.test(tpl) && /intake\.close[^\n]*--failure/.test(tpl) && /silk\.lanes/.test(tpl) && /DECISION_NOT_IN_GIT|trong commit/.test(tpl)
+        // phạm vi: chỉ áp khi có việc con; PR một agent không có luật chặn mới
+        && /Chỉ khi việc được chia cho agent con/.test(tpl) && /PR một agent không có thêm bước hay luật chặn/.test(tpl) && /mở PR có việc con \(biên nhận intake mang `--parent`\)/.test(tpl));
     }
     // 1. Biên nhận cũ (không có trường lane, không có con) giữ nguyên từng byte và không bị đòi biên nhận đóng
     {
