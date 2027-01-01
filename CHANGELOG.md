@@ -1,5 +1,11 @@
 # Changelog
 
+## [Chưa phát hành] — ONE-SILK-GIT: PR squash được đếm, quyết định chỉ ở mô tả PR có mã riêng <!-- [2027-01-01 06:37 PM Johnny Chu - Chu Hoàng Anh] ONE-SILK-GIT -->
+
+- `intake()` (kpi): commit trên nhánh chính có tiêu đề kết thúc `(#n)` là PR squash — đếm vào `merges` (thêm `squash`), không còn rơi vào "đẩy thẳng".
+- `gate()`: chạm nghiệp vụ mà quyết định Silk chỉ có ở mô tả PR (không commit nào mang) ⇒ vẫn COVERED, thêm cảnh báo `DECISION_NOT_IN_GIT`; chạy bóng đếm trong `by_code`.
+- Tự kiểm GG-01…GG-07 trong `silk.mjs --self-test`. Nguồn: audit open-backend PHASE-009 · 64, L-403.
+
 ## [Chưa phát hành] — ONE-SILK-LANES: việc cha / con của intake, biên nhận đóng việc, cổng đọc cây việc <!-- [2027-01-01 06:28 PM Johnny Chu - Chu Hoàng Anh] ONE-SILK-LANES -->
 
 - `intake start --parent <mã> [--lane] [--owner] [--module]`: việc con ghi cha + tổ tiên; cha chưa có biên nhận mở ⇒ từ chối. Không khai gì ⇒ biên nhận giữ nguyên từng byte như cũ (khoá `lane` chỉ có khi khai).
