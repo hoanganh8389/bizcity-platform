@@ -15,12 +15,12 @@ import { gate, mergeLaneStatus } from './silk-gate.mjs';
 const PIN = 'a'.repeat(40);
 const LEDGER = '# Sổ\n\n| Mã | Loại | Triệu chứng | Nguyên nhân | Đã làm | Cách phòng | Trạng thái |\n|---|---|---|---|---|---|---|\n| L-7 | QT · P0 | x | y | z | w | mở |\n';
 
-function lab(root) {
+function lab(root, origin = 'https://github.com/o/app.git') {
   const repo = join(root, 'app');
   mkdirSync(repo, { recursive: true });
   const run = (...a) => execFileSync('git', ['-C', repo, ...a], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
   run('init', '-q', '-b', 'main'); run('config', 'user.email', 't@example.invalid'); run('config', 'user.name', 't'); run('config', 'core.autocrlf', 'false');
-  run('remote', 'add', 'origin', 'https://github.com/o/app.git');
+  run('remote', 'add', 'origin', origin);
   const put = (f, t) => { mkdirSync(dirname(join(repo, f)), { recursive: true }); writeFileSync(join(repo, f), t); };
   const commit = (m) => { run('add', '-A'); run('commit', '-q', '--allow-empty', '-m', m); return run('rev-parse', 'HEAD'); };
   put('README.md', 'x\n'); put('src/a.ts', 'export const a = 1;\n'); put('docs/LOI-DA-GAP.md', LEDGER);
@@ -153,6 +153,24 @@ export function lanesSelfTest(want) {
       want('LN-26 --require-close: việc gốc chưa đóng ⇒ MISSING', r.status === 'MISSING' && codes(r).includes('CHILD_OPEN'));
       const none = lanes(L.repo, { base: 'HEAD' });
       want('LN-27 không có việc nào trong phạm vi ⇒ NO_TASKS (không tự thành ĐẠT)', none.status === 'NO_TASKS');
+    }
+    // 7. [2027-01-02 07:41 PM Johnny Chu - Chu Hoàng Anh] OB-L5 L-409 — tên repo mới (open-backend) trong mã lỗi là cùng repo với khoá chuẩn (open-silk):
+    //    đọc đúng sổ của chính repo, đếm một lỗi cho hai tên, --with nhận tên nào cũng được
+    {
+      const L = lab(join(root, 'alias'), 'https://github.com/hoanganh8389/open-backend.git');
+      L.start('A', { lane: 'A' });
+      L.start('A.1', { parent: 'A' }); L.close('A.1', { failures: [{ ref: 'hoanganh8389/open-backend:L-7', disposition: 'opened' }] });
+      L.start('A.2', { parent: 'A' }); L.close('A.2', { failures: [{ ref: 'hoanganh8389/open-silk:L-7', disposition: 'opened' }] });
+      L.close('A');
+      const r = lanes(L.repo, { base: 'base' });
+      want('LN-30 mã lỗi ghi tên mới open-backend của chính repo ⇒ đọc sổ của repo, không UNKNOWN (FAILURE_UNRESOLVED)', r.status === 'PASS' && !codes(r).includes('FAILURE_UNRESOLVED'));
+      want('LN-31 open-backend:L-7 và open-silk:L-7 là một lỗi ⇒ đếm một, nêu DUPLICATE_FAILURE_OPEN', r.counts.failures_unique === 1 && r.warnings.some((w) => w.code === 'DUPLICATE_FAILURE_OPEN'));
+      L.close('A.1', { failures: [{ ref: 'hoanganh8389/open-backend:L-99', disposition: 'linked' }] });
+      want('LN-32 tên mới, mã không có trong sổ ⇒ INVALID (FAILURE_NOT_IN_LEDGER), không UNKNOWN', codes(lanes(L.repo, { base: 'base' })).includes('FAILURE_NOT_IN_LEDGER'));
+      const ob = lab(join(root, 'alias-other'));
+      const other = join(root, 'alias-ledger'); mkdirSync(join(other, 'docs'), { recursive: true }); writeFileSync(join(other, 'docs', 'LOI-DA-GAP.md'), LEDGER.replace('L-7', 'L-3'));
+      ob.start('B'); ob.close('B', { failures: [{ ref: 'hoanganh8389/open-backend:L-3', disposition: 'linked' }] });
+      want('LN-33 repo khác: --with khai bằng khoá chuẩn vẫn giải được mã ghi tên mới', lanes(ob.repo, { base: 'base', with: { 'hoanganh8389/open-silk': other } }).status === 'PASS');
     }
   } finally { rmSync(root, { recursive: true, force: true }); }
 }

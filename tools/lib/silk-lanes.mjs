@@ -11,6 +11,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { receiptPath, START_SCHEMA } from './silk-intake-record.mjs';
 import { ownRepo } from './silk-library.mjs';
+import { canonicalSlug } from './repo-alias.mjs';
 
 export const CLOSE_SCHEMA = 'bizcity_task_close@1';
 export const LANES_SCHEMA = 'bizcity_lane_report@1';
@@ -139,10 +140,12 @@ function checkTask(repo, t, s, c, ctx, add) {
   for (const f of c.failures ?? []) {
     const m = FL_REF.exec(String(f?.ref));
     if (!m || !DISPOSITIONS.includes(f?.disposition)) { add('INVALID', 'FAILURE_SHAPE', `lỗi "${f?.ref}" sai khuôn`); continue; }
-    const ids = ledger(m[1]);
+    // [2027-01-02 07:41 PM Johnny Chu - Chu Hoàng Anh] OB-L5 L-409 — phần repo của mã lỗi qua bảng tên cũ / mới (open-backend ⇒ khoá chuẩn open-silk) trước khi tra sổ và đếm
+    const slug = canonicalSlug(m[1]); const key = `${slug}:${m[2]}`;
+    const ids = ledger(slug);
     if (ids === null) add('UNKNOWN', 'FAILURE_UNRESOLVED', `không đọc được sổ lỗi của ${m[1]} để kiểm ${m[2]} (khai --with ${m[1]}=<thư mục>)`);
     else if (!ids.has(m[2])) add('INVALID', 'FAILURE_NOT_IN_LEDGER', `${f.ref} không có trong sổ lỗi`);
-    if (f.disposition === 'opened') opened.set(f.ref, [...(opened.get(f.ref) ?? []), t]);
+    if (f.disposition === 'opened') opened.set(key, [...(opened.get(key) ?? []), t]);
   }
   for (const a of c.assets ?? []) if (a?.decision === 'CREATE') created.set(a.id, [...(created.get(a.id) ?? []), t]);
 }
@@ -168,9 +171,11 @@ export function lanes(repo, { base = null, head = 'HEAD', dir = 'docs/silk', roo
   }
   if (root) scope = new Set([...scope].filter((t) => t === root || (starts.get(t)?.lane?.ancestry ?? []).includes(root)));
   const own = ownRepo(repo);
+  // [2027-01-02 07:41 PM Johnny Chu - Chu Hoàng Anh] OB-L5 L-409 — --with nhận tên cũ hay mới, khoá theo tên chuẩn
+  const withDirs = Object.fromEntries(Object.entries(others).map(([k, v]) => [canonicalSlug(k), v]));
   const ledgers = new Map();
   const ledger = (slug) => {
-    if (!ledgers.has(slug)) ledgers.set(slug, ledgerIds(slug === own ? tryGit(repo, ['show', `${headSha}:${LEDGER_FILE}`]) : otherLedger(others[slug])));
+    if (!ledgers.has(slug)) ledgers.set(slug, ledgerIds(slug === own ? tryGit(repo, ['show', `${headSha}:${LEDGER_FILE}`]) : otherLedger(withDirs[slug])));
     return ledgers.get(slug);
   };
   const problems = [], warnings = [], tasks = [];
@@ -191,7 +196,7 @@ export function lanes(repo, { base = null, head = 'HEAD', dir = 'docs/silk', roo
     counts: {
       tasks: tasks.length, roots: tasks.length - children.length, children: children.length, children_closed: children.filter((x) => x.close).length,
       closed: tasks.filter((x) => x.close).length, blocked: tasks.filter((x) => x.close?.outcome === 'BLOCKED').length,
-      failures_unique: new Set(tasks.flatMap((x) => (x.close?.failures ?? []).map((f) => f.ref))).size,
+      failures_unique: new Set(tasks.flatMap((x) => (x.close?.failures ?? []).map((f) => { const m = FL_REF.exec(String(f?.ref)); return m ? `${canonicalSlug(m[1])}:${m[2]}` : f?.ref; }))).size, // [2027-01-02 07:41 PM Johnny Chu - Chu Hoàng Anh] OB-L5 L-409 — hai tên một repo đếm một lỗi
       assets_unique: new Set(tasks.flatMap((x) => (x.close?.assets ?? []).map((a) => `${a.decision} ${a.id}`))).size,
     },
     problems, warnings, tasks,
